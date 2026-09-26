@@ -33,6 +33,8 @@ const solver = makeSolver();
 const TARGETS = {
 	decorative: 2.06, // legacy structural border opacity 0.35
 	interactive: 6.34, // legacy control border opacity 0.75
+	strong: 7.5, // emphasized control edge (hover/checked/on-state)
+	focus: 3.0, // WCAG 1.4.11 floor for focus rings
 	outline: 1.68, // legacy outline: 30/70 pre-blend @ 0.8
 	controlOutline: 1.14, // legacy control outline: 80/20 pre-blend @ 0.5
 	link: 4.5, // WCAG AA text, both modes
@@ -66,6 +68,14 @@ const controlBorderOpacity = solved(
 	solver.mixFor(INK, PAPER, TARGETS.interactive),
 	"the interactive control border target",
 );
+const strongBorderOpacity = solved(
+	solver.mixFor(INK, PAPER, TARGETS.strong),
+	"the strong control border target",
+);
+const focusBorderOpacity = solved(
+	solver.mixFor(INK, PAPER, TARGETS.focus),
+	"the focus ring target",
+);
 const outlineOpacity = solved(
 	solver.mixFor(solver.mix(INK, PAPER, 0.7), PAPER, TARGETS.outline),
 	"the outline target",
@@ -88,6 +98,29 @@ const linkDarkWeight = solved(
 const primaryDarkWeight = solved(
 	solver.liftFor(BLUE, INK, TARGETS.semanticDark, PAPER),
 	"the dark primary target",
+);
+// Dark pairs for the remaining edge semantics (spec-003): every semantic
+// color used in a border/edge gets a solved lift so dark edges clear the
+// non-text floor without hand-picked values.
+const secondaryDarkWeight = solved(
+	solver.liftFor("#23d9d9", INK, TARGETS.semanticDark, PAPER),
+	"the dark secondary target",
+);
+const successDarkWeight = solved(
+	solver.liftFor("#22c55e", INK, TARGETS.semanticDark, PAPER),
+	"the dark success target",
+);
+const infoDarkWeight = solved(
+	solver.liftFor("#06b6d4", INK, TARGETS.semanticDark, PAPER),
+	"the dark info target",
+);
+const warningDarkWeight = solved(
+	solver.liftFor("#f59e0b", INK, TARGETS.semanticDark, PAPER),
+	"the dark warning target",
+);
+const errorDarkWeight = solved(
+	solver.liftFor("#ef4444", INK, TARGETS.semanticDark, PAPER),
+	"the dark error target",
 );
 
 // Module: tokens
@@ -193,11 +226,17 @@ export default group(
 			primary: vars.color.blue,
 			primary_dark: lifted(vars.color.blue, primaryDarkWeight),
 			secondary: "#23d9d9",
+			secondary_dark: lifted("#23d9d9", secondaryDarkWeight),
 			tertiary: vars.color.green,
+			tertiary_dark: lifted(vars.color.green, successDarkWeight),
 			success: vars.color.green,
+			success_dark: lifted(vars.color.green, successDarkWeight),
 			info: vars.color.cyan,
+			info_dark: lifted(vars.color.cyan, infoDarkWeight),
 			warning: vars.color.amber,
+			warning_dark: lifted(vars.color.amber, warningDarkWeight),
 			error: vars.color.red,
+			error_dark: lifted(vars.color.red, errorDarkWeight),
 			danger: vars.color.error,
 			accent: vars.color.primary,
 			accent_dark: vars.color.primary_dark,
@@ -260,6 +299,13 @@ export default group(
 			line: {
 				height: "1.5em",
 			},
+			table: {
+				padding: { horizontal: vars.pad[5], vertical: vars.pad[4] },
+				header: {
+					weight: 600,
+					background: "initial",
+				},
+			},
 			list: {
 				unordered: { indent: "1.5em" },
 				ordered: { indent: "2em" },
@@ -308,7 +354,20 @@ export default group(
 				blend: 1.0,
 				// Solved: ink@α over paper meets the decorative target.
 				opacity: borderOpacity,
+				// Ladder rungs (spec-003): the emphasized edge and the focus
+				// ring share the structural base/tint; only the solved opacity
+				// differs, so both stay mode-paired through the same channels.
+				strong: { opacity: strongBorderOpacity },
+				focus: { opacity: focusBorderOpacity },
 			},
+			// Softness dial (spec-003): multiplies the hairline opacity, clamped
+			// at full opacity. `softness` is the global theme dial;
+			// `container_softness` is the shipped softer default for the
+			// container family (cards, panels, attachments, list separators),
+			// consumed as a per-element cap so the global dial always reaches
+			// containers too.
+			softness: 1.0,
+			container_softness: 0.75,
 			width: "1px",
 			style: "solid",
 			radius: [
@@ -480,12 +539,14 @@ export default group(
 			},
 			outline: {
 				width: "2px",
-				// Dynamic default: tracks the control accent unless overridden.
-				base: vars.control.color.base,
-				tint: vars.control.color.tint,
-				blend: 0.8,
-				// Solved: 80/20 pre-blend@α over paper.
-				opacity: controlOutlineOpacity,
+				// The control outline IS the focus-ring delivery channel
+				// (spec-003): pole-based and solved to the focus floor so
+				// default rings clear 3:1 in both modes. Semantic rings stay
+				// available through .ol-* overrides.
+				base: vars.color.surface_text,
+				tint: vars.color.tint,
+				blend: 1.0,
+				opacity: focusBorderOpacity,
 			},
 			default: {
 				outline: { opacity: 0.8 },
@@ -527,6 +588,17 @@ export default group(
 		},
 		badge: {
 			size: "1.25rem",
+		},
+		tooltip: {
+			font_size: "0.8em",
+			font_size_small: "0.7em",
+			font_size_large: "0.95em",
+			padding: "0.35rem 0.5rem",
+			padding_compact: "0.2rem 0.4rem",
+			radius: "2px",
+			max_width: "min(20rem, 80vw)",
+			arrow: "0.35rem",
+			gap: "0.5rem",
 		},
 		tab: {
 			padding: "0.5em 0.85em",
@@ -617,6 +689,16 @@ export default group(
 			border: { radius: "8px" },
 		},
 		progress: { height: "0.5rem" },
+		// Skeleton loading bars: neutral grey resolved over the surface
+		// beneath (mode-paired). `tint` is the neutral fraction at the rest
+		// stops, `tint_peak` at the sweeping crest; the gap between them is
+		// the wave amplitude. `duration` drives the sweep.
+		skeleton: {
+			tint: 0.35,
+			tint_peak: 0.55,
+			angle: "45deg",
+			duration: "1.4s",
+		},
 	}),
 );
 

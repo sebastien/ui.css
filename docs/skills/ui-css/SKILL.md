@@ -1,225 +1,313 @@
 ---
 name: ui-css
-description: use ui.css utility and component classes with emphasis on layout, color composition, and component styling
+description: build semantic HTML with ui.css primitives; avoid bespoke presentation classes, IDs, and inline styles
 ---
 
 # About the skill
 
-- Use this skill when you need to build or edit HTML that should rely on `ui.css` classes instead of bespoke CSS
-- Prefer composing existing utilities and component classes before adding new selectors
-- Focus first on three layers: layout, color, and components; then add text or style utilities only where needed
+Use this skill when building or editing HTML styled with `ui.css`.
+
+`ui.css` is a composition system, not a reason to recreate its primitives under
+new names. Prefer semantic HTML, built-in components, and existing utilities
+over bespoke selectors and one-off presentation markup.
+
+## Non-negotiable markup policy
+
+- Use the semantic element first: `button` for actions, `a` for navigation,
+  native `input`/`select`/`textarea` for fields, `details` for disclosure,
+  `dialog` and `[popover]` for native overlays, and `progress`/`meter` for
+  progress.
+- Do not add a custom class for layout, spacing, sizing, color, typography,
+  rounding, shadows, or a familiar UI component until you have checked the
+  ui.css primitives below.
+- Do not add generic visual classes such as `header`, `toolbar`, `card-title`,
+  `actions`, `muted`, or `primary-button` when ui.css classes and semantic
+  elements express the intent. A custom class is for application behavior or a
+  genuinely new, reusable component—not one element's presentation.
+- Use `data-*` attributes for application state, JavaScript hooks, and test
+  hooks. Reserve `id` for a real HTML relationship: a `<label for>`, an ARIA
+  reference, a fragment target, or a native API requirement.
+- Do not use inline styles for static presentation. Use an inline custom
+  property only when a documented value is genuinely runtime-driven (for
+  example `--range-progress`); put stable configuration in a stylesheet or
+  theme instead.
+- Keep wrapper elements only when they add document semantics, a layout
+  relationship, or are required by a component's documented structure.
 
 # Working model
 
-`ui.css` is organized as composable layers:
+`ui.css` composes these layers:
 
-- `tokens`: design variables for spacing, radii, colors, motion, sizing
-- `layout`: structure, positioning, flex, grid, sizing, overflow
+- `tokens`: design variables for spacing, radii, colors, motion, and sizing
+- `layout`: structure, positioning, flex, grid, sizing, and overflow
 - `colors`: background, text, border, and outline color composition
-- `controls` and `components`: ready-made interactive and content primitives
-- `style` and `text`: spacing, depth, rounding, typography, visibility
+- `controls` and `components`: interactive and content primitives
+- `style` and `text`: spacing, depth, rounding, typography, and visibility
 
-When authoring markup, prefer this order of thought:
+Author in this order:
 
-1. Choose structure with `layout`
-2. Apply surface and contrast with `colors`
-3. Pick a control or component primitive
-4. Add spacing, rounding, and depth from `style`
+1. Choose semantic HTML or a built-in component.
+2. Choose its built-in semantic and presentation variants.
+3. Compose the parent and sibling layout.
+4. Add color utilities to standalone surfaces or content only when the
+   component variant does not already express the intent.
+5. Add spacing, rounding, depth, or text utilities only when still needed.
 
 # Layout guidance
 
 Start with the smallest structural primitive that matches the UI:
 
-- Use `.row` for horizontal flex layout
-- Use `.stack` for vertical layout
-- Use `.grid` for equal-column grid layout
-- Use `.centered` when both axes should center content
+- `.row` for horizontal flex layout; it already centers items.
+- `.stack` for vertical flex layout.
+- `.grid col-*` for a deliberately fixed equal-column grid.
+- `.grid-items` for a responsive item grid.
+- `.centered` when both axes should center content.
 
 Common layout classes:
 
-- Flow and alignment: `.row`, `.stack`, `.wrap`, `.stretch`, `.top`, `.middle`, `.end`, `.fill`, `.filled`
+- Flow and alignment: `.row`, `.stack`, `.wrap`, `.stretch`, `.top`, `.end`,
+  `.fill`, `.filled`, `.justify-between`, `.items-baseline`
 - Gap scale: `.g-0` through `.g-10`
-- Grid columns: `.col-1` through `.col-8`
-- Grid span: `.span-1` through `.span-8`
-- Positioning: `.rel`, `.abs`, `.fix`, `.sticky`, `.cover`, `.to-t`, `.to-r`, `.to-b`, `.to-l`, `.to-tl`, `.to-br`
-- Fill and fit: `.fit`, `.fit-w`, `.fit-h`, `.fit-min`, `.fit-max`, `.fit-content`, `.fit-page`, `.fit-text`, `.fit-screen`, `.expand`, `.expand-w`, `.expand-h`, `.fill-w`, `.fill-h`, `.fill-screen`
+- Grid: `.grid`, `.grid-items`, `.col-1` through `.col-8`, `.span-1` through
+  `.span-8`
+- Positioning: `.rel`, `.abs`, `.fix`, `.sticky`, `.cover`, `.to-t`, `.to-r`,
+  `.to-b`, `.to-l`, and corner variants such as `.to-tl` and `.to-br`
+- Fill and fit: `.fit`, `.fit-w`, `.fit-h`, `.fit-min`, `.fit-max`,
+  `.fit-content`, `.fit-page`, `.fit-text`, `.fit-screen`, `.expand`,
+  `.fill-w`, `.fill-h`, `.fill-screen`
 - Width limits: `.limit-text`, `.limit-content`, `.limit-page`
-- Overflow: `.overflow`, `.noflow`
+- Overflow: `.overflow`, `.overflow-x`, `.overflow-y`, `.noflow`
+- Scrollbars: `.sb-thin` (standard thin), `.sb-thinner` (3px webkit pseudos with a thin fallback); thumb themable via `--sb-thumb`
 
-Layout patterns to prefer:
+Prefer these patterns:
 
-- Toolbar: `.row middle g-2`
-- Form sections: `.stack g-3`
-- Two-column card grid: `.grid col-2 g-3`
-- Expanding content beside a fixed control: parent `.row`, content child `.fill`
-- Full-card overlay actions: parent `.rel`, child `.cover`
+- Toolbar: `.row g-2` (do not add `.middle`; `.row` already does that)
+- Form section: `.stack g-3`
+- Responsive card collection: `.grid-items g-3`
+- Fixed-column card collection: `.grid col-2 g-3`
+- Expanding content beside a fixed control: parent `.row`, growing child `.fill`
+- Full-card overlay: parent `.rel`, overlay child `.cover`
 
-Avoid:
-
-- Adding custom flex or grid CSS before trying `.row`, `.stack`, `.grid`, `.fill`, `.wrap`, `.col-*`, and `.span-*`
-- Hardcoded widths when `.limit-*`, `.w-*`, `.w-*p`, `.w-*bl`, or `.fit-*` already express the intent
+Avoid custom flex/grid declarations and hardcoded dimensions before trying
+`.row`, `.stack`, `.grid`, `.grid-items`, `.fill`, `.wrap`, `.col-*`,
+`.span-*`, `.limit-*`, `.w-*`, `.w-*p`, `.w-*bl`, and `.fit-*`.
 
 # Color guidance
 
-The color system is class-driven and token-based. Most color work should be done by combining an apply class with one or more modifiers.
+Use component variants before raw color utilities on components. Use the color
+utilities for standalone surfaces, text, borders, and outlines.
 
 Apply classes:
 
-- `.bg` applies computed background color
-- `.tx` applies computed text color
+- `.bg` applies the computed background color
+- `.tx` applies the computed text color
 - `.bd` applies border color, width, and style
 - `.ol` applies outline color and width
 
-Base semantic colors:
+Semantic colors are `primary`, `secondary`, `tertiary`, `neutral`, `success`,
+`info`, `warning`, `danger`, `error`, `paper`, `ink`, and `accent`.
 
-- `primary`, `secondary`, `tertiary`
-- `neutral`, `success`, `info`, `warning`, `danger`, `error`
-- `paper`, `ink`, `accent`
+Color composition:
 
-Color composition patterns:
-
-- Base color: `.bg-primary`, `.tx-ink`, `.bd-neutral`
+- Base: `.bg-primary`, `.tx-ink`, `.bd-neutral`
 - Tint target: `.bg-to-paper`, `.tx-to-ink`, `.bd-to-white`
-- Blend amount: `.bg-2b` means closer to tint, `.bg-8b` means closer to base
+- Blend: `.bg-2b` is closer to the tint; `.bg-8b` is closer to the base
 - Opacity: `.bg-5o`, `.tx-8o`, `.bd-4o`, `.ol-6o`
 - Reset: `.nobg`, `.notx`, `.nobd`, `.nool`
 
-Preferred recipes:
+Useful standalone recipes:
 
-- Filled surface with automatic readable text: `class="bg bg-primary bg-to-paper bg-2b tx"`
-- Soft panel border: `class="bd bd-neutral bd-to-paper bd-6b"`
+- Filled surface: `class="bg bg-primary bg-to-paper bg-2b tx"`
+- Soft border: `class="bd bd-neutral bd-to-paper bd-6b"`
 - Muted surface: `class="bg bg-neutral bg-to-paper bg-2b bg-6o"`
-- Emphasis text on neutral surface: `class="tx tx-primary tx-to-ink tx-7b"`
+- Emphasis text: `class="tx tx-primary tx-to-ink tx-7b"`
 
-Important behavior:
+Pairing `.bg` and `.tx` uses `contrast-color()` in supporting browsers. It is
+progressive enhancement, so prefer a component's semantic variant whenever it
+already provides its own coordinated contrast and states.
 
-- `.bg.tx` uses `contrast-color()` when available, so pairing `bg` and `tx` is the safest default for filled surfaces
-- Use semantic colors before raw palette names unless you are intentionally matching a specific hue
-- Components inherit semantic variants more reliably than arbitrary palette variants
+# Components and controls
 
-# Component guidance
+Use the existing primitive rather than inventing its markup and CSS.
 
-Prefer the built-in primitives before inventing new card, badge, button, or selector CSS.
+## Native controls
 
-Controls from `controls.js`:
+- Actions: `button`; use `.button` only when a non-button host must look like
+  an action.
+- Fields: native `input`, `textarea`, and `select` are styled without an
+  `.input`, `.textarea`, or `.select` class. Add those classes for a
+  non-native host or composite field wrapper.
+- Field composition: `.field` (or `[data-field]`) and `.hint`; use `.group`
+  for joined field/action controls.
+- Stateful inputs: native checkbox/radio inputs, `.toggle`, `.range`, and
+  `input[type=checkbox][role=switch]`.
+- Choice controls: `.selector` for input-and-label segments, `.selector.toggle`
+  for button segments, and `.tabs` with `.tab` for tab navigation.
+- Selectable content: `.selectable` only when application code also supplies
+  the required keyboard behavior and semantics. Prefer a real button or link.
 
-- Actions: `button`, `.button`
-- Fields: `input`, `.input`, `textarea`, `.textarea`, `select`, `.select`; use `multiple size="…"` for native multi-select listboxes
-- Stateful inputs: `.checkbox`, `.radio`, `.toggle`, `.range`
-- Switch input: `input[type=checkbox][role=switch]`; flat by default, with optional `.shadow` and `.outline` variants
-- Composite choice control: `.selector`
-- Selectable container: `.selectable`
+Common variants:
 
-Common control variants:
+- Semantics: `.primary`, `.secondary`, `.success`, `.warning`, `.danger`,
+  `.neutral`
+- Presentation: `.outline`, `.ghost`, `.blank`, `.icon`, `.compact`, `.onoff`
+- Persistent state: native `checked`/`disabled`, `aria-pressed="true"`,
+  `aria-selected="true"`, `.selected`, `.active`, or `.disabled` as required
+- Explicit visual state for demos or application state: `.hover`, `.focus`,
+  `.active`, `.disabled`
+- Range progress: `.tinted` with an application-updated `--range-progress`
+  percentage
 
-- Semantic variants: `.primary`, `.secondary`, `.success`, `.warning`, `.danger`, `.neutral`
-- Presentation variants: `.outline`, `.ghost`, `.blank`, `.icon`, `.compact`, `.onoff`
-- State helpers when markup needs explicit state: `.hover`, `.active`, `.focus`, `.disabled`
-- Emphasis: `.default`
-- Range progress: `.tinted` with an application-updated `--range-progress` percentage
+## Content and native-surface primitives
 
-Component primitives from `components.js`:
+- Surfaces: `.card`, `.panel`, `.alert`
+- Compact status/content: `.pill`, `.badge`, `.count`, `.status`
+- Navigation: `.breadcrumbs`, `.pagination`, `.tabs`, `.buttons`
+- Disclosure: `details.section`, `details.accordion`, `details.tree`
+- Feedback: `progress`, `meter`, `.skeleton.line`, `.skeleton.box`,
+  `[aria-busy="true"].loading`
+- Overlays: native `dialog`, `[popover]`, `.popover`, and `[data-tooltip]` or
+  `.tooltip`
+- Other composition: `.avatar`/`.avatars`, `.attachment`, `.divider`,
+  `.toast`/`.toasts`, `.panels`
 
-- Pills and badges: `.pill`, `.badge`
-- Counters: `.count` (circular number chip, standalone or as `.badge count` / `.pill count`)
-- Status meter: `.status`
-- Surface containers: `.card`, `.panel`
-- Navigation: `.breadcrumbs`
-- Disclosure section: `details.section`
-- Sliding content views: `.panels`
-- Hierarchical disclosure: `details.tree`
-
-Preferred component recipes:
+Prefer these recipes:
 
 - Primary action: `<button class="primary">Save</button>`
 - Secondary action: `<button class="outline neutral">Cancel</button>`
-- Destructive action: `<button class="danger">Delete</button>`
-- Quiet icon action: `<button class="ghost icon">…</button>`
-- Toggle-style action: `<button class="onoff primary selected">Enabled</button>`
-- Text field: `<input class="input">` or plain `<input>` with library CSS loaded
-- Outline field: `<input class="input outline primary">`
-- Segmented control: `.selector.horizontal` or `.selector.vertical` containing hidden inputs and adjacent labels
-- Segmented button group: `.selector.toggle` with `button` children selected via `aria-pressed=true` or `.selected`
-- Content card: `.card stack g-2`
-- Badge: `.pill compact`
-- Muted outline badge: `.pill outline neutral`
-- Color reset wrapper: `<section class="reset-bd">…</section>` resets inherited border recipes on direct children
+- Quiet icon action: `<button class="ghost icon" aria-label="More options">…</button>`
+- Toggle action: `<button class="onoff primary" aria-pressed="true">Enabled</button>`
+- Plain field: `<input type="email" name="email">`
+- Variant field: `<input type="email" name="email" class="outline primary">`
+- Content card: `<article class="card stack g-2">…</article>`
+- Muted outline badge: `<span class="pill outline neutral">Draft</span>`
+- Color reset wrapper: `<section class="reset-bd">…</section>` resets inherited
+  border recipes on direct children
 
 Component composition rules:
 
-- Wrap related controls in `.row` or `.stack` rather than adding margin on each control
-- Use color variants on the component itself before layering raw `bg-*` or `tx-*` classes on top
-- Use utility classes to place or size a component, not to restyle its internal states
-- Use `.selectable` for clickable list rows or cards that are not literal buttons
+- Use a component's semantic and presentation variants before adding `bg-*` or
+  `tx-*` utilities to it.
+- Use layout utilities to place or size a component, not to rebuild its
+  internal states.
+- Use `.row`, `.stack`, or `.grid` gaps between siblings rather than margins on
+  every child.
+- Follow the required structure of structural primitives. For example,
+  `.selector` requires direct `input + label` siblings, and `.tabs` requires
+  `.tab` children.
+
+# IDs, classes, and inline styles
+
+## IDs
+
+Do not create IDs for styling, component naming, JavaScript selection, or test
+hooks. Use an ID when HTML requires a stable reference. `.selector` is the
+common case: its hidden direct inputs and sibling labels should use a matching
+`id` and `for` so the labels remain accessible and operable.
+
+## Classes
+
+Every class should be one of these:
+
+1. A ui.css layout, color, style, text, control, or component primitive.
+2. A documented structural slot required by a ui.css component, such as `.tab`,
+   `.media`, `.content`, `.title`, `.description`, `.actions`, or `.handle`.
+3. A genuinely application-owned behavior hook that has no visual styling
+   responsibility.
+
+If a proposed class does not fit one of these categories, remove it and
+compose existing primitives instead.
+
+## Inline styles
+
+Never use `style="display: …"`, `style="margin: …"`, hardcoded colors, or
+other static visual declarations. The limited exception is a documented custom
+property whose value changes at runtime, such as a tinted range's progress:
+
+```html
+<input class="range tinted primary" type="range" value="60" style="--range-progress: 60%">
+```
+
+For a fixed value, prefer a theme or stylesheet rule rather than inline markup.
 
 # Spacing and finish
 
-Once layout and component choice are correct, use `style.js` utilities for finish:
+After structure and component choice are correct, use `style.js` and `text.js`
+utilities sparingly:
 
-- Padding and margin: `.p-0` to `.p-8`, `.m-0` to `.m-8`, plus side variants like `.pt-2`, `.mw-3`
+- Padding and margin: `.p-0` to `.p-8`, `.m-0` to `.m-8`, and directional
+  variants such as `.pt-2`, `.mw-3`, `.pw-2`, `.ph-2`
 - Rounding: `.rounded`, `.rounder`, `.roundest`, `.rd`, `.rd-0` to `.rd-4`
 - Depth: `.sh-0` to `.sh-4`, `.raised`, `.inset`
+- Typography: `.b`, `.h1` through `.h7`, `.t` for prose, `.ellipsis`,
+  `.nowrap`, `.t-center`
 - Visibility and interaction: `.dim`, `.dimmer`, `.skip`, `.pointer`, `.noev`
 
-Prefer gap-based spacing between siblings over per-child margins when using `.row`, `.stack`, or `.grid`.
-
-# Agent rules of thumb
-
-- Reach for `.row`, `.stack`, `.grid`, `.fill`, and `.g-*` before custom layout CSS
-- Reach for `.bg`, `.tx`, `.bd`, and their modifiers before hardcoded color declarations
-- Reach for `button`, `input`, `.card`, `.pill`, and `.selector` before inventing new component classes
-- Use semantic variants first; use palette-specific color classes only when the design calls for a specific hue
-- Keep custom CSS for cases that the utility and component layers genuinely cannot express
+Prefer parent `gap` over sibling margins. Do not add padding, shadow, rounding,
+or typography utilities merely because a component already has a sensible
+default; add them only to express a real visual difference.
 
 # Examples
 
 ## Toolbar
 
 ```html
-<div class="row middle g-2 p-2 bg bg-paper tx bd bd-neutral bd-to-paper bd-6b">
-  <div class="fill">Project</div>
+<header class="row g-2 p-2 bg bg-paper tx bd bd-neutral bd-to-paper bd-6b">
+  <strong class="fill">Project</strong>
   <button class="ghost">Cancel</button>
   <button class="primary">Save</button>
-</div>
+</header>
 ```
 
-## Cards grid
+## Responsive cards
 
 ```html
-<section class="grid col-3 g-3 limit-page">
+<section class="grid-items g-3 limit-page">
   <article class="card stack g-2 sh-1">
-    <div class="row middle g-2">
+    <div class="row g-2">
       <span class="pill compact success">Active</span>
-      <span class="fill b">Account</span>
-      <button class="ghost icon">⋯</button>
+      <strong class="fill">Account</strong>
+      <button class="ghost icon" aria-label="Account options">…</button>
     </div>
     <p class="tx tx-neutral tx-to-ink tx-7b">Summary text</p>
-    <div class="row end g-2">
+    <footer class="row end g-2">
       <button class="outline neutral">Details</button>
       <button class="primary">Open</button>
-    </div>
+    </footer>
   </article>
 </section>
 ```
 
-## Segmented selector
+## Field without presentation classes
+
+```html
+<label class="field">
+  <span>Email address</span>
+  <input type="email" name="email" autocomplete="email">
+  <small class="hint">Used for account notifications.</small>
+</label>
+```
+
+## Segmented selector: justified IDs
 
 ```html
 <div class="selector stretch">
-  <input id="day" type="radio" name="range" checked>
-  <label for="day">Day</label>
-  <input id="week" type="radio" name="range">
-  <label for="week">Week</label>
-  <input id="month" type="radio" name="range">
-  <label for="month">Month</label>
+  <input id="report-range-day" type="radio" name="report-range" checked>
+  <label for="report-range-day">Day</label>
+  <input id="report-range-week" type="radio" name="report-range">
+  <label for="report-range-week">Week</label>
+  <input id="report-range-month" type="radio" name="report-range">
+  <label for="report-range-month">Month</label>
 </div>
 ```
 
 # Source references
 
-- Layout utilities: `src/css/layout.js`
-- Color system: `src/css/colors.js`
-- Control styling: `src/css/controls.js`
-- Component styling: `src/css/components.js`
-- Spacing and finish: `src/css/style.js`
-- Tokens and defaults: `src/css/tokens.js`
+- Quick reference: `docs/quickref.md`
+- Layout utilities: `src/css/layout.js`, `docs/layout.md`
+- Color system: `src/css/colors.js`, `docs/colors.md`
+- Control styling: `src/css/controls.js`, `docs/controls.md`
+- Component styling: `src/css/components.js`, `docs/components.md`
+- Spacing and finish: `src/css/style.js`, `docs/style.md`
+- Typography: `src/css/text.js`, `docs/text.md`
+- Tokens and defaults: `src/css/tokens.js`, `docs/tokens.md`

@@ -111,6 +111,8 @@ axis without a class.
 | `.overflow` | `overflow: auto` with thin scrollbar |
 | `.overflow-x` / `.overflow-y` | Directional overflow |
 | `.noflow` / `.nooverflow` | `overflow: clip` |
+| `.sb-thin` | Thin scrollbar, neutral thumb (standard API; theme via `--sb-thumb`) |
+| `.sb-thinner` | 3px scrollbar via `::-webkit-scrollbar` pseudos; thin fallback where the pseudos don't exist |
 
 ## Color quick reference
 
@@ -711,8 +713,8 @@ The `.t` class auto-styles child elements as prose: paragraphs get margins, head
 | Class | Effect |
 |-------|--------|
 | `.skip` / `.SKIP` | `display: none !important` |
-| `.invisible` | `opacity: 0 !important` |
-| `.hidden` | `visibility: hidden !important` |
+| `.invisible` | `visibility: hidden !important` |
+| `.hidden` | `display: none !important` |
 
 ### Cursors
 

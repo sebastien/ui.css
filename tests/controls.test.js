@@ -116,6 +116,16 @@ describe("controls color model", () => {
 		expect(tabs).toContain(".tabs.outline.vertical.right");
 	});
 
+	test(".tabs.outline pins the hairline width channel", () => {
+		const tabs = output.slice(output.indexOf("/* @group tab */"));
+		const start = tabs.indexOf("\t.tabs.outline {");
+		const outline = tabs.slice(start, tabs.indexOf("}", start));
+		// The rule, the active ::after indicator, and the negative overlap
+		// all read --border-width; pin the channel so page border recipes
+		// (e.g. a .bd-2 panel) cannot thicken the strip or the indicator.
+		expect(outline).toContain("--border-width: 1px;");
+	});
+
 	test("bar tabs are a joined selector-like bar with a filled active tab", () => {
 		const tabs = output.slice(output.indexOf("/* @group tab */"));
 		expect(tabs).toContain(".tabs.bar {");
@@ -135,6 +145,21 @@ describe("controls color model", () => {
 		expect(tabs).toContain(
 			".tabs .tab[aria-selected=true], .tabs .tab.active {\n\t\tbackground-color: var(--background-color);",
 		);
+	});
+
+	test("optional paint hooks leave the current recipe as fallback", () => {
+		expect(output).toContain("--control-disabled-background");
+		expect(output).toContain("--action-disabled-opacity");
+		expect(output).toContain("--field-disabled-opacity");
+		expect(output).toContain("--field-hover-border");
+		expect(output).toContain("--field-focus-border");
+		expect(output).toContain("--field-success-border");
+		expect(output).toContain("--action-hover-background");
+		expect(output).toContain("--checkbox-checked-background");
+		expect(output).toContain("--checkbox-indeterminate-background");
+		expect(output).toContain("--field-placeholder-color");
+		expect(output).toContain(":has(> :is(input, textarea, select):disabled)");
+		expect(output).not.toContain(":has(> :disabled)");
 	});
 
 	test("tabs and selectors support disabled items", () => {
@@ -220,9 +245,11 @@ describe("controls color model", () => {
 			"--field-border-opacity, var(--border-opacity, var(--control-border-opacity, 0.75))",
 		);
 		expect(fields).not.toContain("--control-border-base: var(--border-color-base)");
-		expect(fields).toContain("--control-outline-base: var(--control-color-base)");
-		expect(fields).toContain("--control-outline-tint: var(--control-color-base)");
-		expect(fields).toContain("--control-outline-blend: 1");
+		// Focus rings flow from the root pole-based channel (spec-003); the
+		// field chrome must not re-pin the outline base to the accent.
+		expect(fields).not.toContain("--control-outline-base");
+		expect(fields).not.toContain("--control-outline-tint");
+		expect(fields).not.toContain("--control-outline-blend");
 	});
 
 	test("multiple selects preserve native listbox appearance", () => {
@@ -244,6 +271,18 @@ describe("controls color model", () => {
 		expect(select).toContain("&[multiple]::-webkit-scrollbar, &.vertical::-webkit-scrollbar");
 		expect(select).toContain("&[multiple] > option:checked, &.vertical > option:checked");
 		expect(select).toContain("&[multiple] > option.danger, &.vertical > option.danger");
+	});
+
+	test("list option separators carry the softness dial and container cap", () => {
+		// spec-003: option separators compose the structural channel locally so
+		// the dial and container cap resolve at the option element.
+		const select = output.slice(output.indexOf("/* @group select */"));
+		expect(select).toContain(
+			"--border-softness-cap: var(--border-container-softness, 0.75)",
+		);
+		expect(select).toContain(
+			"transparent calc(100% - 100% * min(1, var(--border-color-opacity) * min(var(--border-softness, 1), var(--border-softness-cap, 1))))",
+		);
 	});
 
 	test("field .tinted washes the main accent via opacity only", () => {

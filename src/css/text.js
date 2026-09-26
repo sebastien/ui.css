@@ -49,6 +49,31 @@ export default named({
 			}),
 		),
 	),
+	links: group(
+		rule("a[href]:focus-visible", {
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
+			outline_offset: vars.pad[1],
+		}),
+	),
+	ables: group(
+		rule([".t table", "table.t"], {
+			width: "100%",
+			margin_top: vars.text.gap,
+			margin_bottom: vars.text.gap,
+		}),
+		rule([".t table th", ".t table td", "table.t th", "table.t td"], {
+			padding: `${vars.text.table.padding.vertical} ${vars.text.table.padding.horizontal}`,
+			text_align: "start",
+			vertical_align: "top",
+			border_bottom: `${vars.border.width} solid ${hrColor}`,
+		}),
+		rule([".t table th", "table.t th"], {
+			font_weight: vars.text.table.header.weight,
+			background_color: vars.text.table.header.background.or(
+				`color-mix(in oklch, ${vars.color.surface_text}, transparent 95%)`,
+			),
+		}),
+	),
 	paragraphs: group(
 		rule(["a.link", "a.t", ".t a[href]"], {
 			color: vars.color.link,

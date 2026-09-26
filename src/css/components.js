@@ -1,14 +1,15 @@
 import css, { keyframes, motionOrigin, vars } from "../js/uicss.js";
-import { colormix } from "./colors.js";
+import { colormix, softopacity, contrastPaint } from "./colors.js";
 import colors from "./colors.js";
 
 // Structural border recipe, resolved at the painted element so local
-// --border-color-* overrides (.bd-3o, semantic variants) take effect.
+// --border-color-* overrides (.bd-3o, semantic variants) take effect. The
+// opacity term carries the softness dial (spec-003).
 const bd = colormix(
 	vars.border.color.base,
 	vars.border.color.tint,
 	vars.border.color.blend,
-	vars.border.color.opacity,
+	softopacity(vars.border.color.opacity),
 );
 
 // Danger menu labels: semantic red mixed toward the text pole in srgb, matching
@@ -45,8 +46,9 @@ function pill(...rest) {
 			// Pick the readable pole for whatever the accent fill resolves to.
 			// Neutral/green/amber fills take dark text, blue/red take light —
 			// the old fixed paper text was ~1.4:1 on the neutral fill.
-			color: vars.pill.text.or(
-				`contrast-color(${vars.background.color})`,
+			color: contrastPaint(
+				vars.pill.text.or(vars.color.ink),
+				vars.pill.text.or(`contrast-color(${vars.background.color})`),
 			),
 		}),
 		css.rule("&.dot > *:first-child:before", {
@@ -129,31 +131,237 @@ function pill(...rest) {
 }
 
 function tooltip(...rest) {
+	// Host hooks: `.tooltip` class or `[data-tooltip]` attribute. The bubble
+	// is `::after` (text from `attr(data-tooltip)`), the CSS triangle arrow
+	// is `::before`; both share the `--accent` channel so they always match.
+	// Default placement is top; `.bottom` / `.left` / `.right` reposition the
+	// pair and flip the triangle. Semantic color classes drive `--accent`,
+	// the label clears via `contrast-color()`.
+	const hosts = [".tooltip", "[data-tooltip]"];
+	const bubble = hosts.map((h) => `${h}::after`);
+	const arrow = hosts.map((h) => `${h}::before`);
+	const withMod = (mod) => hosts.map((h) => `${h}${mod}`);
+	const bubbleMod = (mod) => withMod(mod).map((h) => `${h}::after`);
+	const arrowMod = (mod) => withMod(mod).map((h) => `${h}::before`);
+	const show = (pseudos) =>
+		pseudos.flatMap((p) => [`${p}:is(:hover, :focus-visible)::after`, `${p}:is(:hover, :focus-visible)::before`]);
+	const arrowSize = vars.tooltip.arrow.or("0.35rem");
+	const gap = vars.tooltip.gap.or("0.5rem");
+	const outlineEdge = `${vars.border.width.or("1px")} solid ${vars.accent}`;
+	const outlineArrow = (placement = "") =>
+		hosts.map((h) => `${h}${placement}.outline::before`);
+	const outlineShow = (placement = "") =>
+		hosts.map((h) => `${h}${placement}.outline:is(:hover, :focus-visible)::before`);
+	const showTransform = {
+		top: "translate(-50%, 0)",
+		bottom: "translate(-50%, 0)",
+		left: "translate(0, -50%)",
+		right: "translate(0, -50%)",
+	};
 	return css.group(
-		css.rule("[data-tooltip]", { position: "relative" }),
-		css.rule("[data-tooltip]::after", {
+		css.rule(hosts, {
+			position: "relative",
+			__accent: vars.color.surface_text,
+		}),
+		// Bubble: top placement by default.
+		css.rule(bubble, {
 			content: "attr(data-tooltip)",
 			position: "absolute",
 			z_index: "10",
-			bottom: "calc(100% + 0.5rem)",
+			bottom: `calc(100% + ${gap} + ${arrowSize})`,
 			left: "50%",
 			width: "max-content",
-			max_width: "min(20rem, 80vw)",
-			padding: "0.35rem 0.5rem",
-			border_radius: vars.border.radius[1],
-			background_color: vars.color.surface_text,
-			color: vars.color.surface,
-			font_size: "0.8em",
+			max_width: vars.tooltip.max_width.or("min(20rem, 80vw)"),
+			padding: vars.tooltip.padding.or("0.35rem 0.5rem"),
+			border_radius: vars.tooltip.radius.or(vars.border.radius[1]),
+			background_color: vars.accent,
+			// Label hook. Unset, ink sticks where contrast-color() is
+			// unsupported and the painted layer wins where it is.
+			color: contrastPaint(
+				vars.tooltip.color.or(vars.color.ink),
+				vars.tooltip.color.or(`contrast-color(${vars.accent})`),
+			),
+			font_size: vars.tooltip.font_size.or("0.8em"),
 			line_height: "1.25",
+			text_align: "center",
+			white_space: "normal",
 			opacity: "0",
 			pointer_events: "none",
 			transform: "translate(-50%, 0.2rem)",
 			transition: "opacity 120ms ease, transform 120ms ease",
 		}),
-		css.rule("[data-tooltip]:is(:hover, :focus-visible)::after", {
-			opacity: "1",
-			transform: "translate(-50%, 0)",
+		// Arrow: border triangle pointing down (bubble sits above the host).
+		css.rule(arrow, {
+			content: '""',
+			position: "absolute",
+			z_index: "10",
+			bottom: `calc(100% + ${gap})`,
+			left: "50%",
+			width: "0",
+			height: "0",
+			border_left: `${arrowSize} solid transparent`,
+			border_right: `${arrowSize} solid transparent`,
+			border_top: `${arrowSize} solid ${vars.accent}`,
+			opacity: "0",
+			pointer_events: "none",
+			transform: "translate(-50%, 0.2rem)",
+			transition: "opacity 120ms ease, transform 120ms ease",
 		}),
+		css.rule(show(hosts), {
+			opacity: "1",
+			transform: showTransform.top,
+		}),
+		// Bottom: bubble below the host, triangle pointing up.
+		css.rule(bubbleMod(".bottom"), {
+			bottom: "auto",
+			top: `calc(100% + ${gap} + ${arrowSize})`,
+			transform: "translate(-50%, -0.2rem)",
+		}),
+		css.rule(arrowMod(".bottom"), {
+			bottom: "auto",
+			top: `calc(100% + ${gap})`,
+			border_top: "0 solid transparent",
+			border_bottom: `${arrowSize} solid ${vars.accent}`,
+			transform: "translate(-50%, -0.2rem)",
+		}),
+		css.rule(show(withMod(".bottom")), {
+			transform: showTransform.bottom,
+		}),
+		// Left: bubble before the host, triangle pointing right.
+		css.rule(bubbleMod(".left"), {
+			bottom: "auto",
+			left: "auto",
+			right: `calc(100% + ${gap} + ${arrowSize})`,
+			top: "50%",
+			transform: "translate(0.2rem, -50%)",
+		}),
+		css.rule(arrowMod(".left"), {
+			bottom: "auto",
+			left: "auto",
+			right: `calc(100% + ${gap})`,
+			top: "50%",
+			border_top: `${arrowSize} solid transparent`,
+			border_bottom: `${arrowSize} solid transparent`,
+			border_left: `${arrowSize} solid ${vars.accent}`,
+			border_right: "0 solid transparent",
+			transform: "translate(0.2rem, -50%)",
+		}),
+		css.rule(show(withMod(".left")), {
+			transform: showTransform.left,
+		}),
+		// Right: bubble after the host, triangle pointing left.
+		css.rule(bubbleMod(".right"), {
+			bottom: "auto",
+			left: `calc(100% + ${gap} + ${arrowSize})`,
+			top: "50%",
+			transform: "translate(-0.2rem, -50%)",
+		}),
+		css.rule(arrowMod(".right"), {
+			bottom: "auto",
+			left: `calc(100% + ${gap})`,
+			top: "50%",
+			border_top: `${arrowSize} solid transparent`,
+			border_bottom: `${arrowSize} solid transparent`,
+			border_right: `${arrowSize} solid ${vars.accent}`,
+			border_left: "0 solid transparent",
+			transform: "translate(-0.2rem, -50%)",
+		}),
+		css.rule(show(withMod(".right")), {
+			transform: showTransform.right,
+		}),
+		// Sizes set the bubble font; padding and the arrow are em-driven
+		// through the tokens so they scale along.
+		css.rule(bubbleMod(".small"), {
+			font_size: vars.tooltip.font_size.small.or("0.7em"),
+		}),
+		css.rule(bubbleMod(".large"), {
+			font_size: vars.tooltip.font_size.large.or("0.95em"),
+		}),
+		css.rule(bubbleMod(".compact"), {
+			padding: vars.tooltip.padding.compact.or("0.2rem 0.4rem"),
+		}),
+		css.rule(bubbleMod(".square"), {
+			border_radius: "0",
+		}),
+		// Outline: opaque surface bubble with an accent edge. The arrow
+		// cannot stay a border triangle (a triangle has no hollow outline),
+		// so it becomes a square rotated 45 degrees, centered on the bubble
+		// edge and painted above it: the two outward borders continue the
+		// bubble edge while the bubble hides the inner half. Outward border
+		// pairs per placement: top -> right+bottom, bottom -> top+left,
+		// left -> top+right, right -> bottom+left. The edge reads
+		// `--accent`, so semantic colors recolor it with no extra rules.
+		css.rule(bubbleMod(".outline"), {
+			background_color: vars.color.surface,
+			color: vars.color.surface_text,
+			border_width: vars.border.width.or("1px"),
+			border_style: "solid",
+			border_color: vars.accent,
+		}),
+		css.rule(outlineArrow(), {
+			width: arrowSize,
+			height: arrowSize,
+			background_color: vars.color.surface,
+			border_top: "0 solid transparent",
+			border_right: outlineEdge,
+			border_bottom: outlineEdge,
+			border_left: "0 solid transparent",
+			left: "50%",
+			bottom: `calc(100% + ${gap} + ${arrowSize} / 2)`,
+			z_index: "11",
+			transform: "translate(-50%, 0.2rem) rotate(45deg)",
+		}),
+		css.rule(outlineShow(), {
+			transform: "translate(-50%, 0) rotate(45deg)",
+		}),
+		css.rule(outlineArrow(".bottom"), {
+			bottom: "auto",
+			top: `calc(100% + ${gap} + ${arrowSize} / 2)`,
+			border_top: outlineEdge,
+			border_right: "0 solid transparent",
+			border_bottom: "0 solid transparent",
+			border_left: outlineEdge,
+			z_index: "11",
+			transform: "translate(-50%, -0.2rem) rotate(45deg)",
+		}),
+		css.rule(outlineShow(".bottom"), {
+			transform: "translate(-50%, 0) rotate(45deg)",
+		}),
+		css.rule(outlineArrow(".left"), {
+			bottom: "auto",
+			left: "auto",
+			right: `calc(100% + ${gap} + ${arrowSize} / 2)`,
+			top: "50%",
+			border_top: outlineEdge,
+			border_right: outlineEdge,
+			border_bottom: "0 solid transparent",
+			border_left: "0 solid transparent",
+			z_index: "11",
+			transform: "translate(0.2rem, -50%) rotate(45deg)",
+		}),
+		css.rule(outlineShow(".left"), {
+			transform: "translate(0, -50%) rotate(45deg)",
+		}),
+		css.rule(outlineArrow(".right"), {
+			bottom: "auto",
+			left: `calc(100% + ${gap} + ${arrowSize} / 2)`,
+			top: "50%",
+			border_top: "0 solid transparent",
+			border_right: "0 solid transparent",
+			border_bottom: outlineEdge,
+			border_left: outlineEdge,
+			z_index: "11",
+			transform: "translate(-0.2rem, -50%) rotate(45deg)",
+		}),
+		css.rule(outlineShow(".right"), {
+			transform: "translate(0, -50%) rotate(45deg)",
+		}),
+		// Color variants: the accent fills bubble and arrow together.
+		...colors.semantic.map((color) =>
+			css.rule(withMod(`.${color}`), {
+				__accent: vars.color[color],
+			}),
+		),
 		...rest,
 	);
 }
@@ -305,7 +513,7 @@ function status(...rest) {
 				0.5,
 				0.3,
 			),
-			color: `contrast-color(${vars.accent})`,
+			color: contrastPaint(vars.color.ink, `contrast-color(${vars.accent})`),
 		}),
 		// Color variants
 		...colors.semantic.map((color) =>
@@ -375,6 +583,9 @@ function card(...rest) {
 				vars.background.color.blend,
 				vars.background.color.opacity,
 			),
+			// Container family ships softer edges (spec-003); the theme restores
+			// via --container-border-softness, the global dial still reaches in.
+			__border_softness_cap: vars.border.container_softness.or(0.75),
 			// Border
 			border_width: vars.card.border.width.or("1px"),
 			border_radius: vars.card.border.radius.or("0.5em"),
@@ -480,9 +691,28 @@ function section() {
 		css.rule("details.section[open] summary:after", {
 			transform: "rotate(225deg)",
 		}),
+		// Closed item is a full rounded card. Open body keeps the bottom radius
+		// so the fill does not square the corners off.
+		css.rule("details.section:not([open]) > summary", {
+			border_radius: `${radius}`,
+		}),
+		// A summary icon replaces the border caret and turns the short way.
+		css.rule("details.section:has(summary :is(ui-icon, svg)) > summary:after", {
+			display: "none",
+		}),
+		css.rule("details.section summary :is(ui-icon, svg)", {
+			margin_left: "auto",
+			flex_shrink: "0",
+			transition: `rotate ${vars.motion.duration.base} ${vars.motion.easing.out}`,
+		}),
+		css.rule("details.section[open] summary :is(ui-icon, svg)", {
+			rotate: "-180deg",
+		}),
 
 		css.rule("details.section > *:not(summary)", {
 			padding: vars.section.body.padding.or(`${vars.pad[2]}`),
+			border_bottom_left_radius: `${radius}`,
+			border_bottom_right_radius: `${radius}`,
 			// Body reads as the same surface as the header (AL: white panel
 			// on a white item). Both compose through the shared background
 			// channels, so setting --background-color-* on the details (or
@@ -759,6 +989,8 @@ function attachment() {
 			max_width: "100%",
 			min_width: "0",
 			padding: "0.5rem",
+			// Container family ships softer edges (spec-003).
+			__border_softness_cap: vars.border.container_softness.or(0.75),
 			border: `1px solid ${bd}`,
 			border_radius: vars.border.radius[2],
 			background_color: vars.color.surface,
@@ -1185,20 +1417,51 @@ function feedback() {
 	return css.group(
 		css.rule(".skeleton", {
 			display: "block",
+			position: "relative",
+			overflow: "clip",
 			border_radius: vars.border.radius[1],
-			// Shimmer blends toward the surface beneath (mode-aware), not the
-			// light pole — a paper mix pins the bars near-white in dark mode.
-			background: `linear-gradient(90deg, color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 92%), color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 82%), color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 92%))`,
-			background_size: "200% 100%",
-			animation: "skeleton-shimmer 1.4s linear infinite",
+			// Rest state: the neutral grey resolves over the surface beneath
+			// (mode-paired, never the light pole — a paper mix pins the bars
+			// near-white in dark mode). Tint, crest, angle, and period are
+			// tokenized so themes can deepen or silence the wave.
+			background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} calc(100% - 100% * ${vars.skeleton.tint}))`,
+		}),
+		// The wave is a narrow 45° glint sliding across, mirroring the
+		// .shimmer utility: transform-based (compositor-only) and seam-free.
+		// The crest is pinched between transparent stops so it reads as a
+		// chiseled highlight, not a full-width block drifting by.
+		css.rule(".skeleton::after", {
+			content: '""',
+			position: "absolute",
+			inset: 0,
+			transform: "translateX(-100%)",
+			background: `linear-gradient(${vars.skeleton.angle}, transparent 35%, color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} calc(100% - 100% * ${vars.skeleton.tint_peak})) 50%, transparent 65%)`,
+			animation: `skeleton-shimmer ${vars.skeleton.duration} linear infinite`,
 		}),
 		keyframes("skeleton-shimmer", {
-			from: { background_position: "200% 0" },
-			to: { background_position: "-200% 0" },
+			from: { transform: "translateX(-100%)" },
+			to: { transform: "translateX(100%)" },
 		}),
 		css.rule(".skeleton.line", { width: "100%", height: "1rem" }),
 		css.rule(".row > .skeleton.line", { flex: "1", min_width: "0" }),
 		css.rule(".skeleton.box", { width: "4rem", height: "4rem" }),
+		// Squares and small placeholders pulse between rest and crest instead
+		// of sweeping: a 45° glint crossing a tiny box reads as a scratch and
+		// spends most of the cycle off-screen.
+		css.rule(".skeleton.box", {
+			animation: `skeleton-pulse ${vars.skeleton.duration} ease-in-out infinite`,
+		}),
+		css.rule(".skeleton.box::after", {
+			content: "none",
+		}),
+		keyframes("skeleton-pulse", {
+			"0%, 100%": {
+				background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} calc(100% - 100% * ${vars.skeleton.tint}))`,
+			},
+			"50%": {
+				background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} calc(100% - 100% * ${vars.skeleton.tint_peak}))`,
+			},
+		}),
 		css.rule("[aria-busy=true].loading", {
 			position: "relative",
 			pointer_events: "none",
@@ -1271,7 +1534,7 @@ function pagination() {
 				__control_background_tint: vars.color.paper,
 				__control_background_blend: 1.0,
 				__control_background_opacity: 1.0,
-				color: `contrast-color(${vars.accent})`,
+				color: contrastPaint(vars.color.ink, `contrast-color(${vars.accent})`),
 				background_color: vars.accent,
 			},
 		),

@@ -28,6 +28,12 @@ dist/ui.embed.min.css: $(SOURCES_JS) $(SOURCES_CSSJS)
 	./bin/uicss --compact --embed --guard ".uicss" > "$@"
 	$(call rule_post_cmd)
 
+# Standalone specimen page served from dist, linked to the sibling minified stylesheet.
+$(PATH_DIST)/specimen.html: examples/specimen.html
+	@mkdir -p "$(dir $@)"
+	sed 's#\.\./dist/ui\.css#./ui.min.css#' "$<" > "$@"
+	$(call rule_post_cmd)
+
 .PHONY: browser-test browser-install
 browser-test: dist/ui.css ## Runs Chromium computed-style tests
 	bunx playwright test

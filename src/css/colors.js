@@ -119,6 +119,21 @@ function alpha(base, opacity = 1.0) {
 	return `color-mix(in oklch, ${base}, transparent calc(100% - 100% * ${opacity}))`;
 }
 
+// Function: softopacity
+// Wraps a hairline opacity with the softness dial (spec-003): the global
+// --border-softness times the per-element --border-softness-cap (container
+// family), clamped at full opacity so color-mix weights stay valid. Chrome,
+// strong, and focus rungs never consume this — their floors are solver-owned.
+function softopacity(opacity) {
+	return `min(1, ${opacity} * min(var(--border-softness, 1), var(--border-softness-cap, 1)))`;
+}
+
+// Function: contrastPaint
+// Emits a fallback-then-painted color pair: the first color sticks where
+// `contrast-color()` is unsupported, the second wins where it is. Expanded
+// into repeated declarations by `declarations()` in uicss.js.
+const contrastPaint = (fallback, painted) => [fallback, painted];
+
 function colormix(
 	base,
 	tint = vars.color.tint.or(vars.color.paper),
@@ -160,11 +175,20 @@ function modechannels(mode) {
 		__color_neutral: `${mode.neutral}`,
 		__color_link: `${mode.link}`,
 		__color_focus: `${vars.color.neutral}`,
+		// Recompute the inherited ring recipe against this container's poles.
+		__focus_ring_color: colormix(
+			vars.border.color.base,
+			vars.border.color.tint,
+			1.0,
+			vars.border.color.focus.opacity,
+		),
 		// Re-pair the inheritable accent chain with the flipped neutral so bare
 		// controls (which read --accent / --control-color-base) follow the mode.
 		__accent: `${vars.color.neutral}`,
 		__control_color_base: `${vars.color.neutral}`,
-		__control_outline_base: `${vars.control.color.base}`,
+		// NOTE: --control-outline-base is intentionally NOT re-declared here;
+		// the root token is pole-based (the focus rung) and pairs through
+		// --color-surface-text on its own (spec-003).
 		__background_color_neutral: `${mode.background_neutral}`,
 		__background_color_base: `${vars.color.surface}`,
 		__background_color_tint: vars.color.tint.or(vars.color.surface),
@@ -181,6 +205,16 @@ function modechannels(mode) {
 			? {
 					__color_primary: `${mode.primary}`,
 					__color_accent: `${mode.accent}`,
+				}
+			: {}),
+		...(mode.secondary
+			? {
+					__color_secondary: `${mode.secondary}`,
+					__color_tertiary: `${mode.tertiary}`,
+					__color_success: `${mode.success}`,
+					__color_info: `${mode.info}`,
+					__color_warning: `${mode.warning}`,
+					__color_error: `${mode.error}`,
 				}
 			: {}),
 	};
@@ -206,6 +240,14 @@ const darkchannels = {
 	// recipes (see tokens.js); the rest of the palette already clears 3:1.
 	primary: vars.color.primary_dark,
 	accent: vars.color.accent_dark,
+	// Solved dark pairs for the remaining edge semantics (spec-003) so
+	// borders, outlines, and fills lift together.
+	secondary: vars.color.secondary_dark,
+	tertiary: vars.color.tertiary_dark,
+	success: vars.color.success_dark,
+	info: vars.color.info_dark,
+	warning: vars.color.warning_dark,
+	error: vars.color.error_dark,
 };
 
 // NOTE: component token helper mutators were removed.
@@ -234,7 +276,20 @@ function colors(colors = COLORS) {
 		vars.border.color.base,
 		vars.border.color.tint,
 		vars.border.color.blend,
-		vars.border.color.opacity,
+		softopacity(vars.border.color.opacity),
+	);
+	// Ladder rungs (spec-003): same structural channels, solved intensities.
+	const borderStrongColor = colormix(
+		vars.border.color.base,
+		vars.border.color.tint,
+		1.0,
+		vars.border.color.strong.opacity,
+	);
+	const focusRingColor = colormix(
+		vars.border.color.base,
+		vars.border.color.tint,
+		1.0,
+		vars.border.color.focus.opacity,
 	);
 	const outlineColor = colormix(
 		vars.outline.color.base,
@@ -252,7 +307,7 @@ function colors(colors = COLORS) {
 		// selector stays at (0,1,0) and still wins over the base `:root` by
 		// source order, while the paint-channel inputs live in a fully
 		// `:where()`-wrapped rule. Nested mode containers re-substitute
-		// locally, and utilities or component variants on the mode element
+		// locally, including inside shadow roots, and utilities on the mode element
 		// out-rank the mode defaults.
 		rule([root], {
 			__color_page: `${vars.color.paper}`,
@@ -262,10 +317,14 @@ function colors(colors = COLORS) {
 			// Publish the structural border color once so components and the
 			// .lined/table separators share one mode-aware value.
 			__border_color: borderColor,
+			// Intensity rungs over the same channels: emphasized control edge
+			// and focus ring (see docs/spec/spec-003-border_colors.md).
+			__border_color_strong: borderStrongColor,
+			__focus_ring_color: focusRingColor,
 			color_scheme: "light",
 			color: `${vars.color.ink}`,
 		}),
-		rule([`${where(root)}.light`, `${where(root)} .light`], {
+		rule([`${where(root)}.light`, ".light"], {
 			__color_page: `${vars.color.paper}`,
 			__color_text: `${vars.color.ink}`,
 			__color_surface: `${vars.color.paper}`,
@@ -275,8 +334,8 @@ function colors(colors = COLORS) {
 			background_color: `${vars.color.paper}`,
 			color: `${vars.color.ink}`,
 		}),
-		rule(where(`${root}.light`, `${root} .light`), modechannels(lightchannels)),
-		rule([`${where(root)}.dark`, `${where(root)} .dark`], {
+		rule(where(`${root}.light`, ".light"), modechannels(lightchannels)),
+		rule([`${where(root)}.dark`, ".dark"], {
 			__color_page: `${vars.color.ink}`,
 			__color_text: `${vars.color.paper}`,
 			__color_surface: `${vars.color.ink}`,
@@ -286,7 +345,7 @@ function colors(colors = COLORS) {
 			background_color: `${vars.color.ink}`,
 			color: `${vars.color.paper}`,
 		}),
-		rule(where(`${root}.dark`, `${root} .dark`), modechannels(darkchannels)),
+		rule(where(`${root}.dark`, ".dark"), modechannels(darkchannels)),
 		rule(`.bg-def`, {
 			background_color: `${vars.color.page}`,
 		}),
@@ -343,6 +402,13 @@ function colors(colors = COLORS) {
 			__border_color: borderColor,
 			box_shadow: `inset calc(-1 * ${vars.border.width}) 0 ${vars.border.color}`,
 		}),
+		// Softness dial steps (spec-003): per-element softening of hairlines.
+		rule(".bd-soft", {
+			__border_softness: 0.7,
+		}),
+		rule(".bd-softer", {
+			__border_softness: 0.45,
+		}),
 		...times(7).map((_) =>
 			rule(`.bd-${_}`, {
 				__border_width: `${_}px`,
@@ -361,6 +427,10 @@ function colors(colors = COLORS) {
 			outline_color: `${vars.outline.color}`,
 			outline_width: `${vars.outline.width.or("1px")}`,
 			outline_offset: `${vars.outline.offset.or("0px")}`,
+		}),
+		// .dashed is border-style. Outline dashes are a separate property.
+		rule(".ol-dashed", {
+			outline_style: "dashed",
 		}),
 		...times(7).map((index) =>
 			rule(`.oli-${index}`, {
@@ -512,6 +582,8 @@ function colors(colors = COLORS) {
 			__border_color_base: vars.color.surface_text,
 			__border_color_tint: vars.color.tint,
 			__border_color_blend: 1.0,
+			// Hairline parity with --border-color-opacity (spec-003); a var
+			// reference here would self-reference the channel and cycle.
 			__border_color_opacity: 0.35,
 			border_width: "0px",
 		}),
@@ -533,7 +605,15 @@ function colors(colors = COLORS) {
 	);
 }
 
-export { COLORS, colormix, colormixin, colorvars, SEMANTIC };
+export {
+	COLORS,
+	colormix,
+	colormixin,
+	colorvars,
+	softopacity,
+	contrastPaint,
+	SEMANTIC,
+};
 export default Object.assign(colors, {
 	mix: colormixin,
 	mixed: colormix,

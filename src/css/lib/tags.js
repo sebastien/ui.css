@@ -7,14 +7,17 @@ export const structure = [
 	"nav",
 	"section",
 	"article",
+	"figure",
 	"aside",
 	"main",
 	"menu",
+	"search",
 	"div",
 	"span",
 ];
 export const text = [
 	"p",
+	"abbr",
 	"h1",
 	"h2",
 	"h3",
@@ -31,6 +34,8 @@ export const text = [
 	"blockquote",
 	"q",
 	"cite",
+	"data",
+	"time",
 	"address",
 	"em",
 	"strong",
@@ -48,6 +53,11 @@ export const text = [
 	"kbd",
 	"samp",
 	"var",
+	"bdi",
+	"bdo",
+	"ruby",
+	"rt",
+	"rp",
 ];
 export const controls = [
 	"button",
@@ -61,16 +71,17 @@ export const controls = [
 	"output",
 	"details",
 	"summary",
+	"dialog",
+	"datalist",
+	"optgroup",
+	"progress",
+	"meter",
 ];
 export const actions = ["button", "details"];
-export const inputs = [
-	"input",
-	"select",
-	"option",
-	"textarea",
-];
+export const inputs = ["input", "select", "option", "textarea"];
 export const media = [
 	"img",
+	"picture",
 	"audio",
 	"video",
 	"source",
@@ -99,22 +110,24 @@ export const scripts = ["script", "noscript"];
 export const styles = ["style"];
 export const meta = ["meta", "title", "base"];
 export const iframes = ["iframe"];
-export const other = ["br", "hr", "wbr", "template", "slot"];
-export const all = [...new Set([
-	...structure,
-	...text,
-	...controls,
-	...actions,
-	...inputs,
-	...media,
-	...tables,
-	...links,
-	...forms,
-	...scripts,
-	...styles,
-	...meta,
-	...iframes,
-	...other,
-])];
+export const other = ["br", "hr", "wbr", "template", "slot", "hgroup"];
+export const all = [
+	...new Set([
+		...structure,
+		...text,
+		...controls,
+		...actions,
+		...inputs,
+		...media,
+		...tables,
+		...links,
+		...forms,
+		...scripts,
+		...styles,
+		...meta,
+		...iframes,
+		...other,
+	]),
+];
 export default {};
 // EOF

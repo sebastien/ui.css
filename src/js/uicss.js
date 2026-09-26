@@ -362,11 +362,7 @@ class Rule {
 			? this.selectors.join(compact ? "," : ", ")
 			: "*";
 		yield compact ? `${sel}{` : `${indent}${sel} {`;
-		for (const k in this.properties) {
-			yield compact
-				? `${k}:${this.properties[k]};`
-				: `${indent}\t${k}: ${this.properties[k]};`;
-		}
+		yield* declarations(this.properties, indent, compact);
 		yield `${indent}}`;
 	}
 
@@ -400,11 +396,7 @@ class NestingRule {
 			? this.selectors.join(compact ? "," : ", ")
 			: "*";
 		yield compact ? `${sel}{` : `${indent}${sel} {`;
-		for (const k in this.properties) {
-			yield compact
-				? `${k}:${this.properties[k]};`
-				: `${indent}\t${k}: ${this.properties[k]};`;
-		}
+		yield* declarations(this.properties, indent, compact);
 		for (const child of this.children) {
 			for (const line of child.lines(compact, depth + 1)) {
 				yield line;
@@ -463,6 +455,21 @@ class AtRule {
 			if (typeof child.docs === "function") {
 				yield* child.docs(path);
 			}
+		}
+	}
+}
+
+// Function: declarations
+// Emits property declarations. An array value repeats the property so a
+// fallback can precede a declaration that unsupported browsers drop
+// (`color: ink` then `color: contrast-color(...)`).
+function* declarations(properties, indent, compact) {
+	for (const k in properties) {
+		const values = Array.isArray(properties[k])
+			? properties[k]
+			: [properties[k]];
+		for (const v of values) {
+			yield compact ? `${k}:${v};` : `${indent}\t${k}: ${v};`;
 		}
 	}
 }

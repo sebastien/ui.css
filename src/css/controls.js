@@ -1,5 +1,5 @@
 import css, { vars, where } from "../js/uicss.js";
-import colors from "./colors.js";
+import colors, { softopacity, contrastPaint } from "./colors.js";
 
 const control = {
 	color: Object.assign(
@@ -113,6 +113,17 @@ const control = {
 
 const controlContrast = () => `contrast-color(${control.background()})`;
 
+// Strong rung (spec-003): the control border base at the solved strong
+// opacity. Composed directly (not through control.border) so the opacity is
+// not shadowed by the declared --control-border-opacity fallback chain.
+const borderStrong = () =>
+	colors.mixed(
+		control.border.base(),
+		control.border.tint(),
+		1.0,
+		vars.border.color.strong.opacity,
+	);
+
 // Field edge channels. Precedence: a per-field `--field-border-*` override,
 // then the generic `.bd-*` utility override, then the shared control token.
 const fieldBorderBase = () =>
@@ -217,6 +228,8 @@ function basechrome() {
 			border_radius: vars.control.border.radius.or("0.25em"),
 			border_color: control.border(),
 			outline_width: "0px",
+			// The control outline channel is the focus rung (pole-based, solved
+			// ≥ 3:1); .ol-* utilities keep reaching it through the channel.
 			outline_color: control.outline(),
 			user_select: "none",
 			transition: transition,
@@ -293,9 +306,8 @@ function fieldchrome() {
 		),
 		field_sizing: "content",
 		color: vars.color.surface_text,
-		__control_outline_base: vars.control.color.base,
-		__control_outline_tint: vars.control.color.base,
-		__control_outline_blend: 1.0,
+		// Outline: the focus-ring channel flows from the root token (pole-based
+		// focus rung); no accent pin, so default rings clear 3:1 (spec-003).
 		border_color: colors.mixed(
 			fieldBorderBase(),
 			fieldBorderTint(),
@@ -396,6 +408,16 @@ function fieldslots() {
 			height: vars.field.icon_size,
 			flex_shrink: "0",
 		}),
+		// State icon tint. Unset hooks fall back to currentColor.
+		...[
+			[".success, .complete", vars.field.success.border],
+			[".warning", vars.field.warning.border],
+			[".error, .danger", vars.field.error.border],
+		].map(([extra, hook]) =>
+			css.rule(hosts.map((s) => `${s}:is(${extra}) :is(svg, ui-icon)`), {
+				color: hook.or("currentColor"),
+			}),
+		),
 		css.rule(hosts.map((s) => `${s}.no-border`), {
 			border_style: "none",
 		}),
@@ -432,16 +454,35 @@ function fieldslots() {
 				border_inline_end_width: "0px",
 			},
 		),
-		// A disabled child disables the whole composite: keep the container
-		// interactive-free and let the AL-style disabled recipe (theme) paint
-		// it, instead of the control-level opacity dimming the text twice.
-		css.rule(hosts.map((s) => `${s}:has(> :disabled)`), {
+		// A disabled field control disables the composite. A disabled sibling
+		// action (a Reply button inside the box) must not: only the control
+		// counts. Paint hooks are optional; unset, the fallback is the field's
+		// own fill so the rule is a no-op.
+		css.rule(hosts.map((s) => `${s}:has(> :is(input, textarea, select):disabled)`), {
 			pointer_events: "none",
+			background_color: vars.control.disabled.background.or(
+				control.background(1.0, 0.8, vars.color.surface, vars.color.surface),
+			),
+			color: vars.control.disabled.color.or(vars.color.surface_text),
+			border_color: vars.control.disabled.border.or(
+				colors.mixed(
+					fieldBorderBase(),
+					fieldBorderTint(),
+					fieldBorderBlend(),
+					fieldBorderOpacity(),
+				),
+			),
 		}),
-		css.rule(hosts.map((s) => `${s}:has(> :disabled) > :is(input, textarea)`), {
-			opacity: "1",
-			color: "inherit",
-		}),
+		css.rule(
+			hosts.map(
+				(s) =>
+					`${s}:has(> :is(input, textarea, select):disabled) > :is(input, textarea)`,
+			),
+			{
+				opacity: "1",
+				color: "inherit",
+			},
+		),
 	);
 }
 
@@ -582,12 +623,23 @@ function fieldstates() {
 		),
 		css.rule(
 			fieldHosts.flatMap((s) => [
-				`${s}:not(.nofocus):not(.tinted):focus`,
+				`${s}:not(.nofocus):not(.tinted):is(:focus, :focus-within)`,
 				`${s}:not(.nofocus):not(.tinted).focus`,
 			]),
 			{
 				__control_background_opacity: 1.0,
 				__control_border_opacity: 1.0,
+				border_color: vars.field.focus.border.or(
+					colors.mixed(
+						fieldBorderBase(),
+						fieldBorderTint(),
+						fieldBorderBlend(),
+						fieldBorderOpacity(1.0),
+					),
+				),
+				background_color: vars.field.focus.background.or(
+					control.background(1.0, 1.0, vars.color.surface, vars.color.surface),
+				),
 			},
 		),
 		css.rule(
@@ -598,6 +650,17 @@ function fieldstates() {
 			{
 				__control_background_opacity: 1.0,
 				__control_border_opacity: 0.95,
+				border_color: vars.field.hover.border.or(
+					colors.mixed(
+						fieldBorderBase(),
+						fieldBorderTint(),
+						fieldBorderBlend(),
+						fieldBorderOpacity(0.95),
+					),
+				),
+				background_color: vars.field.hover.background.or(
+					control.background(1.0, 1.0, vars.color.surface, vars.color.surface),
+				),
 			},
 		),
 		css.rule(
@@ -628,6 +691,54 @@ function fieldstates() {
 				pointer_events: "none",
 				cursor: "not-allowed",
 			},
+		),
+		// Text fields only. Checkbox and radio stay on the shared opacity.
+		// --field-disabled-opacity opts into a solid fill without dimming
+		// choice controls. Paint hooks fall back to the field's own chrome.
+		css.rule(
+			outlineFieldHosts.flatMap((s) => [`${s}:disabled`, `${s}.disabled`]),
+			{
+				opacity: vars.field.disabled.opacity.or(
+					vars.control.disabled.opacity,
+					0.5,
+				),
+				background_color: vars.control.disabled.background.or(
+					control.background(1.0, 0.8, vars.color.surface, vars.color.surface),
+				),
+				color: vars.control.disabled.color.or(vars.color.surface_text),
+				border_color: vars.control.disabled.border.or(
+					colors.mixed(
+						fieldBorderBase(),
+						fieldBorderTint(),
+						fieldBorderBlend(),
+						fieldBorderOpacity(),
+					),
+				),
+			},
+		),
+		// State borders win over hover/focus (same specificity, later source).
+		// Unset hooks repeat the idle border, so the rule is a no-op.
+		...[
+			[".success, .complete", vars.field.success.border],
+			[".warning", vars.field.warning.border],
+			[".error, .danger", vars.field.error.border],
+		].map(([extra, hook]) =>
+			css.rule(
+				outlineFieldHosts.flatMap((s) => [
+					`${s}:is(${extra})`,
+					`${s}:is(${extra}):is(:hover, .hover, :focus, .focus, :focus-within)`,
+				]),
+				{
+					border_color: hook.or(
+						colors.mixed(
+							fieldBorderBase(),
+							fieldBorderTint(),
+							fieldBorderBlend(),
+							fieldBorderOpacity(),
+						),
+					),
+				},
+			),
 		),
 		css.nesting(
 			fieldHosts.map((s) => `${s}.ghost`),
@@ -781,9 +892,12 @@ function action(selector, ...rest) {
 			__control_background_opacity: 1.0,
 			// Default styling, solid fill from background-base
 			background_color: control.background(1.0, 1.0, vars.color.ink),
-			// Prefer --text-color when .tx / .tx-* utilities set it; otherwise
-			// contrast against the accent fill.
-			color: vars.text.color.or(controlContrast()),
+			// Prefer --action-color, then --text-color, otherwise contrast
+			// against the accent fill.
+			color: contrastPaint(
+				vars.action.color.or(vars.text.color, vars.color.ink),
+				vars.action.color.or(vars.text.color, controlContrast()),
+			),
 			// Border
 			border_width: vars.action.border.width.or(
 				vars.control.border.width,
@@ -855,7 +969,10 @@ function action(selector, ...rest) {
 				vars.color.paper,
 			),
 			__control_background_blend: vars.action.hover.blend.or(0.9),
-			background_color: control.background(0.9, 1.0),
+			// Absolute color wins over the blend when a theme sets it.
+			background_color: vars.action.hover.background.or(
+				control.background(0.9, 1.0),
+			),
 		}),
 		// Active state, typically a blend to ink. Brand hooks:
 		// --action-active-tint and --action-active-blend.
@@ -865,11 +982,38 @@ function action(selector, ...rest) {
 				vars.color.ink,
 			),
 			__control_background_blend: vars.action.active.blend.or(0.9),
-			background_color: control.background(0.9, 1.0, vars.color.ink),
+			background_color: vars.action.active.background.or(
+				control.background(0.9, 1.0, vars.color.ink),
+			),
 		}),
-		// Disabled variant
+		// Disabled. Paint hooks are optional; unset, the fallback restates the
+		// button fill. --action-disabled-opacity opts into a solid (opacity 1)
+		// recipe without changing --control-disabled-opacity, which choice
+		// controls and ghost buttons still read.
 		css.rule(css.mods("&", "disabled"), {
-			opacity: vars.control.disabled.opacity.or(0.5),
+			opacity: vars.action.disabled.opacity.or(
+				vars.control.disabled.opacity,
+				0.5,
+			),
+			background_color: vars.control.disabled.background.or(
+				control.background(1.0, 1.0, vars.color.ink),
+			),
+			color: contrastPaint(
+				vars.control.disabled.color.or(
+					vars.action.color,
+					vars.text.color,
+					vars.color.ink,
+				),
+				vars.control.disabled.color.or(
+					vars.action.color,
+					vars.text.color,
+					controlContrast(),
+				),
+			),
+			border_color: vars.control.disabled.border.or(control.border()),
+			outline_color: vars.control.disabled.border.or(control.outline()),
+			outline_width: vars.control.disabled.outline.width.or("0px"),
+			outline_style: "solid",
 			pointer_events: "none",
 			cursor: "not-allowed",
 		}),
@@ -921,6 +1065,16 @@ function action(selector, ...rest) {
 			css.rule("&:active, &.active", {
 				__control_background_opacity: 0.35,
 			}),
+			// Ghost stays on the opacity path. The solid disabled paints must
+			// not fill an icon button.
+			css.rule("&:is(:disabled, .disabled)", {
+				opacity: vars.control.disabled.opacity.or(0.5),
+				background_color: "transparent",
+				outline_width: "0px",
+				color: vars.text.color.or(
+					control.color(1.0, 1.0, vars.color.surface_text),
+				),
+			}),
 		),
 		// On/off buttons are ghost-like until selected, then use the regular fill.
 		css.nesting(
@@ -946,7 +1100,10 @@ function action(selector, ...rest) {
 				__control_border_opacity: 0.8,
 				__control_background_opacity: 1.0,
 				background_color: control.background(1.0, 1.0, vars.color.ink),
-				color: vars.text.color.or(controlContrast()),
+				color: contrastPaint(
+					vars.text.color.or(vars.color.ink),
+					vars.text.color.or(controlContrast()),
+				),
 			}),
 		),
 		// Explicit color variants win over outline/ghost ink defaults.
@@ -962,19 +1119,21 @@ function action(selector, ...rest) {
 				vars.color.neutral,
 			),
 		}),
-		// Outline neutral: medium neutral is too light for chrome — blend toward ink
+		// Outline neutral: medium neutral is too light for chrome in light
+		// mode, so the edge blends toward the mode-paired text pole — ink in
+		// light, paper in dark — never a literal pole (spec-003 rule 3).
 		css.rule("&.outline.neutral", {
 			__control_color_base: vars.color.neutral,
 			__control_color_tint: vars.color.ink,
 			__control_color_blend: 0.3,
 			__control_border_base: vars.color.neutral,
-			__control_border_tint: vars.color.ink,
+			__control_border_tint: vars.color.surface_text,
 			__control_border_blend: 0.3,
 			__control_background_base: vars.color.neutral,
 			__control_background_tint: vars.color.neutral,
 			__control_background_blend: 1.0,
 			color: vars.text.color.or(control.color(0.3, 1.0, vars.color.ink)),
-			border_color: control.border(0.3, 1.0, vars.color.ink),
+			border_color: control.border(0.3, 1.0),
 		}),
 		css.rule("&.ghost.neutral", {
 			__control_background_base: vars.color.neutral,
@@ -987,6 +1146,8 @@ function action(selector, ...rest) {
 			border_color: "transparent !important",
 			outline_color: "transparent !important",
 			padding: "unset",
+			color: "inherit",
+			font_size: "inherit",
 		}),
 
 		// Icon variant
@@ -1025,9 +1186,9 @@ function checkbox() {
 			display: "inline-grid",
 			vertical_align: "middle",
 			flex_shrink: "0",
-			__control_border_tint: vars.color.ink,
 			cursor: "pointer",
-			border_color: control.border(0.9, 1.0, vars.color.ink),
+			// Idle edge is the solved chrome rung; no pole blend (spec-003).
+			border_color: control.border(),
 			border_radius: vars.checkbox.border.radius.or("0.2em"),
 			border_width: vars.checkbox.border.width.or("1px"),
 			color: control.color(0.0, 1.0, vars.color.ink),
@@ -1045,20 +1206,27 @@ function checkbox() {
 		}),
 		css.rule(css.mods("&", "checked"), {
 			// Checked fill tracks the accent, blended toward the page surface.
+			// Hooks pin an absolute fill, edge, and mark when a theme needs
+			// stops the blend cannot reach. Unset, the blend remains.
 			__control_background_base: vars.control.color.base,
-			background_color: checkedBg,
-			// Keep the border visually aligned with the selected fill.
-			border_color: control.border(0.95, 1.0, vars.color.ink),
-			color: checkedContrast,
+			background_color: vars.checkbox.checked.background.or(checkedBg),
+			border_color: vars.checkbox.checked.border.or(borderStrong()),
+			color: contrastPaint(
+				vars.checkbox.mark.or(vars.color.ink),
+				vars.checkbox.mark.or(checkedContrast),
+			),
 		}),
 		css.rule("&:checked::before, &.checked::before", {
 			transform: "translate(-0.02em, -0.06em) rotate(45deg) scale(1)",
 		}),
 		css.rule("&:indeterminate, &.indeterminate", {
 			__control_background_base: vars.control.color.base,
-			background_color: checkedBg,
-			border_color: control.border(0.95, 1.0, vars.color.ink),
-			color: checkedContrast,
+			background_color: vars.checkbox.indeterminate.background.or(checkedBg),
+			border_color: vars.checkbox.indeterminate.border.or(borderStrong()),
+			color: contrastPaint(
+				vars.checkbox.indeterminate.mark.or(vars.checkbox.mark, vars.color.ink),
+				vars.checkbox.indeterminate.mark.or(vars.checkbox.mark, checkedContrast),
+			),
 		}),
 		css.rule("&:indeterminate::before, &.indeterminate::before", {
 			width: "0.6em",
@@ -1127,11 +1295,11 @@ function radio() {
 			// Checked fill tracks the accent, not the field surface.
 			__control_background_base: vars.control.color.base,
 			background_color: control.background(1.0, 1.0, vars.color.ink),
-			border_color: control.border(0.95, 1.0, vars.color.ink),
-			color: controlContrast(),
+			border_color: borderStrong(),
+			color: contrastPaint(vars.color.ink, controlContrast()),
 		}),
 		css.rule("&:checked::before, &.checked::before", {
-			color: controlContrast(),
+			color: contrastPaint(vars.color.ink, controlContrast()),
 			// Rest state carries no transform: a scale(1) layer snaps to
 			// integer device pixels, so at fractional layout offsets (dpr 1)
 			// the dot shifts up to half a pixel against the anti-aliased
@@ -1246,17 +1414,17 @@ function toggle() {
 			__control_background_opacity: 0,
 			background_color: "transparent",
 			border_width: vars.control.border.width.or("1px"),
-			border_color: control.border(1.0, 1.0),
+			border_color: control.border(),
 		}),
 		css.rule("&.outline::before", {
 			border_width: vars.toggle.knob.border.width.or(
 				vars.control.border.width,
 				"1px",
 			),
-			border_color: control.border(0.55, 0.55, vars.color.ink),
+			border_color: control.border(),
 		}),
 		css.rule("&.outline:checked::before, &.outline.checked::before", {
-			border_color: control.border(0.5, 0.4, vars.color.ink),
+			border_color: borderStrong(),
 		}),
 		css.rule("&.outline:checked, &.outline.checked", {
 			__control_background_opacity: 1.0,
@@ -1372,7 +1540,7 @@ function range() {
 			__control_background_blend: 0,
 			__control_background_opacity: 1.0,
 			background_color: vars.color.paper,
-			box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border(0.9, 1.0, vars.color.ink)}`,
+			box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border()}`,
 		}),
 		css.rule("&::-moz-range-track", {
 			box_sizing: "border-box",
@@ -1420,7 +1588,7 @@ function range() {
 			__control_background_blend: 0,
 			__control_background_opacity: 1.0,
 			background_color: vars.color.paper,
-			box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border(0.9, 1.0, vars.color.ink)}`,
+			box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border()}`,
 		}),
 		css.rule(
 			"&:hover::-webkit-slider-runnable-track, &.hover::-webkit-slider-runnable-track",
@@ -1451,13 +1619,13 @@ function range() {
 		css.rule(
 			"&:focus::-webkit-slider-thumb, &:focus-within::-webkit-slider-thumb, &.focus::-webkit-slider-thumb",
 			{
-				box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border(0.9, 1.0, vars.color.ink)}, 0 0 0 calc(${vars.control.border.width.or("1px")} + ${vars.control.outline.width.or("2px")}) ${control.outline(0.8, 0.5)}`,
+				box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border()}, 0 0 0 calc(${vars.control.border.width.or("1px")} + ${vars.control.outline.width.or("2px")}) var(--focus-ring-color)`,
 			},
 		),
 		css.rule(
 			"&:focus::-moz-range-thumb, &:focus-within::-moz-range-thumb, &.focus::-moz-range-thumb",
 			{
-				box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border(0.9, 1.0, vars.color.ink)}, 0 0 0 calc(${vars.control.border.width.or("1px")} + ${vars.control.outline.width.or("2px")}) ${control.outline(0.8, 0.5)}`,
+				box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border()}, 0 0 0 calc(${vars.control.border.width.or("1px")} + ${vars.control.outline.width.or("2px")}) var(--focus-ring-color)`,
 			},
 		),
 		css.rule("&:active::-webkit-slider-thumb, &.active::-webkit-slider-thumb", {
@@ -1515,12 +1683,20 @@ function select() {
 			outline: "none !important",
 			box_shadow: "none !important",
 			border_radius: "0em",
-			// Pin border to the shared structural color (not the semantic accent).
+			// Pin border to the shared structural color (not the semantic accent),
+			// composed locally so the softness dial and the container cap
+			// resolve at the option element (spec-003).
 			__control_border_base: vars.border.color.base,
+			__border_softness_cap: vars.border.container_softness.or(0.75),
 			__control_background_opacity: 0,
 			border_width: vars.control.border.width.or("1px"),
 			border_top_width: "0px",
-			border_color: control.border(0.55, 0.9, vars.color.surface),
+			border_color: colors.mixed(
+				vars.border.color.base,
+				vars.border.color.tint,
+				1.0,
+				softopacity(vars.border.color.opacity),
+			),
 			background_color: control.background(1.0, 0.0, vars.color.surface),
 		}),
 		css.rule("&.compact > option", {
@@ -1574,7 +1750,7 @@ function select() {
 			__control_background_tint: vars.control.color.base,
 			__control_background_blend: 1.0,
 			__control_background_opacity: 1.0,
-			color: controlContrast(),
+			color: contrastPaint(vars.color.ink, controlContrast()),
 			background_color: control.background(1.0, 1.0),
 			outline: "none !important",
 			box_shadow: "none !important",
@@ -1591,7 +1767,10 @@ function select() {
 			"&.selector:disabled > option:checked, &.selector.disabled > option:checked",
 			{
 				__control_background_opacity: 0.15,
-				color: `color-mix(in oklch, ${controlContrast()}, transparent 50%)`,
+				color: contrastPaint(
+					`color-mix(in oklch, ${vars.color.ink}, transparent 50%)`,
+					`color-mix(in oklch, ${controlContrast()}, transparent 50%)`,
+				),
 				background_color: control.background(1.0, 0.15),
 			},
 		),
@@ -1616,7 +1795,7 @@ function select() {
 			background_color: control.background(1.0, 0.15),
 		}),
 		css.rule("&[multiple] > option:checked, &.vertical > option:checked", {
-			color: controlContrast(),
+			color: contrastPaint(vars.color.ink, controlContrast()),
 		}),
 		css.rule("&:disabled, &.disabled", {
 			cursor: "not-allowed",
@@ -1667,7 +1846,7 @@ function selector() {
 				__control_background_opacity: 0.8,
 				border_width: vars.control.border.width.or("1px"),
 				border_left_width: "0px",
-				border_color: control.border(0.55, 0.9, vars.color.surface),
+				border_color: vars.border.color,
 				background_color: control.background(
 					1.0,
 					0.8,
@@ -1682,8 +1861,8 @@ function selector() {
 			}),
 			css.rule("&.colored > label", {
 				color: control.color(1.0, 1.0, vars.color.surface_text),
-				__control_border_base: vars.control.color.base,
-				border_color: control.border(0.9, 1.0, vars.color.surface),
+				// Separators stay structural even when the label is accented.
+				border_color: vars.border.color,
 			}),
 			// Hover wash only on unselected labels (selected stays solid)
 			css.rule(
@@ -1736,7 +1915,7 @@ function selector() {
 				__control_background_tint: vars.control.color.base,
 				__control_background_blend: 1.0,
 				__control_background_opacity: 1.0,
-				color: controlContrast(),
+				color: contrastPaint(vars.color.ink, controlContrast()),
 				background_color: control.background(1.0, 1.0),
 			}),
 			// Item colors are scoped to the rendered label. Checked and tinted
@@ -1892,7 +2071,7 @@ function selector() {
 		css.rule(
 			".selector.toggle.outline > button[aria-pressed=true], .selector.toggle.outline > button.selected",
 			{
-				border_color: control.border(0.55, 0.55, vars.color.ink),
+				border_color: control.border(),
 			},
 		),
 		css.rule(".selector.squared > input, .selector.squared > label", {
@@ -2020,6 +2199,11 @@ function tab() {
 			bottom: "0",
 			border: "0",
 			border_radius: "0",
+			// Hairline geometry: the rule, the active ::after indicator, and
+			// the negative overlap all read --border-width, so pin the channel
+			// here; page border recipes (e.g. a .bd-2 panel) must not thicken
+			// the strip or the indicator.
+			__border_width: "1px",
 			border_bottom: `${vars.border.width} solid ${tabBorder}`,
 			background_color: "transparent",
 			gap: "0",
@@ -2064,7 +2248,10 @@ function tab() {
 		css.rule(".tabs.group .tab[aria-selected=true], .tabs.group .tab.active", {
 			__background_color_base: vars.accent.or(vars.color.surface),
 			__background_color_opacity: 1.0,
-			color: `contrast-color(${vars.background.color})`,
+			color: contrastPaint(
+				vars.color.ink,
+				`contrast-color(${vars.background.color})`,
+			),
 			box_shadow: `${vars.shadow.x} ${vars.shadow.y} ${vars.shadow.spread} ${vars.shadow.color}`,
 		}),
 		css.rule(".tabs:not(.group):not(.outline):not(.bar) .tab:hover", {
@@ -2197,7 +2384,10 @@ function tab() {
 		css.rule(".tabs.bar .tab[aria-selected=true], .tabs.bar .tab.active", {
 			__background_color_base: vars.accent.or(vars.color.surface),
 			__background_color_opacity: 1.0,
-			color: `contrast-color(${vars.background.color})`,
+			color: contrastPaint(
+				vars.color.ink,
+				`contrast-color(${vars.background.color})`,
+			),
 			z_index: 1,
 		}),
 		...colors.semantic.map((name) =>
@@ -2268,7 +2458,10 @@ function fileinput() {
 			border_inline_end: `1px solid ${control.border()}`,
 			border_radius: "0",
 			background_color: vars.file.background,
-			color: `contrast-color(${vars.file.background})`,
+			color: contrastPaint(
+				vars.color.ink,
+				`contrast-color(${vars.file.background})`,
+			),
 			cursor: "pointer",
 			transition: transition,
 		}),
@@ -2339,6 +2532,13 @@ export default css.named({
 			],
 			{ width: vars.field.width },
 		),
+		// Placeholder. Unset hooks revert to the UA gray. A theme that pins a
+		// color should also set --field-placeholder-opacity: 1, or the UA
+		// opacity fades it.
+		css.rule("::placeholder", {
+			color: vars.field.placeholder.color.or("revert"),
+			opacity: vars.field.placeholder.opacity.or("revert"),
+		}),
 	),
 	checkbox: checkbox(),
 	radio: radio(),

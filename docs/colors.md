@@ -4,6 +4,14 @@
 
 The `colors.js` module implements a sophisticated color system that automatically adapts to light and dark modes. It uses composable base, tint, blend, and opacity controls to derive final colors.
 
+### Mode Containers
+
+`.light` and `.dark` apply to the document root or a nested container, including
+containers inside shadow roots when the stylesheet is adopted or mirrored there.
+The nearest mode re-derives surface, text, tint, accent, and focus-ring channels.
+A nested `.light` container can restore light colors inside a dark context.
+The same rules work in guarded distributions such as `.uicss.light`.
+
 ### Apply Classes:
 
 - `.bg`: Applies the computed background color.

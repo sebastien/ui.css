@@ -6,6 +6,7 @@ import {
 	vars,
 	times,
 	percentages,
+	supports,
 } from "../js/uicss.js";
 
 const t = { top: "0px" };
@@ -57,6 +58,8 @@ export default named({
 		rule(".to-hc", { left: "50%" }),
 		rule(".to-wc", { top: "50%" }),
 		rule(".to-c", { top: "50%", left: "50%" }),
+		// Center an abs marker on a horizontal line (calendar now-line).
+		rule(".shift-y", { transform: "translateY(-50%)" }),
 		rule(".rl-90", { transform: "rotate(-90deg)" }),
 		rule(".rr-90", { transform: "rotate(90deg)" }),
 	),
@@ -221,6 +224,12 @@ export default named({
 				...times(10).map((_) => rule(`.h-${_}em`, { height: `${_}em` })),
 				rule(".w-screen", { width: "100vw" }),
 				rule(".h-screen", { height: "100vh" }),
+				// Runtime size. Set --width / --height (same contract as --range-progress).
+				rule(".w", { width: "var(--width)" }),
+				rule(".h", { height: "var(--height)" }),
+				rule(".ease-w", {
+					transition: `width ${vars.motion.duration.base} ${vars.motion.easing.standard}`,
+				}),
 				rule(".w-text", { max_width: `${vars.limit.text}` }),
 				rule(".w-content", { max_width: `${vars.limit.content}` }),
 				rule(".w-page", { max_width: `${vars.limit.page}` }),
@@ -365,6 +374,9 @@ export default named({
 		rule(".row.end", {
 			justify_content: "flex-end",
 		}),
+		rule(".row.reverse", {
+			flex_direction: "row-reverse",
+		}),
 
 		rule(".row.lined > *", {
 			border_right_width: vars.border.width.or("1px"),
@@ -385,6 +397,9 @@ export default named({
 			justify_content: "unset",
 			gap: vars.gap,
 		}),
+		rule(".stack.reverse", {
+			flex_direction: "column-reverse",
+		}),
 		rule([".stack > .left", ".stack > .start"], {
 			align_self: "flex-start",
 		}),
@@ -404,6 +419,11 @@ export default named({
 	flex: group(
 		rule(".fill", {
 			flex_grow: "1",
+		}),
+		// Equal columns. .fill only grows, so content width still wins.
+		rule(".even", {
+			flex: "1 1 0%",
+			min_width: "var(--min-width, 0)",
 		}),
 		rule(".filled > *", {
 			flex_grow: "1",
@@ -538,6 +558,56 @@ export default named({
 		rule([".nooverflow", ".noflow"], {
 			overflow: "clip",
 		}),
+	),
+	// Scrollbar appearance utilities, sized after the `overflow` group so they
+	// win the cascade tie against its `scrollbar-width/color`.
+	scrollbar: group(
+		// Thin: the standard `scrollbar-width/color` API, with a rounded-thumb
+		// fallback for engines that only know `::-webkit-scrollbar` (each
+		// engine drops the other family's declarations at parse time; modern
+		// Chromium/Safari also disable the webkit pseudos whenever a standard
+		// scrollbar property is non-auto, so both never apply together).
+		rule(".sb-thin", {
+			scrollbar_width: "thin",
+			scrollbar_color: `var(--sb-thumb, ${vars.color.neutral}) transparent`,
+		}),
+		rule(".sb-thin::-webkit-scrollbar", {
+			width: "6px",
+			height: "6px",
+		}),
+		rule([".sb-thin::-webkit-scrollbar-track", ".sb-thin::-webkit-scrollbar-corner"], {
+			background: "transparent",
+		}),
+		rule(".sb-thin::-webkit-scrollbar-thumb", {
+			background_color: `var(--sb-thumb, ${vars.color.neutral})`,
+			border_radius: "999px",
+		}),
+		// Thinner: a 3px bar. Setting any standard property to non-auto turns
+		// the webkit pseudos off, so reset `scrollbar-width` to `auto`
+		// (overriding `.overflow*`'s `thin`) and let the pseudo-element rules
+		// draw the bar. Engines without webkit pseudos fall back to a standard
+		// thin scrollbar via the @supports rule.
+		rule(".sb-thinner", {
+			scrollbar_width: "auto",
+		}),
+		rule(".sb-thinner::-webkit-scrollbar", {
+			width: "3px",
+			height: "3px",
+		}),
+		rule([".sb-thinner::-webkit-scrollbar-track", ".sb-thinner::-webkit-scrollbar-corner"], {
+			background: "transparent",
+		}),
+		rule(".sb-thinner::-webkit-scrollbar-thumb", {
+			background_color: `var(--sb-thumb, ${vars.color.neutral})`,
+			border_radius: "999px",
+		}),
+		supports(
+			"not selector(::-webkit-scrollbar)",
+			rule(".sb-thinner", {
+				scrollbar_width: "thin",
+				scrollbar_color: `var(--sb-thumb, ${vars.color.neutral}) transparent`,
+			}),
+		),
 	),
 	misc: group(
 		rule([".stack.lined", ".row.lined", "table.lined"], {

@@ -582,6 +582,8 @@ export default named({
 				".anim",
 				".pulse",
 				".shimmer::after",
+				".skeleton::after",
+				".skeleton.box",
 				".spinner",
 				".progress-indeterminate::before",
 			],

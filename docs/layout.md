@@ -22,6 +22,7 @@ The `layout.js` module provides a comprehensive suite of utilities for controlli
 - `.to-s`, `.to-n`, `.to-e`, `.to-w`: Position relative to the corresponding edge.
 - `.to-hc`, `.to-wc`: Set the corresponding axis to `50%`.
 - `.to-c`: Set both axes to `50%`; it does not apply a centering transform.
+- `.shift-y`: `translateY(-50%)`, to center an absolute marker on a horizontal line.
 
 ### Transform origin:
 
@@ -34,6 +35,10 @@ The `layout.js` module provides a comprehensive suite of utilities for controlli
 
 - `.g-{0-10}`: Grid/Flex gap.
 - `.w-{0-10}`, `.h-{0-10}`: Width and height token scale.
+- `.w`, `.h`: Width and height from `--width` / `--height`. Runtime values, same contract as `--range-progress`.
+- `.ease-w`: Transitions `width` with the base motion tokens.
+- `.row.reverse`, `.stack.reverse`: Reverse the flex direction.
+- `.even`: `flex: 1 1 0%` with `min-width: var(--min-width, 0)`. Equal columns; `.fill` only grows.
 - `.w-{n}bl`, `.wmn-{n}bl`, `.wmx-{n}bl`, `.h-{n}bl`, `.hmn-{n}bl`, `.hmx-{n}bl`: Block-based dimensions for `n` from 1 to 5.
 
 ### Flex and Grid:

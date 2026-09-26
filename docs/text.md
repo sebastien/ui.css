@@ -37,7 +37,14 @@ The `.t` class creates a prose-optimized container where child elements receive 
 - `ul`, `ol`, `dl`: Proper indentation and list markers.
 - `blockquote`: Left border with indentation.
 - `pre`, `code`: Monospace styling and backgrounds.
-- `a`: Underlined link styling with hover effects.
+- `a`: Underlined link styling with hover effects. All `a[href]` elements receive
+  a keyboard `:focus-visible` ring using the shared mode-aware `--focus-ring-color`.
+- `table`: Full-width collapsed tables with padded, top-aligned cells, bottom
+  dividers, and bold headers on a subtle mode-aware background. Apply `.t` to a
+  prose ancestor or directly to the table; no cell classes are required.
+  Tokens: `--text-table-padding-horizontal`, `--text-table-padding-vertical`,
+  `--text-table-header-weight`, and `--text-table-header-background`.
+  Wrap wide tables in `.overflow-x` when horizontal scrolling is needed.
 
 ### Formatting Utilities:
 

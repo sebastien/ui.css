@@ -25,8 +25,8 @@ describe("color utility override channels", () => {
 
 describe("dark / light mode", () => {
 	test("mode rules re-derive the paint channels in :where rules", () => {
-		expect(output).toContain(":where(:root.light, :root .light)");
-		expect(output).toContain(":where(:root.dark, :root .dark)");
+		expect(output).toContain(":where(:root.light, .light)");
+		expect(output).toContain(":where(:root.dark, .dark)");
 	});
 
 	test("dark mode swaps the tint toward ink", () => {
@@ -66,7 +66,22 @@ describe("dark / light mode", () => {
 		expect(output).toContain("--border-color-opacity: 0.35;");
 		expect(output).toContain("--control-border-opacity: 0.749;");
 		expect(output).toContain("--outline-color-opacity: 0.79;");
-		expect(output).toContain("--control-outline-opacity: 0.484;");
+		// Control outlines are the focus rung: pole-based, solved to the
+		// 3:1 focus floor (spec-003).
+		expect(output).toContain("--control-outline-opacity: 0.498;");
+	});
+
+	test("border softness dial ships with tokens, clamp, and utilities", () => {
+		// Tokens (spec-003): global dial + container family default.
+		expect(output).toContain("--border-softness: 1;");
+		expect(output).toContain("--border-container-softness: 0.75;");
+		// Structural compositions multiply by dial × cap, clamped at 1.
+		expect(output).toContain(
+			"min(1, var(--border-color-opacity) * min(var(--border-softness, 1), var(--border-softness-cap, 1)))",
+		);
+		// Named dial steps.
+		expect(output).toContain(".bd-soft");
+		expect(output).toContain(".bd-softer");
 	});
 
 	test("tab and pagination recipes use the mode text role", () => {
@@ -88,8 +103,28 @@ describe("dark / light mode", () => {
 	});
 
 	test("skeleton shimmer blends toward the surface, not the light pole", () => {
+		// Bars resolve the neutral grey over the surface beneath (mode-paired);
+		// tint, crest, angle, and period are tokenized dial values.
+		expect(output).toContain("--skeleton-tint: 0.35;");
+		expect(output).toContain("--skeleton-tint-peak: 0.55;");
+		expect(output).toContain("--skeleton-angle: 45deg;");
+		expect(output).toContain("--skeleton-duration: 1.4s;");
 		expect(output).toContain(
-			"color-mix(in oklch, var(--color-neutral), var(--color-surface) 92%)",
+			"background-color: color-mix(in oklch, var(--color-neutral), var(--color-surface) calc(100% - 100% * var(--skeleton-tint)));",
+		);
+		// The wave is a narrow 45° glint (crest pinched between transparent
+		// stops), sliding via transform.
+		expect(output).toMatch(
+			/\.skeleton::after \{[^}]*linear-gradient\(var\(--skeleton-angle\), transparent 35%/,
+		);
+		// Squares pulse between rest and crest instead of sweeping.
+		expect(output).toMatch(
+			/\.skeleton\.box \{[^}]*animation: skeleton-pulse var\(--skeleton-duration\)/,
+		);
+		expect(output).toContain(".skeleton.box::after");
+		expect(output).toContain("@keyframes skeleton-pulse");
+		expect(output).toMatch(
+			/\.skeleton::after \{[^}]*animation: skeleton-shimmer var\(--skeleton-duration\) linear infinite;/,
 		);
 	});
 

@@ -186,8 +186,8 @@ export default named({
 	visibility: group(
 		// Uppercase SKIP is nice for temporary debugging
 		rule([".skip", ".SKIP"], { display: "none !important" }),
-		rule(".invisible", { opacity: "0 !important" }),
-		rule(".hidden", { visibility: "hidden !important" }),
+		rule(".invisible", { visibility: "hidden !important" }),
+		rule(".hidden", { display: "none !important" }),
 	),
 
 	// ----------------------------------------------------------------------------
@@ -266,6 +266,14 @@ export default named({
 		...times(5, (i) => rule(`.olw-${i}`, { __outline_width: `${i}px` })),
 		rule(".dashed", { border_style: "dashed" }),
 		rule(".dotted", { border_style: "dotted" }),
+		// Horizontal rules every --rule-size. .mid adds a halfway tick
+		// (calendar half-hours). --rule-mid overrides that position.
+		rule(".ruled", {
+			background_image: "repeating-linear-gradient(to bottom, var(--border-color, var(--border-color-base)) 0, var(--border-color, var(--border-color-base)) 1px, transparent 1px, transparent var(--rule-size, 3rem))",
+		}),
+		rule(".ruled.mid", {
+			background_image: "repeating-linear-gradient(to bottom, var(--border-color, var(--border-color-base)) 0, var(--border-color, var(--border-color-base)) 1px, transparent 1px, transparent var(--rule-size, 3rem)), repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--rule-mid, calc(var(--rule-size, 3rem) / 2)) - 1px), color-mix(in oklch, var(--border-color, var(--border-color-base)), transparent 45%) calc(var(--rule-mid, calc(var(--rule-size, 3rem) / 2)) - 1px), color-mix(in oklch, var(--border-color, var(--border-color-base)), transparent 45%) var(--rule-mid, calc(var(--rule-size, 3rem) / 2)), transparent var(--rule-mid, calc(var(--rule-size, 3rem) / 2)), transparent var(--rule-size, 3rem))",
+		}),
 	),
 
 	// ----------------------------------------------------------------------------
@@ -322,7 +330,7 @@ export default named({
 			border_collapse: "separate",
 			border_spacing: "0px",
 		}),
-		rule("table.collapse", {
+		rule(["table.collapse", ".t table", "table.t"], {
 			border_collapse: "collapse",
 		}),
 		rule(

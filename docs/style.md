@@ -25,8 +25,8 @@ The `style.js` module provides miscellaneous styling utilities for spacing, elem
 ### Visibility and Opacity:
 
 - `.skip`: `display: none !important`.
-- `.invisible`: `opacity: 0 !important`.
-- `.hidden`: `visibility: hidden !important`.
+- `.invisible`: `visibility: hidden !important`.
+- `.hidden`: `display: none !important`.
 - `.dim`, `.dimmer`, `.dimmest`: Sets `opacity` via variables (`0.75`, `0.5`, `0.25`).
 - `.bg-dim`, `.bg-dimmer`, `.bg-dimmest`: Sets background opacity variables.
 
@@ -50,7 +50,8 @@ The `style.js` module provides miscellaneous styling utilities for spacing, elem
 - `.bdw-0` through `.bdw-4`: Sets the custom border width token.
 - `.inset`, `.outset`, and `.embossed` inherit their border width from the current border width token.
 - `.bd-t`, `.bd-b`, `.bd-l`, `.bd-r`: Applies border width and style to one side; color-side utilities are provided by the colors module.
-- `.dashed`, `.dotted`: Sets `border-style`.
+- `.dashed`, `.dotted`: Sets `border-style`. `.ol-dashed` sets `outline-style` (`.dashed` does not).
+- `.ruled`: Horizontal 1px lines every `--rule-size` (default `3rem`), in `--border-color`. `.ruled.mid` adds a halfway tick; `--rule-mid` overrides that position.
 
 ### Components and Mixins:
 

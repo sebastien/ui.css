@@ -30,14 +30,33 @@ you rely on one, declare it rather than depending on the fallback.
 ## Component hooks
 
 ### Actions (`button`, `.button`)
-- `--action-hover-tint`, `--action-hover-blend`
-- `--action-active-tint`, `--action-active-blend`
+- `--action-color` — label. Unset, `--text-color` then `contrast-color()`.
+- `--action-hover-tint`, `--action-hover-blend`, `--action-hover-background`
+- `--action-active-tint`, `--action-active-blend`, `--action-active-background`
+- `--action-disabled-opacity` — solid disabled fill. Unset, falls back to `--control-disabled-opacity`. Does not affect `.ghost` or choice controls.
 - `--action-padding-expanded`
 - `--action-font-weight`, `--action-font-weight-{compact,tight,expanded}`
 - `--action-font-size-{tight,expanded}`
 
+`--action-hover-background` and `--action-active-background`, when set, replace the blend. Unset, the tint/blend hooks apply.
+
+### Disabled paint
+Read by non-ghost buttons and text fields. Unset, the rule restates the control's own fill.
+
+- `--control-disabled-background`
+- `--control-disabled-color`
+- `--control-disabled-border` — also the disabled outline color on buttons
+- `--control-disabled-outline-width` — button outline width. Unset, `0px`
+- `--field-disabled-opacity` — text fields only. Unset, `--control-disabled-opacity`
+
+`.ghost:disabled` keeps `--control-disabled-opacity` and a transparent fill.
+
 ### Fields (`input`, `textarea`, `select`)
 - `--field-border-{base,tint,blend,opacity}`
+- `--field-hover-border`, `--field-hover-background`
+- `--field-focus-border`, `--field-focus-background` — also `:focus-within` on composites
+- `--field-success-border`, `--field-warning-border`, `--field-error-border` — `.complete` reads success, `.danger` reads error. These win over hover and focus, and also tint the state icons (`svg`, `ui-icon`) inside the field; unset, icons stay on `currentColor`.
+- `--field-placeholder-color`, `--field-placeholder-opacity` — unset reverts to the UA placeholder. Set opacity to `1` when pinning a color.
 - `--field-font-weight`
 - `--field-font-line`, `--field-font-line-compact`
 - `--field-font-size-compact`
@@ -66,8 +85,14 @@ you rely on one, declare it rather than depending on the fallback.
 ### Popovers (`.popover`, `menu`)
 - `--popover-anchor`, `--popover-area`, `--popover-fallbacks`
 
+### Tooltips (`.tooltip`, `[data-tooltip]`)
+- `--tooltip-color` — label. Unset, `--color-ink` sticks where `contrast-color()` is unsupported and `contrast-color(--accent)` wins where it is.
+- Geometry hooks (`--tooltip-font-size(-small/-large)`, `--tooltip-padding(-compact)`, `--tooltip-radius`, `--tooltip-max-width`, `--tooltip-arrow`, `--tooltip-gap`) are documented in `docs/components.md`.
+
 ### Misc components
 - `--checkbox-size-small`
+- `--checkbox-checked-background`, `--checkbox-checked-border`, `--checkbox-mark`
+- `--checkbox-indeterminate-background`, `--checkbox-indeterminate-border`, `--checkbox-indeterminate-mark` — mark falls back to `--checkbox-mark`. Unset, checked and indeterminate share the accent blend.
 - `--toggle-knob-border-width`
 - `--selectable-bg`
 - `--range-progress` (set by the application on `input[type=range]`)
