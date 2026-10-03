@@ -205,3 +205,67 @@ test("expandable fields keep one height across collapse and expand", async ({ pa
 		expect(blurred).toBe(collapsed[id].height);
 	}
 });
+
+// Ghost has no border at all, so its states must not introduce one. The plain
+// hover/focus rules outrank a bare `.ghost` selector; only the state classes,
+// which paint a deliberate border, are exempt.
+const TRANSPARENT = new Set(["rgba(0, 0, 0, 0)", "oklab(0 0 0 / 0)"]);
+
+// Controls transition their border, so an immediate read after a state change
+// still reports the previous colour.
+const settle = (page) =>
+	page.addStyleTag({
+		content: "*, *::before, *::after { transition: none !important; animation: none !important; }",
+	});
+
+test("ghost fields stay borderless while plain fields still border", async ({ page }) => {
+	await page.setContent(
+		`<style>${stylesheet}</style>
+		<input id="ghost" class="ghost" value="ghost">
+		<input id="number" class="ghost" type="number" value="1">
+		<input id="tinted" class="ghost tinted" value="tinted ghost">
+		<input id="plain" value="plain">`,
+	);
+
+	const border = async (id) =>
+		page.$eval(`#${id}`, (el) => getComputedStyle(el).borderColor);
+	const borderless = async (id) => expect(TRANSPARENT.has(await border(id))).toBe(true);
+
+	await borderless("ghost");
+	await borderless("number");
+	await borderless("tinted");
+
+	for (const id of ["ghost", "number", "tinted"]) {
+		await page.hover(`#${id}`);
+		await borderless(id);
+		await page.focus(`#${id}`);
+		await borderless(id);
+	}
+
+	// A plain field keeps its border, so the guard is not blanket suppression.
+	const plainIdle = await border("plain");
+	expect(TRANSPARENT.has(plainIdle)).toBe(false);
+	await settle(page);
+	await page.hover("#plain");
+	expect(await border("plain")).not.toBe(plainIdle);
+});
+
+test("state colors still paint a border on a ghost field", async ({ page }) => {
+	await page.setContent(
+		`<style>${stylesheet}</style>
+		<input id="success" class="ghost success" value="success ghost">
+		<input id="warning" class="ghost warning" value="warning ghost">`,
+	);
+
+	const border = async (id) =>
+		page.$eval(`#${id}`, (el) => getComputedStyle(el).borderColor);
+
+	// Idle, the plain `.ghost` rule still wins over the state rule.
+	expect(TRANSPARENT.has(await border("success"))).toBe(true);
+
+	await settle(page);
+	for (const id of ["success", "warning"]) {
+		await page.focus(`#${id}`);
+		expect(TRANSPARENT.has(await border(id))).toBe(false);
+	}
+});

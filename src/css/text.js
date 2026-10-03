@@ -1,11 +1,4 @@
-import {
-	sizenames,
-	named,
-	rule,
-	group,
-	vars,
-	times,
-} from "../js/uicss.js";
+import { group, named, rule, sizenames, times, vars } from "../js/uicss.js";
 import { colormix } from "./colors.js";
 
 const hrColor = colormix(
@@ -33,6 +26,7 @@ export default named({
 		...times(7, (i) =>
 			rule(`.h${i + 1}`, {
 				font_size: `${vars.heading.size[6 - i]}`,
+				font_family: vars.font.heading.family,
 				line_height: vars.heading.line,
 				font_weight: vars.font.weight.bold.or("600"),
 			}),
@@ -41,6 +35,7 @@ export default named({
 		...times(7, (i) =>
 			rule([`h${i + 1}.t`, `.t h${i + 1}`], {
 				font_size: `${vars.heading.size[6 - i]}`,
+				font_family: vars.font.heading.family,
 				line_height: vars.heading.line,
 				font_weight: vars.font.weight.bold.or("600"),
 				margin_top: `${vars.margin[2]}`,
@@ -55,7 +50,7 @@ export default named({
 			outline_offset: vars.pad[1],
 		}),
 	),
-	ables: group(
+	tables: group(
 		rule([".t table", "table.t"], {
 			width: "100%",
 			margin_top: vars.text.gap,
@@ -327,11 +322,19 @@ export default named({
 		rule([".em", ".italic", ".i"], { font_style: "italic" }),
 		rule([".ltr", ".thinner"], { font_weight: "100" }),
 		rule([".lt", ".thin"], { font_weight: "200" }),
-		rule([".r", ".regular"], { font_weight: vars.font.weight.regular.or("400") }),
-		rule([".sb", ".medium"], { font_weight: vars.font.weight.medium.or("500") }),
+		rule([".r", ".regular"], {
+			font_weight: vars.font.weight.regular.or("400"),
+		}),
+		rule([".sb", ".medium"], {
+			font_weight: vars.font.weight.medium.or("500"),
+		}),
 		rule([".b", ".bold"], { font_weight: vars.font.weight.bold.or("600") }),
-		rule([".br", ".bb", ".bolder"], { font_weight: vars.font.weight.bolder.or("700") }),
-		rule([".bst", ".boldest", ".bbb"], { font_weight: vars.font.weight.boldest.or("800") }),
+		rule([".br", ".bb", ".bolder"], {
+			font_weight: vars.font.weight.bolder.or("700"),
+		}),
+		rule([".bst", ".boldest", ".bbb"], {
+			font_weight: vars.font.weight.boldest.or("800"),
+		}),
 		rule(".lh", { line_height: vars.line.height.or("1.25em") }),
 		rule(".nolh", { line_height: "0em" }),
 		rule(".lh-0", { __line_height: "0em" }),

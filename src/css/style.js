@@ -70,6 +70,26 @@ export default named({
 			}),
 		),
 		spacingSizes.map((i) =>
+			rule(`.m--${i}`, { margin: `calc(${vars.margin[i]} * -1)` }),
+		),
+		...[["mt", "top"], ["mb", "bottom"], ["ml", "left"], ["mr", "right"]].map(([prefix, side]) =>
+			spacingSizes.map((i) =>
+				rule(`.${prefix}--${i}`, { [`margin_${side}`]: `calc(${vars.margin[i]} * -1)` }),
+			),
+		),
+		spacingSizes.map((i) =>
+			rule(`.mw--${i}`, {
+				margin_left: `calc(${vars.margin[i]} * -1)`,
+				margin_right: `calc(${vars.margin[i]} * -1)`,
+			}),
+		),
+		spacingSizes.map((i) =>
+			rule(`.mh--${i}`, {
+				margin_top: `calc(${vars.margin[i]} * -1)`,
+				margin_bottom: `calc(${vars.margin[i]} * -1)`,
+			}),
+		),
+		spacingSizes.map((i) =>
 			rule(`.p-${i}`, {
 				padding: `${vars.pad[i]}`,
 				__pad: `${vars.pad[i]}`,

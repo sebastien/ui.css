@@ -277,6 +277,10 @@ const fieldHosts = [
 	":where(.selector)",
 ];
 
+// Fields whose border a state color paints. A ghost variant must leave these
+// alone, so the list is named once here and reused as a guard.
+const stateClasses = '.success, .complete, .warning, .error, .danger, [aria-invalid="true"]';
+
 const outlineFieldHosts = [
 	".input",
 	"input:where(:not([type=submit],[type=button],[type=reset],[type=image]):not(.button))",
@@ -716,19 +720,20 @@ function fieldstates() {
 				),
 			},
 		),
-		// State borders win over hover/focus (same specificity, later source).
-		// Unset hooks repeat the idle border, so the rule is a no-op.
+		// State borders and focus outlines win over hover/focus. Native ARIA
+		// validation uses the same error chrome as the explicit class.
 		...[
 			[".success, .complete", vars.field.success.border],
 			[".warning", vars.field.warning.border],
-			[".error, .danger", vars.field.error.border],
+			['.error, .danger, [aria-invalid="true"]', vars.field.error.border],
 		].map(([extra, hook]) =>
 			css.rule(
 				outlineFieldHosts.flatMap((s) => [
 					`${s}:is(${extra})`,
-					`${s}:is(${extra}):is(:hover, .hover, :focus, .focus, :focus-within)`,
+					`${s}:is(${extra}):not(:disabled, .disabled):is(:hover, .hover, :focus, .focus, :focus-within)`,
 				]),
 				{
+					outline_color: hook.or(control.outline()),
 					border_color: hook.or(
 						colors.mixed(
 							fieldBorderBase(),
@@ -748,6 +753,17 @@ function fieldstates() {
 				__control_background_blend: 0.1,
 				__control_background_opacity: 0,
 			},
+			// Ghost stays borderless. The generic field hover and focus rules outrank a
+			// bare `.ghost` selector and would paint a border inside it. `:not(.tinted)`
+			// mirrors their own guard, and the state classes keep their own borders.
+			css.rule(
+				[
+					`&:not(.tinted):not(:is(${stateClasses})):is(:hover, .hover, :focus, .focus, :focus-within, :active, .active)`,
+				],
+				{
+					border_color: "transparent",
+				},
+			),
 			css.rule(
 				[
 					`&:not(.nofocus):focus`,

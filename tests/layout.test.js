@@ -82,7 +82,7 @@ describe("style utility behavior", () => {
 	});
 
 	test("supports the table collapse utility", () => {
-		expect(output).toContain("table.collapse {");
+		expect(output).toContain("table.collapse, .t table, table.t {");
 		expect(output).toContain("border-collapse: collapse;");
 	});
 });

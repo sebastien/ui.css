@@ -1409,7 +1409,7 @@ const result = "fast, consistent styling"</code></pre>
             </section>
             <section id="file-demo" class="stack g-4 p-8">
               <h2 class="h3 m-0">File Input</h2>
-              <p class="m-0 dim w-content">Native <code>input[type=file]</code> with joined-button styling: semantic colors retint the button only; <code>compact</code>, <code>disabled</code>; plus a dashed dropzone card for drag-and-drop.</p>
+              <p class="m-0 dim w-content">Native <code>input[type=file]</code> with joined-button styling: semantic colors retint the button only; <code>compact</code>, <code>disabled</code>; plus a dashed attachment picker.</p>
               <div class="stack g-5">
                 <div class="stack g-3">
                   <h3 class="h4 m-0">File input</h3>
@@ -1422,7 +1422,11 @@ const result = "fast, consistent styling"</code></pre>
                     <input type="file" disabled />
                   </div>
                 </div>
-                <label class="card stack g-2 centered p-6" style="border-style: dashed"><strong>Attachments</strong><input type="file" multiple /><small class="hint">Drop files here or click to choose</small></label>
+                <label class="card dashed stack g-3 centered p-6 t-center">
+                  <strong class="h4">Attachments</strong>
+                  <small class="hint" id="attachment-picker-hint">Click to choose one or more files</small>
+                  <input type="file" class="primary nobg nobd" multiple aria-describedby="attachment-picker-hint" />
+                </label>
               </div>
             </section>
             <section id="taginput-demo" class="stack g-4 p-8">

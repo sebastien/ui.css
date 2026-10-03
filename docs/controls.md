@@ -22,7 +22,7 @@ The `controls.js` module provides comprehensive styling for interactive elements
 - `.neutral`, `.primary`, `.secondary`, `.success`, `.warning`, `.danger`: Semantic color variants. `.neutral` is explicit on filled buttons (light surface) and on `.outline` / `.ghost` (medium chrome); bare `.outline` / `.ghost` default to ink.
 - `.outline`: Transparent background with a visible border of the current color.
 - `.onoff`: Ghost-like button with no border by default; add `.selected` to show the filled semantic state.
-- `.ghost`: Fully transparent background and border; only shows state on interaction.
+- `.ghost`: Fully transparent background and border; only shows state on interaction. Hover and focus keep the borderless chrome — only a state class (`.success`, `.complete`, `.warning`, `.error`, `.danger`) or `.tinted` adds a border.
 - `.blank`: No visual chrome at all (no background, border, outline, or padding).
 - `.icon`: 1:1 aspect ratio button with minimal padding.
 - `.compact`: reduced padding for buttons, fields, selectors, tabs, and listbox options.
@@ -57,6 +57,11 @@ The `controls.js` module provides comprehensive styling for interactive elements
 - `:hover`, `.hover`: Mouse over effect.
 - `:active`, `.active`: Click/press effect.
 - `:focus`, `:focus-visible`, `.focus`: Keyboard focus ring.
+- Field `.success` / `.complete`, `.warning`, `.error` / `.danger`, and
+  `[aria-invalid="true"]` use their state border token for both border and focus
+  outline (`--field-success-border`, `--field-warning-border`, `--field-error-border`).
+  Error ARIA state takes precedence over success/warning; applications own validation.
+  Without a state token, the standard focus-outline recipe remains in effect.
 - `.selected`, `:checked`, `.checked`: Persistently selected state.
 - `:disabled`, `.disabled`: Visual dimming and `pointer-events: none`. On `.selector`, either mark the hidden `input` with `disabled` or add `.disabled` to a `label` (or to the whole `.selector`) to disable individual items; on `.tabs`, add `disabled` / `.disabled` to a `.tab`.
 

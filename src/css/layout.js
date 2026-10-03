@@ -163,10 +163,11 @@ export default named({
 		rule(".max-fit-h", {
 			max_height: "100%",
 		}),
-		rule(".fit-min", {
+		// FIXME: These are off should be {w,h}-{fit,min,max,page,...}
+		rule([".w-min", ".fit-min"], {
 			width: "min-content",
 		}),
-		rule(".fit-max", {
+		rule([".w-max", ".fit-max"], {
 			width: "max-content",
 		}),
 		rule(".fit-page", {
@@ -575,9 +576,15 @@ export default named({
 			width: "6px",
 			height: "6px",
 		}),
-		rule([".sb-thin::-webkit-scrollbar-track", ".sb-thin::-webkit-scrollbar-corner"], {
-			background: "transparent",
-		}),
+		rule(
+			[
+				".sb-thin::-webkit-scrollbar-track",
+				".sb-thin::-webkit-scrollbar-corner",
+			],
+			{
+				background: "transparent",
+			},
+		),
 		rule(".sb-thin::-webkit-scrollbar-thumb", {
 			background_color: `var(--sb-thumb, ${vars.color.neutral})`,
 			border_radius: "999px",
@@ -594,9 +601,15 @@ export default named({
 			width: "3px",
 			height: "3px",
 		}),
-		rule([".sb-thinner::-webkit-scrollbar-track", ".sb-thinner::-webkit-scrollbar-corner"], {
-			background: "transparent",
-		}),
+		rule(
+			[
+				".sb-thinner::-webkit-scrollbar-track",
+				".sb-thinner::-webkit-scrollbar-corner",
+			],
+			{
+				background: "transparent",
+			},
+		),
 		rule(".sb-thinner::-webkit-scrollbar-thumb", {
 			background_color: `var(--sb-thumb, ${vars.color.neutral})`,
 			border_radius: "999px",
