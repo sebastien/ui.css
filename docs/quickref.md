@@ -103,6 +103,7 @@ axis without a class.
 | `.w-{0-10}`, `.h-{0-10}` | Width/height from size tokens |
 | `.w-{5,10,...,100}p` | Percentage width |
 | `.w-{1-5}bl` | Block-based widths (120px * n) |
+| `.min-w-0`, `.min-h-0` | Allow flex/grid children to shrink below their content size |
 
 ### Overflow
 
@@ -111,8 +112,12 @@ axis without a class.
 | `.overflow` | `overflow: auto` with thin scrollbar |
 | `.overflow-x` / `.overflow-y` | Directional overflow |
 | `.noflow` / `.nooverflow` | `overflow: clip` |
+| `.overflow-hidden` | `overflow: hidden` (retains a scroll container) |
 | `.sb-thin` | Thin scrollbar, neutral thumb (standard API; theme via `--sb-thumb`) |
 | `.sb-thinner` | 3px scrollbar via `::-webkit-scrollbar` pseudos; thin fallback where the pseudos don't exist |
+
+Text overflow: `.break` wraps long words; `.break-anywhere` also reduces intrinsic
+minimum width. `.ellipsis` truncates one line; `.clamp-2` truncates two lines.
 
 ## Color quick reference
 

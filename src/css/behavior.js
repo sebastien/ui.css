@@ -19,7 +19,7 @@ export default named({
 		}),
 		rule(
 			gated(
-				".nohover",
+				":not(.nohover)",
 				".hovered:focus .hover-undim",
 				".hovered:focus-within .hover-undim",
 				".hovered:hover .hover-undim",
@@ -71,7 +71,7 @@ export default named({
 			},
 		),
 		rule([".focused .focus-show"], {
-			display: "none!important",
+			display: "none",
 		}),
 		rule(
 			[

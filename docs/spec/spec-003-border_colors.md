@@ -208,17 +208,17 @@ In `tokens.js`:
 
 In `colors.js`:
 
-- Publish `--border-color-strong` and `--focus-ring-color` on the root,
-  composed over the structural channels so they pair with no extra
-  declarations.
-- Re-declare the semantic dark pairs in the dark channels.
-- Do **not** re-declare `--control-outline-base` in the mode channels — the
-  root token pairs through `--color-surface-text` on its own.
+- Publish `--border-color-strong` and `--focus-ring-color` on the root.
+- Re-declare semantic pairs and focus-ring recipes at each mode boundary.
+  Custom-property aliases substitute at their declaration site; inheriting a
+  root-resolved recipe does not recompute it against a nested mode's poles.
+- Re-declare `--control-outline-base` and `--control-outline-tint` in the mode
+  channels so nested controls receive the local focus rung.
 
 In `controls.js`:
 
 - Field chrome must not pin `--control-outline-*`; the focus rung flows from
-  the root token.
+  the nearest mode boundary or the root token.
 
 Notes:
 

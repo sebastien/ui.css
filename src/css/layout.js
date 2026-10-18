@@ -170,9 +170,6 @@ export default named({
 		rule([".w-max", ".fit-max"], {
 			width: "max-content",
 		}),
-		rule(".fit-page", {
-			max_width: `${vars.limit.page}`,
-		}),
 		rule(".fit-text", {
 			max_width: `${vars.text.width}`,
 		}),
@@ -210,7 +207,10 @@ export default named({
 	),
 	limit: group(
 		...["text", "content", "page"].map((_) =>
-			rule(`.limit-${_}`, { max_width: `${vars.limit[_]}` }),
+			rule(
+				[`.limit-${_}`, `.w-${_}`, ...(_ === "page" ? [".fit-page"] : [])],
+				{ max_width: `${vars.limit[_]}` },
+			),
 		),
 		...times(3, (i) =>
 			rule(`.limit-${i}b`, { max_width: `${vars.limit.block[i]}` }),
@@ -231,9 +231,6 @@ export default named({
 				rule(".ease-w", {
 					transition: `width ${vars.motion.duration.base} ${vars.motion.easing.standard}`,
 				}),
-				rule(".w-text", { max_width: `${vars.limit.text}` }),
-				rule(".w-content", { max_width: `${vars.limit.content}` }),
-				rule(".w-page", { max_width: `${vars.limit.page}` }),
 				rule(".h-0", { height: "0px" }),
 				rule(".w-0", { width: "0px" }),
 				rule(".no-h", {
@@ -379,13 +376,13 @@ export default named({
 			flex_direction: "row-reverse",
 		}),
 
-		rule(".row.lined > *", {
+		rule([".row.lined > *", ".grid.lined > *"], {
 			border_right_width: vars.border.width.or("1px"),
 			border_right_style: vars.border.style.or("solid"),
 			border_right_color: vars.border.color,
 			border_collapse: "collapse",
 		}),
-		rule(".row.lined > *:last-child", {
+		rule([".row.lined > *:last-child", ".grid.lined > *:last-child"], {
 			border_right_width: "0px",
 		}),
 	),
@@ -445,6 +442,9 @@ export default named({
 		rule([".row.wrap", ".stack.wrap"], {
 			flex_wrap: "wrap",
 		}),
+		rule([".row.nowrap", ".stack.nowrap"], {
+			flex_wrap: "nowrap",
+		}),
 		rule([".row.top", ".stack.top"], {
 			align_items: "flex-start",
 		}),
@@ -497,15 +497,6 @@ export default named({
 		rule(".grid-items > *", {
 			max_width: vars.item.max.or("none"),
 		}),
-		rule(".grid.lined > *", {
-			border_right_width: vars.border.width.or("1px"),
-			border_right_style: vars.border.style.or("solid"),
-			border_right_color: vars.border.color,
-			border_collapse: "collapse",
-		}),
-		rule(".grid.lined > *:last-child", {
-			border_right_width: "0px",
-		}),
 		...times(8, (_) =>
 			rule(`.span-${_ + 1}`, {
 				grid_column: `span ${_ + 1}`,
@@ -513,7 +504,9 @@ export default named({
 		),
 		...times(8, (_) =>
 			rule(`.col-${_ + 1}`, {
-				grid_template_columns: `repeat(${_ + 1}, 1fr)`,
+				// minmax(0, 1fr): equal columns that may shrink below their content, so a
+				// wide child cannot push the grid past its container.
+				grid_template_columns: `repeat(${_ + 1}, minmax(0, 1fr))`,
 				display: "grid",
 				gap: vars.gap,
 			}),
@@ -544,7 +537,7 @@ export default named({
 	),
 	overflow: group(
 		rule([".overflow", ".overflow-x", ".overflow-y"], {
-			scrollbar_color: `${vars.color.text}`,
+			scrollbar_color: `${vars.color.text} transparent`,
 			scrollbar_width: "thin",
 		}),
 		rule(".overflow", {
@@ -559,6 +552,7 @@ export default named({
 		rule([".nooverflow", ".noflow"], {
 			overflow: "clip",
 		}),
+		rule(".overflow-hidden", { overflow: "hidden" }),
 	),
 	// Scrollbar appearance utilities, sized after the `overflow` group so they
 	// win the cascade tie against its `scrollbar-width/color`.
@@ -596,6 +590,7 @@ export default named({
 		// thin scrollbar via the @supports rule.
 		rule(".sb-thinner", {
 			scrollbar_width: "auto",
+			scrollbar_color: "auto",
 		}),
 		rule(".sb-thinner::-webkit-scrollbar", {
 			width: "3px",

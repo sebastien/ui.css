@@ -7,12 +7,6 @@ async function render(page, body) {
 	await page.setContent(`<style>${stylesheet}</style>${body}`);
 }
 
-// Reads the oklch lightness of a color string.
-function lightness(color) {
-	const match = /oklch\(([\d.]+)/.exec(color);
-	return match ? Number(match[1]) : null;
-}
-
 test("skeleton bars sweep with the shimmer wave in both modes", async ({ page }) => {
 	await render(page, `<div class="bg-def"><div id="bar" class="skeleton line"></div></div>`);
 	const animation = await page.$eval("#bar", (element) => {

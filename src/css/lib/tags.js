@@ -116,8 +116,6 @@ export const all = [
 		...structure,
 		...text,
 		...controls,
-		...actions,
-		...inputs,
 		...media,
 		...tables,
 		...links,

@@ -98,7 +98,7 @@ const cross = (...sets) =>
 // Mixes two colors in oklab space with optional transparency.
 const blend = (color, other, percentage = 0.5, opacity = undefined) => {
 	const r = `color-mix(in oklab, ${color}, ${other} ${percent(percentage)})`;
-	return opacity
+	return opacity !== undefined && opacity !== null
 		? `color-mix(in oklab,${r}, transparent ${percent(1 - opacity)})`
 		: r;
 };
@@ -116,10 +116,10 @@ const blended = (name, color, other, percentage = 0.5, opacity = undefined) => {
 	const base = blend(color, other, percentage);
 	name = name.replaceAll("_", "-");
 	const temp = `${name.startsWith("--") ? "" : "--"}${name}-base`;
-	return opacity
+	return opacity !== undefined && opacity !== null
 		? {
 				[temp]: base,
-				[name]: `rgba(${base}, ${percent(opacity)}`,
+				[name]: blend(color, other, percentage, opacity),
 			}
 		: {
 				[name]: base,
@@ -199,6 +199,7 @@ class Scope {
 	static set(target, property, value) {
 		// TODO: We should have the vars in a map instead
 		target[property] = value;
+		return true;
 	}
 	constructor(name, parent) {
 		this._name = parent?._name ? `${parent._name}-${kebab(name)}` : kebab(name);
@@ -397,11 +398,7 @@ class NestingRule {
 			: "*";
 		yield compact ? `${sel}{` : `${indent}${sel} {`;
 		yield* declarations(this.properties, indent, compact);
-		for (const child of this.children) {
-			for (const line of child.lines(compact, depth + 1)) {
-				yield line;
-			}
-		}
+		yield* render(compact, this.children, depth + 1);
 		yield `${indent}}`;
 	}
 	*docs(path) {
@@ -416,11 +413,7 @@ class NestingRule {
 				}, {}),
 			};
 		}
-		for (const child of this.children) {
-			for (const d of child.docs(path)) {
-				yield d;
-			}
-		}
+		yield* docentries(this.children, path);
 	}
 }
 
@@ -438,11 +431,7 @@ class AtRule {
 		yield compact
 			? `@${this.name}${prelude}{`
 			: `${indent}@${this.name}${prelude} {`;
-		for (const child of this.contents) {
-			for (const line of child.lines(compact, depth + 1)) {
-				yield line;
-			}
-		}
+		yield* render(compact, this.contents, depth + 1);
 		yield `${indent}}`;
 	}
 	*docs(path) {
@@ -451,11 +440,7 @@ class AtRule {
 			name: `@${this.name}${this.prelude ? ` ${this.prelude}` : ""}`,
 			path,
 		};
-		for (const child of this.contents) {
-			if (typeof child.docs === "function") {
-				yield* child.docs(path);
-			}
-		}
+		yield* docentries(this.contents, path);
 	}
 }
 
@@ -469,6 +454,7 @@ function* declarations(properties, indent, compact) {
 			? properties[k]
 			: [properties[k]];
 		for (const v of values) {
+			if (v === null || v === undefined) continue;
 			yield compact ? `${k}:${v};` : `${indent}\t${k}: ${v};`;
 		}
 	}
@@ -502,20 +488,50 @@ function rule(selector, ...body) {
 	return new Rule(sel, props);
 }
 
+// Function: selectorchars
+// Visits selector syntax outside strings, comments, attributes and escaped characters.
+function* selectorchars(str) {
+	let depth = 0;
+	let attribute = 0;
+	let quote;
+	for (let i = 0; i < str.length; i++) {
+		if (str[i] === "\\") {
+			i++;
+			continue;
+		}
+		if (quote) {
+			if (str[i] === quote) quote = undefined;
+			continue;
+		}
+		if (str[i] === "/" && str[i + 1] === "*") {
+			const end = str.indexOf("*/", i + 2);
+			if (end < 0) break;
+			i = end + 1;
+			continue;
+		}
+		const char = str[i];
+		if (char === '"' || char === "'") {
+			quote = char;
+			continue;
+		}
+		if (char === "[") attribute++;
+		if (char === "]") { attribute--; continue; }
+		if (attribute) continue;
+		if (char === ")") depth--;
+		yield { char, index: i, depth };
+		if (char === "(") depth++;
+	}
+}
+
 // Function: splitselectors
-// Splits a selector string on commas that are not inside parentheses.
-// Avoids tearing apart :not(), :is(), :where(), :has(), etc.
+// Splits selector lists without tearing apart functions, attributes or escapes.
 const splitselectors = (str) => {
 	const parts = [];
-	let depth = 0;
 	let start = 0;
-	for (let i = 0; i < str.length; i++) {
-		if (str[i] === "(") depth++;
-		else if (str[i] === ")") depth--;
-		else if (str[i] === "," && depth === 0) {
-			parts.push(str.slice(start, i).trim());
-			start = i + 1;
-		}
+	for (const { char, index, depth } of selectorchars(str)) {
+		if (char !== "," || depth !== 0) continue;
+		parts.push(str.slice(start, index).trim());
+		start = index + 1;
 	}
 	parts.push(str.slice(start).trim());
 	return parts.filter(Boolean);
@@ -538,11 +554,14 @@ const blockcompose = (parents, selector) => {
 	const res = [];
 	for (const parent of parents) {
 		for (const child of children) {
-			res.push(
-				child.includes("&")
-					? child.replaceAll("&", parent)
-					: `${parent} ${child}`,
-			);
+			let composed = "";
+			let start = 0;
+			for (const { char, index } of selectorchars(child)) {
+				if (char !== "&") continue;
+				composed += child.slice(start, index) + parent;
+				start = index + 1;
+			}
+			res.push(start ? composed + child.slice(start) : `${parent} ${child}`);
 		}
 	}
 	return res;
@@ -592,7 +611,7 @@ const blockbody = (selectors, body, rules) => {
 					nested.push([blockcompose(selectors, selector), mapping[selector]]);
 				}
 			}
-		} else if (Object.getPrototypeOf(value) === Object.prototype) {
+		} else if (value !== null && value !== undefined && Object.getPrototypeOf(value) === Object.prototype) {
 			nested.push([blockcompose(selectors, key), value]);
 		} else {
 			props[key] = value;
@@ -642,23 +661,15 @@ class Group {
 		yield* this.contents;
 	}
 	*docs(path = undefined) {
-		path = this.name ? (path ? [...path, this.name] : [this.name]) : null;
-		for (const r of this.contents) {
-			for (const _ of r.docs(path)) {
-				yield _;
-			}
-		}
+		path = this.name ? (path ? [...path, this.name] : [this.name]) : path;
+		yield* docentries(this.contents, path);
 	}
 
 	*lines(compact = true, depth = 0) {
 		if (!compact && this.name) {
 			yield `/* @${this.constructor.name.toLowerCase()} ${this.name} */`;
 		}
-		for (const r of this.contents) {
-			for (const _ of r.lines(compact, depth)) {
-				yield _;
-			}
-		}
+		yield* render(compact, this.contents, depth);
 		if (!compact && this.name) {
 			yield `/* @end ${this.name} */`;
 		}
@@ -676,6 +687,10 @@ const media = (query, ...contents) => new AtRule("media", query, contents.flat()
 // Function: supports
 // Creates an `@supports` at-rule containing regular ui.css rules or groups.
 const supports = (query, ...contents) => new AtRule("supports", query, contents.flat());
+
+// Function: container
+// Creates an `@container` at-rule (size, style or anchored queries).
+const container = (query, ...contents) => new AtRule("container", query, contents.flat());
 
 // Function: keyframes
 // Creates an `@keyframes` at-rule from a frame-to-properties mapping.
@@ -739,16 +754,25 @@ const named = (mapping) => {
 	return new Group(items);
 };
 
-// Function: guard
-// Scopes CSS values under a root selector with concrete selectors.
 const tokenlike = (value) =>
 	value instanceof Tokens ||
 	(value instanceof Group && value.contents.every(tokenlike));
 
 const scopedselectors = (parents, selectors) =>
-	blockcompose(
-		Array.isArray(parents) ? parents : [parents],
-		(Array.isArray(selectors) ? selectors : [selectors]).map(rerootselector),
+	blockselectors(parents).flatMap((parent) =>
+		blockselectors(selectors).flatMap((selector) => {
+			const rerooted = rerootselector(selector);
+			const composed = blockcompose([parent], rerooted);
+			// Root branches and sibling combinators must not escape the host.
+			return [...selectorchars(rerooted)].some(({ char }) => char === "&")
+				? composed.map((value) => {
+					const pseudo = [...selectorchars(value)].find(({ char, index, depth }) =>
+						char === ":" && depth === 0 && /^:(?::|(?:before|after|first-line|first-letter)(?![\w-]))/.test(value.slice(index)),
+					)?.index ?? value.length;
+					return `${value.slice(0, pseudo)}:where(${parent}, ${parent} *)${value.slice(pseudo)}`;
+				})
+				: composed;
+		}),
 	);
 
 const scopedcontent = (value, selector) => {
@@ -760,7 +784,7 @@ const scopedcontent = (value, selector) => {
 	}
 	if (value instanceof AtRule) {
 		return [
-			value.name === "media" || value.name === "supports" ? guard(value, selector) : value,
+			value.name === "media" || value.name === "supports" || value.name === "container" ? guard(value, selector) : value,
 		];
 	}
 	if (value instanceof Tokens) {
@@ -788,8 +812,19 @@ const scopedcontent = (value, selector) => {
 	return [value];
 };
 
-const rerootselector = (selector) => `${selector}`.replaceAll(root, "&");
+const rerootselector = (selector) => {
+	let result = "";
+	let start = 0;
+	for (const { char, index } of selectorchars(selector)) {
+		if (char !== ":" || !/^:root(?![\w-])/.test(selector.slice(index))) continue;
+		result += `${selector.slice(start, index)}&`;
+		start = index + root.length;
+	}
+	return result + selector.slice(start);
+};
 
+// Function: guard
+// Scopes CSS values under a root selector with concrete selectors.
 const guard = (value, selector) => {
 	if (!selector || value === null || value === undefined) {
 		return value;
@@ -821,7 +856,7 @@ const guard = (value, selector) => {
 		return new Group(scopedcontent(value, selector));
 	}
 	if (value instanceof AtRule) {
-		return value.name === "media" || value.name === "supports"
+		return value.name === "media" || value.name === "supports" || value.name === "container"
 			? new AtRule(
 					value.name,
 					value.prelude,
@@ -865,7 +900,7 @@ class Token {
 	}
 
 	toString() {
-		return `var(${this.ref}: ${this.value})`;
+		return `var(${this.ref}, ${this.value})`;
 	}
 }
 
@@ -943,22 +978,23 @@ const tokens = (...values) => {
 
 // Function: render
 // Recursively renders values that expose a `lines()` generator.
-function* render(compact, values) {
-	// yield `/* Generated by ui.css */`;
+function* renderables(values) {
 	for (const v of values) {
-		if (v.constructor === Array) {
-			for (const w of v) {
-				yield* render(compact, [w]);
-			}
-		} else if (v.constructor === Object) {
-			yield* render(compact, Object.values(v));
-		} else if (v && typeof v.lines === "function") {
-			for (const l of v.lines(compact, 0)) {
-				yield l;
-			}
+		if (v === null || v === undefined) {
+			continue;
 		}
-		// Skip primitive values that don't have a lines method
+		if (Array.isArray(v)) {
+			yield* renderables(v);
+		} else if (v.constructor === Object) {
+			yield* renderables(Object.values(v));
+		} else if (typeof v.lines === "function") {
+			yield v;
+		}
 	}
+}
+
+function* render(compact, values, depth = 0) {
+	for (const value of renderables(values)) yield* value.lines(compact, depth);
 }
 
 // Function: css
@@ -976,14 +1012,20 @@ css.compact = function* (...values) {
 // Function: docs
 // Recursively emits documentation entries from documentable values.
 function* docs(...values) {
+	yield* docentries(values);
+}
+
+function* docentries(values, path) {
 	for (const v of values) {
 		if (v === null || v === undefined) {
 			continue;
 		}
-		if (v.constructor === Object) {
-			yield* docs(...Object.values(v));
+		if (Array.isArray(v)) {
+			yield* docentries(v, path);
+		} else if (v.constructor === Object) {
+			yield* docentries(Object.values(v), path);
 		} else if (typeof v.docs === "function") {
-			for (const _ of v.docs()) {
+			for (const _ of v.docs(path)) {
 				yield _;
 			}
 		}
@@ -996,27 +1038,15 @@ function* docs(...values) {
 // Mounts generated style blocks into `document.head` when available.
 css.mount = (...values) => {
 	const res = [];
-	for (const v of values.flat()) {
-		const styles = [];
-		if (v instanceof Rule || v instanceof Group) {
-			styles.push(v);
-		} else if (Object.getPrototypeOf(v) === Object.prototype) {
-			for (const k in v) {
-				styles.push(v[k]);
-			}
-		} else {
-			throw new Error(`Unsupported type: ${v}`);
+	if (!globalThis.document) return res;
+	for (const s of renderables(values)) {
+		const style = globalThis.document.createElement("style");
+		if (s.name) {
+			style.setAttribute("id", `uicss-${s.name}`);
 		}
-		for (const s of styles) {
-			if (globalThis.document) {
-				const style = globalThis.document.createElement("style");
-				if (s.name) {
-					style.setAttribute("id", `uicss-${s.name}`);
-				}
-				style.textContent = [...s.lines()].join("\n");
-				globalThis.document.head.appendChild(style);
-			}
-		}
+		style.textContent = [...render(true, [s])].join("\n");
+		globalThis.document.head.appendChild(style);
+		res.push(style);
 	}
 	return res;
 };
@@ -1047,7 +1077,9 @@ export {
 	VERSION,
 	blended,
 	block,
+	blockcompose,
 	classes,
+	container,
 	contrast,
 	cross,
 	css,
@@ -1067,9 +1099,11 @@ export {
 	percentages,
 	root,
 	rule,
+	selectorchars,
 	sides,
 	sizenames,
 	sizes,
+	splitselectors,
 	times,
 	tokens,
 	percent,
@@ -1090,6 +1124,7 @@ export default Object.assign(css, {
 	named,
 	media,
 	supports,
+	container,
 	percent,
 	layer,
 	root,

@@ -31,15 +31,19 @@ You can learn more about each module:
 
 ```javascript
 import { css } from "ui.css/js/uicss.js";
+import tokens from "ui.css/css/tokens.js";
 import layout from "ui.css/css/layout.js";
 import colors from "ui.css/css/colors.js";
 import text from "ui.css/css/text.js";
+import style from "ui.css/css/style.js";
 
 // Generate a tailored stylesheet
 const stylesheet = css(
+    tokens,
     layout,
     colors(),
-    text
+    text,
+    style
 );
 
 for (const line of stylesheet) {
@@ -49,8 +53,8 @@ for (const line of stylesheet) {
 
 ```html
 <!-- Resulting usage in HTML -->
-<div class="bg-primary bg-to-paper bg-2b bg tx p-m rd-4 sh-2">
-    <h1 class="heading bold t-xl">Hello World</h1>
+<div class="bg-primary bg-to-paper bg-2b bg tx p-3 rd rd-4 sh-2">
+    <h1 class="h1 b">Hello World</h1>
     <p class="dim">Functional CSS generation in JavaScript.</p>
 </div>
 ```
@@ -61,11 +65,21 @@ for (const line of stylesheet) {
 <script type="importmap">
 {
   "imports": {
-    "ui.css/": "https://cdn.jsdelivr.net/gh/sebastien/ui.css@v1.0.0/"
+    "ui.css/": "https://cdn.jsdelivr.net/gh/sebastien/ui.css@v1.0.0/src/"
   }
 }
 </script>
 ```
+
+Use the import map before a `<script type="module">` containing the JavaScript
+example above. The generator emits CSS text; insert that text in a stylesheet
+or write it to a file. For the complete generated stylesheet without JavaScript,
+use the repository's `dist/ui.css` (build it with `make dist/ui.css`).
+
+When `bin/uicss` receives multiple modules, it wraps them in ordered layers
+named `module_<position>_<basename>` (for example, `module_1_colors`). These
+names change when the module order changes; update external `@layer` ordering
+declarations accordingly.
 
 ### Core Concepts
 

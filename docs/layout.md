@@ -35,6 +35,7 @@ The `layout.js` module provides a comprehensive suite of utilities for controlli
 
 - `.g-{0-10}`: Grid/Flex gap.
 - `.w-{0-10}`, `.h-{0-10}`: Width and height token scale.
+- `.min-w-0`, `.min-h-0`: Allow flex/grid children to shrink below their content size.
 - `.w`, `.h`: Width and height from `--width` / `--height`. Runtime values, same contract as `--range-progress`.
 - `.ease-w`: Transitions `width` with the base motion tokens.
 - `.row.reverse`, `.stack.reverse`: Reverse the flex direction.
@@ -49,6 +50,12 @@ The `layout.js` module provides a comprehensive suite of utilities for controlli
 - `.shrink`, `.noshrink`: Flex shrink control.
 - `.fl-{0-6}`: Explicit flex values.
 - `.top`, `.middle`, `.end`, `.centered`, `.stretch`: Alignment helpers. `.fill` sets `flex-grow: 1`.
+
+### Overflow
+
+- `.overflow`, `.overflow-x`, `.overflow-y`: Automatic scrolling, on both axes or one axis.
+- `.overflow-hidden`: Hide overflow while retaining a scroll container (including programmatic scrolling).
+- `.noflow`, `.nooverflow`: Clip overflow without creating a scroll container.
 
 ### Using
 

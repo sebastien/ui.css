@@ -170,6 +170,21 @@ const baseHosts = [
 	":where(.selector)",
 ];
 
+// Single-line hosts that share the standard control height.
+const heightHosts = [
+	"button",
+	".button",
+	"input[type=submit]",
+	"input[type=button]",
+	"input[type=reset]",
+	"input:not([type=submit],[type=button],[type=reset],[type=image],[type=checkbox],[type=radio],[type=range],[type=file],[type=color],[type=hidden])",
+	"select:not([multiple], [size], .vertical, .selector)",
+	".input",
+	".select",
+];
+
+const RING_NEUTRALS = new Set(["paper", "ink", "neutral"]);
+
 function colorvariants() {
 	return css.nesting(
 		where(baseHosts),
@@ -179,6 +194,20 @@ function colorvariants() {
 				__control_color_base: vars.color[color],
 				__control_border_base: vars.color[color],
 				__control_border_opacity: 1.0,
+				// Keyboard ring takes the control's hue. Light hues (cyan, amber,
+				// green) sit near 2:1 on paper, so the ring base is the hue
+				// pulled 40% toward the text pole (same recipe family as alert
+				// text): it stays recognizably that hue and clears 3:1 in both
+				// modes. Chromatic colors only; paper/ink/neutral keep the
+				// solved ink ring.
+				...(RING_NEUTRALS.has(color)
+					? {}
+					: {
+							__control_outline_base: `color-mix(in srgb, ${vars.color[color]}, ${vars.color.surface_text} 40%)`,
+							// The shared outline opacity is solved for ink; the
+							// pulled hue rings at full strength instead.
+							__control_outline_opacity: 1.0,
+						}),
 				__accent: vars.color[color],
 			}),
 		),
@@ -217,7 +246,7 @@ function basechrome() {
 			__gap: "0.25em",
 			gap: vars.control.gap.or(vars.gap),
 			box_sizing: "border-box",
-			padding: vars.control.padding.or("0.5em 1em"),
+			padding: vars.control.padding.or("0.5em 0.75em"),
 			margin: vars.control.margin.or("0em"),
 			white_space: "nowrap",
 			text_overflow: "ellipsis",
@@ -237,7 +266,7 @@ function basechrome() {
 		css.rule(
 			baseHosts.map((selector) => `${selector}.compact`),
 			{
-				padding: vars.control.padding.compact.or("0.15em 0.25em"),
+				padding: vars.control.padding.compact.or("0.375em 0.5em"),
 			},
 		),
 		css.rule(
@@ -246,12 +275,39 @@ function basechrome() {
 				padding: vars.control.padding.tight.or("0.1em 0.15em"),
 			},
 		),
+		// One row height: borderless buttons, bordered outline buttons and
+		// bordered fields all share the same height (inputs report a taller
+		// inner editor than line-height, so padding alone cannot align them).
+		// Zero specificity so
+		// icon/blank buttons and size variants can opt out.
+		css.rule(
+			`:where(${heightHosts.map((s) => `${s}:not(.icon, .blank, .compact, .tight)`).join(", ")})`,
+			{ height: vars.control.height.or("2.25em") },
+		),
+		css.rule(
+			`:where(${heightHosts.map((s) => `${s}.compact:not(.icon, .blank)`).join(", ")})`,
+			{ height: vars.control.height.compact.or("2em") },
+		),
 		css.rule(
 			baseHosts.flatMap((selector) => [
-				`${selector}:focus:not(.nofocus)`,
+				// :focus-visible, not :focus: a mouse click on a button must not
+				// leave a ring behind (text-entry fields match it on click too).
+				`${selector}:focus-visible:not(.nofocus)`,
 				`${selector}.focus:not(.nofocus)`,
 			]),
 			{ outline_width: vars.control.outline.width.or("2px") },
+		),
+		// Keyboard ring on borderless/filled buttons sits off the edge so it
+		// reads as a halo rather than a thicker border.
+		css.rule(
+			[
+				"button",
+				".button",
+				"input[type=submit]",
+				"input[type=button]",
+				"input[type=reset]",
+			].flatMap((s) => [`${s}:focus-visible`, `${s}.focus`]),
+			{ outline_offset: vars.control.outline.offset.or("2px") },
 		),
 	);
 }
@@ -357,7 +413,7 @@ function fieldslots() {
 			align_items: "stretch",
 			gap: vars.field.gap.or("0.5em"),
 			padding_block: "0px",
-			color: vars.field.slot.color.or(vars.color.neutral),
+			color: vars.field.slot.color.or(tabLabel),
 			text_wrap: "nowrap",
 		}),
 		css.rule(
@@ -380,6 +436,12 @@ function fieldslots() {
 			),
 			padding: vars.field.unit.padding.or("0.7143em 0.5714em"),
 		}),
+		css.rule(hosts.map((s) => `${s} > :is(button, .button)`), {
+			height: "auto",
+		}),
+		css.rule(hosts.map((s) => `${s} > .note`), {
+			font_size: "0.875em",
+		}),
 		css.rule(hosts.map((s) => `${s}.compact > ${unit}`), {
 			padding: vars.field.unit.padding.compact.or("0.6667em 0.5em"),
 		}),
@@ -387,6 +449,7 @@ function fieldslots() {
 			flex: "1 1 0%",
 			width: "100%",
 			min_width: "0px",
+			height: "auto",
 			appearance: "none",
 			background_color: "transparent",
 			border_width: "0px",
@@ -411,6 +474,7 @@ function fieldslots() {
 			width: vars.field.icon_size,
 			height: vars.field.icon_size,
 			flex_shrink: "0",
+			align_self: "center",
 		}),
 		// State icon tint. Unset hooks fall back to currentColor.
 		...[
@@ -502,7 +566,7 @@ function fieldstates() {
 			height: "auto",
 			max_width: "100%",
 			box_sizing: "border-box",
-			padding: "0.5em 0.75em 0.5em 2.25em",
+			padding: "0.4375em 0.75em 0.4375em 2.25em",
 			background_image:
 				"url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m16 16 4 4'/%3E%3C/svg%3E\")",
 			background_repeat: "no-repeat",
@@ -528,7 +592,7 @@ function fieldstates() {
 				".input.expandable.compact",
 			],
 			{
-				padding: "0.35em 0.5em 0.35em 2.25em",
+				padding: "0.3125em 0.5em 0.3125em 2.25em",
 			},
 		),
 		css.rule(
@@ -545,7 +609,7 @@ function fieldstates() {
 			{
 				padding: vars.field.padding.compact.or(
 					vars.control.padding.compact,
-					"0.35em 0.5em",
+					"0.3125em 0.5em",
 				),
 				font_size: vars.field.font.size.compact.or(
 					vars.field.font.size,
@@ -625,8 +689,10 @@ function fieldstates() {
 				__control_background_opacity: 1.0,
 			},
 		),
+		// .selector is a track around focusable options; the options carry the
+		// focus cue, so the track itself must not repaint on :focus-within.
 		css.rule(
-			fieldHosts.flatMap((s) => [
+			fieldHosts.filter((s) => s !== ":where(.selector)").flatMap((s) => [
 				`${s}:not(.nofocus):not(.tinted):is(:focus, :focus-within)`,
 				`${s}:not(.nofocus):not(.tinted).focus`,
 			]),
@@ -643,6 +709,33 @@ function fieldstates() {
 				),
 				background_color: vars.field.focus.background.or(
 					control.background(1.0, 1.0, vars.color.surface, vars.color.surface),
+				),
+			},
+		),
+		// Text fields focus in two layers: the border above goes to full
+		// strength (that edge carries the WCAG 3:1 cue), and the ring is only a
+		// soft halo of the same hue. Pure base + alpha (blend 1) never mixes
+		// toward paper, so the halo stays saturated instead of pastel.
+		css.rule(
+			[
+				...outlineFieldHosts.flatMap((s) => [
+					`${s}:focus-visible:not(.nofocus)`,
+					`${s}.focus:not(.nofocus)`,
+				]),
+				...[".input", ".textarea"].map(
+					(s) => `${s}:has(> :is(input, textarea):focus-visible):not(.nofocus)`,
+				),
+				// Native select popups can move focus to an option.
+				"select:open:not(.nofocus)",
+			],
+			{
+				outline_width: vars.field.focus.ring.width.or("3px"),
+				outline_offset: "0px",
+				outline_color: colors.mixed(
+					fieldBorderBase(),
+					fieldBorderTint(),
+					1.0,
+					vars.field.focus.ring.opacity.or(0.3),
 				),
 			},
 		),
@@ -722,26 +815,23 @@ function fieldstates() {
 		),
 		// State borders and focus outlines win over hover/focus. Native ARIA
 		// validation uses the same error chrome as the explicit class.
+		// Unset hooks fall back to the semantic color so a state is always visible.
 		...[
-			[".success, .complete", vars.field.success.border],
-			[".warning", vars.field.warning.border],
-			['.error, .danger, [aria-invalid="true"]', vars.field.error.border],
-		].map(([extra, hook]) =>
+			[".success, .complete", vars.field.success.border, vars.color.success],
+			[".warning", vars.field.warning.border, vars.color.warning],
+			['.error, .danger, [aria-invalid="true"]', vars.field.error.border, vars.color.error],
+		].map(([extra, hook, semantic]) =>
 			css.rule(
 				outlineFieldHosts.flatMap((s) => [
 					`${s}:is(${extra})`,
 					`${s}:is(${extra}):not(:disabled, .disabled):is(:hover, .hover, :focus, .focus, :focus-within)`,
 				]),
 				{
-					outline_color: hook.or(control.outline()),
-					border_color: hook.or(
-						colors.mixed(
-							fieldBorderBase(),
-							fieldBorderTint(),
-							fieldBorderBlend(),
-							fieldBorderOpacity(),
-						),
+					// Edge at full strength, ring as a soft halo of the same hue.
+					outline_color: hook.or(
+						`color-mix(in srgb, ${semantic} 35%, transparent)`,
 					),
+					border_color: hook.or(semantic),
 				},
 			),
 		),
@@ -887,7 +977,7 @@ function action(selector, ...rest) {
 	return base(
 		selector,
 		css.rule("&", {
-			padding: vars.action.padding.or(vars.control.padding, "0.5em 1em"),
+			padding: vars.action.padding.or(vars.control.padding, "0.5em 0.75em"),
 		}),
 		css.rule("&", {
 			font_size: vars.action.font.size.or(vars.control.font.size, "1em"),
@@ -925,7 +1015,7 @@ function action(selector, ...rest) {
 			),
 		}),
 		css.rule("&.compact", {
-			padding: vars.control.padding.compact.or("0.15em 0.25em"),
+			padding: vars.control.padding.compact.or("0.375em 0.5em"),
 			font_weight: vars.action.font.weight.compact.or(
 				vars.action.font.weight,
 				vars.control.font.weight,
@@ -1140,7 +1230,7 @@ function action(selector, ...rest) {
 		// light, paper in dark — never a literal pole (spec-003 rule 3).
 		css.rule("&.outline.neutral", {
 			__control_color_base: vars.color.neutral,
-			__control_color_tint: vars.color.ink,
+			__control_color_tint: vars.color.surface_text,
 			__control_color_blend: 0.3,
 			__control_border_base: vars.color.neutral,
 			__control_border_tint: vars.color.surface_text,
@@ -1148,7 +1238,7 @@ function action(selector, ...rest) {
 			__control_background_base: vars.color.neutral,
 			__control_background_tint: vars.color.neutral,
 			__control_background_blend: 1.0,
-			color: vars.text.color.or(control.color(0.3, 1.0, vars.color.ink)),
+			color: vars.text.color.or(control.color(0.3, 1.0, vars.color.surface_text)),
 			border_color: control.border(0.3, 1.0),
 		}),
 		css.rule("&.ghost.neutral", {
@@ -1417,6 +1507,7 @@ function toggle() {
 		css.rule("&:checked, &.checked", {
 			// Checked track tracks the accent, not the field surface.
 			__control_background_base: vars.control.color.base,
+			__control_background_blend: control.color.blend(0.9),
 			background_color: control.background(control.color.blend(0.9), 1.0),
 		}),
 		css.rule("&:checked::before, &.checked::before", {
@@ -1443,6 +1534,7 @@ function toggle() {
 			border_color: borderStrong(),
 		}),
 		css.rule("&.outline:checked, &.outline.checked", {
+			__control_background_blend: 1.0,
 			__control_background_opacity: 1.0,
 			background_color: control.background(1.0, 1.0),
 			border_color: control.border(0.85, 1.0),
@@ -1451,6 +1543,7 @@ function toggle() {
 			background_color: "transparent",
 		}),
 		css.rule("&.outline:checked:hover, &.outline.checked.hover", {
+			__control_background_blend: 0.82,
 			background_color: control.background(0.82, 1.0),
 		}),
 		// Apple-like pill track + floating circular knob
@@ -1467,9 +1560,11 @@ function toggle() {
 				"0 1px 3px oklch(0% 0 0 / 0.22), 0 0 0 0.5px oklch(0% 0 0 / 0.06)",
 		}),
 		css.rule("&:hover, &.hover", {
+			__control_background_blend: 0.55,
 			background_color: control.background(0.55, 1.0),
 		}),
 		css.rule("&:checked:hover, &.checked.hover", {
+			__control_background_blend: 0.82,
 			background_color: control.background(0.82, 1.0, vars.color.ink),
 		}),
 		css.rule(
@@ -1530,11 +1625,13 @@ function range() {
 			border: "0",
 			// Track stays neutral; only progress and thumb carry the accent.
 			// NOTE: no --control-* pins here, the thumb inherits from the track.
+			// Track edge: ink at the solved 3:1 strength (WCAG 1.4.11); the
+			// old neutral-on-paper edge measured well under 3:1.
 			box_shadow: `inset 0 0 0 ${vars.control.border.width.or("1px")} ${colors.mixed(
-				vars.color.neutral,
+				vars.color.surface_text,
 				vars.color.surface,
-				0.6,
 				1.0,
+				vars.range.track.border_opacity.or(0.5),
 			)}`,
 			background_color: colors.mixed(
 				vars.color.neutral,
@@ -1556,7 +1653,7 @@ function range() {
 			__control_background_blend: 0,
 			__control_background_opacity: 1.0,
 			background_color: vars.color.paper,
-			box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border()}`,
+			box_shadow: `0 0 0 ${vars.range.thumb.border.width.or("2px")} ${control.border()}`,
 		}),
 		css.rule("&::-moz-range-track", {
 			box_sizing: "border-box",
@@ -1564,11 +1661,13 @@ function range() {
 			border_radius: vars.range.track.radius.or("999px"),
 			border: "0",
 			// Track stays neutral; only progress and thumb carry the accent
+			// Track edge: ink at the solved 3:1 strength (WCAG 1.4.11); the
+			// old neutral-on-paper edge measured well under 3:1.
 			box_shadow: `inset 0 0 0 ${vars.control.border.width.or("1px")} ${colors.mixed(
-				vars.color.neutral,
+				vars.color.surface_text,
 				vars.color.surface,
-				0.6,
 				1.0,
+				vars.range.track.border_opacity.or(0.5),
 			)}`,
 			background_color: colors.mixed(
 				vars.color.neutral,
@@ -1604,7 +1703,7 @@ function range() {
 			__control_background_blend: 0,
 			__control_background_opacity: 1.0,
 			background_color: vars.color.paper,
-			box_shadow: `0 0 0 ${vars.control.border.width.or("1px")} ${control.border()}`,
+			box_shadow: `0 0 0 ${vars.range.thumb.border.width.or("2px")} ${control.border()}`,
 		}),
 		css.rule(
 			"&:hover::-webkit-slider-runnable-track, &.hover::-webkit-slider-runnable-track",
@@ -1846,8 +1945,21 @@ function selector() {
 			// Keep shared field styling lower specificity than selector-specific rules.
 			":where(.selector)",
 			css.nesting("& > input[type]", {
-				display: "none !important",
-				visibility: "hidden !important",
+				position: "absolute",
+				width: "1px",
+				height: "1px",
+				min_width: "0px",
+				min_height: "0px",
+				padding: "0px",
+				margin: "-1px",
+				border_width: "0px",
+				overflow: "hidden",
+				clip_path: "inset(50%)",
+				white_space: "nowrap",
+			}),
+			css.rule("& > input:focus-visible + label", {
+				outline: `${vars.control.outline.width.or("2px")} solid ${control.outline()}`,
+				outline_offset: "2px",
 			}),
 			// Labels: mode text + neutral borders by default. Only the checked
 			// option takes the accent fill. .colored also accents label bd/tx.
@@ -2047,6 +2159,10 @@ function selector() {
 		}),
 		css.rule(".selector.toggle.rounded > button", {
 			border_radius: "999px",
+		}),
+		// Keyboard focus lands on the option itself, hugging the pill.
+		css.rule(".selector.toggle > button:focus-visible, .selector.toggle > button.focus", {
+			outline_offset: "0px",
 		}),
 		css.rule(".selector.toggle > button:hover, .selector.toggle > button.hover", {
 			background_color: control.background(0.55, 0.35),
@@ -2469,7 +2585,9 @@ function fileinput() {
 			appearance: "none",
 			margin: "0",
 			margin_inline_end: "0.75em",
-			padding: vars.action.padding.or(vars.control.padding, "0.5em 1em"),
+			// Field padding: the 1px field border is already part of the 2.25em
+			// row, so action padding here would make the control 2px too tall.
+			padding: vars.field.padding.or("0.4375em 0.75em"),
 			border: "0",
 			border_inline_end: `1px solid ${control.border()}`,
 			border_radius: "0",
@@ -2488,7 +2606,7 @@ function fileinput() {
 			background_color: `color-mix(in oklch, ${vars.file.background}, ${vars.color.ink} 12%)`,
 		}),
 		css.rule("&.compact::file-selector-button", {
-			padding: vars.control.padding.compact.or("0.15em 0.25em"),
+			padding: vars.field.padding.compact.or("0.3125em 0.5em"),
 		}),
 		css.rule("&.tight::file-selector-button", {
 			padding: vars.control.padding.tight.or("0.1em 0.15em"),
@@ -2506,8 +2624,68 @@ function fileinput() {
 	);
 }
 
+// Customizable select (progressive enhancement). The popup is anchored under
+// the control, so it squares its top corners and, while open, the control
+// squares its bottom corners: field and list read as one continuous shape.
+// Browsers without appearance: base-select keep the native popup.
+function selectpicker() {
+	const radius = vars.field.border.radius.or(vars.control.border.radius, "0.25em");
+	const border = colors.mixed(
+		fieldBorderBase(),
+		fieldBorderTint(),
+		fieldBorderBlend(),
+		fieldBorderOpacity(),
+	);
+	// Specificity must beat the select() rule that sets appearance: none.
+	const single = "select:not([multiple]):not(.vertical):not(.selector):not([size])";
+	return css.supports(
+		"(appearance: base-select)",
+		css.rule([single, `${single}::picker(select)`], { appearance: "base-select" }),
+		css.rule(`${single}:open`, {
+			border_bottom_left_radius: "0px",
+			border_bottom_right_radius: "0px",
+		}),
+		css.rule(`${single}::picker-icon`, {
+			transition: `rotate ${vars.motion.duration.normal} ${vars.motion.easing.emphasized}`,
+		}),
+		css.rule(`${single}:open::picker-icon`, { rotate: "180deg" }),
+		css.rule(`${single}::picker(select)`, {
+			// The reset makes input-like elements inline-flex rows; the list stacks.
+			display: "flex",
+			flex_direction: "column",
+			align_items: "stretch",
+			box_sizing: "border-box",
+			min_inline_size: "anchor-size(width)",
+			margin: "0px",
+			padding: "0px",
+			border_width: vars.control.border.width.or("1px"),
+			border_style: "solid",
+			border_color: border,
+			border_top_width: "0px",
+			border_radius: `0 0 ${radius} ${radius}`,
+			background_color: vars.color.surface,
+			color: vars.color.surface_text,
+			overflow: "auto",
+		}),
+		css.rule(`${single} option`, {
+			display: "flex",
+			align_items: "center",
+			width: "auto",
+			padding: vars.field.padding.or("0.4375em 0.75em"),
+			gap: "0.5em",
+		}),
+		css.rule(`${single} option:hover`, {
+			background_color: `color-mix(in srgb, ${vars.color.surface}, ${vars.color.surface_text} 8%)`,
+		}),
+		css.rule(`${single} option:checked`, {
+			background_color: `color-mix(in srgb, ${vars.color.surface}, ${vars.color.surface_text} 14%)`,
+		}),
+	);
+}
+
 export default css.named({
 	base: basechrome(),
+	selectpicker: selectpicker(),
 	fieldbase: fieldchrome(),
 	fieldstates: fieldstates(),
 	fieldslots: fieldslots(),

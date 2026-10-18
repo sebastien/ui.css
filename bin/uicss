@@ -6,6 +6,10 @@ COMPACT=""
 while [ "$#" -gt 0 ]; do
 	case "$1" in
 	--guard)
+		if [ "$#" -lt 2 ] || [ -z "$2" ] || [[ "$2" == --* ]]; then
+			echo "!!! ERR --guard requires a selector" >&2
+			exit 1
+		fi
 		GUARD="$2"
 		shift 2
 		;;
@@ -27,7 +31,10 @@ run_uicss() {
 	local uicss_doc="$1"
 	shift
 	UICSS_BASE="$BASE" UICSS_GUARD="$GUARD" UICSS_EMBED="$EMBED" UICSS_DOC="$uicss_doc" UICSS_COMPACT="$COMPACT" bun -e '
+import { basename, extname, resolve as resolvePath } from "node:path";
+import { pathToFileURL } from "node:url";
 const base = process.env.UICSS_BASE;
+const load = (path) => import(pathToFileURL(resolvePath(path)).href);
 const guard = process.env.UICSS_GUARD;
 const resolve = (mod) => typeof mod === "function" ? mod() : mod;
 const render = (mod, scoped) => {
@@ -43,7 +50,7 @@ const args = Bun.argv.slice(1);
 if (process.env.UICSS_DOC === "1") {
 	const res = {};
 	for (const arg of args) {
-		const { default: mod } = await import(`./${arg}`);
+		const { default: mod } = await load(arg);
 		res[arg] = [...docs(resolve(mod))];
 	}
 	console.log(JSON.stringify(res));
@@ -54,13 +61,14 @@ if (process.env.UICSS_DOC === "1") {
 	const { default: all } = await import(`${base}/src/css/all.js`);
 	printcss(guard ? all(undefined, { guard }) : all());
 } else if (args.length === 1) {
-	const { default: mod } = await import(`./${args[0]}`);
+	const { default: mod } = await load(args[0]);
 	printcss(render(mod, scoped));
 } else {
 	const res = {};
-	for (const arg of args) {
-		const { default: mod } = await import(`./${arg}`);
-		res[arg.split(".").at(0)] = render(mod, scoped);
+	for (const [index, arg] of args.entries()) {
+		const { default: mod } = await load(arg);
+		const name = basename(arg, extname(arg)).replace(/[^a-zA-Z0-9_-]/g, "_");
+		res[`module_${index + 1}_${name}`] = render(mod, scoped);
 	}
 	printcss(layers(res));
 }
@@ -75,7 +83,8 @@ case $1 in
 -d | --doc)
 	shift
 	if ! run_uicss 1 "$@"; then
-		echo "!!! ERR Could not process: $@"
+		echo "!!! ERR Could not process: $*" >&2
+		exit 1
 	fi
 	;;
 *)

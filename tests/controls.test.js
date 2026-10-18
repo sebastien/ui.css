@@ -343,7 +343,8 @@ describe("controls color model", () => {
 	});
 
 	test("success uses the generated green color token", () => {
-		expect(output).toContain("--color-success: var(--color-green);");
+		expect(output).toContain("--color-success-light: var(--color-green);");
+		expect(output).toContain("--color-success: var(--color-success-light);");
 		expect(output).not.toContain("--color-success: var(--colog-green);");
 	});
 
@@ -520,7 +521,7 @@ describe("controls color model", () => {
 		const weight =
 			"font-weight: var(--action-font-weight, var(--control-font-weight, var(--font-controls-weight)))";
 		// Density steps wrap the base token, so the bare chain is base-only.
-		expect(actions.split(weight + ";").length - 1).toBe(1);
+		expect(actions.split(`${weight};`).length - 1).toBe(1);
 		expect(actions).toContain(
 			"font-weight: var(--action-font-weight-compact, var(--action-font-weight, var(--control-font-weight, var(--font-controls-weight))));",
 		);
@@ -545,14 +546,14 @@ describe("controls color model", () => {
 		// Fields read --field-padding-compact first so brands can size small
 		// inputs independently from small buttons.
 		expect(fieldstates).toContain(
-			"padding: var(--field-padding-compact, var(--control-padding-compact, 0.35em 0.5em));",
+			"padding: var(--field-padding-compact, var(--control-padding-compact, 0.3125em 0.5em));",
 		);
 		expect(fieldstates).toContain(
 			"font-size: var(--field-font-size-compact, var(--field-font-size, var(--control-font-size, 1em)));",
 		);
 		// Actions keep reading the control token directly.
 		expect(actions).toContain(
-			"padding: var(--control-padding-compact, 0.15em 0.25em);",
+			"padding: var(--control-padding-compact, 0.375em 0.5em);",
 		);
 		expect(actions).not.toContain("--field-padding-compact");
 		// Fieldbase exposes a field-level font weight.

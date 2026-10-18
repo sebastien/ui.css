@@ -186,9 +186,9 @@ function modechannels(mode) {
 		// controls (which read --accent / --control-color-base) follow the mode.
 		__accent: `${vars.color.neutral}`,
 		__control_color_base: `${vars.color.neutral}`,
-		// NOTE: --control-outline-base is intentionally NOT re-declared here;
-		// the root token is pole-based (the focus rung) and pairs through
-		// --color-surface-text on its own (spec-003).
+		// Inherited aliases have already substituted at their declaration site.
+		__control_outline_base: `${mode.surface_text}`,
+		__control_outline_tint: `${vars.color.tint}`,
 		__background_color_neutral: `${mode.background_neutral}`,
 		__background_color_base: `${vars.color.surface}`,
 		__background_color_tint: vars.color.tint.or(vars.color.surface),
@@ -201,22 +201,15 @@ function modechannels(mode) {
 		__control_color_tint: `${vars.color.tint}`,
 		__control_border_base: `${mode.surface_text}`,
 		__control_border_tint: `${vars.color.tint}`,
-		...(mode.primary
-			? {
-					__color_primary: `${mode.primary}`,
-					__color_accent: `${mode.accent}`,
-				}
-			: {}),
-		...(mode.secondary
-			? {
-					__color_secondary: `${mode.secondary}`,
-					__color_tertiary: `${mode.tertiary}`,
-					__color_success: `${mode.success}`,
-					__color_info: `${mode.info}`,
-					__color_warning: `${mode.warning}`,
-					__color_error: `${mode.error}`,
-				}
-			: {}),
+		__color_primary: `${mode.primary}`,
+		__color_accent: `${mode.accent}`,
+		__color_secondary: `${mode.secondary}`,
+		__color_tertiary: `${mode.tertiary}`,
+		__color_success: `${mode.success}`,
+		__color_info: `${mode.info}`,
+		__color_warning: `${mode.warning}`,
+		__color_error: `${mode.error}`,
+		__color_danger: vars.color.error,
 	};
 }
 
@@ -228,6 +221,14 @@ const lightchannels = {
 	neutral: vars.color.neutral_light,
 	link: vars.color.link_light,
 	background_neutral: vars.background.color.neutral_light,
+	primary: vars.color.primary_light,
+	accent: vars.color.accent_light,
+	secondary: vars.color.secondary_light,
+	tertiary: vars.color.tertiary_light,
+	success: vars.color.success_light,
+	info: vars.color.info_light,
+	warning: vars.color.warning_light,
+	error: vars.color.error_light,
 };
 
 const darkchannels = {
@@ -579,6 +580,10 @@ function colors(colors = COLORS) {
 			__text_color_opacity: 1.0,
 		}),
 		rule(":where(.reset-bd > *)", {
+			__border_base: "initial",
+			__border_tint: "initial",
+			__border_blend: "initial",
+			__border_opacity: "initial",
 			__border_color_base: vars.color.surface_text,
 			__border_color_tint: vars.color.tint,
 			__border_color_blend: 1.0,
@@ -588,6 +593,10 @@ function colors(colors = COLORS) {
 			border_width: "0px",
 		}),
 		rule(":where(.reset-ol > *)", {
+			__outline_base: "initial",
+			__outline_tint: "initial",
+			__outline_blend: "initial",
+			__outline_opacity: "initial",
 			__outline_color_base: vars.color.surface_text,
 			__outline_color_tint: vars.color.tint.or(vars.color.surface),
 			__outline_color_blend: 0.3,

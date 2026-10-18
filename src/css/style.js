@@ -1,4 +1,4 @@
-import { group, mods, named, rule, sides, times, vars } from "../js/uicss.js";
+import { group, mods, named, rule, times, vars } from "../js/uicss.js";
 
 // Module: style
 // Visual styling utilities for spacing, typography, borders, shadows, depth,
@@ -277,12 +277,6 @@ export default named({
 		rule(".rd", { border_radius: vars.border.radius }),
 		...times(5, (i) => rule(`.rd-${i}`, { __border_radius: `${i}px` })),
 		...times(5, (i) => rule(`.bdw-${i}`, { __border_width: `${i}px` })),
-		...Object.keys(sides).map((k) =>
-			rule(`.bd-${k.substring(0, 1)}`, {
-				[`border_${sides[k]}_width`]: vars.border.width,
-				[`border_${sides[k]}_style`]: "solid",
-			}),
-		),
 		...times(5, (i) => rule(`.olw-${i}`, { __outline_width: `${i}px` })),
 		rule(".dashed", { border_style: "dashed" }),
 		rule(".dotted", { border_style: "dotted" }),

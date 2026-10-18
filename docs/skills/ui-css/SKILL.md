@@ -1,6 +1,6 @@
 ---
 name: ui-css
-description: build semantic HTML with ui.css primitives; avoid bespoke presentation classes, IDs, and inline styles
+description: build semantic HTML with ui.css primitives first, inline styles next, and component-scoped CSS when needed
 ---
 
 # About the skill
@@ -20,17 +20,15 @@ over bespoke selectors and one-off presentation markup.
 - Do not add a custom class for layout, spacing, sizing, color, typography,
   rounding, shadows, or a familiar UI component until you have checked the
   ui.css primitives below.
+- Prefer inline styles over standalone CSS rules when no ui.css primitive fits.
+- Scope custom CSS rules by `.ComponentName`. Select.js adds component name
+  classes automatically; do not add them explicitly to template markup.
+- Do not use `data-*` attributes as styling selectors. Reserve them for
+  application data, JavaScript hooks, and test hooks.
 - Do not add generic visual classes such as `header`, `toolbar`, `card-title`,
   `actions`, `muted`, or `primary-button` when ui.css classes and semantic
-  elements express the intent. A custom class is for application behavior or a
-  genuinely new, reusable component—not one element's presentation.
-- Use `data-*` attributes for application state, JavaScript hooks, and test
-  hooks. Reserve `id` for a real HTML relationship: a `<label for>`, an ARIA
-  reference, a fragment target, or a native API requirement.
-- Do not use inline styles for static presentation. Use an inline custom
-  property only when a documented value is genuinely runtime-driven (for
-  example `--range-progress`); put stable configuration in a stylesheet or
-  theme instead.
+  elements express the intent. Use custom styling classes only within
+  component-scoped rules when primitives and inline styles are insufficient.
 - Keep wrapper elements only when they add document semantics, a layout
   relationship, or are required by a component's documented structure.
 
@@ -52,6 +50,10 @@ Author in this order:
 4. Add color utilities to standalone surfaces or content only when the
    component variant does not already express the intent.
 5. Add spacing, rounding, depth, or text utilities only when still needed.
+6. Use inline styles for remaining element-local declarations.
+7. Use component-scoped CSS for requirements inline styles cannot express,
+   such as pseudo-classes, pseudo-elements, media queries, or container queries,
+   or when sharing declarations within a component avoids duplication.
 
 # Layout guidance
 
@@ -77,6 +79,8 @@ Common layout classes:
   `.fill-w`, `.fill-h`, `.fill-screen`
 - Width limits: `.limit-text`, `.limit-content`, `.limit-page`
 - Overflow: `.overflow`, `.overflow-x`, `.overflow-y`, `.noflow`
+- Clipping and shrink: `.overflow-hidden` (scroll container), `.noflow` (clip),
+  `.min-w-0`, `.min-h-0`
 - Scrollbars: `.sb-thin` (standard thin), `.sb-thinner` (3px webkit pseudos with a thin fallback); thumb themable via `--sb-thumb`
 
 Prefer these patterns:
@@ -137,7 +141,7 @@ Use the existing primitive rather than inventing its markup and CSS.
 - Fields: native `input`, `textarea`, and `select` are styled without an
   `.input`, `.textarea`, or `.select` class. Add those classes for a
   non-native host or composite field wrapper.
-- Field composition: `.field` (or `[data-field]`) and `.hint`; use `.group`
+- Field composition: `.field` and `.hint`; use `.group`
   for joined field/action controls.
 - Stateful inputs: native checkbox/radio inputs, `.toggle`, `.range`, and
   `input[type=checkbox][role=switch]`.
@@ -166,8 +170,7 @@ Common variants:
 - Disclosure: `details.section`, `details.accordion`, `details.tree`
 - Feedback: `progress`, `meter`, `.skeleton.line`, `.skeleton.box`,
   `[aria-busy="true"].loading`
-- Overlays: native `dialog`, `[popover]`, `.popover`, and `[data-tooltip]` or
-  `.tooltip`
+- Overlays: native `dialog`, `[popover]`, `.popover`, and `.tooltip`
 - Other composition: `.avatar`/`.avatars`, `.attachment`, `.divider`,
   `.toast`/`.toasts`, `.panels`
 
@@ -212,23 +215,38 @@ Every class should be one of these:
 1. A ui.css layout, color, style, text, control, or component primitive.
 2. A documented structural slot required by a ui.css component, such as `.tab`,
    `.media`, `.content`, `.title`, `.description`, `.actions`, or `.handle`.
-3. A genuinely application-owned behavior hook that has no visual styling
-   responsibility.
+3. A component name class, automatically added by Select.js when applicable.
+4. A component-local styling hook used only in `.ComponentName`-scoped rules
+   when primitives and inline styles are insufficient.
+5. An application-owned behavior hook.
 
 If a proposed class does not fit one of these categories, remove it and
 compose existing primitives instead.
 
 ## Inline styles
 
-Never use `style="display: …"`, `style="margin: …"`, hardcoded colors, or
-other static visual declarations. The limited exception is a documented custom
-property whose value changes at runtime, such as a tinted range's progress:
+Check ui.css primitives first. If none fits, prefer inline styles for
+element-local declarations, whether static or runtime-driven, rather than
+adding a class and standalone rule. Use design tokens instead of hardcoded
+colors, spacing, or other values when an appropriate token exists.
+
+Runtime-driven custom properties also belong inline, such as a tinted range's
+progress:
 
 ```html
 <input class="range tinted primary" type="range" value="60" style="--range-progress: 60%">
 ```
 
-For a fixed value, prefer a theme or stylesheet rule rather than inline markup.
+## Component-scoped CSS
+
+When inline styles cannot express the requirement or would duplicate shared
+component styling, scope every custom rule by `.ComponentName`, including
+rules inside media and container queries. Prefer semantic descendants and
+existing component classes; add a local class only when needed. Do not use
+`data-*` selectors as an alternative to classes.
+
+Select.js adds the component name class automatically, so a rule such as
+`.TagList input:focus-visible` needs no explicit `TagList` class in its template.
 
 # Spacing and finish
 
@@ -240,7 +258,7 @@ utilities sparingly:
 - Rounding: `.rounded`, `.rounder`, `.roundest`, `.rd`, `.rd-0` to `.rd-4`
 - Depth: `.sh-0` to `.sh-4`, `.raised`, `.inset`
 - Typography: `.b`, `.h1` through `.h7`, `.t` for prose, `.ellipsis`,
-  `.nowrap`, `.t-center`
+  `.clamp-2`, `.break`, `.break-anywhere`, `.nowrap`, `.t-center`
 - Visibility and interaction: `.dim`, `.dimmer`, `.skip`, `.pointer`, `.noev`
 
 Prefer parent `gap` over sibling margins. Do not add padding, shadow, rounding,

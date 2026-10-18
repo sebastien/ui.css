@@ -24,17 +24,14 @@ test("container family ships softer hairlines than plain borders", async ({ page
 		page,
 		`<article id="card" class="card">card</article>
 		<section id="panel" class="panel">panel</section>
-		<div id="attachment" class="attachment">file.pdf</div>
 		<span id="plain" class="bd bd-neutral">plain</span>
 		<input id="field" class="input">`,
 	);
 	const card = await borderAlpha(page, "#card");
 	const panel = await borderAlpha(page, "#panel");
-	const attachment = await borderAlpha(page, "#attachment");
 	const solved = 0.35 * 0.75;
 	expect(card).toBeCloseTo(solved, 3);
 	expect(panel).toBeCloseTo(solved, 3);
-	expect(attachment).toBeCloseTo(solved, 3);
 	// Plain structural borders and control chrome stay at their solved values.
 	expect(await borderAlpha(page, "#plain")).toBeCloseTo(0.35, 3);
 	expect(await borderAlpha(page, "#field")).toBeCloseTo(0.749, 3);

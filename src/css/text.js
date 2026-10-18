@@ -89,6 +89,13 @@ export default named({
 			margin_bottom: "unset",
 		}),
 	),
+	images: group(
+		rule([".t img", "img.t"], {
+			display: "block",
+			max_width: "100%",
+			height: "auto",
+		}),
+	),
 	inline: group(
 		rule([".t em", "em.t", ".t i", "i.t"], {
 			font_style: "italic",
@@ -110,7 +117,6 @@ export default named({
 			font_size: "0.75em",
 		}),
 		rule([".t a", "a.t"], {
-			color: "inherit",
 			text_decoration: "underline",
 		}),
 		rule([".t a:hover", "a.t:hover"], {
@@ -178,10 +184,10 @@ export default named({
 			margin_top: "unset",
 			margin_bottom: "unset",
 		}),
-		rule(["ul.t li", ".t ul li"], {
+		rule(["ul.t > li", ".t ul > li"], {
 			list_style_type: "disc",
 		}),
-		rule(["ol.t li", ".t ol li"], {
+		rule(["ol.t > li", ".t ol > li"], {
 			list_style_type: "decimal",
 		}),
 		rule([".t li", "li.t"], {
@@ -204,9 +210,9 @@ export default named({
 		}),
 	),
 	whitespace: group(
-		rule(".nobreak", { white_space: "nobreak" }),
-		rule(".nowrap", { white_space: "nowrap" }),
+		rule([".nobreak", ".nowrap"], { white_space: "nowrap" }),
 		rule(".break", { overflow_wrap: "break-word" }),
+		rule(".break-anywhere", { overflow_wrap: "anywhere" }),
 		rule(".wrap", { text_wrap: "wrap" }),
 		rule(".noheading", {
 			__heading_base: 1,
@@ -226,7 +232,17 @@ export default named({
 		}),
 		rule(".pre", { white_space: "pre" }),
 		rule(".pre-lines", { white_space: "pre-line" }),
-		rule(".ellipsis", { text_overflow: "ellipsis", overflow: "hidden" }),
+		rule(".ellipsis", {
+			text_overflow: "ellipsis",
+			overflow: "hidden",
+			white_space: "nowrap",
+		}),
+		rule(".clamp-2", {
+			display: "-webkit-box",
+			"-webkit-box-orient": "vertical",
+			"-webkit-line-clamp": 2,
+			overflow: "hidden",
+		}),
 	),
 	transform: group(
 		rule([".caps", ".upper"], { text_transform: "uppercase" }),

@@ -8,17 +8,23 @@ describe("lined layout utilities", () => {
 	test("uses side-specific border utilities", () => {
 		expect(output).toContain(".bdc, .lined {");
 		expect(output).toContain("--border-color: color-mix(in oklch");
-		expect(output).toContain(".row.lined > * {");
+		expect(output).toContain(".row.lined > *, .grid.lined > * {");
 		expect(output).toContain("border-right-width: var(--border-width, 1px);");
 		expect(output).toContain("border-right-style: var(--border-style, solid);");
 		expect(output).toContain("border-bottom-width: var(--border-width, 1px);");
 		expect(output).toContain("border-bottom-style: var(--border-style, solid);");
-		expect(output).toContain(".row.lined > *:last-child {");
+		expect(output).toContain(".row.lined > *:last-child, .grid.lined > *:last-child {");
 		expect(output).toContain("border-right-width: 0px;");
 	});
 });
 
 describe("layout utility behavior", () => {
+	test("groups equivalent width aliases", () => {
+		expect(output).toMatch(/\.limit-text, \.w-text \{[^}]*max-width: var\(--limit-text\);/);
+		expect(output).toMatch(/\.limit-content, \.w-content \{[^}]*max-width: var\(--limit-content\);/);
+		expect(output).toMatch(/\.limit-page, \.w-page, \.fit-page \{[^}]*max-width: var\(--limit-page\);/);
+	});
+
 	test("uses the matching size token for the numeric width scale", () => {
 		expect(output).toContain(".w-10 {");
 		expect(output).toContain("width: var(--size-10);");
@@ -61,6 +67,15 @@ describe("layout utility behavior", () => {
 		);
 		expect(output).toContain(".grid-items > * {");
 		expect(output).toContain("max-width: var(--item-max, none);");
+	});
+
+	test("fixed column grids can shrink below their content", () => {
+		// `1fr` is minmax(auto, 1fr): a wide child would stretch the track past
+		// its container. minmax(0, 1fr) keeps the columns equal and shrinkable.
+		for (const n of [1, 2, 5, 8]) {
+			expect(output).toContain(`grid-template-columns: repeat(${n}, minmax(0, 1fr));`);
+		}
+		expect(output).not.toMatch(/grid-template-columns: repeat\(\d, 1fr\);/);
 	});
 });
 

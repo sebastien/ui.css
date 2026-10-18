@@ -36,7 +36,6 @@ const TARGETS = {
 	strong: 7.5, // emphasized control edge (hover/checked/on-state)
 	focus: 3.0, // WCAG 1.4.11 floor for focus rings
 	outline: 1.68, // legacy outline: 30/70 pre-blend @ 0.8
-	controlOutline: 1.14, // legacy control outline: 80/20 pre-blend @ 0.5
 	link: 4.5, // WCAG AA text, both modes
 	semanticDark: 3.0, // WCAG 1.4.11 non-text floor for dark accents
 };
@@ -79,10 +78,6 @@ const focusBorderOpacity = solved(
 const outlineOpacity = solved(
 	solver.mixFor(solver.mix(INK, PAPER, 0.7), PAPER, TARGETS.outline),
 	"the outline target",
-);
-const controlOutlineOpacity = solved(
-	solver.mixFor(solver.mix(GRAY, PAPER, 0.2), PAPER, TARGETS.controlOutline),
-	"the control outline target",
 );
 // Solved dark pairs; the mode rules in colors.js swap these in. Recipes
 // reference the palette source (never the semantic alias) so the dark rules
@@ -223,26 +218,36 @@ export default group(
 			neutral_light: vars.color.gray,
 			neutral_dark: lifted(vars.color.gray, neutralDarkWeight, vars.color.ink),
 			neutral: vars.color.neutral_light,
-			primary: vars.color.blue,
+			// Mode inputs reference palette sources, never the mutable semantic
+			// alias. Themes can override *_light / *_dark independently.
+			primary_light: vars.color.blue,
+			primary: vars.color.primary_light,
 			primary_dark: lifted(vars.color.blue, primaryDarkWeight),
-			secondary: "#23d9d9",
+			secondary_light: "#23d9d9",
+			secondary: vars.color.secondary_light,
 			secondary_dark: lifted("#23d9d9", secondaryDarkWeight),
-			tertiary: vars.color.green,
+			tertiary_light: vars.color.green,
+			tertiary: vars.color.tertiary_light,
 			tertiary_dark: lifted(vars.color.green, successDarkWeight),
-			success: vars.color.green,
+			success_light: vars.color.green,
+			success: vars.color.success_light,
 			success_dark: lifted(vars.color.green, successDarkWeight),
-			info: vars.color.cyan,
+			info_light: vars.color.cyan,
+			info: vars.color.info_light,
 			info_dark: lifted(vars.color.cyan, infoDarkWeight),
-			warning: vars.color.amber,
+			warning_light: vars.color.amber,
+			warning: vars.color.warning_light,
 			warning_dark: lifted(vars.color.amber, warningDarkWeight),
-			error: vars.color.red,
+			error_light: vars.color.red,
+			error: vars.color.error_light,
 			error_dark: lifted(vars.color.red, errorDarkWeight),
 			danger: vars.color.error,
+			accent_light: vars.color.primary_light,
 			accent: vars.color.primary,
 			accent_dark: vars.color.primary_dark,
 			// Link text pairs with the mode: primary in light, solver-lifted
 			// blue in dark for AA contrast against the ink page.
-			link_light: vars.color.primary,
+			link_light: vars.color.primary_light,
 			link_dark: lifted(vars.color.blue, linkDarkWeight),
 			link: vars.color.link_light,
 			// Focus ring color for raw `outline` declarations (control outline
@@ -518,8 +523,12 @@ export default group(
 				weight: `${vars.font.controls.weight}`,
 			},
 			gap: "0.25em",
-			padding: "0.5em 0.8em",
-			padding_compact: "0.15em 0.25em",
+			// Heights are driven by min-height so borderless buttons, bordered
+			// outline buttons and bordered fields land on the same row height.
+			height: "2.25em",
+			height_compact: "2em",
+			padding: "0.5em 0.75em",
+			padding_compact: "0.375em 0.5em",
 			padding_tight: "0.1em 0.15em",
 			margin: "0em",
 			color: {
@@ -557,20 +566,22 @@ export default group(
 			font: {
 				size: `${vars.control.font.size}`,
 			},
-			padding: "0.55em 0.7em",
-			padding_compact: "0.35em 0.5em",
+			// 0.4375em block + 1px border = 0.5em of button padding.
+			padding: "0.4375em 0.75em",
+			padding_compact: "0.3125em 0.5em",
 			padding_tight: "0.15em 0.25em",
 			border: {
 				radius: "0.25em",
 			},
 			width: "100%",
 			gap: "0.5em",
-			icon_size: "1.5em",
+			icon_size: "1.25em",
 			slot_color: undefined,
-			input_padding_block: "0.7143em",
-			input_padding_block_compact: "0.5em",
-			unit_padding: "0.7143em 0.5714em",
-			unit_padding_compact: "0.6667em 0.5em",
+			input_padding_block: "0.4375em",
+			input_padding_block_compact: "0.3125em",
+			// Units stretch to the container height; only inline padding applies.
+			unit_padding: "0em 0.625em",
+			unit_padding_compact: "0em 0.5em",
 			unit_background: undefined,
 		},
 		pill: {
@@ -628,7 +639,7 @@ export default group(
 			},
 		},
 		card: {
-			padding: "1.5rem",
+			padding: "1em",
 			border: {
 				width: "1px",
 				radius: "0.5em",
@@ -675,8 +686,8 @@ export default group(
 			thumb: { size: "1em" },
 		},
 		alert: {
-			padding: "0.8rem 1rem",
-			border: { radius: "4px" },
+			padding: "0.875em 1.125em",
+			border: { radius: "0.25em" },
 		},
 		avatar: {
 			size: "2.5rem",
@@ -685,7 +696,7 @@ export default group(
 		},
 		dialog: {
 			width: "32rem",
-			padding: "1.5rem",
+			padding: "1em 1.25em",
 			border: { radius: "8px" },
 		},
 		progress: { height: "0.5rem" },

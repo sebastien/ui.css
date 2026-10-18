@@ -5,7 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UI.css Specimen</title>
     <link rel="stylesheet" href="../dist/ui.css" />
+    <style>
+      /* Specimen shell chrome: top bar and table of contents share one inset,
+         one type scale, and the library's own tokens. */
+      :root { --shell-inset: 1.25rem; }
+      .topbar { padding: 0.75rem calc(var(--shell-inset) + 0.6rem); gap: 0.5em; border-bottom: 1px solid var(--border-color, transparent); }
+      .topbar > strong { font-size: 1em; font-weight: 700; letter-spacing: -0.01em; }
+      .topbar > .dim, .topbar label span { font-size: 0.875rem; }
+      nav[aria-label="Table of contents"] > div.stack { padding: 1rem var(--shell-inset) 1.5rem; gap: 1.25rem; font-size: 0.875rem; line-height: 1.25; }
+      nav[aria-label="Table of contents"] > div > .stack { gap: 0.125rem; }
+      nav[aria-label="Table of contents"] strong {
+        font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+        padding: 0 0.6rem; margin-bottom: 0.25rem;
+      }
+      nav[aria-label="Table of contents"] a {
+        padding: 0.375rem 0.6rem; border-radius: 0.25em;
+        color: color-mix(in srgb, var(--color-surface-text), var(--color-surface) 22%);
+        transition: background-color 120ms ease, color 120ms ease;
+      }
+      nav[aria-label="Table of contents"] a:hover {
+        background-color: color-mix(in srgb, var(--color-surface-text) 7%, transparent);
+        color: var(--color-surface-text);
+      }
+      nav[aria-label="Table of contents"] a[aria-current="true"] {
+        background-color: color-mix(in srgb, var(--color-surface-text) 10%, transparent);
+        color: var(--color-surface-text); font-weight: 600;
+      }
+    </style>
     <script>
+      // Segmented toggles: single-select among plain aria-pressed options.
+      document.addEventListener("click", (event) => {
+        const option = event.target.closest?.(".selector.toggle > button[aria-pressed]")
+        if (!option || option.disabled) return
+        option.closest(".selector").querySelectorAll(":scope > button[aria-pressed]").forEach((item) => {
+          item.setAttribute("aria-pressed", item === option)
+        })
+      })
+
       document.addEventListener("click", (event) => {
         const tab = event.target.closest?.(".tabs .tab")
         if (!tab) return
@@ -15,6 +51,17 @@
           item.classList.toggle("active", selected)
           item.setAttribute("aria-selected", selected)
         })
+      })
+
+      // Mark the section in view in the table of contents.
+      document.addEventListener("DOMContentLoaded", () => {
+        const links = new Map([...document.querySelectorAll('nav[aria-label="Table of contents"] a[href^="#"]')].map((a) => [a.getAttribute("href").slice(1), a]))
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+          if (!visible) return
+          links.forEach((a, id) => a.setAttribute("aria-current", id === visible.target.id))
+        }, { rootMargin: "-10% 0px -80% 0px" })
+        links.forEach((_, id) => { const section = document.getElementById(id); if (section) observer.observe(section) })
       })
 
       document.addEventListener("DOMContentLoaded", () => {
@@ -47,7 +94,7 @@
   </head>
   <body class="m-0 bg-def tx-def">
     <main class="stack lined cover ma g-4">
-      <div class="row middle g-1 p-4 bg-def z-10 rel">
+      <div class="row middle g-1 bg-def z-10 rel topbar">
         <strong class="b">UI.css</strong><span class="dim">Component and utility specimen</span>
         <span class="fill"> </span>
         <label class="row middle g-2 ml-auto" for="theme-switch">
@@ -57,7 +104,7 @@
       </div>
       <div class="row stretch fill lined min-h-0 bg-def tx-def">
         <nav class="rel stack w-2bl" aria-label="Table of contents">
-          <div class="cover overflow stack g-3 p-4 small">
+          <div class="cover overflow stack">
             <div class="stack g-1">
               <strong class="upper small dim">Foundations</strong>
               <a href="#typography-demo">Typography</a><a href="#color-tokens-demo">Color Tokens</a><a href="#layout-demo">Layout and Utilities</a>
@@ -86,7 +133,7 @@
         </nav>
         <div class="rel fill min-w-0">
           <div class="cover overflow stack lined">
-            <header class="stack g-3 p-6">
+            <header class="stack g-3 p-8">
               <div class="w-content">
                 <h1 class="h1 m-0">UI.css Specimen</h1>
                 <p class="t limit-text m-0 w-content">A broad specimen page aligned with the pure CSS benchmark layout and coverage.</p>
@@ -782,8 +829,8 @@ const result = "fast, consistent styling"</code></pre>
                 </div>
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Validation error</p>
-                  <fieldset class="group" aria-invalid="true">
-                    <label class="field">Email<input class="fit-w" type="email" placeholder="Type invalid email here" /></label>
+                  <fieldset class="stack g-3 grid col-2" aria-invalid="true">
+                    <label class="field">Email<input class="fit-w" type="email" value="not-an-email" aria-invalid="true" /><small class="hint">Enter a valid email address</small></label>
                     <label class="field">Enter secret value<input class="fit-w" value="abcdefg" aria-invalid="true" /><small class="hint">The value is incorrect</small></label>
                   </fieldset>
                 </div>
@@ -1197,10 +1244,10 @@ const result = "fast, consistent styling"</code></pre>
               <div class="stack g-4">
                 <div class="stack g-3">
                   <p class="small b m-0 w-content">Sizes</p>
-                  <label class="row g-3 start"><input type="checkbox" class="checkbox large" /> Unchecked large</label>
-                  <label class="row g-3 start"><input type="checkbox" class="checkbox large" checked /> Checked large</label>
-                  <label class="row g-3 start"><input type="checkbox" class="checkbox small" /> Unchecked small</label>
-                  <label class="row g-3 start"><input type="checkbox" class="checkbox small" checked /> Checked small</label>
+                  <label class="row g-2 start"><input type="checkbox" class="checkbox large" /> Unchecked large</label>
+                  <label class="row g-2 start"><input type="checkbox" class="checkbox large" checked /> Checked large</label>
+                  <label class="row g-2 start"><input type="checkbox" class="checkbox small" /> Unchecked small</label>
+                  <label class="row g-2 start"><input type="checkbox" class="checkbox small" checked /> Checked small</label>
                 </div>
                 <div class="stack g-3">
                   <p class="small b m-0 w-content">States</p>
@@ -1496,32 +1543,27 @@ const result = "fast, consistent styling"</code></pre>
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Outline</p>
                   <div class="row wrap g-3">
-                    <div class="tabs outline">
+                    <div class="stack g-1"><span class="small dim">Bottom edge (default)</span><div class="tabs outline">
                       <button class="tab active" role="tab" aria-selected="true">Overview</button>
                       <button class="tab" role="tab" aria-selected="false">Activity</button>
                       <button class="tab" role="tab" aria-selected="false">Settings</button>
-                    </div>
-                    <div class="tabs outline primary top">
+                    </div></div>
+                    <div class="stack g-1"><span class="small dim">Top edge, primary (.top)</span><div class="tabs outline primary top">
                       <button class="tab active" role="tab" aria-selected="true">Overview</button>
                       <button class="tab" role="tab" aria-selected="false">Activity</button>
                       <button class="tab" role="tab" aria-selected="false">Settings</button>
-                    </div>
-                    <div class="tabs outline">
+                    </div></div>
+                    <div class="stack g-1"><span class="small dim">Vertical (.vertical)</span><div class="tabs outline vertical w-1bl">
                       <button class="tab active" role="tab" aria-selected="true">Overview</button>
                       <button class="tab" role="tab" aria-selected="false">Activity</button>
                       <button class="tab" role="tab" aria-selected="false">Settings</button>
-                    </div>
-                    <div class="tabs outline vertical w-1bl">
+                    </div></div>
+                    <div class="stack g-1"><span class="small dim">Vertical, edge left (.vertical.left)</span><div class="tabs outline vertical left w-1bl">
                       <button class="tab active" role="tab" aria-selected="true">Overview</button>
                       <button class="tab" role="tab" aria-selected="false">Activity</button>
                       <button class="tab" role="tab" aria-selected="false">Settings</button>
+                    </div></div>
                     </div>
-                    <div class="tabs outline vertical left w-1bl">
-                      <button class="tab active" role="tab" aria-selected="true">Overview</button>
-                      <button class="tab" role="tab" aria-selected="false">Activity</button>
-                      <button class="tab" role="tab" aria-selected="false">Settings</button>
-                    </div>
-                  </div>
                 </div>
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Bar</p>
@@ -1775,12 +1817,12 @@ const result = "fast, consistent styling"</code></pre>
                   </div>
                 </div>
                 <div class="stack g-3">
-                  <p class="b m-0 w-content">Rounded, square, and compact</p>
+                  <p class="b m-0 w-content">Rounded, squared, and compact</p>
                   <div class="row wrap g-3">
                     <button data-tooltip="Rounded by default">Rounded</button>
-                    <button class="square" data-tooltip="Sharp corners">Square</button>
+                    <button class="squared" data-tooltip="Sharp corners">Squared</button>
                     <button class="compact" data-tooltip="Tighter padding">Compact</button>
-                    <button class="square compact primary bottom" data-tooltip="Combined modifiers">Square compact primary bottom</button>
+                    <button class="squared compact primary bottom" data-tooltip="Combined modifiers">Squared compact primary bottom</button>
                   </div>
                 </div>
                 <div class="stack g-3">
@@ -1799,8 +1841,8 @@ const result = "fast, consistent styling"</code></pre>
             </section>
             <section id="accordion-demo" class="stack g-4 p-8">
               <h2 class="h3 m-0">Accordion</h2>
-              <p class="m-0 dim w-content"><code>details.accordion</code> + <code>summary</code>: open/closed items, grouped stacks inside <code>.card</code>.</p>
-              <div class="card stack g-0">
+              <p class="m-0 dim w-content"><code>details.accordion</code> + <code>summary</code>: open/closed items; adjacent items join into one bordered group.</p>
+              <div class="stack g-0">
                 <details class="accordion" open><summary>What is ui.css</summary>
                   <p>A composable, token-driven CSS utility and component library.</p>
                 </details>
@@ -1862,7 +1904,7 @@ const result = "fast, consistent styling"</code></pre>
                   <p class="b m-0 w-content">Overlay</p>
                   <article class="card loading" aria-busy="true">
                     <header class="stack g-1">
-                      <h3 class="m-0">Card Title</h3>
+                      <h3 class="h4 m-0">Card Title</h3>
                       <p class="m-0 w-content">Card description goes here.</p>
                     </header>
                     <p>This is the card content. It can contain any HTML.</p>
@@ -1944,11 +1986,11 @@ const result = "fast, consistent styling"</code></pre>
               <div class="stack g-5">
 
                 <div class="col-2 g-4">
-                  <article class="panel stack g-2 p-4">
+                  <article class="panel stack g-2">
                     <h3 class="h4 m-0">Basic Card</h3>
                     <p class="m-0 w-content">This is the card body content.</p>
                   </article>
-                  <article class="panel stack g-3 p-4">
+                  <article class="panel stack g-3">
                     <h3 class="h4 m-0">Card with Columns</h3>
                     <div class="col-2 g-3">
                       <div class="stack g-1"><strong>Column 1</strong><span>Smaller column.</span></div>
@@ -1960,7 +2002,7 @@ const result = "fast, consistent styling"</code></pre>
                   <p class="b m-0 w-content">Compositional card</p>
                   <article class="card stack g-3">
                     <header class="stack g-1">
-                      <h3 class="m-0">Card Title</h3>
+                      <h3 class="h4 m-0">Card Title</h3>
                       <p class="m-0 w-content">Card description goes here.</p>
                     </header>
                     <p class="m-0 w-content">This is the card content. It can contain any HTML.</p>
@@ -1998,7 +2040,7 @@ const result = "fast, consistent styling"</code></pre>
                     <span class="pill success">   Success   </span>
                     <span class="pill warning">   Warning   </span>
                     <span class="pill danger">   Danger  </span>
-                    <span class="pill error">    Warning  </span>
+                    <span class="pill error">    Error  </span>
                   </div>
                 </div>
                 <div class="stack g-3">
@@ -2093,6 +2135,20 @@ const result = "fast, consistent styling"</code></pre>
                       <span class="description">File is too large</span>
                     </div>
                   </div>
+                  <div class="attachment outline">
+                    <div class="media"><iconify-icon icon="lucide:file-text" width="18" height="18"></iconify-icon></div>
+                    <div class="content">
+                      <span class="title">outlined.pdf</span>
+                      <span class="description">.outline · PDF · 1.1 MB</span>
+                    </div>
+                  </div>
+                  <div class="attachment" data-state="selected">
+                    <div class="media"><iconify-icon icon="lucide:file-text" width="18" height="18"></iconify-icon></div>
+                    <div class="content">
+                      <span class="title">selected.pdf</span>
+                      <span class="description">data-state="selected"</span>
+                    </div>
+                  </div>
                   <div class="attachment small">
                     <div class="media"><iconify-icon icon="lucide:file-text" width="16" height="16"></iconify-icon></div>
                     <div class="content">
@@ -2131,18 +2187,18 @@ const result = "fast, consistent styling"</code></pre>
               <p class="m-0 dim w-content">The <code>.divider</code> and <code>.handle</code> are visual primitives (<code>role="separator"</code>, <code>.horizontal</code> for rows); resizing behavior is application-owned.</p>
               <div class="grid col-2 g-4">
                 <div class="row stretch g-0 h-5bl bd rounder nooverflow">
-                  <div class="panel fill stack middle p-4">One</div>
+                  <div class="panel fill stack middle p-4 squared nobd">One</div>
                   <div class="divider" role="separator" aria-orientation="vertical" aria-label="Resize panels">
                     <div class="handle"></div>
                   </div>
-                  <div class="panel fill stack middle p-4">Two</div>
+                  <div class="panel fill stack middle p-4 squared nobd">Two</div>
                 </div>
                 <div class="stack g-0 h-5bl bd rounder nooverflow">
-                  <div class="panel fill stack middle p-4">Three</div>
+                  <div class="panel fill stack middle p-4 squared nobd">Three</div>
                   <div class="divider horizontal" role="separator" aria-orientation="horizontal" aria-label="Resize panels">
                     <div class="handle"></div>
                   </div>
-                  <div class="panel fill stack middle p-4">Four</div>
+                  <div class="panel fill stack middle p-4 squared nobd">Four</div>
                 </div>
               </div>
             </section>

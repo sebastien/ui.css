@@ -12,6 +12,22 @@ The nearest mode re-derives surface, text, tint, accent, and focus-ring channels
 A nested `.light` container can restore light colors inside a dark context.
 The same rules work in guarded distributions such as `.uicss.light`.
 
+For themes that survive nested mode changes, override the independent
+`--color-{role}-light` and `--color-{role}-dark` inputs, rather than only the
+resolved `--color-{role}` alias. Paired roles include `primary`, `accent`,
+`secondary`, `tertiary`, `success`, `info`, `warning`, and `error`; `danger`
+follows `error`. For example:
+
+```css
+:root {
+  --color-primary-light: #0c31bf;
+  --color-primary-dark: #93aaff;
+}
+```
+
+Choose and contrast-check both theme colors; changing a light input does not
+automatically solve a new dark counterpart.
+
 ### Apply Classes:
 
 - `.bg`: Applies the computed background color.

@@ -37,6 +37,7 @@ The `.t` class creates a prose-optimized container where child elements receive 
 - `ul`, `ol`, `dl`: Proper indentation and list markers.
 - `blockquote`: Left border with indentation.
 - `pre`, `code`: Monospace styling and backgrounds.
+- `img`: Block images constrained to the prose width, with intrinsic aspect ratio preserved.
 - `a`: Underlined link styling with hover effects. All `a[href]` elements receive
   a keyboard `:focus-visible` ring using the shared mode-aware `--focus-ring-color`.
 - `table`: Full-width collapsed tables with padded, top-aligned cells, bottom
@@ -49,8 +50,10 @@ The `.t` class creates a prose-optimized container where child elements receive 
 ### Formatting Utilities:
 
 - `.nobreak`, `.nowrap`, `.wrap`: White-space and word-break control.
+- `.break`: `overflow-wrap: break-word`; `.break-anywhere`: `overflow-wrap: anywhere`, also reducing intrinsic minimum width.
 - `.pre`, `.pre-lines`: Preserve whitespace or line breaks.
 - `.ellipsis`: Truncate text with an ellipsis.
+- `.clamp-2`: Clamp text to two lines with hidden overflow and an ellipsis.
 - `.upper`, `.lower`, `.cap`: Text transformation.
 - `.t-left`, `.t-right`, `.t-center`, `.t-justify`: Text alignment.
 - `.sep-path`, `.sep-comma`, `.sep-dash`: Automatically insert separators between children.

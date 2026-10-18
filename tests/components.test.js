@@ -1,11 +1,21 @@
 import { describe, expect, test } from "bun:test";
 import css from "../src/js/uicss.js";
 import all from "../src/css/all.js";
+import components from "../src/css/components.js";
 import { SEMANTIC } from "../src/css/colors.js";
 
 const output = [...css(all())].join("\n");
 
 describe("CSS-first components", () => {
+	test("includes meter and progress once in standalone and full output", () => {
+		const standalone = [...css(components)].join("\n");
+		for (const rendered of [standalone, output]) {
+			for (const selector of ["progress, meter {", "progress::-webkit-progress-value", "meter::-moz-meter-bar"]) {
+				expect(rendered.split(selector)).toHaveLength(2);
+			}
+		}
+	});
+
 	test("exports semantic color names as an ordered vocabulary", () => {
 		expect(SEMANTIC).toEqual([
 			"paper",

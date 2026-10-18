@@ -1,5 +1,7 @@
-SOURCES_CSSJS=$(wildcard src/css/*.js)
+SOURCES_CSSJS=$(wildcard src/css/*.js src/css/lib/*.js)
 SOURCES_JS=$(wildcard src/js/*.js)
+SOURCES_PROJECT_JS=$(SOURCES_JS) $(SOURCES_CSSJS) $(wildcard tests/*.js tests/*/*.js tests/*/*/*.js *.config.js)
+SOURCES_UICSS=$(SOURCES_JS) $(SOURCES_CSSJS) bin/uicss
 BUILD_ALL+=
 DIST_ALL+=dist/ui.css dist/ui.min.css dist/ui.embed.css dist/ui.embed.min.css dist/uicss.json
 DIST_ALL+=$(PATH_DIST)/specimen.html

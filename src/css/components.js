@@ -280,7 +280,12 @@ function tooltip(...rest) {
 		css.rule(bubbleMod(".compact"), {
 			padding: vars.tooltip.padding.compact.or("0.2rem 0.4rem"),
 		}),
+		// .squared matches the shared radius utility; .square is kept for
+		// bubbles but collides with the layout shape helper on text hosts.
 		css.rule(bubbleMod(".square"), {
+			border_radius: "0",
+		}),
+		css.rule(bubbleMod(".squared"), {
 			border_radius: "0",
 		}),
 		// Outline: opaque surface bubble with an accent edge. The arrow
@@ -413,7 +418,7 @@ function divider() {
 		}),
 		// A wider pseudo-element makes the 1px separator practical to drag.
 		css.rule(".divider::after", {
-			content: '\"\"',
+			content: '""',
 			position: "absolute",
 			top: "0",
 			bottom: "0",
@@ -424,6 +429,9 @@ function divider() {
 		css.rule(".divider > .handle", {
 			position: "relative",
 			z_index: "1",
+			// The divider is a 1px flex container: without this the handle
+			// shrinks to the divider's width instead of keeping its own size.
+			flex: "none",
 			width: vars.divider.handle.width.or("5px"),
 			height: vars.divider.handle.height.or("1.5rem"),
 			border_radius: vars.divider.handle.radius.or("999px"),
@@ -445,6 +453,7 @@ function divider() {
 				top: "50%",
 				bottom: "auto",
 				left: "0",
+				right: "0",
 				width: "auto",
 				height: vars.divider.hit.width.or("0.5rem"),
 				transform: "translateY(-50%)",
@@ -474,6 +483,11 @@ function toast(...rest) {
 			border_radius: vars.border.radius[2],
 			background_color: vars.color.surface,
 			box_shadow: "0 12px 28px rgb(41 37 34 / 0.14)",
+		}),
+		// Actions keep their natural size at the end of the row instead of
+		// stretching across the grid cell.
+		css.rule([".toast > button", ".toast > .button", ".toast > a.button"], {
+			justify_self: "end",
 		}),
 		css.rule(".toasts", {
 			position: "fixed",
@@ -547,6 +561,11 @@ function status(...rest) {
 	);
 }
 
+// Corner radii for an anchored popover, in tl/tr/br/bl order; `true` squares
+// that corner.
+const popoverCorners = (...square) =>
+	square.map((flat) => (flat ? "0px" : String(vars.popover.radius.or("0.375em")))).join(" ");
+
 function popover(...rest) {
 	return css.nesting(
 		[".popover"],
@@ -556,7 +575,7 @@ function popover(...rest) {
 			position_anchor: vars.popover.anchor.or("top"),
 			position_area: vars.popover.area.or("block-end span-inline-end"),
 			position_try_fallbacks: vars.popover.fallbacks.or(
-				"flip-block, flip-inline",
+				"flip-block, flip-inline, flip-block flip-inline",
 			),
 		}),
 		// Only show when used as a native popover that is open (or non-popover .popover)
@@ -571,7 +590,7 @@ function card(...rest) {
 		[".card", ".panel"],
 		{},
 		css.rule("&", {
-			padding: vars.card.padding.or("0.5em"),
+			padding: vars.card.padding.or("1em"),
 			__accent: vars.card.color.base.or(vars.color.neutral),
 			__background_color_base: vars.accent,
 			__background_color_tint: vars.card.color.tint.or(vars.color.surface),
@@ -652,10 +671,10 @@ function section() {
 			margin_bottom: vars.section.margin.or(vars.margin[2]),
 		}),
 
-		css.rule("details.section summary", {
+		css.rule("details.section > summary", {
 			display: "flex",
 			align_items: "center",
-			gap: vars.gap[1],
+			gap: vars.section.summary.gap.or(vars.gap[1]),
 			cursor: "pointer",
 			user_select: "none",
 			padding: vars.section.summary.padding.or(`${vars.pad[2]}`),
@@ -675,20 +694,20 @@ function section() {
 		// open (AL rotates its svg chevron 180deg over 300ms). Glyph box
 		// 0.75em with ~0.12em stroke ≈ the AL 12px/2px chevron inside a
 		// 24px icon slot.
-		css.rule("details.section summary:after", {
+		css.rule("details.section > summary:after", {
 			content: '""',
 			display: "inline-block",
 			margin_left: "auto",
-			width: "0.75em",
-			height: "0.75em",
-			border_right: "max(2px, 0.12em) solid currentColor",
-			border_bottom: "max(2px, 0.12em) solid currentColor",
+			width: vars.section.marker.size.or("0.75em"),
+			height: vars.section.marker.size.or("0.75em"),
+			border_right: `${vars.section.marker.stroke.or("max(2px, 0.12em)")} solid currentColor`,
+			border_bottom: `${vars.section.marker.stroke.or("max(2px, 0.12em)")} solid currentColor`,
 			transform: "rotate(45deg)",
 			transform_origin: motionOrigin,
 			transition: `transform ${vars.motion.duration.base} ${vars.motion.easing.out}`,
 		}),
 
-		css.rule("details.section[open] summary:after", {
+		css.rule("details.section[open] > summary:after", {
 			transform: "rotate(225deg)",
 		}),
 		// Closed item is a full rounded card. Open body keeps the bottom radius
@@ -697,15 +716,15 @@ function section() {
 			border_radius: `${radius}`,
 		}),
 		// A summary icon replaces the border caret and turns the short way.
-		css.rule("details.section:has(summary :is(ui-icon, svg)) > summary:after", {
+		css.rule("details.section:has(> summary :is(ui-icon, svg)) > summary:after", {
 			display: "none",
 		}),
-		css.rule("details.section summary :is(ui-icon, svg)", {
+		css.rule("details.section > summary :is(ui-icon, svg)", {
 			margin_left: "auto",
 			flex_shrink: "0",
 			transition: `rotate ${vars.motion.duration.base} ${vars.motion.easing.out}`,
 		}),
-		css.rule("details.section[open] summary :is(ui-icon, svg)", {
+		css.rule("details.section[open] > summary :is(ui-icon, svg)", {
 			rotate: "-180deg",
 		}),
 
@@ -846,7 +865,7 @@ function tree() {
 			content: "'·'",
 		}),
 
-		css.rule("details.tree[data-icon]>summary:before", {
+		css.rule("details.tree>summary[data-icon]:before", {
 			content: "attr(data-icon)",
 		}),
 
@@ -881,6 +900,19 @@ function tree() {
 
 function alert() {
 	return css.group(
+		// A leading title or icon sits clear of the message that follows it.
+		css.rule(".alert > strong:first-child", {
+			font_weight: "600",
+			margin_inline_end: "0.125em",
+		}),
+		css.rule([".alert > svg", ".alert > iconify-icon"], {
+			display: "inline-block",
+			vertical_align: "-0.125em",
+			margin_inline_end: "0.5em",
+		}),
+		// Regular alerts carry a background: a faint wash of the semantic color
+		// (neutral for a plain alert) on a transparent 1px edge, so the box is
+		// the same size as the outlined .ghost/.outline variant.
 		css.rule(".alert", {
 			display: "block",
 			font_size: "0.875em",
@@ -888,10 +920,13 @@ function alert() {
 			border_width: "1px",
 			border_style: "solid",
 			border_radius: vars.alert.border.radius,
-			border_color: bd,
-			background_color: vars.color.surface,
+			border_color: "transparent",
+			background_color: `color-mix(in oklch, ${vars.color.neutral}, transparent 85%)`,
 			color: vars.color.surface_text,
 		}),
+		// Mix toward the text pole in srgb so the label keeps the semantic hue
+		// but clears AA on the pale tint (raw success/warning on a light tint
+		// is ~2:1).
 		...[
 			["success", vars.color.success],
 			["warning", vars.color.warning],
@@ -900,14 +935,11 @@ function alert() {
 			["info", vars.color.info],
 		].map(([name, color]) =>
 			css.rule(`.alert.${name}`, {
-				border_width: "0",
 				background_color: `color-mix(in oklch, ${color}, transparent 88%)`,
-				// Mix toward the text pole in srgb so the label keeps the
-				// semantic hue but clears AA on the pale tint (raw success/
-				// warning on a light tint is ~2:1).
 				color: `color-mix(in srgb, ${color}, ${vars.color.surface_text} 60%)`,
 			}),
 		),
+		// .ghost / .outline: no fill, a visible edge (semantic when colored).
 		...[
 			["success", vars.color.success],
 			["warning", vars.color.warning],
@@ -917,7 +949,6 @@ function alert() {
 		].map(([name, color]) =>
 			css.rule([`.alert.ghost.${name}`, `.alert.outline.${name}`], {
 				__accent: color,
-				border_width: "1px",
 				background_color: "transparent",
 				border_color: `${color}`,
 				color: `color-mix(in srgb, ${color}, ${vars.color.surface_text} 60%)`,
@@ -925,7 +956,6 @@ function alert() {
 		),
 		css.rule([".alert.ghost", ".alert.outline"], {
 			__accent: vars.color.neutral,
-			border_width: "1px",
 			background_color: "transparent",
 			border_color: bd,
 			color: vars.color.surface_text,
@@ -953,6 +983,10 @@ function avatar() {
 			background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 82%)`,
 			color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface_text} 52%)`,
 			font_weight: "600",
+		}),
+		// Initials are marked up as <abbr title>; drop the UA dotted underline.
+		css.rule([".avatar abbr", "figure[data-avatar] abbr"], {
+			text_decoration: "none",
 		}),
 		css.rule([".avatar img", "figure[data-avatar] img"], {
 			width: "100%",
@@ -984,22 +1018,35 @@ function attachment() {
 			display: "flex",
 			flex_wrap: "wrap",
 			align_items: "center",
-			gap: "0.5rem",
+			gap: "0.75em",
 			width: "fit-content",
 			max_width: "100%",
 			min_width: "0",
-			padding: "0.5rem",
-			// Container family ships softer edges (spec-003).
-			__border_softness_cap: vars.border.container_softness.or(0.75),
-			border: `1px solid ${bd}`,
-			border_radius: vars.border.radius[2],
-			background_color: vars.color.surface,
+			padding: "0.625em",
+			// Soft surface: a faint neutral fill with a transparent edge, so the
+			// tile reads as a card without a drawn outline. Idle (drop zone)
+			// and error are the only states that draw an edge.
+			border: "1px solid transparent",
+			border_radius: "0.75em",
+			background_color: muted,
 			color: vars.color.surface_text,
-			font_size: "0.875rem",
+			font_size: "0.875em",
 		}),
 		css.rule(".attachment:has(> a, > button)", { cursor: "pointer" }),
 		css.rule(".attachment:has(> a, > button):hover", {
-			background_color: muted,
+			background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`,
+		}),
+		// Edge on demand: hover (clickable tiles), selection, or always with
+		// .outline. The edge is a hairline, so the tile does not change size.
+		css.rule(".attachment:has(> a, > button, > .trigger):hover", {
+			border_color: bd,
+		}),
+		css.rule(
+			[".attachment.outline", ".attachment[aria-selected=true]", ".attachment[data-state=selected]"],
+			{ border_color: bd },
+		),
+		css.rule([".attachment[aria-selected=true]", ".attachment[data-state=selected]"], {
+			border_color: vars.color.primary,
 		}),
 		css.rule(".attachment:focus-within", {
 			outline: `2px solid ${vars.outline.color}`,
@@ -1011,12 +1058,12 @@ function attachment() {
 			flex: "none",
 			align_items: "center",
 			justify_content: "center",
-			width: "2.5rem",
+			width: "2.75em",
 			aspect_ratio: "1",
 			overflow: "clip",
-			border: `1px solid ${bd}`,
-			border_radius: vars.border.radius[1],
-			background_color: muted,
+			border_radius: "0.5em",
+			background_color: vars.color.surface,
+			color: description,
 		}),
 		css.rule(".attachment .media > img", {
 			width: "100%",
@@ -1046,6 +1093,8 @@ function attachment() {
 		}),
 		// Actions
 		css.rule(".attachment .actions", {
+			position: "relative",
+			z_index: "2",
 			display: "flex",
 			flex: "none",
 			align_items: "center",
@@ -1055,16 +1104,18 @@ function attachment() {
 			display: "inline-flex",
 			align_items: "center",
 			justify_content: "center",
-			width: "1.5rem",
-			height: "1.5rem",
+			width: "1.75em",
+			height: "1.75em",
 			padding: "0",
 			border: "0",
-			border_radius: vars.border.radius[1],
+			border_radius: "0.5em",
 			background: "transparent",
 			color: "inherit",
 			cursor: "pointer",
 		}),
-		css.rule(".attachment .action:hover", { background_color: muted }),
+		css.rule(".attachment .action:hover", {
+			background_color: `color-mix(in oklch, ${vars.color.neutral}, transparent 70%)`,
+		}),
 		// Optional whole-attachment trigger.
 		css.rule(".attachment .trigger", {
 			position: "absolute",
@@ -1075,17 +1126,26 @@ function attachment() {
 			cursor: "pointer",
 		}),
 		// States
-		css.rule(".attachment[data-state=idle]", { border_style: "dashed" }),
+		css.rule(".attachment[data-state=idle]", {
+			border_style: "dashed",
+			border_color: bd,
+			background_color: "transparent",
+		}),
+		// Error: tinted danger surface with a danger edge, not an inverted
+		// block; matches the alert's semantic language.
 		css.rule(".attachment[data-state=error]", {
-			background_color: vars.color.surface_text,
-			color: vars.color.surface,
+			background_color: `color-mix(in oklch, ${vars.color.danger}, transparent 90%)`,
+			color: vars.color.surface_text,
+		}),
+		css.rule([".attachment[data-state=error]", ".attachment[data-state=error]:hover"], {
+			border_color: vars.color.danger,
 		}),
 		css.rule(".attachment[data-state=error] .media", {
 			background_color: vars.color.surface,
-			color: vars.color.surface_text,
+			color: menuDanger,
 		}),
 		css.rule(".attachment[data-state=error] .description", {
-			color: "inherit",
+			color: menuDanger,
 		}),
 		css.rule(
 			[
@@ -1099,22 +1159,22 @@ function attachment() {
 			"50%": { opacity: "0.62" },
 		}),
 		// Sizes reuse the shared text size classes (.small, .smaller).
-		css.rule(".attachment.small", { gap: "0.4rem", padding: "0.4rem" }),
-		css.rule(".attachment.small .media", { width: "2rem" }),
-		css.rule(".attachment.smaller", { gap: "0.3rem", padding: "0.25rem" }),
-		css.rule(".attachment.smaller .media", { width: "1.75rem" }),
+		css.rule(".attachment.small", { gap: "0.5em", padding: "0.5em", font_size: "0.8125em" }),
+		css.rule(".attachment.small .media", { width: "2.25em" }),
+		css.rule(".attachment.smaller", { gap: "0.4em", padding: "0.375em", font_size: "0.75em" }),
+		css.rule(".attachment.smaller .media", { width: "2em" }),
 		// Vertical
 		css.rule(".attachment.vertical", {
 			flex_direction: "column",
 			align_items: "stretch",
-			width: "6rem",
+			width: "7em",
 		}),
 		css.rule(".attachment.vertical .media", { width: "100%" }),
-		css.rule(".attachment.vertical .content", { padding: "0 0.25rem" }),
+		css.rule(".attachment.vertical .content", { padding: "0 0.25em" }),
 		css.rule(".attachment.vertical .actions", {
 			position: "absolute",
-			top: "0.5rem",
-			right: "0.5rem",
+			top: "0.75em",
+			right: "0.75em",
 		}),
 	);
 }
@@ -1143,7 +1203,7 @@ function native() {
 			align_items: "center",
 			justify_content: "space-between",
 			gap: vars.gap,
-			padding: "0.8rem 1rem",
+			padding: "0.8em 1em",
 			cursor: "pointer",
 			font_weight: "600",
 		}),
@@ -1169,19 +1229,24 @@ function native() {
 		css.rule("details.accordion[open] > summary::after", {
 			transform: "rotate(90deg)",
 		}),
-		css.rule("details.accordion > :not(summary)", { padding: "0 1rem 1rem" }),
+		css.rule("details.accordion > :not(summary)", { padding: "0 1em 1em" }),
 		css.rule("dialog", {
 			width: `min(${vars.dialog.width}, calc(100vw - 2rem))`,
 			max_height: "85vh",
 			padding: "0",
 			border: `1px solid ${bd}`,
-			border_radius: "0.75rem",
+			border_radius: "0.5em",
 			background_color: vars.color.surface,
 			color: vars.color.surface_text,
 			box_shadow: "0 20px 48px rgb(9 9 11 / 0.18)",
 		}),
+		// Layout utilities live in a later layer; keep closed dialogs hidden nonetheless.
+		css.rule("dialog:not([open]):not(:popover-open)", { display: "none !important" }),
+		// The reset zeroes margins, which pins modal dialogs to the top-left;
+		// auto margins re-center them inside the fixed inset-0 box.
+		css.rule("dialog:modal", { margin: "auto" }),
 		css.rule("dialog > *", {
-			padding: "1.5rem",
+			padding: vars.dialog.padding.or("1em 1.25em"),
 		}),
 		css.rule("dialog > footer, dialog > [class*=footer]", {
 			padding_top: "0",
@@ -1194,21 +1259,67 @@ function native() {
 		}),
 		css.rule("dialog > footer", {
 			justify_content: "flex-end",
-			margin_top: "1.25rem",
+			margin_top: "0.5em",
 		}),
 		// Never paint closed popovers — author display must not override the UA hide.
 		css.rule("[popover]:not(:popover-open)", {
 			display: "none",
 		}),
 		css.rule("[popover]:popover-open", {
-			padding: "0.25rem",
+			padding: "0.25em",
 			border: `1px solid ${bd}`,
-			border_radius: "0.375rem",
+			border_radius: "0.375em",
 			background_color: vars.color.surface,
 			color: vars.color.surface_text,
 			box_shadow: "0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px rgb(9 9 11 / 0.08)",
 		}),
 		css.rule("[popover]::backdrop", { background_color: "transparent" }),
+		// Anchored dropdowns are at least as wide as the trigger and square the
+		// surface corner that meets it. Keep the trigger's own radii unchanged:
+		// its sibling cannot query which placement the popover actually used.
+		// The popover is the anchored container; its surface, edge and shadow
+		// are drawn by ::before so the corner radii can follow the placement
+		// actually used (an @container anchored() query only restyles
+		// descendants and pseudo-elements, never the container itself).
+		css.rule(".popover:popover-open", {
+			min_inline_size: "anchor-size(inline)",
+			container_type: "anchored",
+			// The 1px-outset ::before would otherwise add scrollbars.
+			overflow: "visible",
+			background_color: "transparent",
+			border_color: "transparent",
+			border_radius: "0px",
+			box_shadow: "none",
+		}),
+		css.rule(".popover.card:popover-open", {
+			__popover_radius: vars.card.border.radius.or("0.5em"),
+		}),
+		css.rule(".popover:popover-open::before", {
+			content: '""',
+			position: "absolute",
+			inset: "-1px",
+			z_index: "-1",
+			pointer_events: "none",
+			border: `1px solid ${bd}`,
+			background_color: vars.color.surface,
+			box_shadow: "0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px rgb(9 9 11 / 0.08)",
+			// Default placement: below the trigger, left edges aligned.
+			border_radius: popoverCorners(true, false, false, false),
+		}),
+		css.rule(".popover.card:popover-open::before", {
+			background_color: vars.background.color,
+		}),
+		// The square corner is the one touching the trigger.
+		...[
+			["flip-block", popoverCorners(false, false, false, true)],
+			["flip-inline", popoverCorners(false, true, false, false)],
+			["flip-block flip-inline", popoverCorners(false, false, true, false)],
+		].map(([fallback, radius]) =>
+			css.container(
+				`anchored(fallback: ${fallback})`,
+				css.rule(".popover:popover-open::before", { border_radius: radius }),
+			),
+		),
 		css.rule(
 			[
 				"menu[popover]:popover-open",
@@ -1219,7 +1330,7 @@ function native() {
 				display: "flex",
 				flex_direction: "column",
 				margin: "0",
-				padding: "0.25rem",
+				padding: "0.25em",
 				list_style: "none",
 			},
 		),
@@ -1233,8 +1344,8 @@ function native() {
 				align_items: "center",
 				gap: "0.5em",
 				width: "100%",
-				padding: "0.5rem 0.75rem",
-				border_radius: "0.25rem",
+				padding: "0.5em 0.75em",
+				border_radius: "0.25em",
 				color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 30%)`,
 				background: "transparent",
 				border: "0",
@@ -1249,7 +1360,7 @@ function native() {
 				"[popover]:popover-open menu.compact :is(a, button, [role=menuitem])",
 			],
 			{
-				padding: "0.35rem 0.5rem",
+				padding: "0.35em 0.5em",
 			},
 		),
 		css.rule(
@@ -1284,11 +1395,13 @@ function native() {
 		css.rule(["menu[popover] hr", "[popover] menu hr"], {
 			border: "0",
 			border_top: `1px solid ${bd}`,
-			margin: "0.25rem 0",
+			margin: "0.25em 0",
 		}),
-		css.rule("[popover]:popover-open.card, [popover].card:popover-open", {
-			padding: vars.card.padding.or("1.5rem"),
+		css.rule("[popover].card:popover-open", {
+			padding: vars.card.padding.or("1em"),
 		}),
+		// Copy and actions breathe: header text sits well clear of the buttons.
+		css.rule("[popover].card > footer", { margin_top: "1em" }),
 		css.rule("iconify-icon", {
 			display: "inline-block",
 			vertical_align: "-0.125em",
@@ -1362,11 +1475,15 @@ function native() {
 				box_shadow: "none",
 			},
 		),
+		css.rule(".tag button:focus-visible", {
+			outline: `${vars.control.outline.width.or("2px")} solid ${vars.focus.ring.color.or("currentColor")}`,
+			outline_offset: "2px",
+		}),
 	);
 }
 
 function meter() {
-	// Rendered unlayered so browser default meter/progress chrome doesn't win.
+	// Composed with the other components, including standalone module output.
 	// WebKit and Gecko use different pseudo-elements, so emit per-engine rules
 	// rather than combining prefixes; a selector list with an alien prefix is
 	// dropped by the other engine. Use the `background` shorthand with
@@ -1396,10 +1513,32 @@ function meter() {
 			border: "0",
 			border_radius: "999px",
 			overflow: "clip",
-			background: "transparent",
+			// The element paints the track (a faint neutral over the surface) so
+			// the full length reads; the engine bars stay transparent and the
+			// value sits on top.
+			background: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`,
 		}),
-		css.rule(webkitTrack, { background: "transparent" }),
-		css.rule(webkitValue, bg(meterColor)),
+		css.rule(webkitTrack, {
+			background: "transparent",
+			height: "100%",
+			border: "0",
+			box_shadow: "none",
+		}),
+		css.rule("meter::-webkit-meter-inner-element", {
+			display: "flex",
+			align_items: "stretch",
+			height: "100%",
+		}),
+		// UA meter values carry a highlight gradient and an inset shadow that
+		// leave a thin lit strip; fill the track height flat instead.
+		css.rule(webkitValue, {
+			...bg(meterColor),
+			height: "100%",
+			align_self: "stretch",
+			box_sizing: "border-box",
+			border_radius: "999px",
+			box_shadow: "none",
+		}),
 		css.rule(mozValue, bg(meterColor)),
 		...colors.semantic.map((name) =>
 			css.rule(
@@ -1557,6 +1696,7 @@ export default css.named({
 	avatar: avatar(),
 	attachment: attachment(),
 	native: native(),
+	meter: meter(),
 	feedback: feedback(),
 	pagination: pagination(),
 	buttongroup: buttongroup(),

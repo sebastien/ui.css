@@ -1,28 +1,5 @@
 import { COLORS, SEMANTIC } from "../css/colors.js";
-
-const split = (value) => {
-	const result = [];
-	let depth = 0;
-	let start = 0;
-	for (let i = 0; i < value.length; i++) {
-		if (value[i] === "(") depth++;
-		else if (value[i] === ")") depth--;
-		else if (value[i] === "," && depth === 0) {
-			result.push(value.slice(start, i).trim());
-			start = i + 1;
-		}
-	}
-	result.push(value.slice(start).trim());
-	return result.filter(Boolean);
-};
-
-const compose = (parents, selector) => {
-	const children = split(selector);
-	if (!parents.length) return children;
-	return parents.flatMap((parent) =>
-		children.map((child) => (child.includes("&") ? child.replaceAll("&", parent) : `${parent} ${child}`)),
-	);
-};
+import { blockcompose, selectorchars } from "./uicss.js";
 
 function walk(value, parents, visit) {
 	if (!value) return;
@@ -31,7 +8,7 @@ function walk(value, parents, visit) {
 		return;
 	}
 	if (value.selectors && value.properties) {
-		const selectors = compose(parents, value.selectors.join(","));
+		const selectors = blockcompose(parents, value.selectors);
 		for (const selector of selectors) visit(selector);
 		for (const child of value.children || []) walk(child, selectors, visit);
 		return;
@@ -41,7 +18,10 @@ function walk(value, parents, visit) {
 	}
 }
 
-const classes = (selector) => [...selector.matchAll(/\.([a-zA-Z_][\w-]*)/g)].map((match) => match[1]);
+const classes = (selector) => [...selectorchars(selector)]
+	.filter(({ char }) => char === ".")
+	.map(({ index }) => selector.slice(index).match(/^\.([a-zA-Z_][\w-]*)/)?.[1])
+	.filter(Boolean);
 
 const tokenKind = (name, value) => {
 	if (name.startsWith("--color-")) return "color";
@@ -68,12 +48,9 @@ function tokenCatalog(value, output = []) {
 const placeholder = (name) => `\${${name}}`;
 
 const subjectOf = (selector) => {
-	let depth = 0;
 	let start = 0;
-	for (let i = 0; i < selector.length; i++) {
-		if (selector[i] === "(") depth++;
-		else if (selector[i] === ")") depth--;
-		else if (depth === 0 && (/[\s>+~]/.test(selector[i]))) start = i + 1;
+	for (const { char, index, depth } of selectorchars(selector)) {
+		if (depth === 0 && /[\s>+~]/.test(char)) start = index + 1;
 	}
 	return selector.slice(start).trim();
 };
@@ -86,11 +63,11 @@ function hostOf(selector) {
 	if (!tag && !subject.startsWith(".")) return;
 	const host = tag || subjectClasses[0];
 	if (!host) return;
-	if (host === "button" || /input\[type=(submit|button|reset)/.test(subject)) return "button";
-	if (/input\[type=checkbox/.test(subject)) return "checkbox";
-	if (/input\[type=radio/.test(subject)) return "radio";
-	if (/input\[type=range/.test(subject)) return "range";
-	if (/role=switch/.test(subject) || host === "toggle") return "toggle";
+	if (host === "button" || /input\[type=["']?(submit|button|reset)/.test(subject)) return "button";
+	if (/role=["']?switch/.test(subject) || host === "toggle") return "toggle";
+	if (/input\[type=["']?checkbox/.test(subject)) return "checkbox";
+	if (/input\[type=["']?radio/.test(subject)) return "radio";
+	if (/input\[type=["']?range/.test(subject)) return "range";
 	return host.replace(/^\./, "");
 }
 
@@ -121,7 +98,6 @@ export function catalog(value) {
 	walk(value, [], (selector) => {
 		const names = classes(selector);
 		if (selector.match(/^\.[a-zA-Z_][\w-]*$/)) global.add(names[0]);
-		if (names.length < 2) return;
 		const host = hostOf(selector);
 		if (!host) return;
 		const subject = subjectOf(selector);
@@ -169,12 +145,21 @@ export function catalog(value) {
 		}
 		ops.push({ template: item.template, vocab: vocabNames.get(signature) });
 	}
+	const semantics = new Map();
 	for (const [name, values] of bound) {
-		const known = SEMANTIC.includes(name)
-			? { template: `.${placeholder("semantic")}`, vocab: "semantic" }
-			: { template: `.${name}` };
-		if (known.vocab) vocabs.semantic = [...SEMANTIC];
-		ops.push({ ...known, on: [...values].sort() });
+		const on = [...values].sort();
+		if (!SEMANTIC.includes(name)) {
+			ops.push({ template: `.${name}`, on });
+			continue;
+		}
+		const signature = JSON.stringify(on);
+		if (!semantics.has(signature)) semantics.set(signature, { on, values: [] });
+		semantics.get(signature).values.push(name);
+	}
+	for (const [index, item] of [...semantics.values()].entries()) {
+		const vocab = index === 0 ? "semantic" : `semantic${index + 1}`;
+		vocabs[vocab] = item.values.sort();
+		ops.push({ template: `.${placeholder("semantic")}`, vocab, on: item.on });
 	}
 	return {
 		vocabs,

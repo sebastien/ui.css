@@ -17,7 +17,8 @@ test("compact action padding overrides the action default", async ({ page }) => 
 
 	// Tight adds a 0.75em font step, so its em padding resolves against 12px
 	// (0.1em 0.15em) and is intentionally smaller than compact's 16px base.
-	expect(padding).toEqual(["8px 12.8px", "2.4px 4px", "1.2px 1.8px"]);
+	// Default 0.5em 0.75em, compact 0.375em 0.5em at the 16px base.
+	expect(padding).toEqual(["8px 12px", "6px 8px", "1.2px 1.8px"]);
 });
 
 test("compact tabs tighten padding across every presentation", async ({ page }) => {

@@ -28,7 +28,14 @@ These properties can be overridden to theme the application.
 - `--color-link`: Mode-paired link text (AA against the page in both modes).
 - `--color-focus`: Focus ring color for raw outlines (defaults to `--color-neutral`).
 
-Mode roles are paired: `--color-neutral-{light,dark}`, `--color-link-{light,dark}`, and `--color-primary-dark` are derived at build time by `src/js/contrast.js`. The `.light` / `.dark` rules repoint the singular roles at the matching pair and re-derive the paint channels (see `docs/spec/spec-001-colors.md`).
+Mode roles have independent `--color-{role}-{light,dark}` inputs for `neutral`,
+`link`, `primary`, `accent`, `secondary`, `tertiary`, `success`, `info`, `warning`,
+and `error`. Defaults include dark counterparts solved at build time by
+`src/js/contrast.js`. Override the paired inputs when theming across nested modes;
+the `.light` / `.dark` rules repoint the singular roles at the matching pair and
+re-derive the paint channels. `danger` remains an alias of the current `error`.
+Custom inputs must be contrast-checked separately; the solver does not run in the
+browser (see `docs/colors.md`).
 
 #### Property Specific Colors (Base, Tint, Blend, Opacity)
 Each of these properties supports `base`, `tint`, `blend`, and `opacity` tokens (e.g., `--background-color-base`, `--background-color-blend`). The computed mix is exposed as `--{property}-color`.
@@ -61,6 +68,7 @@ Each of these properties supports `base`, `tint`, `blend`, and `opacity` tokens 
 
 #### Component Specific (Button, Input, etc.)
 Controls use shared `--control-*` and per-kind `--field-*`/`--action-*` namespaces, with component-specific namespaces for `checkbox`, `radio`, `toggle`, `range`, `select`, and `selector`:
+- `--control-height` (default `2.25em`) and `--control-height-compact` (`2em`): buttons, text inputs, selects and `.input` composites share this height, so rows line up whether or not the control has a border. Add `.icon`/`.blank` to opt out.
 - `--control-font-*`, `--control-padding`, `--control-padding-{compact,tight}`, `--control-gap`,
   `--control-border-radius`.
 - `--control-color-*`, `--control-background-*`, `--control-border-*`, `--control-outline-*`: Each color channel supports `base`, `tint`, `blend`, and `opacity`. `--border-color-*` is decorative chrome; `--control-border-*` is interactive. `--control-background-*` is scoped to painted controls (not a root token).

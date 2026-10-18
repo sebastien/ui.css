@@ -231,6 +231,16 @@ export default named({
 		namedAnimation(".backdrop-out", "backdrop-out", {
 			__motion_animation_duration: fast,
 		}),
+		namedAnimation("dialog.dialog-in::backdrop", "backdrop-in", {
+			__motion_animation_duration: fast,
+			__motion_animation_ease: softer,
+			animation_fill_mode: "both",
+		}),
+		namedAnimation("dialog.dialog-out::backdrop", "backdrop-out", {
+			__motion_animation_duration: fast,
+			__motion_animation_ease: softer,
+			animation_fill_mode: "both",
+		}),
 		namedAnimation(".drawer-in-left", "drawer-in-left", {
 			__motion_animation_duration: slow,
 			__motion_animation_ease: softer,
@@ -474,6 +484,7 @@ export default named({
 			transition: `grid-template-rows ${slow} ${softer}`,
 		}),
 		rule(".accordion > :not(summary)", {
+			min_height: "0",
 			overflow: "clip",
 		}),
 		rule([".accordion:not(details).is-open", ".accordion:not(details)[open]"], {
@@ -580,6 +591,10 @@ export default named({
 		rule(
 			[
 				".anim",
+				".caret-blink",
+				".attachment[data-state=uploading] .title",
+				".attachment[data-state=processing] .title",
+				"[aria-busy=true].loading::after",
 				".pulse",
 				".shimmer::after",
 				".skeleton::after",

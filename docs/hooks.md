@@ -55,7 +55,7 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 - `--field-border-{base,tint,blend,opacity}`
 - `--field-hover-border`, `--field-hover-background`
 - `--field-focus-border`, `--field-focus-background` — also `:focus-within` on composites
-- `--field-success-border`, `--field-warning-border`, `--field-error-border` — `.complete` reads success, `.danger` reads error. These win over hover and focus, and also tint the state icons (`svg`, `ui-icon`) inside the field; unset, icons stay on `currentColor`.
+- `--field-success-border`, `--field-warning-border`, `--field-error-border` — `.complete` reads success, `.danger` reads error. Unset, the border and ring fall back to the semantic success/warning/error color. These win over hover and focus, and also tint the state icons (`svg`, `ui-icon`) inside the field; unset, icons stay on `currentColor`.
 - `--field-placeholder-color`, `--field-placeholder-opacity` — unset reverts to the UA placeholder. Set opacity to `1` when pinning a color.
 - `--field-font-weight`
 - `--field-font-line`, `--field-font-line-compact`
@@ -74,6 +74,7 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 ### Sections (`details.section`)
 - `--section-border-radius`, `--section-margin`
 - `--section-summary-padding`, `--section-body-padding`
+- `--section-summary-gap`, `--section-marker-size`, `--section-marker-stroke`
 
 ### Pills, badges, counters (`.pill`, `.badge`, `.count`)
 - `--pill-gap`, `--pill-bg`, `--pill-text`, `--pill-dot-color`
