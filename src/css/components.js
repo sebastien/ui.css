@@ -474,28 +474,47 @@ function divider() {
 
 function toast(...rest) {
 	return css.group(
+		// Compact by default: a 0.875em body sized to its content (the em
+		// padding, gap and radius all scale with the font size, so the
+		// shared .small / .large text sizes resize the whole toast).
 		css.rule(".toast", {
 			display: "grid",
-			gap: "0.35rem",
-			min_width: "18rem",
-			padding: "0.9rem 1rem",
+			gap: "0.25em",
+			width: "fit-content",
+			max_width: "100%",
+			min_width: "14em",
+			box_sizing: "border-box",
+			font_size: "0.875em",
+			line_height: "1.35",
+			padding: vars.toast.padding.or("0.625em 0.875em"),
 			border: `1px solid ${bd}`,
-			border_radius: vars.border.radius[2],
+			border_radius: vars.toast.radius.or("0.5em"),
 			background_color: vars.color.surface,
-			box_shadow: "0 12px 28px rgb(41 37 34 / 0.14)",
+			color: vars.color.surface_text,
+			box_shadow: "0 0.5em 1.5em rgb(41 37 34 / 0.12)",
+		}),
+		css.rule(".toast > strong", { font_weight: "600" }),
+		css.rule(".toast > :not(strong, button, .button)", {
+			color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 30%)`,
 		}),
 		// Actions keep their natural size at the end of the row instead of
 		// stretching across the grid cell.
 		css.rule([".toast > button", ".toast > .button", ".toast > a.button"], {
 			justify_self: "end",
+			margin_top: "0.25em",
+		}),
+		// An outlined action inside a toast takes the soft decorative edge, not
+		// the full-strength control edge, which is heavy on a small surface.
+		css.rule([".toast > button.outline", ".toast > .button.outline"], {
+			border_color: bd,
 		}),
 		css.rule(".toasts", {
 			position: "fixed",
 			z_index: "10",
-			top: "1rem",
-			right: "1rem",
+			top: "1em",
+			right: "1em",
 			display: "grid",
-			gap: "0.75rem",
+			gap: "0.5em",
 		}),
 		...rest,
 	);
@@ -1336,8 +1355,8 @@ function native() {
 		),
 		css.rule(
 			[
-				"menu[popover]:popover-open :is(a, button, [role=menuitem])",
-				"[popover]:popover-open menu :is(a, button, [role=menuitem])",
+				"menu[popover]:popover-open :is(a, button, [role=menuitem], [role=option])",
+				"[popover]:popover-open menu :is(a, button, [role=menuitem], [role=option])",
 			],
 			{
 				display: "flex",
@@ -1367,6 +1386,9 @@ function native() {
 			[
 				"menu[popover]:popover-open :is(a, button, [role=menuitem]):hover",
 				"[popover]:popover-open menu :is(a, button, [role=menuitem]):hover",
+				// Listbox options: the active (keyboard) option reads like hover.
+				"menu[popover]:popover-open [role=option]:hover",
+				"menu[popover]:popover-open [role=option][aria-selected=true]",
 			],
 			{
 				background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 90%)`,
@@ -1397,6 +1419,22 @@ function native() {
 			border_top: `1px solid ${bd}`,
 			margin: "0.25em 0",
 		}),
+		// Checkable menu items reserve a leading slot and show a check when
+		// aria-checked="true", so toggles and choices need no extra markup.
+		css.rule(
+			[
+				"menu[popover]:popover-open :is([role=menuitemcheckbox], [role=menuitemradio])",
+				"[popover]:popover-open menu :is([role=menuitemcheckbox], [role=menuitemradio])",
+			],
+			{ padding_left: "2em", position: "relative" },
+		),
+		css.rule(
+			[
+				"menu[popover]:popover-open :is([role=menuitemcheckbox], [role=menuitemradio])[aria-checked=true]::before",
+				"[popover]:popover-open menu :is([role=menuitemcheckbox], [role=menuitemradio])[aria-checked=true]::before",
+			],
+			{ content: '"✓"', position: "absolute", left: "0.75em" },
+		),
 		css.rule("[popover].card:popover-open", {
 			padding: vars.card.padding.or("1em"),
 		}),
@@ -1407,77 +1445,124 @@ function native() {
 			vertical_align: "-0.125em",
 			line_height: "1",
 		}),
+		// Tag input: the container is the field (edge, fill, focus halo, 2.25em
+		// row height, same as .input); the typing area inside is chromeless so
+		// there is exactly one outline, drawn by the container.
 		css.rule(".tags", {
 			display: "flex",
 			flex_wrap: "wrap",
 			align_items: "center",
-			gap: "0.375rem",
-			padding: "0.5rem 0.75rem",
-			border: `1px solid ${bd}`,
-			border_radius: "0.375rem",
+			gap: "0.375em",
+			box_sizing: "border-box",
+			min_height: vars.control.height.or("2.25em"),
+			padding: "0.25em 0.5em",
+			border: `1px solid ${tagEdge(vars.control.border.opacity.or(0.75))}`,
+			border_radius: vars.field.border.radius.or("0.25em"),
 			background_color: vars.color.surface,
+			color: vars.color.surface_text,
+			cursor: "text",
+			transition: "border-color 120ms ease, outline-color 120ms ease",
+		}),
+		css.rule(".tags:hover", { border_color: tagEdge(0.95) }),
+		// Suggestions: a sibling .popover opens flush under the field. Anchor
+		// it with --popover-anchor (the field needs a matching anchor-name),
+		// and square the field's bottom corners while it is open.
+		css.rule(".tags:has(+ .popover:popover-open)", {
+			border_end_start_radius: "0px",
+			border_end_end_radius: "0px",
+		}),
+		css.rule(".tags:focus-within", {
+			border_color: tagEdge(1),
+			outline: `3px solid ${tagEdge(0.3)}`,
+			outline_offset: "0px",
 		}),
 		css.rule(".tags input", {
-			flex: "1",
-			min_width: "8ch",
+			flex: "1 1 6em",
+			min_width: "6em",
+			height: "auto",
+			min_height: "0",
+			margin: "0",
+			padding: "0.125em 0.25em",
 			border: "0",
+			border_radius: "0",
 			background: "transparent",
-			padding: "0",
+			box_shadow: "none",
+			font: "inherit",
+			line_height: "1.25",
+			color: "inherit",
 		}),
+		// The container owns focus; kill every field-chrome state on the input.
+		css.rule(
+			[".tags input:hover", ".tags input:focus", ".tags input:focus-visible", ".tags input:active"],
+			{
+				border: "0",
+				outline: "none",
+				outline_width: "0px",
+				background: "transparent",
+				box_shadow: "none",
+			},
+		),
+		css.rule(".tags input::placeholder", {
+			color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 45%)`,
+		}),
+		// Chips: a solid neutral wash with full-strength text (>= 7:1), a
+		// slightly heavier weight, and a round remove target.
 		css.rule(".tag", {
 			display: "inline-flex",
 			align_items: "center",
-			gap: "0.25em",
-			font_size: "0.75em",
+			gap: "0.125em",
+			font_size: "0.875em",
 			font_weight: "500",
-			padding: "0 0.25em 0 0.625em",
-			border_radius: "9999px",
-			background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 88%)`,
+			line_height: "1.25",
+			padding: "0.125em 0.25em 0.125em 0.625em",
+			border_radius: "999px",
+			background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`,
 			color: vars.color.surface_text,
 			white_space: "nowrap",
+			cursor: "default",
 		}),
+		...colors.semantic
+			.filter((name) => !["paper", "ink", "neutral"].includes(name))
+			.map((name) =>
+				css.rule(`.tag.${name}`, {
+					background_color: `color-mix(in oklch, ${vars.color[name]}, ${vars.color.surface} 82%)`,
+					// Same AA recipe as alerts: the hue pulled toward the text pole.
+					color: `color-mix(in srgb, ${vars.color[name]}, ${vars.color.surface_text} 60%)`,
+				}),
+			),
 		css.rule(".tag button", {
 			display: "inline-flex",
 			align_items: "center",
 			justify_content: "center",
+			flex: "none",
 			aspect_ratio: "1",
 			width: "1.5em",
 			height: "1.5em",
+			min_height: "0",
 			padding: "0",
 			border: "0",
 			background: "transparent",
 			font: "inherit",
 			line_height: "0",
 			color: "inherit",
+			opacity: "0.6",
 			cursor: "pointer",
 			border_radius: "50%",
 			outline: "none",
 			box_shadow: "none",
+			transition: "background-color 120ms ease, opacity 120ms ease",
 		}),
-		css.rule(
-			[
-				".tag button:hover",
-				".tag button.hover",
-			],
-			{ opacity: "0.6" },
-		),
-		css.rule(
-			[
-				".tag button:focus",
-				".tag button:focus-visible",
-				".tag button:active",
-				".tag button.focus",
-				".tag button.active",
-			],
-			{
-				outline: "none",
-				outline_width: "0px",
-				box_shadow: "none",
-			},
-		),
+		css.rule([".tag button:hover", ".tag button.hover"], {
+			opacity: "1",
+			background_color: "color-mix(in oklch, currentColor 16%, transparent)",
+		}),
+		css.rule([".tag button:active", ".tag button.active"], {
+			background_color: "color-mix(in oklch, currentColor 26%, transparent)",
+		}),
 		css.rule(".tag button:focus-visible", {
-			outline: `${vars.control.outline.width.or("2px")} solid ${vars.focus.ring.color.or("currentColor")}`,
-			outline_offset: "2px",
+			opacity: "1",
+			outline: `2px solid currentColor`,
+			outline_offset: "1px",
 		}),
 	);
 }
@@ -1551,6 +1636,11 @@ function meter() {
 		),
 	);
 }
+
+// Edge color of a tag input at a given alpha: ink over the surface, the same
+// recipe the field edge uses (alpha only, never mixed toward paper).
+const tagEdge = (alpha) =>
+	`color-mix(in oklch, ${vars.color.surface_text}, transparent calc(100% - 100% * ${alpha}))`;
 
 function feedback() {
 	return css.group(

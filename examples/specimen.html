@@ -33,6 +33,88 @@
       }
     </style>
     <script>
+      // Tag inputs: Enter adds a chip, Backspace on an empty field removes the last.
+      document.addEventListener("click", (event) => {
+        const remove = event.target.closest?.(".tag > button")
+        if (remove) { remove.closest(".tag").remove(); return }
+        const tags = event.target.closest?.(".tags")
+        if (tags && event.target === tags) tags.querySelector("input")?.focus()
+      })
+      document.addEventListener("keydown", (event) => {
+        const input = event.target.closest?.(".tags input")
+        if (!input) return
+        const value = input.value.trim()
+        if (event.key === "Enter" && value) {
+          event.preventDefault()
+          const tag = document.createElement("span")
+          tag.className = "tag"
+          tag.append(value)
+          const button = document.createElement("button")
+          button.setAttribute("aria-label", "Remove " + value)
+          button.textContent = "×"
+          tag.append(button)
+          input.before(tag)
+          input.value = ""
+        } else if (event.key === "Backspace" && !input.value) {
+          input.previousElementSibling?.matches(".tag") && input.previousElementSibling.remove()
+        }
+      })
+
+      // Tag autocomplete: filter suggestions, arrows move, Enter/click picks.
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-autocomplete]").forEach((field, index) => {
+          const input = field.querySelector("input")
+          const menu = field.nextElementSibling
+          const all = menu.dataset.options.split(",")
+          const anchor = "--tags-" + index
+          field.style.anchorName = anchor
+          menu.style.positionAnchor = anchor
+          menu.style.setProperty("--popover-anchor", anchor)
+          let active = -1
+          const taken = () => [...field.querySelectorAll(".tag")].map((tag) => tag.firstChild.textContent.toLowerCase())
+          const items = () => [...menu.querySelectorAll("[role=option]")]
+          const close = () => { if (menu.matches(":popover-open")) menu.hidePopover(); field.setAttribute("aria-expanded", "false"); active = -1 }
+          const highlight = (next) => {
+            const list = items()
+            if (!list.length) return
+            active = (next + list.length) % list.length
+            list.forEach((item, i) => item.setAttribute("aria-selected", i === active))
+          }
+          const render = () => {
+            const q = input.value.trim().toLowerCase()
+            const matches = all.filter((name) => !taken().includes(name.toLowerCase()) && name.toLowerCase().includes(q))
+            menu.replaceChildren(...matches.map((name) => {
+              const option = document.createElement("button")
+              option.type = "button"; option.setAttribute("role", "option"); option.tabIndex = -1; option.textContent = name
+              option.addEventListener("pointerdown", (event) => event.preventDefault())
+              option.addEventListener("click", () => pick(name))
+              return option
+            }))
+            if (!matches.length) return close()
+            if (!menu.matches(":popover-open")) menu.showPopover()
+            field.setAttribute("aria-expanded", "true")
+            highlight(0)
+          }
+          const pick = (name) => {
+            const tag = document.createElement("span")
+            tag.className = "tag"; tag.append(name)
+            const button = document.createElement("button")
+            button.setAttribute("aria-label", "Remove " + name); button.textContent = "×"
+            tag.append(button); input.before(tag)
+            input.value = ""; close(); input.focus()
+          }
+          input.addEventListener("input", render)
+          input.addEventListener("focus", render)
+          input.addEventListener("blur", close)
+          input.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowDown") { event.preventDefault(); menu.matches(":popover-open") ? highlight(active + 1) : render() }
+            else if (event.key === "ArrowUp") { event.preventDefault(); highlight(active - 1) }
+            else if (event.key === "Enter" && active >= 0 && menu.matches(":popover-open")) { event.preventDefault(); event.stopImmediatePropagation(); pick(items()[active].textContent) }
+            else if (event.key === "Escape") close()
+          }, true)
+        })
+      })
+
       // Segmented toggles: single-select among plain aria-pressed options.
       document.addEventListener("click", (event) => {
         const option = event.target.closest?.(".selector.toggle > button[aria-pressed]")
@@ -1482,10 +1564,36 @@ const result = "fast, consistent styling"</code></pre>
               <div class="stack g-5">
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Chips</p>
-                  <div class="tags"><span class="tag">apple<button aria-label="Remove apple">×</button></span><span class="tag">mango<button aria-label="Remove mango">×</button></span><input class="fit-w" aria-label="Add tags" placeholder="Add tags ..." /></div>
+                  <div class="tags" data-tags><span class="tag">apple<button aria-label="Remove apple">×</button></span><span class="tag">mango<button aria-label="Remove mango">×</button></span><input aria-label="Add tags" placeholder="Add tags, press Enter" /></div>
+                  <p class="m-0 dim small">Type and press Enter to add; Backspace on an empty field removes the last tag.</p>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Colors</p>
+                  <div class="tags">
+                    <span class="tag primary">design<button aria-label="Remove design">×</button></span>
+                    <span class="tag success">shipped<button aria-label="Remove shipped">×</button></span>
+                    <span class="tag warning">review<button aria-label="Remove review">×</button></span>
+                    <span class="tag danger">blocked<button aria-label="Remove blocked">×</button></span>
+                    <span class="tag">neutral<button aria-label="Remove neutral">×</button></span>
+                    <input aria-label="Add tags" placeholder="Add…" />
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Empty</p>
+                  <div class="tags"><input aria-label="Add tags" placeholder="Add tags …" /></div>
                 </div>
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Autocomplete</p>
+                  <p class="m-0 dim small">A custom suggestion popover: the look is CSS (<code>.tags</code> + a sibling <code>menu.popover[popover=manual]</code> with <code>role="option"</code> items); filtering and arrow-key selection are a few lines of script in this page.</p>
+                  <div class="tags" data-autocomplete role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="specimen-suggest">
+                    <span class="tag primary">apple<button aria-label="Remove apple">×</button></span>
+                    <input aria-label="Add a fruit" aria-autocomplete="list" aria-controls="specimen-suggest" placeholder="Type a fruit…" autocomplete="off" />
+                  </div>
+                  <menu id="specimen-suggest" class="popover" popover="manual" role="listbox" data-options="Apple,Apricot,Banana,Blueberry,Cherry,Grape,Mango,Melon,Orange,Peach,Pear,Pineapple"></menu>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Native datalist</p>
+                  <p class="m-0 dim small">The browser's own suggestions on a plain input (not styleable).</p>
                   <input class="fit-w" list="specimen-fruits" aria-label="Type a fruit name" placeholder="Type a fruit name" />
                   <datalist id="specimen-fruits"><option>Apple</option><option>Apricot</option><option>Banana</option><option>Cherry</option><option>Mango</option><option>Melon</option></datalist>
                 </div>
@@ -1874,8 +1982,12 @@ const result = "fast, consistent styling"</code></pre>
             </section>
             <section id="toast-demo" class="stack g-4 p-8">
               <h2 class="h3 m-0">Toast</h2>
-              <p class="m-0 dim w-content"><code>output.toast[role=status]</code>: title, message, and an action button.</p>
-              <output class="toast" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output>
+              <p class="m-0 dim w-content"><code>output.toast[role=status]</code>: title, message, and an action button. Compact by default; the shared <code>small</code> and <code>large</code> text sizes scale the whole toast.</p>
+              <div class="row wrap g-4 items-start">
+                <div class="stack g-1"><span class="small b">Small</span><output class="toast small" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+                <div class="stack g-1"><span class="small b">Default</span><output class="toast" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+                <div class="stack g-1"><span class="small b">Large</span><output class="toast large" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+              </div>
             </section>
             <section id="meter-progress-demo" class="stack g-4 p-8">
               <h2 class="h3 m-0">Meter and Progress</h2>

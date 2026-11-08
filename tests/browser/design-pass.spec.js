@@ -260,3 +260,22 @@ test("divider handles keep the same thickness in both orientations", async ({ pa
 	expect(vertical[1]).toBe(horizontal[0]);
 	expect(vertical[0]).toBeGreaterThan(1);
 });
+
+test("a tag input draws one focus outline, on the container", async ({ page }) => {
+	await render(
+		page,
+		`<div id="t" class="tags"><span class="tag">a<button aria-label="Remove a">×</button></span><input id="i" aria-label="Add" /></div>`,
+	);
+	await page.focus("#i");
+	const state = await page.evaluate(() => {
+		const box = getComputedStyle(document.getElementById("t"));
+		const input = getComputedStyle(document.getElementById("i"));
+		return {
+			boxOutline: box.outlineWidth,
+			inputOutline: input.outlineWidth,
+			inputBorder: input.borderTopWidth,
+			height: Math.round(document.getElementById("t").getBoundingClientRect().height),
+		};
+	});
+	expect(state).toEqual({ boxOutline: "3px", inputOutline: "0px", inputBorder: "0px", height: 36 });
+});
