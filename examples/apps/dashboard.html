@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard · ui.css app fixture</title>
+    <link rel="stylesheet" href="../../dist/ui.css" />
+  </head>
+  <!-- App fixture: written strictly with ui.css primitives and semantic HTML,
+       the way the ui-css skill asks agents to build. Used to judge defaults. -->
+  <body>
+    <header class="row g-3 pw-6 ph-3 bd-b">
+      <strong class="fill">Acme Console</strong>
+      <input type="search" placeholder="Search…" aria-label="Search" style="max-width: 16rem" />
+      <button class="ghost">Docs</button>
+      <button class="primary">New project</button>
+    </header>
+    <main class="limit-page stack g-6 pw-6 ph-6" style="margin-inline: auto">
+      <section class="row g-3">
+        <hgroup class="fill stack g-1">
+          <h1>Projects</h1>
+          <p class="tx-muted">Everything deployed from your organisation.</p>
+        </hgroup>
+        <div class="selector">
+          <input id="filter-all" type="radio" name="filter" checked /><label for="filter-all">All</label>
+          <input id="filter-active" type="radio" name="filter" /><label for="filter-active">Active</label>
+          <input id="filter-archived" type="radio" name="filter" /><label for="filter-archived">Archived</label>
+        </div>
+      </section>
+
+      <section class="grid col-4 g-4">
+        <article class="card stack g-1">
+          <small class="tx-muted">Requests</small>
+          <strong class="h3">1.28M</strong>
+          <small class="tx-muted"><span class="tx tx-success">+12%</span> from last week</small>
+        </article>
+        <article class="card stack g-1">
+          <small class="tx-muted">Error rate</small>
+          <strong class="h3">0.42%</strong>
+          <small class="tx-muted"><span class="tx tx-error">+0.1%</span> from last week</small>
+        </article>
+        <article class="card stack g-1">
+          <small class="tx-muted">p95 latency</small>
+          <strong class="h3">182 ms</strong>
+          <small class="tx-muted">Stable</small>
+        </article>
+        <article class="card stack g-1">
+          <small class="tx-muted">Deploys</small>
+          <strong class="h3">37</strong>
+          <small class="tx-muted">This month</small>
+        </article>
+      </section>
+
+      <section class="grid-items g-4">
+        <article class="card stack g-3">
+          <div class="row g-2">
+            <h3 class="fill">Billing API</h3>
+            <span class="pill success">Active</span>
+            <button class="ghost icon compact" aria-label="More options">⋯</button>
+          </div>
+          <p class="tx-muted">Deployed 3 hours ago from main. 12 services across 4 regions.</p>
+          <footer class="row end g-2">
+            <button class="outline">Details</button>
+            <button class="primary">Open</button>
+          </footer>
+        </article>
+        <article class="card stack g-3">
+          <div class="row g-2">
+            <h3 class="fill">Marketing site</h3>
+            <span class="pill warning">Degraded</span>
+            <button class="ghost icon compact" aria-label="More options">⋯</button>
+          </div>
+          <p class="tx-muted">Deployed yesterday from release/2.4. Edge cache hit rate is dropping.</p>
+          <footer class="row end g-2">
+            <button class="outline">Details</button>
+            <button class="primary">Open</button>
+          </footer>
+        </article>
+        <article class="card stack g-3">
+          <div class="row g-2">
+            <h3 class="fill">Data pipeline</h3>
+            <span class="pill">Paused</span>
+            <button class="ghost icon compact" aria-label="More options">⋯</button>
+          </div>
+          <p class="tx-muted">Paused by Sam on 12 Nov. Resume to continue nightly imports.</p>
+          <footer class="row end g-2">
+            <button class="outline">Details</button>
+            <button class="primary">Resume</button>
+          </footer>
+        </article>
+      </section>
+
+      <section class="grid col-2 g-4">
+        <form class="card stack g-4">
+          <hgroup class="stack g-1">
+            <h2>Project settings</h2>
+            <p class="tx-muted">Changes apply on the next deploy.</p>
+          </hgroup>
+          <label class="field">
+            <span>Name</span>
+            <input type="text" value="Billing API" />
+          </label>
+          <label class="field">
+            <span>Alert email</span>
+            <input type="email" placeholder="you@example.com" />
+            <small class="hint">Used for incident notifications.</small>
+          </label>
+          <label class="field">
+            <span>Region</span>
+            <select>
+              <option>eu-west-1</option>
+              <option>us-east-1</option>
+              <option>ap-southeast-2</option>
+            </select>
+          </label>
+          <label class="row g-2"><input type="checkbox" role="switch" checked /> Enable autoscaling</label>
+          <label class="row g-2"><input type="checkbox" checked /> Send weekly report</label>
+          <label class="row g-2"><input type="checkbox" /> Mute weekend alerts</label>
+          <hr />
+          <footer class="row end g-2">
+            <button type="button" class="ghost">Cancel</button>
+            <button class="primary">Save changes</button>
+          </footer>
+        </form>
+        <div class="stack g-4">
+          <div class="alert warning">
+            <strong>Trial ending.</strong> Your trial ends in 3 days. Add a payment method to keep deploying.
+          </div>
+          <section class="card stack g-3">
+            <div class="row g-2">
+              <h2 class="fill">Recent activity</h2>
+              <button class="ghost compact">View all</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Event</th><th>User</th><th>Status</th><th>When</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Deploy #482</td><td>sam</td><td><span class="pill success">Success</span></td><td>2m ago</td></tr>
+                <tr><td>Rollback #481</td><td>alex</td><td><span class="pill error">Failed</span></td><td>1h ago</td></tr>
+                <tr><td>Config change</td><td>jo</td><td><span class="pill">Applied</span></td><td>3h ago</td></tr>
+                <tr><td>Deploy #480</td><td>sam</td><td><span class="pill success">Success</span></td><td>5h ago</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <nav class="tabs" role="tablist">
+            <a class="tab" role="tab" aria-selected="true">Overview</a>
+            <a class="tab" role="tab">Logs</a>
+            <a class="tab" role="tab">Metrics</a>
+            <a class="tab" role="tab">Settings</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

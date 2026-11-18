@@ -1,5 +1,15 @@
 import { vars, on, root, rule, layer, times } from "../js/uicss.js";
 import { all, inputs, controls } from "./lib/tags.js";
+import { colormix, mutedText, softopacity } from "./colors.js";
+
+// Structural hairline, resolved per element so it follows .light/.dark
+// (the :root-published --border-color would freeze to the light pole).
+const hairline = colormix(
+	vars.border.color.base,
+	vars.border.color.tint,
+	vars.border.color.blend,
+	softopacity(vars.border.color.opacity),
+);
 
 export default layer(
 	rule([...all, ".reset"], {
@@ -67,6 +77,62 @@ export default layer(
 	}),
 	rule("summary::-webkit-details-marker", {
 		display: "none",
+	}),
+	// ------------------------------------------------------------------------
+	// BASELINE ELEMENTS
+	// ------------------------------------------------------------------------
+	// Semantic HTML reads correctly without `.t`: headings form a hierarchy,
+	// strong is bold, tables are ruled. Margins stay zero (layout is the
+	// parent's job via gap); `.t` adds prose rhythm on top. Living in the
+	// reset layer, every component and utility still overrides these.
+	...times(6, (i) =>
+		rule(`h${i + 1}`, {
+			font_size: vars.heading.scale[`h${i + 1}`],
+		}),
+	),
+	rule([times(6, (i) => `h${i + 1}`)], {
+		font_weight: vars.heading.weight,
+		line_height: vars.heading.leading,
+		letter_spacing: vars.heading.tracking,
+		text_wrap: "balance",
+	}),
+	rule("p", { text_wrap: "pretty" }),
+	rule(["strong", "b"], { font_weight: vars.font.weight.bold.or("600") }),
+	rule(["em", "i"], { font_style: "italic" }),
+	rule("small", { font_size: "0.875em" }),
+	rule(["code", "kbd", "samp", "pre"], {
+		font_family: vars.font.code.family,
+		font_size: "0.875em",
+	}),
+	rule(":not(pre) > code", {
+		padding: "0.125em 0.375em",
+		border_radius: vars.radius.small,
+		background_color: vars.text.code.background,
+	}),
+	rule("hr", {
+		height: "0px",
+		border_top: `${vars.border.width} solid ${hairline}`,
+	}),
+	rule("legend", { font_weight: vars.font.weight.medium.or("500") }),
+	rule("table", {
+		width: "100%",
+		border_collapse: "collapse",
+		font_variant_numeric: "tabular-nums",
+	}),
+	rule(["th", "td"], {
+		padding: `${vars.text.table.padding.vertical} ${vars.text.table.padding.horizontal}`,
+		text_align: "start",
+		vertical_align: "middle",
+		border_bottom: `${vars.border.width} solid ${hairline}`,
+	}),
+	// Flush outer columns: the table aligns with the text around it.
+	rule([":is(th, td):first-child"], { padding_inline_start: "0px" }),
+	rule([":is(th, td):last-child"], { padding_inline_end: "0px" }),
+	rule("tbody > tr:last-child > :is(th, td)", { border_bottom_width: "0px" }),
+	rule("thead th", {
+		font_size: "0.875em",
+		font_weight: vars.font.weight.medium.or("500"),
+		color: mutedText,
 	}),
 );
 

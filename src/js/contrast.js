@@ -234,6 +234,13 @@ export function solver({ ratio: score = wcag } = {}) {
 	const recedeFor = (fg, bg, target, toward) =>
 		solveMax((w) => score(oklchMix(fg, toward, w), bg), target);
 
+	// Minimal srgb weight toward `toward` such that the mix scores `target`
+	// against `bg`. Mirrors `color-mix(in srgb, fg, toward W%)`, a per-channel
+	// lerp in gamma space: unlike oklch it never swings the hue, so it is the
+	// space for text pairs (amber toward ink stays amber, not pink).
+	const shadeFor = (fg, bg, target, toward) =>
+		solveMin((w) => score(over(toward, w, fg), bg), target);
+
 	return {
 		metric: score === wcag ? "wcag" : "custom",
 		ratio: score,
@@ -242,6 +249,7 @@ export function solver({ ratio: score = wcag } = {}) {
 		mixFor,
 		liftFor,
 		recedeFor,
+		shadeFor,
 	};
 }
 

@@ -34,7 +34,8 @@ test("container family ships softer hairlines than plain borders", async ({ page
 	expect(panel).toBeCloseTo(solved, 3);
 	// Plain structural borders and control chrome stay at their solved values.
 	expect(await borderAlpha(page, "#plain")).toBeCloseTo(0.35, 3);
-	expect(await borderAlpha(page, "#field")).toBeCloseTo(0.749, 3);
+	// Field edges are solved to the 3:1 non-text floor.
+	expect(await borderAlpha(page, "#field")).toBeCloseTo(0.498, 3);
 });
 
 test("the global dial reaches containers and plain borders alike", async ({ page }) => {

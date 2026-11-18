@@ -221,7 +221,7 @@ test("invalid fields show the error color on the edge and a soft halo on focus",
 		const style = getComputedStyle(input);
 		return { border: style.borderTopColor, ring: style.outlineColor, width: style.outlineWidth };
 	});
-	expect(state.border).toBe("rgb(239, 68, 68)");
+	expect(state.border).toBe("rgb(220, 38, 38)");
 	expect(state.width).toBe("3px");
 	// The halo is the same hue at partial alpha.
 	expect(state.ring).toMatch(/0\.35\)$/);
@@ -232,7 +232,7 @@ test("cards, dialogs and meters use the tightened defaults", async ({ page }) =>
 		page,
 		`<div id="card" class="card">x</div><meter id="m" value="0.5"></meter>`,
 	);
-	expect(await page.$eval("#card", (card) => getComputedStyle(card).padding)).toBe("16px");
+	expect(await page.$eval("#card", (card) => getComputedStyle(card).padding)).toBe("20px");
 	// The meter paints its own track so the full length reads.
 	const track = await page.$eval("#m", (meter) => getComputedStyle(meter).backgroundColor);
 	expect(track).not.toMatch(/rgba\(0, 0, 0, 0\)|\/ 0\)$/);

@@ -211,9 +211,9 @@ test("outline alerts pass their semantic color to nested controls", async ({ pag
 	const field = await page.$eval("#field", (element) => getComputedStyle(element).color);
 	const alertColor = await page.$eval(".alert", (element) => getComputedStyle(element).color);
 
-	expect(alert["--accent"]).toBe("#22c55e");
-	expect(button["--accent"]).toBe("#22c55e");
-	expect(button["--control-color-base"]).toBe("#22c55e");
+	expect(alert["--accent"]).toBe("#15803d");
+	expect(button["--accent"]).toBe("#15803d");
+	expect(button["--control-color-base"]).toBe("#15803d");
 	expect(field).toBe(alertColor);
 });
 
@@ -228,10 +228,11 @@ test("color apply utilities override control paint", async ({ page }) => {
 		"--border-color-base",
 		"--outline-color-base",
 	]);
-	expect(button["--background-color-base"]).toBe("#ef4444");
+	// Danger/error is red-600 so solid fills take a white label.
+	expect(button["--background-color-base"]).toBe("#dc2626");
 	expect(button["--text-color-base"]).toBe("#f8fafc");
 	expect(button["--border-color-base"]).toBe("#f59e0b");
-	expect(button["--outline-color-base"]).toBe("#0c31bf");
+	expect(button["--outline-color-base"]).toBe("#2563eb");
 });
 
 test("tab background modifiers adjust the shared paint channel", async ({ page }) => {
@@ -244,14 +245,14 @@ test("tab background modifiers adjust the shared paint channel", async ({ page }
 		"--background-color-base",
 		"--background-color-opacity",
 	]);
-	expect(tab["--accent"]).toBe("#0c31bf");
-	expect(tab["--background-color-base"]).toBe("#0c31bf");
+	expect(tab["--accent"]).toBe("#2563eb");
+	expect(tab["--background-color-base"]).toBe("#2563eb");
 	expect(tab["--background-color-opacity"]).toBe("0.2");
 });
 
 test("semantic pills and cards derive paint channels from their accent", async ({ page }) => {
 	await render(page, `<span id="pill" class="pill success">Ready</span><article id="card" class="card danger">Danger</article>`);
-	for (const [selector, color] of [["#pill", "#22c55e"], ["#card", "#ef4444"]]) {
+	for (const [selector, color] of [["#pill", "#15803d"], ["#card", "#dc2626"]]) {
 		const component = await properties(page, selector, ["--accent", "--background-color-base", "--border-color-base"]);
 		expect(component["--accent"]).toBe(color);
 		expect(component["--background-color-base"]).toBe(color);

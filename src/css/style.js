@@ -297,11 +297,17 @@ export default named({
 	// ----------------------------------------------------------------------------
 
 	shadow: group(
-		...times(5, (i) =>
+		// Elevation rungs: soft vertical shadows from the --elevation-N scale.
+		...times(6, (i) =>
 			rule(`.sh-${i}`, {
-				box_shadow: `calc(${vars.shadow.x}*${i}) calc(${vars.shadow.y}*${i}) calc(${vars.shadow.spread}*${i}) ${vars.shadow.color}`,
+				box_shadow: vars.elevation[i],
 			}),
 		),
+		// Legacy directional shadow driven by --shadow-x/-y/-spread (.sh-x*,
+		// .sh-y*, .sh-b* tune it).
+		rule(".sh-offset", {
+			box_shadow: `${vars.shadow.x} ${vars.shadow.y} ${vars.shadow.spread} ${vars.shadow.color}`,
+		}),
 		...times(5, (i) =>
 			rule(`.sh-x${i}`, {
 				__shadow_x: `${i}px`,

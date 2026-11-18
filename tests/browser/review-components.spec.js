@@ -117,7 +117,7 @@ test("card popovers preserve native visibility and card padding", async ({ page 
 	await expect(page.locator("#card")).toBeHidden();
 	await page.locator("#card").evaluate((el) => el.showPopover());
 	await expect(page.locator("#card")).toBeVisible();
-	await expect(page.locator("#card")).toHaveCSS("padding", "16px");
+	await expect(page.locator("#card")).toHaveCSS("padding", "20px");
 	await page.locator("#card").evaluate((el) => el.hidePopover());
 	await expect(page.locator("#card")).toBeHidden();
 });

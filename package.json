@@ -12,6 +12,7 @@
 		"./css/controls.js": "./src/css/controls.js",
 		"./css/reset.js": "./src/css/reset.js",
 		"./css/tokens.js": "./src/css/tokens.js",
+		"./css/variants.js": "./src/css/variants.js",
 		"./css/components.js": "./src/css/components.js",
 		"./css/behavior.js": "./src/css/behavior.js",
 		"./css/animate.js": "./src/css/animate.js"

@@ -7,7 +7,7 @@ const output = [...css(all())].join("\n");
 describe("lined layout utilities", () => {
 	test("uses side-specific border utilities", () => {
 		expect(output).toContain(".bdc, .lined {");
-		expect(output).toContain("--border-color: color-mix(in oklch");
+		expect(output).toContain("--border-color: color-mix(in srgb");
 		expect(output).toContain(".row.lined > *, .grid.lined > * {");
 		expect(output).toContain("border-right-width: var(--border-width, 1px);");
 		expect(output).toContain("border-right-style: var(--border-style, solid);");

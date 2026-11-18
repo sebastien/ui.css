@@ -6,6 +6,8 @@ The `style.js` module provides miscellaneous styling utilities for spacing, elem
 
 ### Spacing (0-8):
 
+Steps sit on the 4px grid: `1`–`6` are `N × 4px`, `7` is 32px and `8` is 40px (see `docs/tokens.md`). `--density` scales them.
+
 - `.p-{0-8}`, `.pt-{0-8}`, `.pb-{0-8}`, `.pl-{0-8}`, `.pr-{0-8}`: Padding (all sides or specific).
 - `.pw-{0-8}`, `.ph-{0-8}`: Horizontal/vertical padding.
 - `.m-{0-8}`, `.mt-{0-8}`, `.mb-{0-8}`, `.ml-{0-8}`, `.mr-{0-8}`: Margin (all sides or specific).
@@ -32,7 +34,8 @@ The `style.js` module provides miscellaneous styling utilities for spacing, elem
 
 ### Depth and Shadows:
 
-- `.sh-0` through `.sh-4`: Box shadow levels using standard displacement and spread variables.
+- `.sh-0` through `.sh-5`: Elevation rungs from `--elevation-N`, soft vertical shadows (`.sh-1` is the resting lift cards and fields use).
+- `.sh-offset`: The legacy directional shadow from `--shadow-x/-y/-spread/-color`; `.sh-x*`, `.sh-y*` and `.sh-b*` tune it.
 - `.noblur`: Removes shadow spread (sets `--shadow-spread: 0`).
 - `.inset`: Pressed/sunken 3D effect.
 - `.outset`, `.raised`: Elevated/popping 3D effect (`.raised` is a compatibility alias).
@@ -55,7 +58,7 @@ The `style.js` module provides miscellaneous styling utilities for spacing, elem
 
 ### Components and Mixins:
 
-- `table`: Reset table with `border-collapse: separate`.
+- `table`: Ruled by default (see `docs/reset.md`); `table.lined` and `.t table` refine it.
 - `table.lined`: Adds borders to table cells.
 - `.sep`: Adds `/` separators between children (use with `.dash` or `.comma`).
 - `.striped`: Adds alternating background colors to children. The stripe is a
@@ -65,7 +68,7 @@ The `style.js` module provides miscellaneous styling utilities for spacing, elem
 ### Using
 
 ```html
-<div class="bd rd-4 sh-2 p-2 bg-paper">
+<div class="bd rd-4 sh-2 p-4 bg-paper">
     <div class="row middle g-2">
         <span class="icon pointer">Icon</span>
         <span class="fill">Interactive Card</span>

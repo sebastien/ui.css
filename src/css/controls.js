@@ -1,5 +1,5 @@
 import css, { vars, where } from "../js/uicss.js";
-import colors, { softopacity, contrastPaint } from "./colors.js";
+import colors, { softopacity, contrastPaint, mutedText, subtleText } from "./colors.js";
 
 const control = {
 	color: Object.assign(
@@ -184,6 +184,9 @@ const heightHosts = [
 ];
 
 const RING_NEUTRALS = new Set(["paper", "ink", "neutral"]);
+// Semantic roles with a solved foreground pair (--color-{role}-text).
+const TEXT_PAIR = new Set(["primary", "secondary", "tertiary", "success", "info", "warning", "error", "danger", "accent"]);
+const roleText = (name) => (TEXT_PAIR.has(name) ? vars.color[`${name}_text`] : vars.color[name]);
 
 function colorvariants() {
 	return css.nesting(
@@ -209,6 +212,8 @@ function colorvariants() {
 							__control_outline_opacity: 1.0,
 						}),
 				__accent: vars.color[color],
+				// Checked fills (checkbox, radio, switch) follow the variant.
+				__control_checked: vars.color[color],
 			}),
 		),
 		css.rule("&.bw", {
@@ -374,16 +379,14 @@ function fieldchrome() {
 			fieldBorderBlend(),
 			fieldBorderOpacity(),
 		),
-		__control_background_base: vars.color.surface,
-		__control_background_tint: vars.color.surface,
+		// Fields sit one step above the page (white in light mode) with a
+		// resting lift, so they read as wells without a heavy edge.
+		__control_background_base: vars.color.raised,
+		__control_background_tint: vars.color.raised,
 		__control_background_blend: 1.0,
-		__control_background_opacity: 0.8,
-		background_color: control.background(
-			1.0,
-			0.8,
-			vars.color.surface,
-			vars.color.surface,
-		),
+		__control_background_opacity: 1.0,
+		background_color: vars.color.raised,
+		box_shadow: vars.field.shadow.or(vars.control.shadow, "none"),
 	});
 }
 
@@ -564,6 +567,9 @@ function fieldstates() {
 		css.rule("input.expandable, .input.expandable", {
 			width: "2.5em",
 			height: "auto",
+			// Row height from the shared token: the padding alone is tuned
+			// for the icon, not the row.
+			min_height: vars.control.height.or("2.25em"),
 			max_width: "100%",
 			box_sizing: "border-box",
 			padding: "0.4375em 0.75em 0.4375em 2.25em",
@@ -1133,9 +1139,12 @@ function action(selector, ...rest) {
 				__control_default_outline_opacity: 0.4,
 				__control_border_width: vars.border.width.or("2px"),
 				// Prefer --text-color from .tx utilities over the accent
-				color: vars.text.color.or(control.color(1.0, 1.0, vars.color.surface_text)),
+				color: vars.text.color.or(vars.control.text.or(control.color(1.0, 1.0, vars.color.surface_text))),
 				border_width: vars.control.border.width,
-				border_color: control.border(1.0, 1.0, vars.color.paper),
+				// Same solved edge as fields; semantic variants pin the
+				// border opacity to 1 for a full-color edge.
+				border_color: control.border(),
+				box_shadow: vars.action.shadow.or(vars.control.shadow, "none"),
 				// Wash from solid accent at opacity (not light surface token)
 				__control_background_base: vars.control.color.base,
 				__control_background_tint: vars.control.color.base,
@@ -1162,14 +1171,20 @@ function action(selector, ...rest) {
 				__control_background_opacity: 0,
 				// Transparent fill: text is the accent (not contrast-color of
 				// the accent, which yields white and disappears on light surfaces).
-				color: vars.text.color.or(control.color(1.0, 1.0, vars.color.surface_text)),
+				color: vars.text.color.or(vars.control.text.or(control.color(1.0, 1.0, vars.color.surface_text))),
 				background_color: control.background(1.0, 0),
 			},
 			css.rule("&:hover, &.hover", {
-				__control_background_opacity: 0.25,
+				__control_background_opacity: 0.6,
 			}),
 			css.rule("&:active, &.active", {
-				__control_background_opacity: 0.35,
+				__control_background_opacity: 0.85,
+			}),
+			// Navigation lists: the current page keeps a solid wash.
+			// Painted from the base directly: a runtime 0%-transparent mix
+			// drops the hue in Chromium (near-greys turn pink).
+			css.rule('&[aria-current]:not([aria-current="false"])', {
+				background_color: control.background.base(),
 			}),
 			// Ghost stays on the opacity path. The solid disabled paints must
 			// not fill an icon button.
@@ -1189,7 +1204,7 @@ function action(selector, ...rest) {
 				__control_color_base: vars.color.surface_text,
 				__control_border_opacity: 0,
 				__control_background_opacity: 0,
-				color: vars.text.color.or(control.color(1.0, 1.0, vars.color.surface_text)),
+				color: vars.text.color.or(vars.control.text.or(control.color(1.0, 1.0, vars.color.surface_text))),
 				background_color: control.background(1.0, 0),
 			},
 			css.rule("&:hover, &.hover", {
@@ -1214,9 +1229,12 @@ function action(selector, ...rest) {
 		),
 		// Explicit color variants win over outline/ghost ink defaults.
 		// .neutral is first-class (filled → light surface; outline/ghost → medium chrome).
+		// Roles with a solved foreground pair publish it as --control-text,
+		// the label of the transparent presentations (outline, ghost, onoff).
 		...colors.semantic.map((color) =>
 			css.rule(css.mods("&", color), {
 				__control_color_base: vars.color[color],
+				...(TEXT_PAIR.has(color) ? { __control_text: vars.color[`${color}_text`] } : {}),
 			}),
 		),
 		css.rule(css.mods("&", "neutral"), {
@@ -1273,11 +1291,9 @@ function action(selector, ...rest) {
 function checkbox() {
 	// Checked background: the accent softened toward the page surface, with a
 	// check mark contrasting against the actual blended background.
-	const checkedBg = control.background(
-		0.5,
-		1.0,
-		vars.color.page.or(vars.color.paper),
-	);
+	// Checked fill is the solid checked channel (accent by default, the
+	// semantic color on variants); the mark contrasts against it.
+	const checkedBg = vars.control.checked;
 	const checkedContrast = `contrast-color(${checkedBg})`;
 	return field(
 		["input[type=checkbox]:not(.toggle):not(.selector):not([role=switch])", ".checkbox"],
@@ -1314,9 +1330,9 @@ function checkbox() {
 			// Checked fill tracks the accent, blended toward the page surface.
 			// Hooks pin an absolute fill, edge, and mark when a theme needs
 			// stops the blend cannot reach. Unset, the blend remains.
-			__control_background_base: vars.control.color.base,
+			__control_background_base: checkedBg,
 			background_color: vars.checkbox.checked.background.or(checkedBg),
-			border_color: vars.checkbox.checked.border.or(borderStrong()),
+			border_color: vars.checkbox.checked.border.or(checkedBg),
 			color: contrastPaint(
 				vars.checkbox.mark.or(vars.color.ink),
 				vars.checkbox.mark.or(checkedContrast),
@@ -1326,9 +1342,9 @@ function checkbox() {
 			transform: "translate(-0.02em, -0.06em) rotate(45deg) scale(1)",
 		}),
 		css.rule("&:indeterminate, &.indeterminate", {
-			__control_background_base: vars.control.color.base,
+			__control_background_base: checkedBg,
 			background_color: vars.checkbox.indeterminate.background.or(checkedBg),
-			border_color: vars.checkbox.indeterminate.border.or(borderStrong()),
+			border_color: vars.checkbox.indeterminate.border.or(checkedBg),
 			color: contrastPaint(
 				vars.checkbox.indeterminate.mark.or(vars.checkbox.mark, vars.color.ink),
 				vars.checkbox.indeterminate.mark.or(vars.checkbox.mark, checkedContrast),
@@ -1398,14 +1414,14 @@ function radio() {
 			color: control.color(0.3, 0.9, vars.color.ink),
 		}),
 		css.rule("&:checked, &.checked", {
-			// Checked fill tracks the accent, not the field surface.
-			__control_background_base: vars.control.color.base,
-			background_color: control.background(1.0, 1.0, vars.color.ink),
-			border_color: borderStrong(),
-			color: contrastPaint(vars.color.ink, controlContrast()),
+			// Checked fill is the solid checked channel, like the checkbox.
+			__control_background_base: vars.control.checked,
+			background_color: vars.control.checked,
+			border_color: vars.control.checked,
+			color: contrastPaint(vars.color.ink, `contrast-color(${vars.control.checked})`),
 		}),
 		css.rule("&:checked::before, &.checked::before", {
-			color: contrastPaint(vars.color.ink, controlContrast()),
+			color: contrastPaint(vars.color.ink, `contrast-color(${vars.control.checked})`),
 			// Rest state carries no transform: a scale(1) layer snaps to
 			// integer device pixels, so at fractional layout offsets (dpr 1)
 			// the dot shifts up to half a pixel against the anti-aliased
@@ -1462,10 +1478,8 @@ function toggle() {
 			__control_background_opacity: 1.0,
 			background_color: control.background(0.45, 1.0),
 			// Border
-			border_radius: vars.toggle.border.radius.or(
-				vars.control.border.radius,
-				"0.25em",
-			),
+			// Pill track by default (.squared / --toggle-border-radius reshape).
+			border_radius: vars.toggle.border.radius.or("999px"),
 			border_width: vars.control.border.width.or("1px"),
 			border_color: "transparent",
 			// Outline
@@ -1505,14 +1519,21 @@ function toggle() {
 		}),
 
 		css.rule("&:checked, &.checked", {
-			// Checked track tracks the accent, not the field surface.
-			__control_background_base: vars.control.color.base,
+			// Checked track is the solid checked channel.
+			__control_background_base: vars.control.checked,
 			__control_background_blend: control.color.blend(0.9),
 			background_color: control.background(control.color.blend(0.9), 1.0),
 		}),
 		css.rule("&:checked::before, &.checked::before", {
 			left: `calc(100% - ${inset})`,
 			transform: "translate(-100%, -50%)",
+			// The knob contrasts with its own checked track (white on the
+			// usual mid-tone fills, black on a light track such as amber or
+			// a themed near-paper primary).
+			background_color: contrastPaint(
+				vars.toggle.knob.checked.or(vars.color.paper),
+				vars.toggle.knob.checked.or(`contrast-color(${vars.control.checked})`),
+			),
 		}),
 		// Outline switches are transparent while off and use their semantic
 		// color as a solid track when on. Bare .outline defaults to neutral.
@@ -1923,7 +1944,7 @@ function select() {
 
 function selector() {
 	// Selectors are like a `div` with `input + label`.
-	// Surface/tint come from field() (paper @ 0.8, .tinted = accent wash).
+	// Surface/tint come from field() (raised surface, .tinted = accent wash).
 	return css.group(
 		// Structural reset lives outside the nested field wrapper so shared
 		// field padding cannot win through nesting specificity.
@@ -1971,13 +1992,15 @@ function selector() {
 				color: vars.color.surface_text,
 				// Pin border to the shared structural color (not the semantic accent)
 				__control_border_base: vars.border.color.base,
-				__control_background_opacity: 0.8,
+				// Same raised fill as fields (solid: a runtime 0%-transparent
+				// mix would drop the hue in Chromium).
+				__control_background_opacity: 1.0,
 				border_width: vars.control.border.width.or("1px"),
 				border_left_width: "0px",
 				border_color: vars.border.color,
 				background_color: control.background(
 					1.0,
-					0.8,
+					1.0,
 					vars.color.surface,
 					vars.color.surface,
 				),
@@ -2232,7 +2255,11 @@ function tab() {
 		vars.border.color.opacity,
 	);
 	return css.group(
+		// Presentations: bare .tabs is the underline strip (alias .outline),
+		// .tabs.boxed the classic bordered strip, .tabs.group the filled
+		// segmented track, .tabs.bar the joined bordered bar.
 		css.rule(".tabs", {
+			font_size: vars.tab.font.size.or(vars.control.font.size),
 			display: "inline-flex",
 			position: "relative",
 			bottom: "-1px",
@@ -2245,7 +2272,7 @@ function tab() {
 			background_color: "transparent",
 			gap: "0",
 		}),
-		css.rule(".tabs:not(.group):not(.outline):not(.bar) .tab", {
+		css.rule(".tabs.boxed .tab", {
 			border_bottom: `1px solid ${tabBorder}`,
 			border_left: `1px solid ${tabBorder}`,
 			border_radius: "0",
@@ -2255,7 +2282,7 @@ function tab() {
 		css.rule(".tabs.wrap", {
 			flex_wrap: "wrap",
 		}),
-		css.rule(".tabs:not(.group):not(.outline):not(.bar) .tab:first-child", {
+		css.rule(".tabs.boxed .tab:first-child", {
 			border_left: "0",
 		}),
 		css.rule(".tabs.group", {
@@ -2292,7 +2319,7 @@ function tab() {
 			...tabBackground(),
 		}),
 		// Presentation padding: container-owned channel, no descendant override.
-		css.rule(".tabs:not(.group):not(.outline):not(.bar)", {
+		css.rule(".tabs.boxed", {
 			__tab_padding: "0.5em 1em",
 		}),
 		css.rule(".tabs.bar", {
@@ -2323,7 +2350,7 @@ function tab() {
 			width: "min-content",
 			flex: "0 0 min-content",
 		}),
-		css.rule(".tabs.outline", {
+		css.rule(".tabs:not(.group, .bar, .boxed)", {
 			display: "flex",
 			width: "100%",
 			overflow: "visible",
@@ -2340,11 +2367,11 @@ function tab() {
 			background_color: "transparent",
 			gap: "0",
 		}),
-		css.rule(".tabs.outline.top", {
+		css.rule(".tabs:not(.group, .bar, .boxed).top", {
 			border_bottom: "0",
 			border_top: `${vars.border.width} solid ${tabBorder}`,
 		}),
-		css.rule(".tabs.outline.bottom", {
+		css.rule(".tabs:not(.group, .bar, .boxed).bottom", {
 			border_top: "0",
 			border_bottom: `${vars.border.width} solid ${tabBorder}`,
 		}),
@@ -2352,13 +2379,13 @@ function tab() {
 			flex_direction: "column",
 			align_items: "stretch",
 		}),
-		css.rule(".tabs.outline.vertical", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical", {
 			width: "max-content",
 			max_width: "100%",
 			border_bottom: "0",
 			border_right: `${vars.border.width} solid ${tabBorder}`,
 		}),
-		css.rule(".tabs.outline .tab", {
+		css.rule(".tabs:not(.group, .bar, .boxed) .tab", {
 			position: "relative",
 			top: "0",
 			border: "0",
@@ -2386,11 +2413,11 @@ function tab() {
 			),
 			box_shadow: `${vars.shadow.x} ${vars.shadow.y} ${vars.shadow.spread} ${vars.shadow.color}`,
 		}),
-		css.rule(".tabs:not(.group):not(.outline):not(.bar) .tab:hover", {
+		css.rule(".tabs.boxed .tab:hover", {
 			__background_color_base: vars.color.neutral,
 			__background_color_opacity: 0.35,
 		}),
-		css.rule(".tabs:not(.group):not(.outline):not(.bar) .tab[aria-selected=true], .tabs:not(.group):not(.outline):not(.bar) .tab.active", {
+		css.rule(".tabs.boxed .tab[aria-selected=true], .tabs.boxed .tab.active", {
 			__background_color_base: vars.color.surface,
 			__background_color_opacity: 1.0,
 			border_bottom_color: vars.color.surface,
@@ -2405,88 +2432,88 @@ function tab() {
 			box_shadow: "none",
 		}),
 		...colors.semantic.flatMap((name) => [
-			css.rule(`.tabs:not(.group):not(.outline):not(.bar).${name} .tab:not([aria-selected=true]):not(.active), .tabs.outline.${name} .tab:not([aria-selected=true]):not(.active)`, {
+			css.rule(`.tabs.boxed.${name} .tab:not([aria-selected=true]):not(.active), .tabs:not(.group, .bar, .boxed).${name} .tab:not([aria-selected=true]):not(.active)`, {
 				color: vars.color.surface_text,
 			}),
-			css.rule(`.tabs:not(.group):not(.outline):not(.bar).${name} .tab[aria-selected=true], .tabs:not(.group):not(.outline):not(.bar).${name} .tab.active, .tabs.outline.${name} .tab[aria-selected=true], .tabs.outline.${name} .tab.active`, {
-				color: vars.color[name],
+			css.rule(`.tabs.boxed.${name} .tab[aria-selected=true], .tabs.boxed.${name} .tab.active, .tabs:not(.group, .bar, .boxed).${name} .tab[aria-selected=true], .tabs:not(.group, .bar, .boxed).${name} .tab.active`, {
+				color: roleText(name),
 			}),
 		]),
-		css.rule(".tabs.outline .tab[aria-selected=true], .tabs.outline .tab.active", {
+		css.rule(".tabs:not(.group, .bar, .boxed) .tab[aria-selected=true], .tabs:not(.group, .bar, .boxed) .tab.active", {
 			color: vars.color.surface_text,
 			background_color: "transparent",
 			box_shadow: "none",
 			z_index: 1,
 			margin_bottom: `calc(-1 * ${vars.border.width})`,
 		}),
-		css.rule(".tabs.outline .tab::after", {
+		css.rule(".tabs:not(.group, .bar, .boxed) .tab::after", {
 			content: '""',
 			position: "absolute",
 			bottom: "0",
 			left: "0",
 			right: "0",
-			height: vars.border.width,
+			height: vars.tab.indicator.or("2px"),
 			background_color: "currentColor",
 			visibility: "hidden",
 		}),
-		css.rule(".tabs.outline .tab[aria-selected=true]::after, .tabs.outline .tab.active::after", {
+		css.rule(".tabs:not(.group, .bar, .boxed) .tab[aria-selected=true]::after, .tabs:not(.group, .bar, .boxed) .tab.active::after", {
 			visibility: "visible",
 		}),
-		css.rule(".tabs.outline.vertical .tab", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical .tab", {
 			top: "0",
 			text_align: "start",
 		}),
-		css.rule(".tabs.outline.vertical .tab[aria-selected=true], .tabs.outline.vertical .tab.active", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical .tab[aria-selected=true], .tabs:not(.group, .bar, .boxed).vertical .tab.active", {
 			margin_bottom: "0",
 			margin_right: `calc(-1 * ${vars.border.width})`,
 		}),
-		css.rule(".tabs.outline.vertical .tab::after", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical .tab::after", {
 			top: "0",
 			right: "0",
 			bottom: "0",
 			left: "auto",
-			width: vars.border.width,
+			width: vars.tab.indicator.or("2px"),
 			height: "auto",
 		}),
-		css.rule(".tabs.outline.top .tab[aria-selected=true], .tabs.outline.top .tab.active", {
+		css.rule(".tabs:not(.group, .bar, .boxed).top .tab[aria-selected=true], .tabs:not(.group, .bar, .boxed).top .tab.active", {
 			margin_bottom: "0",
 			margin_top: `calc(-1 * ${vars.border.width})`,
 		}),
-		css.rule(".tabs.outline.top .tab::after", {
+		css.rule(".tabs:not(.group, .bar, .boxed).top .tab::after", {
 			top: "0",
 			bottom: "auto",
 		}),
-		css.rule(".tabs.outline.vertical.left", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical.left", {
 			border_right: "0",
 			border_left: `${vars.border.width} solid ${tabBorder}`,
 		}),
-		css.rule(".tabs.outline.vertical.left .tab[aria-selected=true], .tabs.outline.vertical.left .tab.active", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical.left .tab[aria-selected=true], .tabs:not(.group, .bar, .boxed).vertical.left .tab.active", {
 			margin_right: "0",
 			margin_left: `calc(-1 * ${vars.border.width})`,
 		}),
-		css.rule(".tabs.outline.vertical.left .tab::after", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical.left .tab::after", {
 			right: "auto",
 			left: "0",
 		}),
-		css.rule(".tabs.outline.vertical.right", {
+		css.rule(".tabs:not(.group, .bar, .boxed).vertical.right", {
 			border_left: "0",
 			border_right: `${vars.border.width} solid ${tabBorder}`,
 		}),
 		...colors.semantic.map((name) =>
-			css.rule(`.tabs.outline .tab.${name}[aria-selected=true], .tabs.outline .tab.${name}.active`, {
-				color: vars.color[name],
+			css.rule(`.tabs:not(.group, .bar, .boxed) .tab.${name}[aria-selected=true], .tabs:not(.group, .bar, .boxed) .tab.${name}.active`, {
+				color: roleText(name),
 			}),
 		),
-		css.rule(".tabs.outline .tab:hover", {
+		css.rule(".tabs:not(.group, .bar, .boxed) .tab:hover", {
 			background_color: "transparent",
 		}),
-		css.rule(".tabs.outline .tab:not([aria-selected=true]):not(.active):hover", {
+		css.rule(".tabs:not(.group, .bar, .boxed) .tab:not([aria-selected=true]):not(.active):hover", {
 			color: vars.color.text,
 		}),
 		// Bar presentation: a joined, bordered horizontal bar (Apple-style).
 		// The selected tab is a solid accent/semantic fill with contrast text,
 		// matching a checked .selector label. Horizontal only; use
-		// .tabs.outline.vertical for a border-side bar.
+		// .tabs.vertical (the underline default) for a border-side bar.
 		css.rule(".tabs.bar", {
 			display: "inline-flex",
 			width: "fit-content",
@@ -2580,6 +2607,13 @@ function fileinput() {
 		css.rule(["&.compact", "&.tight"], {
 			padding: "0 0.75em 0 0",
 		}),
+		// Row heights from the shared tokens; the button stretches to fill.
+		css.rule("&:not(.compact, .tight)", {
+			height: vars.control.height.or("2.25em"),
+		}),
+		css.rule("&.compact", {
+			height: vars.control.height.compact.or("2em"),
+		}),
 		css.rule("&::file-selector-button", {
 			font: "inherit",
 			appearance: "none",
@@ -2645,14 +2679,25 @@ function selectpicker() {
 			border_bottom_left_radius: "0px",
 			border_bottom_right_radius: "0px",
 		}),
+		// A muted chevron instead of the UA's solid triangle.
 		css.rule(`${single}::picker-icon`, {
+			content: '""',
+			width: "1em",
+			height: "1em",
+			background_color: "currentColor",
+			opacity: 0.6,
+			mask: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\") center / contain no-repeat",
 			transition: `rotate ${vars.motion.duration.normal} ${vars.motion.easing.emphasized}`,
 		}),
 		css.rule(`${single}:open::picker-icon`, { rotate: "180deg" }),
-		css.rule(`${single}::picker(select)`, {
+		// The picker is a popover: only lay it out while open, or `display`
+		// would override the UA's closed `display: none` and leave it showing.
+		css.rule(`${single}:open::picker(select)`, {
 			// The reset makes input-like elements inline-flex rows; the list stacks.
 			display: "flex",
 			flex_direction: "column",
+		}),
+		css.rule(`${single}::picker(select)`, {
 			align_items: "stretch",
 			box_sizing: "border-box",
 			min_inline_size: "anchor-size(width)",
@@ -2726,12 +2771,23 @@ export default css.named({
 			],
 			{ width: vars.field.width },
 		),
-		// Placeholder. Unset hooks revert to the UA gray. A theme that pins a
-		// color should also set --field-placeholder-opacity: 1, or the UA
-		// opacity fades it.
+		// field-sizing: content ignores `rows`, which collapsed textareas to a
+		// single line. Keep a three-line floor that still grows with content.
+		css.rule('textarea:not([rows="1"])', {
+			min_height: vars.textarea.min_height.or("calc(3lh + 1em)"),
+		}),
+		// Multi-line text has no fixed row height to center in, so the field
+		// block padding (tuned for the 36px row) left the first line hugging
+		// the top. Block padding plus the line's half-leading now matches the
+		// inline padding, so the text sits evenly inset on all sides.
+		css.rule("textarea", {
+			padding: vars.textarea.padding.or("0.75em 0.875em"),
+		}),
+		// Placeholder: the solved tertiary text (≥3:1) at full opacity, so the
+		// UA fade cannot push it below the floor. Both hooks stay themeable.
 		css.rule("::placeholder", {
-			color: vars.field.placeholder.color.or("revert"),
-			opacity: vars.field.placeholder.opacity.or("revert"),
+			color: vars.field.placeholder.color.or(subtleText),
+			opacity: vars.field.placeholder.opacity.or(1),
 		}),
 	),
 	checkbox: checkbox(),
@@ -2746,13 +2802,24 @@ export default css.named({
 		css.rule([".field", "[data-field]"], {
 			display: "flex",
 			flex_direction: "column",
-			gap: "0.35rem",
+			gap: vars.field.label.gap.or("0.5rem"),
 		}),
+		// The leading label matches the control type size and weight.
+		css.rule(
+			[
+				".field > :is(span, label, legend, strong):first-child",
+				"[data-field] > :is(span, label, legend, strong):first-child",
+			],
+			{
+				font_size: vars.field.label.size.or(vars.control.font.size),
+				font_weight: vars.field.label.weight.or(vars.font.weight.medium, "500"),
+				line_height: vars.control.font.line.or("1.25em"),
+			},
+		),
 		css.rule([".hint", "[data-hint]"], {
 			font_size: "0.875em",
-			// Mode-aware secondary text: surface_text/surface resolve to
-			// ink/paper in light and paper/ink in dark.
-			color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 42%)`,
+			// Solved secondary text (AA in both modes).
+			color: mutedText,
 		}),
 		// Error text mixes the semantic red toward the text pole in srgb: the
 		// raw red is only ~3.6:1 on paper and ~3.9:1 on ink.

@@ -6,10 +6,18 @@ The `text.js` module provides utilities for styling typography, headings, lists,
 
 ### Headings:
 
-- `h1.t`–`h7.t` / `.t h1`–`.t h7`: Themed headings with sizes, weight, and margins (raw tags are unstyled without `.t`).
+- Bare `h1`–`h6` get an app-UI title scale (28, 20, 17, 16, 14, 13px at a 16px base), weight 600, tight tracking and balanced wrapping, with no margins (see `docs/reset.md`).
+- `h1.t`–`h7.t` / `.t h1`–`.t h7`: Prose headings with the larger `.t` scale and margins.
 - `.h1` through `.h7`: Utility classes to apply heading sizes and weights to any element.
 - `h1.sz-N.t` / `.t h1.sz-N`: Heading level with an explicit size modifier (`N` = 0–6, matching `--heading-size-0`–`--heading-size-6`).
 - `.noheading`: Resets heading variables (size, amplitude) to a flat 1rem baseline.
+
+### Secondary text:
+
+- `.tx-muted`: Secondary text (descriptions, metadata, hints), solved to ≥ 4.5:1 in both modes and on cards.
+- `.tx-subtle`: Tertiary text (section labels, placeholders, large captions), solved to ≥ 3:1.
+
+Both recede the text pole toward the surface they sit on, so they stay correct inside cards and nested `.light`/`.dark` containers. Prefer them to `.dim`, which fades with opacity and does not guarantee contrast.
 
 ### Font Properties:
 

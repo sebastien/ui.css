@@ -52,7 +52,8 @@ Compose interfaces in layers. Before writing custom CSS, reach for these classes
 | Class | Value |
 |-------|-------|
 | `.g-0` | 0 |
-| `.g-1` – `.g-10` | Increasing gap token values |
+| `.g-1` – `.g-6` | `N × 4px` (4, 8, 12, 16, 20, 24) |
+| `.g-7` – `.g-10` | 32, 40, 48, 64px |
 
 ### Positioning
 
@@ -363,8 +364,14 @@ value changes. It is a percentage such as `60%`.
 ### Tabs
 
 ```html
-<!-- Classic bordered strip -->
+<!-- Underline strip (default; .outline is an alias) -->
 <div class="tabs">
+    <button class="tab active">Tab 1</button>
+    <button class="tab">Tab 2</button>
+</div>
+
+<!-- Classic bordered strip -->
+<div class="tabs boxed">
     <button class="tab active">Tab 1</button>
     <button class="tab">Tab 2</button>
     <button class="tab" disabled>Tab 3</button>
@@ -376,8 +383,8 @@ value changes. It is a percentage such as `60%`.
     <button class="tab">Tab 2</button>
 </div>
 
-<!-- Border-side navigation -->
-<div class="tabs outline primary">
+<!-- Underline strip with a semantic active color -->
+<div class="tabs primary">
     <button class="tab active">Tab 1</button>
     <button class="tab">Tab 2</button>
 </div>
@@ -402,12 +409,11 @@ value changes. It is a percentage such as `60%`.
 ### Badge / Pill
 
 ```html
-<span class="pill">Default</span>
-<span class="pill primary">Primary</span>
-<span class="pill success">Success</span>
-<span class="pill danger">Danger</span>
+<span class="pill">Neutral chip</span>
+<span class="pill primary">Tinted primary</span>
+<span class="pill success">Tinted success</span>
+<span class="pill solid danger">Solid</span>
 <span class="pill outline neutral">Outline</span>
-<span class="pill tinted warning">Tinted</span>
 <span class="pill compact">Compact</span>
 <span class="pill dot"><span>With dot</span></span>
 ```
@@ -415,9 +421,10 @@ value changes. It is a percentage such as `60%`.
 ### Card / Panel
 
 ```html
-<article class="card stack g-2">
-    <h3>Card title</h3>
-    <p>Card content</p>
+<!-- Raised surface, soft shadow, 20px padding by default -->
+<article class="card stack g-3">
+    <h2>Card title</h2>
+    <p class="tx-muted">Card content</p>
 </article>
 ```
 
@@ -552,6 +559,8 @@ value changes. It is a percentage such as `60%`.
 | Class | All sides | Top | Bottom | Left | Right | Horizontal | Vertical |
 |-------|-----------|-----|--------|------|-------|------------|----------|
 | n=0..8 | `.p-{n}` | `.pt-{n}` | `.pb-{n}` | `.pl-{n}` | `.pr-{n}` | `.pw-{n}` | `.ph-{n}` |
+
+Steps 1–6 are `N × 4px`; 7 is 32px and 8 is 40px. `--density` scales the whole scale.
 
 Reset: `.nop` / `.no-p` (all), `.noph` (horizontal), `.nopv` (vertical).
 
@@ -754,15 +763,15 @@ The `.t` class auto-styles child elements as prose: paragraphs get margins, head
 
 ```html
 <section class="grid-items g-3 limit-page" style="--item-min: 160px; --item-max: 500px">
-    <article class="card stack g-2 sh-1">
-        <div class="row middle g-2">
-            <span class="pill compact success">Active</span>
-            <span class="fill b">Title</span>
-            <button class="ghost icon">…</button>
+    <article class="card stack g-3">
+        <div class="row g-2">
+            <h3 class="fill">Title</h3>
+            <span class="pill success">Active</span>
+            <button class="ghost icon compact" aria-label="More">…</button>
         </div>
-        <p class="tx tx-neutral tx-to-ink tx-7b">Description</p>
+        <p class="tx-muted">Description</p>
         <div class="row end g-2">
-            <button class="outline neutral">Details</button>
+            <button class="outline">Details</button>
             <button class="primary">Open</button>
         </div>
     </article>

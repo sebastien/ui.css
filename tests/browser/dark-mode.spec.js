@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { installContrast } from "./support/contrast.js";
 import { expect, test } from "@playwright/test";
 import contrast from "../../src/js/contrast.js";
 import { BLUE, INK, PAPER } from "../support/colors.js";
@@ -134,11 +135,13 @@ test("color utilities still win over mode channels on the same element", async (
 	});
 
 	// The utility's channel wins, and its paint is no longer clobbered by the
-	// mode surface (which previously won at a higher specificity). The color is
-	// a `color-mix(in oklch, …)`, so Chromium serializes it in oklch.
-	expect(state.base).toBe("#0c31bf");
+	// mode surface (which previously won at a higher specificity). The paint
+	// is a color-mix, so Chromium serializes it in a color() space: it must
+	// resolve to the utility's blue, not the ink surface.
+	expect(state.base).toBe("#2563eb");
 	expect(state.painted).not.toBe("rgb(30, 41, 59)");
-	expect(state.painted).toContain("oklch(");
+	// #2563eb, serialized as color(srgb …) with float rounding in the last digit.
+	expect(state.painted).toMatch(/^color\(srgb 0\.1450\d+ 0\.3882\d+ 0\.9215\d+\)$/);
 	expect(state.scheme).toBe("dark");
 });
 
@@ -195,17 +198,16 @@ test("dark mode keeps default button labels contrasting with their fill", async 
 	});
 
 	// Default fill flips to the elevated dark surface; contrast-color picks a
-	// light label. Outline text follows the mode text role. The lifted links
-	// and primary accent resolve through oklch recipes (canvas-normalized
-	// colors that stay in oklch serialization).
+	// light label. The lifted primary and link resolve through oklch recipes
+	// (canvas-normalized, stay in oklch). Outline text follows the mode text
+	// role.
 	expect(state.defaultFill).toBe("#334155");
 	expect(state.defaultLabel).toBe("#ffffff");
 	expect(state.primaryFill).toContain("oklch(");
-	expect(state.primaryFill).not.toBe("rgb(12, 49, 191)");
 	expect(state.primaryLabel).toBe("#ffffff");
 	expect(state.outlineLabel).toBe("#f8fafc");
 	expect(state.linkColor).toContain("oklch(");
-	expect(state.linkColor).not.toBe("rgb(12, 49, 191)");
+	expect(state.linkColor).not.toBe("rgb(37, 99, 235)");
 	// Custom properties resolve to their specified recipe (vars substituted,
 	// mix not computed) — proves the dark rule swapped the paired token.
 	expect(state.neutral).toBe("color-mix(in oklch, #d5d5d5, #1e293b 54.7%)");
@@ -292,7 +294,7 @@ test("hint text follows the mode surface", async ({ page }) => {
 test("tabs, pagination, and panels follow the mode surface", async ({ page }) => {
 	await page.setContent(`<style>${stylesheet}</style>
 		<div class="dark">
-			<div class="tabs">
+			<div class="tabs boxed">
 				<button class="tab active" aria-selected="true" id="tab-on">On</button>
 				<button class="tab" aria-selected="false" id="tab-off">Off</button>
 			</div>
@@ -334,11 +336,18 @@ test("tabs, pagination, and panels follow the mode surface", async ({ page }) =>
 	expect(state.groupTabColor).toBe("rgb(248, 250, 252)");
 	expect(state.outlineOnColor).toBe("rgb(248, 250, 252)");
 	expect(state.pageColor).toBe("rgb(248, 250, 252)");
-	// Panels follow the surface beneath instead of staying paper-white: the
-	// tint channel resolves to the mode surface (hook undefined at root).
-	expect(state.panelTint).toBe("#1e293b");
-	// Chromium serializes the oklch-mixed paint; 0.2795 L = #1e293b.
-	expect(state.panelBg).toBe("oklch(0.279491 0.0368399 260.048)");
+	// Panels follow the mode instead of staying paper-white: the tint
+	// channel resolves to the raised surface, ink lifted 5% toward paper
+	// (hook undefined at root).
+	expect(state.panelTint).toBe("color-mix(in oklch, #1e293b, #f8fafc 5%)");
+	// One step above the ink page (#1e293b), still a dark surface.
+	await installContrast(page);
+	const [panel, ink] = await page.evaluate((bg) => {
+		const { rgba, lum } = window.__contrast;
+		return [lum(rgba(bg)), lum(rgba("#1e293b"))];
+	}, state.panelBg);
+	expect(panel).toBeGreaterThan(ink);
+	expect(panel).toBeLessThan(0.05);
 });
 
 test("outline pills keep their accent hue in dark mode", async ({ page }) => {

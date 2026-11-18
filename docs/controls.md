@@ -12,9 +12,10 @@ The `controls.js` module provides comprehensive styling for interactive elements
 - `input[type="file"]`, `.input.file`, `.file`: The `::file-selector-button` is styled as the field's action part, joined to the filename like a button group. Semantic colors (`.primary`, `.danger`, …) retint only the button; `.compact` / `.tight` and `:disabled` apply.
 - `textarea`, `.textarea`: Multi-line text input styling.
 - `input[type="checkbox"]`, `.checkbox`: Custom styled checkboxes with `:checked` markers.
+- Checked checkboxes, radios and switches fill with `--control-checked` (the accent, primary by default) and a contrasting mark. A semantic class re-points it (`.success`, `.danger`, …); add `.neutral` for the quiet grey look.
 - `input[type="radio"]`, `.radio`: Custom styled radio buttons.
 - `.toggle`: Switch/toggle control (often used with a hidden checkbox).
-- `input[type=checkbox][role=switch]`: Switch control. The knob is flat by default; add `.shadow` for a knob shadow.
+- `input[type=checkbox][role=switch]`: Switch control with a pill track (set `--toggle-border-radius` or add `.squared` to reshape). The knob is flat by default; add `.shadow` for a knob shadow.
 - `.smaller`, `.smallest` on switch controls: Reduced track sizes; both sizes can be themed with `--toggle-width-smaller`, `--toggle-height-smaller`, `--toggle-width-smallest`, and `--toggle-height-smallest`.
 
 ### Style Variants:
@@ -42,13 +43,14 @@ The `controls.js` module provides comprehensive styling for interactive elements
 - `.selector.horizontal`, `.selector.vertical`: Joined horizontal or vertical selector items. Horizontal is the default.
 - `.selector.toggle`: Segmented pill button group. Direct `button` children select with `[aria-pressed=true]` or `.selected`; `aria-pressed=false` (or `.selected` absent) is the resting state. Use it for view/range switchers, including buttons that open a dialog.
 - `.selector.toggle.smaller`, `.selector.toggle.smallest`: Reduced segmented toggle typography and button padding.
-- `.tabs`: Classic bordered tab strip with the selected tab visually joined to the content below.
+- `.tabs`: Underline strip (default): a hairline rule, muted inactive tabs, and a 2px active indicator (`--tab-indicator`). `.tabs.outline` is an alias.
+- `.tabs.boxed`: Classic bordered tab strip with the selected tab visually joined to the content below.
 - `.tabs.group`: Filled, rounded tab group presentation.
 - `.tabs.compact` or `.tab.compact`: Reduced padding for tab navigation, applied across every presentation (plain, group, outline, bar). `.compact` on the container tightens all tabs; `.tab.compact` tightens one. The group container also tightens its own fill.
 - `.tabs.compacted`: Full-width bar with min-content tabs that do not stretch; tab padding is unchanged. Add `.tabs.wrap` to let tabs wrap when they exceed the parent width.
-- `.tabs.outline`: Border-side tab navigation with muted inactive tabs (the neutral role mixed toward the text role) and ink active tabs by default, plus a `::after` active indicator. A semantic color on the tab bar makes inactive tabs ink and active tabs use that semantic color.
+- Underline tabs show muted inactive tabs (the neutral role mixed toward the text role) and ink active tabs by default, plus a `::after` active indicator. A semantic color on the tab bar makes inactive tabs ink and active tabs use that semantic color.
 - `.tabs.bar`: Joined, bordered horizontal bar (Apple-style) with a solid accent fill and contrast text on the active tab, like a checked `.selector`. Add a semantic color to the bar (`.tabs.bar.primary`) or an individual tab; horizontal only.
-- `.tabs.vertical`: Stacks tabs vertically; with `.outline`, the border and active indicator are on the right by default. Add `.left` or `.right` to choose the bar side.
+- `.tabs.vertical`: Stacks tabs vertically; on the underline strip, the border and active indicator are on the right by default. Add `.left` or `.right` to choose the bar side.
 - Tabs paint through the background color channel, so `.bg-*` color, tint, blend, and opacity modifiers apply to `.tabs` and `.tab` (for example `.tab.primary.active.bg-2o`).
 - `select[multiple]`: Native vertical listbox with selector-like option rows. `select.vertical` opts into the same styling; pair it with `size` to render a listbox and control visible rows.
 
@@ -84,14 +86,25 @@ each driven by four variables: `base`, `tint`, `blend`, `opacity`.
 - Actions (buttons) fill from `--background-color-{semantic}` when set, else
   the solid semantic color. Default/neutral buttons use the light
   `--background-color-neutral` surface; medium `--color-neutral` stays for
-  borders and chrome. Checked controls still pin fill to the accent.
-- Fields default to the mode-aware surface at 0.8 opacity.
+  borders and chrome. Checked checkboxes, radios and switches fill from
+  `--control-checked` (the accent by default).
+- Fields sit on the mode-aware raised surface (`--color-raised`) with a resting
+  `--control-shadow`, a 14px type size, and a 36px row. Labels in `.field`
+  match the control size at medium weight; `.hint` and placeholders use the
+  solved muted / subtle text colors. Textareas keep a three-line floor (field
+  sizing would otherwise ignore `rows`) and use `--textarea-padding`
+  (`0.75em 0.875em`), so the first line is inset as far from the top as the
+  text is from the side.
+- Custom selects (`appearance: base-select`) show a muted chevron and lay out
+  their picker only while open.
 - Decorative edges (`.bd`, cards, alerts, tabs) use `--border-color-*`
   (softer, default opacity 0.35). Interactive chrome (outline buttons,
-  checkboxes, inputs) uses `--control-border-*` (default opacity 0.75).
+  checkboxes, inputs) uses `--control-border-*`, solved to the 3:1 non-text
+  floor in both modes (default opacity 0.498).
   Fields follow control; set `--field-border-*` to override inputs only.
-  Semantic classes override the border from the accent. Focus outlines use
-  the accent.
+  Semantic classes override the border from the accent. Focus rings use the
+  mode-paired link color (primary in light mode) at the alpha that clears
+  3:1; semantic classes ring in their own hue.
 - Field/selector `.tinted` applies a soft wash of the main accent
   (`--control-color-base`, primary unless a semantic class is set). Semantic
   classes alone only set the accent (border/focus); they do not recolor the fill.

@@ -51,14 +51,18 @@ describe("controls color model", () => {
 		);
 	});
 
-	test("tabs have classic, grouped, outline, and bar presentations", () => {
+	// Bare .tabs is the underline strip (.outline is an alias); the classic
+	// bordered strip is opt-in through .boxed.
+	const UNDERLINE = ".tabs:not(.group, .bar, .boxed)";
+
+	test("tabs have underline (default), boxed, grouped, and bar presentations", () => {
 		expect(output).toContain(".tabs .tab");
-		expect(output).toContain(".tabs:not(.group):not(.outline):not(.bar) .tab[aria-selected=true]");
+		expect(output).toContain(".tabs.boxed .tab[aria-selected=true]");
 		expect(output).toContain(".tabs.group");
-		expect(output).toContain(".tabs.outline");
+		expect(output).toContain(UNDERLINE);
 		expect(output).toContain(".tabs.bar");
-		expect(output).toContain(".tabs:not(.group):not(.outline):not(.bar).primary .tab");
-		expect(output).toContain(".tabs.outline.primary .tab");
+		expect(output).toContain(".tabs.boxed.primary .tab");
+		expect(output).toContain(`${UNDERLINE}.primary .tab`);
 		expect(output).toContain("color: var(--color-ink);");
 		expect(output).toContain("border: 0;");
 		expect(output).toContain("border-radius: 0.375rem 0.375rem 0 0;");
@@ -88,37 +92,37 @@ describe("controls color model", () => {
 		expect(tabs).toContain("--background-color-base: var(--color-primary);");
 	});
 
-	test("outline tabs use a border rule and state colors", () => {
+	test("underline tabs use a border rule and state colors", () => {
 		const tabs = output.slice(output.indexOf("/* @group tab */"));
-		expect(tabs).toContain(".tabs.outline");
+		expect(tabs).toContain(`${UNDERLINE}`);
 		expect(tabs).toContain(
-			"border-bottom: var(--border-width) solid color-mix(in oklch, color-mix(in oklch, var(--border-color-base)");
+			"border-bottom: var(--border-width) solid color-mix(in srgb, color-mix(in oklab, var(--border-color-base)");
 		expect(tabs).toContain("border: 0;");
-		expect(tabs).toContain(".tabs.outline.top");
-		expect(tabs).toContain(".tabs.outline.bottom");
-		expect(tabs).toContain(".tabs.outline .tab[aria-selected=true], .tabs.outline .tab.active");
+		expect(tabs).toContain(`${UNDERLINE}.top`);
+		expect(tabs).toContain(`${UNDERLINE}.bottom`);
+		expect(tabs).toContain(`${UNDERLINE} .tab[aria-selected=true], ${UNDERLINE} .tab.active`);
 		expect(tabs).toContain("color: var(--color-ink);");
-		expect(tabs).toContain(".tabs.outline .tab::after");
-		expect(tabs).toContain("height: var(--border-width);");
+		expect(tabs).toContain(`${UNDERLINE} .tab::after`);
+		expect(tabs).toContain("height: var(--tab-indicator, 2px);");
 		expect(tabs).toContain("border-radius: 0;");
 		expect(tabs).toContain("margin-bottom: calc(-1 * var(--border-width));");
 		expect(tabs).toContain("visibility: visible;");
-		expect(tabs).toContain(".tabs.outline .tab:hover");
+		expect(tabs).toContain(`${UNDERLINE} .tab:hover`);
 		expect(tabs).toContain("background-color: transparent;");
-		expect(tabs).toContain(".tabs.outline .tab:not([aria-selected=true]):not(.active):hover");
+		expect(tabs).toContain(`${UNDERLINE} .tab:not([aria-selected=true]):not(.active):hover`);
 		expect(tabs).toContain(".tabs.vertical");
-		expect(tabs).toContain(".tabs.outline.vertical");
-		expect(tabs).toContain("border-right: var(--border-width) solid color-mix(in oklch, color-mix(in oklch, var(--border-color-base)");
-		expect(tabs).toContain(".tabs.outline.vertical .tab::after");
-		expect(tabs).toContain(".tabs.outline.vertical.left");
-		expect(tabs).toContain("border-left: var(--border-width) solid color-mix(in oklch, color-mix(in oklch, var(--border-color-base)");
-		expect(tabs).toContain(".tabs.outline.vertical.left .tab::after");
-		expect(tabs).toContain(".tabs.outline.vertical.right");
+		expect(tabs).toContain(`${UNDERLINE}.vertical`);
+		expect(tabs).toContain("border-right: var(--border-width) solid color-mix(in srgb, color-mix(in oklab, var(--border-color-base)");
+		expect(tabs).toContain(`${UNDERLINE}.vertical .tab::after`);
+		expect(tabs).toContain(`${UNDERLINE}.vertical.left`);
+		expect(tabs).toContain("border-left: var(--border-width) solid color-mix(in srgb, color-mix(in oklab, var(--border-color-base)");
+		expect(tabs).toContain(`${UNDERLINE}.vertical.left .tab::after`);
+		expect(tabs).toContain(`${UNDERLINE}.vertical.right`);
 	});
 
-	test(".tabs.outline pins the hairline width channel", () => {
+	test("underline tabs pin the hairline width channel", () => {
 		const tabs = output.slice(output.indexOf("/* @group tab */"));
-		const start = tabs.indexOf("\t.tabs.outline {");
+		const start = tabs.indexOf(`\t${UNDERLINE} {`);
 		const outline = tabs.slice(start, tabs.indexOf("}", start));
 		// The rule, the active ::after indicator, and the negative overlap
 		// all read --border-width; pin the channel so page border recipes
@@ -203,9 +207,12 @@ describe("controls color model", () => {
 		// selector checked label (5), plus .tinted on each field() emission
 		// tinted selector labels (1), and selected/tinted native option rows (2)
 		// (fieldstates emits .tinted once)
-		// → 11. Default actions use --background-color-neutral instead.
+		// → 11, minus the four checked fills (checkbox checked and
+		// indeterminate, radio, switch) that now read the checked channel.
+		// Default actions use --background-color-neutral instead.
 		// Tab no longer uses action() — it has its own standalone style.
-		expect(count(ACCENT_PIN)).toBe(11);
+		expect(count(ACCENT_PIN)).toBe(7);
+		expect(count("--control-background-base: var(--control-checked)")).toBe(4);
 	});
 
 	test("default action fill uses light neutral background", () => {
@@ -228,9 +235,10 @@ describe("controls color model", () => {
 		);
 	});
 
-	test("field surface follows the mode-aware surface role at 0.8 opacity", () => {
-		expect(output).toContain("--control-background-base: var(--color-surface)");
-		expect(output).toContain("--control-background-opacity: 0.8");
+	test("fields sit on the mode-aware raised surface with a resting shadow", () => {
+		expect(output).toContain("--control-background-base: var(--color-raised)");
+		expect(output).toContain("background-color: var(--color-raised);");
+		expect(output).toContain("box-shadow: var(--field-shadow, var(--control-shadow, none));");
 	});
 
 	test("fields follow the interactive control border, with an optional field override", () => {
@@ -342,8 +350,8 @@ describe("controls color model", () => {
 		expect(output).toContain("--control-background-opacity: 1;");
 	});
 
-	test("success uses the generated green color token", () => {
-		expect(output).toContain("--color-success-light: var(--color-green);");
+	test("success is a green-700 role source", () => {
+		expect(output).toContain("--color-success-light: #15803d;");
 		expect(output).toContain("--color-success: var(--color-success-light);");
 		expect(output).not.toContain("--color-success: var(--colog-green);");
 	});

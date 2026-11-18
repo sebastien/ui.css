@@ -17,15 +17,19 @@ These properties can be overridden to theme the application.
 - `--font-size`: Calculated base font size.
 - `--font-line`: Base line height.
 - `--font-text-family`, `--font-heading-family`, `--font-display-family`, `--font-script-family`, `--font-code-family`: Font family configuration.
-- `--font-controls-family`, `--font-controls-size`, `--font-controls-line`, `--font-controls-weight`: Form controls configuration.
+- `--font-controls-family`, `--font-controls-size`, `--font-controls-line`, `--font-controls-weight`: Form controls configuration. Controls run one step below body text (`0.875em`: 14px on a 16px page).
 
 #### Colors
 - `--color-white`, `--color-black`: Basic color constants.
 - `--color-ink`, `--color-paper`: Text and background poles.
-- `--color-page`, `--color-text`, `--color-surface`, `--color-surface-text`: Mode-aware roles that swap under `.light` / `.dark`.
+- `--color-page`, `--color-text`, `--color-surface`, `--color-surface-text`: Mode-aware roles that swap under `.light` / `.dark`. `:root` paints the page background.
+- `--color-raised` (`--color-raised-{light,dark}`): the surface one step above the page — white in light mode, ink lifted 5% toward paper in dark mode. Cards, panels, fields and tag inputs use it; cards also re-point `--color-surface` to it so their content resolves against the card.
+- `--text-muted-mix`, `--text-subtle-mix`: solved oklch weights of the text pole toward the surface for `.tx-muted` (≥ 4.5:1) and `.tx-subtle` (≥ 3:1) in both modes. Set `--color-text-muted` / `--color-text-subtle` to pin explicit colors.
 - `--color-neutral`, `--color-primary`, `--color-secondary`, `--color-tertiary`: Semantic color baselines.
 - `--color-success`, `--color-info`, `--color-warning`, `--color-danger`, `--color-error`: Status color baselines.
-- `--color-link`: Mode-paired link text (AA against the page in both modes).
+- Default palette: primary blue-600 (`#2563eb`), secondary violet-600 (`#7c3aed`), tertiary teal-700, success green-700, info sky-700, warning amber-500 (dark label) and error red-600. Each solid fill takes a readable `contrast-color()` label (white except on amber); dark mode lifts each role toward paper only as far as the 3:1 non-text floor needs.
+- `--color-{role}-text` (`-light` / `-dark` pairs): each role as foreground on the page, solved to ≥ 4.6:1 in both modes by shading toward the text pole in srgb (hue-preserving). Outline and ghost buttons (through `--control-text`), `.tx-{role}`, and active tabs use it; the fill color stays for fills, borders and checked controls.
+- `--color-link`: Mode-paired link text (AA against the page in both modes); links and the focus ring are blue.
 - `--color-focus`: Focus ring color for raw outlines (defaults to `--color-neutral`).
 
 Mode roles have independent `--color-{role}-{light,dark}` inputs for `neutral`,
@@ -44,17 +48,24 @@ Each of these properties supports `base`, `tint`, `blend`, and `opacity` tokens 
 - `border`: Border color and style (`--border-width`, `--border-style`).
 - `outline`: Outline color (`--outline-color-{base,tint,blend,opacity}`).
 
+#### Dials
+Three root dials drive most of the visual character; the `.ui-*` variants (see `docs/variants.md`) are presets of these values.
+- `--density` (default `1`): multiplies the pad, margin and gap scales (through `--scaling-{pad,margin,gap}`).
+- `--radius` (default `0.375rem`): the base radius. `--radius-small` (`× 0.67`: checkboxes, tooltips, inline code) and `--radius-large` (`+ 0.25rem`: cards, alerts, dialogs) derive from it; controls, fields, actions and selectors use `--radius` itself.
+- `--elevation-0` through `--elevation-5`: soft vertical shadows (black at low alpha, readable in both modes). `--control-shadow` (fields and outline buttons) and `--card-shadow` default to `--elevation-1`.
+
+Custom properties resolve where they are declared, so changing a dial on a subtree must re-declare what derives from it. The variants do this for you through `derivedTokens()` in `tokens.js`.
+
 #### Spacing & Sizing
-- `--pad-0` through `--pad-8`: Padding scale.
-- `--margin-0` through `--margin-8`: Margin scale.
-- `--gap-0` through `--gap-10`: Gap scale.
+- `--pad-0` through `--pad-8`, `--margin-0` through `--margin-8`: on the 4px grid — steps 1–6 are `N × 4px`, then 32 and 40px.
+- `--gap-0` through `--gap-10`: same grid in `em` (16px base), continuing 32, 40, 48, 64.
 - `--size-0` through `--size-10`: Dimensional sizing scale.
-- `--scaling-pad`: Scaling factor for padding.
+- `--scaling-pad`, `--scaling-margin`, `--scaling-gap`: Scaling factors (default `var(--density)`).
 - `--block-width`: Default block element width.
 
 #### Radius & Elevation
 - `--border-radius-0` through `--border-radius-6`: Border radius scale.
-- `--shadow-x`, `--shadow-y`, `--shadow-spread`, `--shadow-color-{base,tint,blend,opacity}`, `--shadow-color`: Box shadow configuration.
+- `--shadow-x`, `--shadow-y`, `--shadow-spread`, `--shadow-color-{base,tint,blend,opacity}`, `--shadow-color`: The directional shadow used by `.sh-offset` (the `.sh-N` rungs use `--elevation-N`).
 
 #### Layout & Limits
 - `--limit-text`: Maximum width for text blocks (default: 80ch).
@@ -64,14 +75,17 @@ Each of these properties supports `base`, `tint`, `blend`, and `opacity` tokens 
 #### Page & Headings
 - `--page-base`: Base page font size for rem calculations.
 - `--heading-min`, `--heading-max`: Font size bounds for responsive headings.
-- `--heading-size-0` through `--heading-size-6`: Heading size scale (percentage-based).
+- `--heading-size-0` through `--heading-size-6`: Heading size scale (percentage-based) for `.t` prose.
+- `--heading-scale-h1` through `--heading-scale-h6`: bare-element heading sizes (`1.75em`, `1.25em`, `1.0625em`, `1em`, `0.875em`, `0.8125em`), with `--heading-weight` (600), `--heading-leading` (1.25) and `--heading-tracking` (`-0.011em`).
 
 #### Component Specific (Button, Input, etc.)
 Controls use shared `--control-*` and per-kind `--field-*`/`--action-*` namespaces, with component-specific namespaces for `checkbox`, `radio`, `toggle`, `range`, `select`, and `selector`:
-- `--control-height` (default `2.25em`) and `--control-height-compact` (`2em`): buttons, text inputs, selects and `.input` composites share this height, so rows line up whether or not the control has a border. Add `.icon`/`.blank` to opt out.
+- `--control-height` (default 36px at the 14px control size) and `--control-height-compact` (32px): buttons, text inputs, selects, file inputs, tag inputs and `.input` composites share this height, so rows line up whether or not the control has a border. Add `.icon`/`.blank` to opt out.
+- `--control-checked` (default `--color-accent`): the fill of checked checkboxes, radios and switches. Semantic classes re-point it; `.neutral` restores the quiet grey look.
+- `--control-shadow`, `--field-shadow`, `--action-shadow`: resting lift on fields and outline buttons.
 - `--control-font-*`, `--control-padding`, `--control-padding-{compact,tight}`, `--control-gap`,
   `--control-border-radius`.
-- `--control-color-*`, `--control-background-*`, `--control-border-*`, `--control-outline-*`: Each color channel supports `base`, `tint`, `blend`, and `opacity`. `--border-color-*` is decorative chrome; `--control-border-*` is interactive. `--control-background-*` is scoped to painted controls (not a root token).
+- `--control-color-*`, `--control-background-*`, `--control-border-*`, `--control-outline-*`: Each color channel supports `base`, `tint`, `blend`, and `opacity`. `--border-color-*` is decorative chrome; `--control-border-*` is interactive (solved to the 3:1 non-text floor over the page and the dark raised surface). `--control-outline-*` is the focus ring: the mode-paired link color at the alpha that clears 3:1. `--control-background-*` is scoped to painted controls (not a root token).
 - `--field-font-size`, `--field-padding`, `--field-padding-{compact,tight}`, `--field-border-radius`, `--field-border-{base,tint,blend,opacity}`,
   `--action-font-size`, `--action-border-width`, `--action-border-radius`,
   `--action-outline-width`: Per-kind overrides that fall back to shared control tokens.
@@ -84,7 +98,11 @@ Controls use shared `--control-*` and per-kind `--field-*`/`--action-*` namespac
 
 ### Scale indices:
 
-Gap and size use an 11-step scale. Padding and margin use a 9-step scale. For example, `pad`:
+Gap and size use an 11-step scale. Padding and margin use a 9-step scale on the 4px grid:
 
-- `0`: 0em
-- `1` to `8`: Increasingly larger values calculated via `pem()` (Pixel-to-EM) based on the `scaling-pad` and `font-base`.
+| Step | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `p-*`, `m-*` | 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | | |
+| `g-*` | 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64 |
+
+Values are px at `--density: 1` (padding and margin in `rem`, gaps in `em` of a 16px context).

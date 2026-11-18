@@ -1,5 +1,6 @@
 import { layers, group, guard } from "../js/uicss.js";
 import tokens from "./tokens.js";
+import variants from "./variants.js";
 import reset from "./reset.js";
 import layout from "./layout.js";
 import text from "./text.js";
@@ -12,11 +13,13 @@ import components from "./components.js";
 
 export default (cols = COLORS, { guard: root } = {}) => {
 	// Cascade layers, lowest → highest priority:
-	//   tokens/reset → component chrome → utilities → motion/behavior → theme
+	//   tokens/variants/reset → component chrome → utilities → motion/behavior → theme
+	// Variants (.ui-*) only re-set token dials, so they sit right above tokens.
 	// Utilities (text/layout/colors/style) sit after controls/components so
 	// classes like p-*, m-*, g-*, bg-*, tx-* always override component defaults.
 	const res = layers({
 		tokens,
+		variants,
 		reset,
 		controls,
 		components,

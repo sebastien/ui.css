@@ -26,19 +26,30 @@ const scale = (fn, scaleVar, steps) => [
 // policy: 4.5 (WCAG AA text) for links, 3.0 (non-text floor) for accents.
 const INK = "#1e293b";
 const PAPER = "#f8fafc";
-const BLUE = "#0c31bf";
+const BLUE = "#2563eb";
 const GRAY = "#d5d5d5";
 
 const solver = makeSolver();
 const TARGETS = {
 	decorative: 2.06, // legacy structural border opacity 0.35
-	interactive: 6.34, // legacy control border opacity 0.75
+	// Field and control edges sit on the WCAG 1.4.11 non-text floor: visible
+	// boundaries without the heavy outline the legacy 6.34 edge produced.
+	interactive: 3.0,
 	strong: 7.5, // emphasized control edge (hover/checked/on-state)
 	focus: 3.0, // WCAG 1.4.11 floor for focus rings
 	outline: 1.68, // legacy outline: 30/70 pre-blend @ 0.8
 	link: 4.5, // WCAG AA text, both modes
 	semanticDark: 3.0, // WCAG 1.4.11 non-text floor for dark accents
+	muted: 4.6, // secondary text: AA with a rounding margin
+	subtle: 3.1, // tertiary text and large labels: AA-large / non-text
 };
+// Raised surfaces (cards, fields, popovers) sit one step off the page: white
+// over paper in light mode, ink lifted 5% toward paper in dark mode.
+const RAISED_DARK_WEIGHT = 0.05;
+const RAISED_DARK = solver.mix(INK, PAPER, RAISED_DARK_WEIGHT);
+// Worst case of both modes, so one recipe serves light and dark.
+const worst = (...values) => Math.max(...values.map((v, i) => solved(v, `mode ${i}`)));
+const leastOf = (...values) => Math.min(...values.map((v, i) => solved(v, `mode ${i}`)));
 
 // Formats a solved oklch weight as a color-mix percentage.
 const pct = (weight) => `${Math.round(weight * 1000) / 10}%`;
@@ -63,9 +74,20 @@ const borderOpacity = solved(
 	solver.mixFor(INK, PAPER, TARGETS.decorative),
 	"the decorative border target",
 );
-const controlBorderOpacity = solved(
+// Fields sit on the raised surface, so the dark side solves against it.
+const controlBorderOpacity = worst(
 	solver.mixFor(INK, PAPER, TARGETS.interactive),
-	"the interactive control border target",
+	solver.mixFor(PAPER, RAISED_DARK, TARGETS.interactive),
+);
+// Secondary/tertiary text: oklch weight of the text pole toward the surface,
+// the quieter of both modes so one recipe clears the target everywhere.
+const mutedWeight = leastOf(
+	solver.recedeFor(INK, PAPER, TARGETS.muted, PAPER),
+	solver.recedeFor(PAPER, RAISED_DARK, TARGETS.muted, RAISED_DARK),
+);
+const subtleWeight = leastOf(
+	solver.recedeFor(INK, PAPER, TARGETS.subtle, PAPER),
+	solver.recedeFor(PAPER, RAISED_DARK, TARGETS.subtle, RAISED_DARK),
 );
 const strongBorderOpacity = solved(
 	solver.mixFor(INK, PAPER, TARGETS.strong),
@@ -90,33 +112,113 @@ const linkDarkWeight = solved(
 	solver.liftFor(BLUE, INK, TARGETS.link, PAPER),
 	"the dark link target",
 );
-const primaryDarkWeight = solved(
-	solver.liftFor(BLUE, INK, TARGETS.semanticDark, PAPER),
-	"the dark primary target",
+// Focus ring: the mode-paired link color (blue) at the alpha that clears the
+// focus floor on the page and on raised surfaces.
+const focusRingOpacity = worst(
+	solver.mixFor(BLUE, PAPER, TARGETS.focus),
+	solver.mixFor(solver.mix(BLUE, PAPER, linkDarkWeight), RAISED_DARK, TARGETS.focus),
 );
-// Dark pairs for the remaining edge semantics (spec-003): every semantic
-// color used in a border/edge gets a solved lift so dark edges clear the
-// non-text floor without hand-picked values.
-const secondaryDarkWeight = solved(
-	solver.liftFor("#23d9d9", INK, TARGETS.semanticDark, PAPER),
-	"the dark secondary target",
-);
-const successDarkWeight = solved(
-	solver.liftFor("#22c55e", INK, TARGETS.semanticDark, PAPER),
-	"the dark success target",
-);
-const infoDarkWeight = solved(
-	solver.liftFor("#06b6d4", INK, TARGETS.semanticDark, PAPER),
-	"the dark info target",
-);
-const warningDarkWeight = solved(
-	solver.liftFor("#f59e0b", INK, TARGETS.semanticDark, PAPER),
-	"the dark warning target",
-);
-const errorDarkWeight = solved(
-	solver.liftFor("#ef4444", INK, TARGETS.semanticDark, PAPER),
-	"the dark error target",
-);
+
+// ----------------------------------------------------------------------------
+//
+// SEMANTIC ROLES
+//
+// ----------------------------------------------------------------------------
+// Light-mode sources: a modern, distinct hue per role, each dark enough that
+// its solid fill takes a white label (amber is the exception, by design,
+// with a dark label). Every role is
+// three tokens per mode, all derived from its *_light source so a theme
+// override of the source propagates:
+//
+// - fill (`--color-{role}`): buttons, checked controls, solid pills. Dark
+//   mode lifts it toward paper to the 3:1 non-text floor (never below the
+//   source: roles already above the floor keep their light value).
+// - text (`--color-{role}-text`): the role as foreground on the page (outline
+//   and ghost buttons, .tx-*, active tabs). Solved to AA (4.6:1) by shading
+//   toward the text pole in srgb, which keeps the hue.
+const ROLES = {
+	primary: BLUE, // blue-600
+	secondary: "#7c3aed", // violet-600
+	// 700 shades: solid fills take white labels (≥ 5:1) instead of black.
+	tertiary: "#0f766e", // teal-700
+	success: "#15803d", // green-700
+	info: "#0369a1", // sky-700
+	warning: "#f59e0b", // amber-500 (takes a dark label)
+	error: "#dc2626", // red-600 (takes a white label)
+};
+const TEXT_TARGET = 4.6;
+const srgbMix = (from, toward, weight) =>
+	weight > 0 ? `color-mix(in srgb, ${from}, ${toward} ${pct(weight)})` : `${from}`;
+
+function roleTokens(role, source) {
+	const light = vars.color[`${role}_light`];
+	const dark = vars.color[`${role}_dark`];
+	const liftWeight = solved(
+		solver.liftFor(source, INK, TARGETS.semanticDark, PAPER),
+		`the dark ${role} fill`,
+	);
+	const darkHex = solver.mix(source, PAPER, liftWeight);
+	const textLight = solved(solver.shadeFor(source, PAPER, TEXT_TARGET, INK), `the ${role} text`);
+	const textDark = solved(
+		solver.shadeFor(darkHex, RAISED_DARK, TEXT_TARGET, PAPER),
+		`the dark ${role} text`,
+	);
+	return {
+		[`${role}_light`]: source,
+		[`${role}_dark`]: lifted(light, liftWeight),
+		[role]: light,
+		[`${role}_text_light`]: srgbMix(light, vars.color.ink, textLight),
+		[`${role}_text_dark`]: srgbMix(dark, vars.color.paper, textDark),
+		[`${role}_text`]: vars.color[`${role}_text_light`],
+	};
+}
+// Mode-paired role names consumed by the mode rules in colors.js.
+export const ROLE_NAMES = Object.keys(ROLES);
+
+// ----------------------------------------------------------------------------
+//
+// DIALS AND DERIVED TOKENS
+//
+// ----------------------------------------------------------------------------
+// The dials (--density, --radius) feed tokens that :root resolves once.
+// Custom properties substitute where they are declared, so a dial changed on a
+// subtree (a .ui-* variant on a section) must re-declare everything derived
+// from it: `derivedTokens()` is that list, shared by :root and the variants.
+const DENSITY_SCALING = {
+	pad: vars.density,
+	margin: vars.density,
+	gap: vars.density,
+};
+const RADIUS_RUNGS = {
+	radius_small: `calc(${vars.radius} * 0.67)`,
+	radius_large: `calc(${vars.radius} + 0.25rem)`,
+};
+// Spacing on the 4px grid: steps 1–6 are 4px apart (N × 4px), then 32, 40,
+// 48, 64. The density dial scales them all.
+const SPACING = {
+	pad: scale(rpem, vars.scaling.pad, [4, 8, 12, 16, 20, 24, 32, 40]),
+	margin: scale(rpem, vars.scaling.margin, [4, 8, 12, 16, 20, 24, 32, 40]),
+	gap: scale(pem, vars.scaling.gap, [4, 8, 12, 16, 20, 24, 32, 40, 48, 64]),
+};
+// Component radii that read the shape dial (declared inline below as well;
+// tests/variants.test.js asserts the two stay identical).
+const SHAPE = {
+	control: { border: { radius: vars.radius } },
+	field: { border: { radius: vars.radius } },
+	action: { border: { radius: vars.radius } },
+	selector: { border: { radius: vars.radius } },
+	tooltip: { radius: vars.radius.small },
+	checkbox: { border: { radius: vars.radius.small } },
+	card: { border: { radius: vars.radius.large } },
+	alert: { border: { radius: vars.radius.large } },
+	dialog: { border: { radius: vars.radius.large } },
+};
+export const derivedTokens = () => ({
+	scaling: DENSITY_SCALING,
+	...RADIUS_RUNGS,
+	...SPACING,
+	...SHAPE,
+});
 
 // Module: tokens
 // This defines the main parameters for the style. They can be overriden
@@ -147,9 +249,11 @@ export default group(
 			code: {
 				family: `${vars.font.mono}`,
 			},
+			// Controls run one step below body text (14px on a 16px page),
+			// the density modern app UIs settle on; em keeps it contextual.
 			controls: {
 				family: `${vars.font.sans}`,
-				size: `${vars.font.size}`,
+				size: "0.875em",
 				line: "1.25em",
 				weight: 500,
 			},
@@ -161,12 +265,24 @@ export default group(
 		column: {
 			width: `${vars.block.width}`,
 		},
-		scaling: {
-			size: 1.0,
-			pad: 1.25,
-			margin: 1.25,
-			gap: 1.25,
-		},
+		// Density dial: multiplies the spacing scales. 1.0 keeps every
+		// p-*, m-*, g-* step on the 4px grid.
+		density: 1.0,
+		scaling: { size: 1.0, ...DENSITY_SCALING },
+		// Shape dial: one base radius; the rungs derive from it so a theme
+		// (or a .ui-* variant) reshapes everything with one value.
+		radius: "0.375rem",
+		...RADIUS_RUNGS,
+		// Elevation scale: soft, vertical shadows. Black at low alpha reads in
+		// both modes. .sh-N and the component shadow hooks resolve here.
+		elevation: [
+			"none",
+			"0 1px 2px 0 rgb(0 0 0 / 0.05)",
+			"0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08)",
+			"0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)",
+			"0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.08)",
+			"0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.08)",
+		],
 	}),
 	// ------------------------------------------------------------------------
 	//
@@ -218,36 +334,18 @@ export default group(
 			neutral_light: vars.color.gray,
 			neutral_dark: lifted(vars.color.gray, neutralDarkWeight, vars.color.ink),
 			neutral: vars.color.neutral_light,
-			// Mode inputs reference palette sources, never the mutable semantic
-			// alias. Themes can override *_light / *_dark independently.
-			primary_light: vars.color.blue,
-			primary: vars.color.primary_light,
-			primary_dark: lifted(vars.color.blue, primaryDarkWeight),
-			secondary_light: "#23d9d9",
-			secondary: vars.color.secondary_light,
-			secondary_dark: lifted("#23d9d9", secondaryDarkWeight),
-			tertiary_light: vars.color.green,
-			tertiary: vars.color.tertiary_light,
-			tertiary_dark: lifted(vars.color.green, successDarkWeight),
-			success_light: vars.color.green,
-			success: vars.color.success_light,
-			success_dark: lifted(vars.color.green, successDarkWeight),
-			info_light: vars.color.cyan,
-			info: vars.color.info_light,
-			info_dark: lifted(vars.color.cyan, infoDarkWeight),
-			warning_light: vars.color.amber,
-			warning: vars.color.warning_light,
-			warning_dark: lifted(vars.color.amber, warningDarkWeight),
-			error_light: vars.color.red,
-			error: vars.color.error_light,
-			error_dark: lifted(vars.color.red, errorDarkWeight),
+			// Semantic roles (see ROLES): fill and text, each mode-paired.
+			// Themes override *_light / *_dark independently.
+			...Object.assign({}, ...Object.entries(ROLES).map(([role, hex]) => roleTokens(role, hex))),
 			danger: vars.color.error,
+			danger_text: vars.color.error_text,
 			accent_light: vars.color.primary_light,
 			accent: vars.color.primary,
 			accent_dark: vars.color.primary_dark,
-			// Link text pairs with the mode: primary in light, solver-lifted
-			// blue in dark for AA contrast against the ink page.
-			link_light: vars.color.primary_light,
+			accent_text: vars.color.primary_text,
+			// Link text pairs with the mode: blue in light, solver-lifted blue
+			// in dark for AA contrast against the ink page.
+			link_light: vars.color.blue,
 			link_dark: lifted(vars.color.blue, linkDarkWeight),
 			link: vars.color.link_light,
 			// Focus ring color for raw `outline` declarations (control outline
@@ -258,6 +356,11 @@ export default group(
 			text: vars.color.ink,
 			surface: vars.color.page,
 			surface_text: vars.color.text,
+			// One step above the page (cards, fields, popovers). Mode-paired;
+			// the mode rules in colors.js swap the role.
+			raised_light: vars.color.white,
+			raised_dark: `color-mix(in oklch, ${vars.color.ink}, ${vars.color.paper} ${pct(RAISED_DARK_WEIGHT)})`,
+			raised: vars.color.raised_light,
 			// Aliases
 			tint: vars.color.paper,
 		},
@@ -288,7 +391,7 @@ export default group(
 				// The neutral surface is mode-paired: light chip in light
 				// mode, elevated dark surface in dark mode (default button
 				// fill); the mode rules in colors.js swap the role.
-				neutral_light: "#e5e7eb",
+				neutral_light: "#e2e8f0",
 				neutral_dark: "#334155",
 				neutral: vars.background.color.neutral_light,
 			},
@@ -301,11 +404,16 @@ export default group(
 				opacity: 1.0,
 			},
 			gap: "0.25em",
+			// Solved oklch weights of the text pole toward the surface for
+			// secondary (.tx-muted, ≥4.5:1) and tertiary (.tx-subtle, ≥3:1)
+			// text in both modes. Override --color-text-muted/-subtle to pin.
+			muted_mix: pct(mutedWeight),
+			subtle_mix: pct(subtleWeight),
 			line: {
 				height: "1.5em",
 			},
 			table: {
-				padding: { horizontal: vars.pad[5], vertical: vars.pad[4] },
+				padding: { horizontal: "0.75em", vertical: "0.625em" },
 				header: {
 					weight: 600,
 					background: "initial",
@@ -461,9 +569,7 @@ export default group(
 			vars.scaling.size,
 			[4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
 		),
-		pad: scale(rpem, vars.scaling.pad, [2, 4, 6, 8, 12, 16, 24, 32]),
-		margin: scale(rpem, vars.scaling.margin, [2, 4, 6, 8, 12, 16, 24, 32]),
-		gap: scale(pem, vars.scaling.gap, [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]),
+		...SPACING,
 
 		opacity: {
 			dim: 0.5,
@@ -514,21 +620,35 @@ export default group(
 				"161%", // 5: xl
 				"193%", // 6: xxl
 			],
+			// Bare h1–h6 (outside .t): an app-UI title scale. Prose keeps the
+			// larger .t scale above.
+			weight: 600,
+			leading: 1.25,
+			tracking: "-0.011em",
+			scale: {
+				h1: "1.75em",
+				h2: "1.25em",
+				h3: "1.0625em",
+				h4: "1em",
+				h5: "0.875em",
+				h6: "0.8125em",
+			},
 		},
 		control: {
 			font: {
 				family: `${vars.font.controls.family}`,
-				size: "1em",
+				size: `${vars.font.controls.size}`,
 				line: `${vars.font.controls.line}`,
 				weight: `${vars.font.controls.weight}`,
 			},
-			gap: "0.25em",
+			gap: "0.5em",
 			// Heights are driven by min-height so borderless buttons, bordered
-			// outline buttons and bordered fields land on the same row height.
-			height: "2.25em",
-			height_compact: "2em",
-			padding: "0.5em 0.75em",
-			padding_compact: "0.375em 0.5em",
+			// outline buttons and bordered fields land on the same row height:
+			// 36px (compact 32px) at the 14px control size.
+			height: "calc(36em / 14)",
+			height_compact: "calc(32em / 14)",
+			padding: "0.5em 1.125em",
+			padding_compact: "0.375em 0.75em",
 			padding_tight: "0.1em 0.15em",
 			margin: "0em",
 			color: {
@@ -539,23 +659,29 @@ export default group(
 			},
 			border: {
 				width: "1px",
-				radius: "0.25em",
+				radius: vars.radius,
 				base: vars.color.surface_text,
 				tint: vars.color.tint,
 				blend: 1.0,
-				// Solved: ink@α over paper meets the interactive target.
+				// Solved: the edge meets the interactive target over the page
+				// (light) and the raised surface (dark).
 				opacity: controlBorderOpacity,
 			},
+			// Resting lift for fields and outline actions.
+			shadow: vars.elevation[1],
+			// Fill of checked checkboxes, radios and switches. Semantic
+			// variants re-point it; .neutral restores the quiet grey look.
+			checked: vars.color.accent,
 			outline: {
 				width: "2px",
 				// The control outline IS the focus-ring delivery channel
-				// (spec-003): pole-based and solved to the focus floor so
-				// default rings clear 3:1 in both modes. Semantic rings stay
-				// available through .ol-* overrides.
-				base: vars.color.surface_text,
+				// (spec-003): the mode-paired link color, solved to the focus
+				// floor so default rings clear 3:1 in both modes. Semantic rings
+				// stay available through .ol-* overrides.
+				base: vars.color.link,
 				tint: vars.color.tint,
 				blend: 1.0,
-				opacity: focusBorderOpacity,
+				opacity: focusRingOpacity,
 			},
 			default: {
 				outline: { opacity: 0.8 },
@@ -567,11 +693,11 @@ export default group(
 				size: `${vars.control.font.size}`,
 			},
 			// 0.4375em block + 1px border = 0.5em of button padding.
-			padding: "0.4375em 0.75em",
-			padding_compact: "0.3125em 0.5em",
+			padding: "0.4375em 0.875em",
+			padding_compact: "0.3125em 0.625em",
 			padding_tight: "0.15em 0.25em",
 			border: {
-				radius: "0.25em",
+				radius: vars.radius,
 			},
 			width: "100%",
 			gap: "0.5em",
@@ -585,11 +711,12 @@ export default group(
 			unit_background: undefined,
 		},
 		pill: {
+			// 12px label on a 20px chip at the default body size.
 			font_size: "0.75em",
-			line_height: "1.15em",
-			padding: "0.25em 1em",
-			padding_compact: "0.125em 0.5em",
-			padding_expanded: "0.5em 1.25em",
+			line_height: "calc(16em / 12)",
+			padding: "calc(2em / 12) calc(8em / 12)",
+			padding_compact: "0em calc(6em / 12)",
+			padding_expanded: "calc(4em / 12) calc(10em / 12)",
 			gap: undefined,
 			dot_size: "0.65em",
 			dot_color: undefined,
@@ -606,7 +733,7 @@ export default group(
 			font_size_large: "0.95em",
 			padding: "0.35rem 0.5rem",
 			padding_compact: "0.2rem 0.4rem",
-			radius: "2px",
+			radius: vars.radius.small,
 			max_width: "min(20rem, 80vw)",
 			arrow: "0.35rem",
 			gap: "0.5rem",
@@ -622,7 +749,7 @@ export default group(
 			padding: vars.control.padding,
 			border: {
 				width: "0px",
-				radius: "0.25em",
+				radius: vars.radius,
 			},
 			outline: {
 				width: "2px",
@@ -635,14 +762,15 @@ export default group(
 		},
 		selector: {
 			border: {
-				radius: "0.25em",
+				radius: vars.radius,
 			},
 		},
 		card: {
-			padding: "1em",
+			padding: "1.25em",
+			shadow: vars.elevation[1],
 			border: {
 				width: "1px",
-				radius: "0.5em",
+				radius: vars.radius.large,
 			},
 			color: {
 				base: vars.color.neutral,
@@ -656,14 +784,14 @@ export default group(
 			},
 		},
 		checkbox: {
-			size: "1.125em",
+			size: "calc(16em / 14)",
 			border: {
-				radius: "0.2em",
+				radius: vars.radius.small,
 				width: "1px",
 			},
 		},
 		radio: {
-			size: "1.125em",
+			size: "calc(16em / 14)",
 			dot: {
 				size: "0.5em",
 			},
@@ -672,7 +800,9 @@ export default group(
 			width: "2.75em",
 			height: "1.5em",
 			inset: "0.125em",
-			border: { radius: vars.control.border.radius },
+			// No root radius: the switch falls back to a pill track and the
+			// segmented .selector.toggle to the control radius. Set
+			// --toggle-border-radius to reshape both.
 			knob: {
 				border: { radius: "inherit" },
 			},
@@ -686,8 +816,8 @@ export default group(
 			thumb: { size: "1em" },
 		},
 		alert: {
-			padding: "0.875em 1.125em",
-			border: { radius: "0.25em" },
+			padding: "0.875em 1em",
+			border: { radius: vars.radius.large },
 		},
 		avatar: {
 			size: "2.5rem",
@@ -696,8 +826,8 @@ export default group(
 		},
 		dialog: {
 			width: "32rem",
-			padding: "1em 1.25em",
-			border: { radius: "8px" },
+			padding: "1.5em",
+			border: { radius: vars.radius.large },
 		},
 		progress: { height: "0.5rem" },
 		// Skeleton loading bars: neutral grey resolved over the surface

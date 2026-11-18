@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings · ui.css app fixture</title>
+    <link rel="stylesheet" href="../../dist/ui.css" />
+  </head>
+  <!-- App fixture: sidebar app shell with a settings form, members table and
+       an empty state. Written strictly with ui.css primitives. -->
+  <body class="row top" style="min-height: 100vh">
+    <nav class="sticky to-t noshrink overflow-y stack g-1 p-4 bd-r" style="width: 15rem; height: 100dvh" aria-label="Settings">
+      <strong class="pw-4 ph-2">Northwind</strong>
+      <small class="pw-4 pt-4 pb-1 tx-subtle caps">Workspace</small>
+      <a class="button ghost" href="#general" aria-current="page">General</a>
+      <a class="button ghost" href="#members">Members</a>
+      <a class="button ghost" href="#billing">Billing</a>
+      <a class="button ghost" href="#integrations">Integrations</a>
+      <small class="pw-4 pt-4 pb-1 tx-subtle caps">Account</small>
+      <a class="button ghost" href="#profile">Profile</a>
+      <a class="button ghost" href="#security">Security</a>
+    </nav>
+    <main class="fill stack g-8 pw-8 ph-6 limit-content">
+      <hgroup class="stack g-1">
+        <h1>General</h1>
+        <p class="tx-muted">Manage how your workspace appears to members and guests.</p>
+      </hgroup>
+
+      <section class="stack g-4">
+        <h2>Workspace</h2>
+        <div class="grid col-2 g-4">
+          <label class="field">
+            <span>Workspace name</span>
+            <input type="text" value="Northwind" />
+          </label>
+          <label class="field">
+            <span>URL</span>
+            <span class="input"><span class="unit">app.example.com/</span><input value="northwind" /></span>
+          </label>
+        </div>
+        <label class="field">
+          <span>Description</span>
+          <textarea rows="3">Shared workspace for the Northwind product and data teams.</textarea>
+          <small class="hint">Shown on the workspace invite page.</small>
+        </label>
+        <fieldset class="stack g-2">
+          <legend class="pb-2">Default visibility</legend>
+          <label class="row g-2"><input type="radio" name="vis" checked /> Members only</label>
+          <label class="row g-2"><input type="radio" name="vis" /> Anyone with the link</label>
+          <label class="row g-2"><input type="radio" name="vis" disabled /> Public (Enterprise)</label>
+        </fieldset>
+        <div class="row end g-2">
+          <button class="outline">Reset</button>
+          <button class="primary">Save</button>
+        </div>
+      </section>
+
+      <hr />
+
+      <section class="stack g-4">
+        <div class="row g-3">
+          <hgroup class="fill stack g-1">
+            <h2>Members</h2>
+            <p class="tx-muted">4 of 10 seats used.</p>
+          </hgroup>
+          <button class="outline">Export</button>
+          <button class="primary">Invite</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="row g-2"><span class="avatar small">SK</span>Sam Kim</div></td>
+              <td class="tx-muted">sam@northwind.dev</td>
+              <td><span class="pill primary">Owner</span></td>
+              <td class="t-right"><button class="ghost compact">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div class="row g-2"><span class="avatar small">AR</span>Alex Rivera</div></td>
+              <td class="tx-muted">alex@northwind.dev</td>
+              <td><span class="pill">Admin</span></td>
+              <td class="t-right"><button class="ghost compact">Edit</button></td>
+            </tr>
+            <tr>
+              <td><div class="row g-2"><span class="avatar small">JO</span>Jo Okafor</div></td>
+              <td class="tx-muted">jo@northwind.dev</td>
+              <td><span class="pill">Member</span></td>
+              <td class="t-right"><button class="ghost compact">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card stack g-3 centered t-center p-8">
+        <h3>No integrations yet</h3>
+        <p class="tx-muted limit-text">Connect Slack, GitHub or a webhook to get notified about deploys.</p>
+        <div class="row g-2">
+          <button class="outline">Browse catalog</button>
+          <button class="primary">Add integration</button>
+        </div>
+      </section>
+
+      <section class="stack g-3">
+        <h2>Danger zone</h2>
+        <div class="card row g-4">
+          <div class="fill stack g-1">
+            <strong>Delete workspace</strong>
+            <p class="tx-muted">Permanently remove all projects, members and history.</p>
+          </div>
+          <button class="danger">Delete</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

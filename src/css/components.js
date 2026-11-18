@@ -36,20 +36,16 @@ function pill(...rest) {
 			border_style: "solid",
 			border_color: "transparent",
 			border_radius: "9999px",
-			// Accent identifies the semantic variant; paint remains in shared channels.
+			// Accent identifies the semantic variant; paint remains in shared
+			// channels. Bare pills are a quiet neutral chip (mode-paired light
+			// surface); semantic pills are tinted (below); .solid fills.
 			__accent: vars.color.neutral,
-			__background_color_base: vars.accent,
+			__background_color_base: vars.background.color.neutral.or(vars.color.neutral),
 			__background_color_tint: vars.color.surface,
 			__background_color_blend: 1.0,
 			__background_color_opacity: 1.0,
 			background_color: vars.pill.bg.or(vars.background.color),
-			// Pick the readable pole for whatever the accent fill resolves to.
-			// Neutral/green/amber fills take dark text, blue/red take light —
-			// the old fixed paper text was ~1.4:1 on the neutral fill.
-			color: contrastPaint(
-				vars.pill.text.or(vars.color.ink),
-				vars.pill.text.or(`contrast-color(${vars.background.color})`),
-			),
+			color: vars.pill.text.or(vars.color.surface_text),
 		}),
 		css.rule("&.dot > *:first-child:before", {
 			display: "inline-block",
@@ -82,12 +78,45 @@ function pill(...rest) {
 			line_height: "1",
 			font_size: "0.75rem",
 		}),
-		// Color variants: solid color bg with light text
+		// Color variants: a soft wash of the semantic color with a hairline
+		// ring and hue-keeping text, mixed toward the text pole in srgb so it
+		// clears AA on the wash (see the oklch hue-arc note under .outline).
 		...colors.semantic.map((color) =>
 			css.rule(css.mods("&", color), {
 				__accent: vars.color[color],
 			}),
 		),
+		css.rule(
+			colors.semantic
+				.filter((color) => !["neutral", "paper", "ink"].includes(color))
+				.map((color) => `&.${color}:not(.count, .solid)`),
+			{
+				__background_color_base: vars.accent,
+				__background_color_tint: "transparent",
+				__background_color_blend: 0.14,
+				color: vars.pill.text.or(
+					`color-mix(in srgb, ${vars.accent}, ${vars.color.surface_text} 55%)`,
+				),
+				box_shadow: `inset 0 0 0 1px color-mix(in oklch, ${vars.accent}, transparent 72%)`,
+			},
+		),
+		// Solid: the accent fill with a contrasting label. Counters are solid
+		// by default so notification badges stay loud.
+		css.rule(["&.solid", "&:where(.count):not(.neutral)"], {
+			__background_color_base: vars.accent,
+			__background_color_tint: vars.color.surface,
+			__background_color_blend: 1.0,
+			box_shadow: "none",
+			// Pick the readable pole for whatever the accent fill resolves to.
+			color: contrastPaint(
+				vars.pill.text.or(vars.color.ink),
+				vars.pill.text.or(`contrast-color(${vars.background.color})`),
+			),
+		}),
+		css.rule("&:where(.count):not(:is(.solid, .primary, .secondary, .tertiary, .success, .info, .warning, .danger, .error, .accent))", {
+			__background_color_base: vars.background.color.neutral.or(vars.color.neutral),
+			color: vars.pill.text.or(vars.color.surface_text),
+		}),
 		// Soft: light neutral background with dark text.
 		css.rule("&.soft", {
 			__background_color_base: vars.color.neutral,
@@ -96,6 +125,7 @@ function pill(...rest) {
 			__background_color_opacity: 1.0,
 			color: vars.color.ink,
 			border_color: "transparent",
+			box_shadow: "none",
 		}),
 		// Tinted: accent @ 10% background with accent-tinted text. The bare
 		// accent as text fails on the near-page tint (neutral ~1.4:1 light,
@@ -125,6 +155,7 @@ function pill(...rest) {
 			border_width: "1px",
 			border_color: `color-mix(in oklch, ${vars.accent}, transparent 60%)`,
 			color: `color-mix(in srgb, ${vars.accent}, ${vars.color.surface_text} 60%)`,
+			box_shadow: "none",
 		}),
 		...rest,
 	);
@@ -610,6 +641,11 @@ function card(...rest) {
 		{},
 		css.rule("&", {
 			padding: vars.card.padding.or("1em"),
+			// Cards are raised: one step off the page with a resting shadow.
+			// Re-pointing --color-surface lets content recipes (muted text,
+			// fields, selected tabs) resolve against the card, not the page.
+			__color_surface: vars.color.raised,
+			box_shadow: vars.card.shadow.or("none"),
 			__accent: vars.card.color.base.or(vars.color.neutral),
 			__background_color_base: vars.accent,
 			__background_color_tint: vars.card.color.tint.or(vars.color.surface),
@@ -1454,11 +1490,14 @@ function native() {
 			align_items: "center",
 			gap: "0.375em",
 			box_sizing: "border-box",
+			// Control type size, so the em-based row height matches .input.
+			font_size: vars.field.font.size.or(vars.control.font.size),
 			min_height: vars.control.height.or("2.25em"),
 			padding: "0.25em 0.5em",
 			border: `1px solid ${tagEdge(vars.control.border.opacity.or(0.75))}`,
 			border_radius: vars.field.border.radius.or("0.25em"),
-			background_color: vars.color.surface,
+			background_color: vars.color.raised,
+			box_shadow: vars.field.shadow.or(vars.control.shadow, "none"),
 			color: vars.color.surface_text,
 			cursor: "text",
 			transition: "border-color 120ms ease, outline-color 120ms ease",

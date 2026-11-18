@@ -179,6 +179,15 @@
       <div class="row middle g-1 bg-def z-10 rel topbar">
         <strong class="b">UI.css</strong><span class="dim">Component and utility specimen</span>
         <span class="fill"> </span>
+        <label class="row g-2" for="variant-select">
+          <span class="small">Variant</span>
+          <select id="variant-select" class="compact" style="width: auto" onchange="document.documentElement.classList.remove('ui-crisp', 'ui-soft', 'ui-editorial'); this.value && document.documentElement.classList.add(this.value)">
+            <option value="">Default</option>
+            <option value="ui-crisp">Crisp</option>
+            <option value="ui-soft">Soft</option>
+            <option value="ui-editorial">Editorial</option>
+          </select>
+        </label>
         <label class="row middle g-2 ml-auto" for="theme-switch">
           <span class="small">Dark mode</span>
           <input id="theme-switch" class="outline rounded small" type="checkbox" role="switch" aria-checked="false" aria-label="Switch to dark mode" />
@@ -1404,10 +1413,10 @@ const result = "fast, consistent styling"</code></pre>
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Default (flat)</p>
                   <div class="stack g-2">
-                    <label class="row g-2"><input type="checkbox" role="switch" /> Square off</label>
-                    <label class="row g-2"><input type="checkbox" role="switch" checked /> Square on</label>
-                    <label class="row g-2"><input type="checkbox" role="switch" class="rounded" /> Circle off</label>
-                    <label class="row g-2"><input type="checkbox" role="switch" class="rounded" checked /> Circle on</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" /> Pill off</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" checked /> Pill on</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" /> Square off</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" checked /> Square on</label>
                   </div>
                 </div>
                 <div class="stack g-3">
@@ -1420,10 +1429,10 @@ const result = "fast, consistent styling"</code></pre>
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Outline</p>
                   <div class="stack g-2">
-                    <label class="row g-2"><input type="checkbox" role="switch" class="outline" /> Square off</label>
-                    <label class="row g-2"><input type="checkbox" role="switch" class="outline" checked /> Square on</label>
-                    <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded" /> Circle off</label>
-                    <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded" checked /> Circle on</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" class="outline" /> Pill off</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" class="outline" checked /> Pill on</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="outline" /> Square off</label>
+                    <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="outline" checked /> Square on</label>
                     <label class="row g-2"><input type="checkbox" role="switch" class="outline primary" /> Primary off</label>
                     <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded primary" checked /> Primary on</label>
                     <label class="row g-2"><input type="checkbox" role="switch" class="outline success" checked /> Success on</label>
@@ -1436,18 +1445,18 @@ const result = "fast, consistent styling"</code></pre>
                   <div class="grid col-2 g-3">
                     <div class="stack g-2">
                       <span class="small b">Default</span>
-                      <label class="row g-2"><input type="checkbox" role="switch" /> Square off</label>
-                      <label class="row g-2"><input type="checkbox" role="switch" checked /> Square on</label>
-                      <label class="row g-2"><input type="checkbox" role="switch" class="rounded" /> Circle off</label>
-                      <label class="row g-2"><input type="checkbox" role="switch" class="rounded" checked /> Circle on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" /> Pill off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" checked /> Pill on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" /> Square off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" checked /> Square on</label>
                       <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded primary" checked /> Primary on</label>
                     </div>
                     <div class="stack g-2">
                       <span class="small b">Small</span>
-                      <label class="row g-2"><input type="checkbox" role="switch" class="small" /> Square off</label>
-                      <label class="row g-2"><input type="checkbox" role="switch" class="small" checked /> Square on</label>
-                      <label class="row g-2"><input type="checkbox" role="switch" class="small rounded" /> Circle off</label>
-                      <label class="row g-2"><input type="checkbox" role="switch" class="small rounded" checked /> Circle on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="small" /> Pill off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="small" checked /> Pill on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="small" /> Square off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="small" checked /> Square on</label>
                       <label class="row g-2"><input type="checkbox" role="switch" class="small outline rounded primary" checked /> Primary on</label>
                     </div>
                   </div>
@@ -1601,7 +1610,7 @@ const result = "fast, consistent styling"</code></pre>
             </section>
             <section id="tabs-demo" class="stack g-4 p-8">
               <h2 class="h3 m-0">Tabs</h2>
-              <p class="m-0 dim w-content"><code>.tabs</code> + <code>.tab</code> (<code>aria-selected</code>): default, <code>group</code>, <code>outline</code> (including <code>vertical</code>, <code>top</code>/<code>left</code>), and <code>bar</code> presentations; <code>squared</code>, <code>nobd</code>, <code>bg-0o</code>; <code>compact</code>/<code>.small</code> sizing; semantic colors.</p>
+              <p class="m-0 dim w-content"><code>.tabs</code> + <code>.tab</code> (<code>aria-selected</code>): default underline (alias <code>outline</code>), <code>boxed</code>, <code>group</code>, <code>outline</code> (including <code>vertical</code>, <code>top</code>/<code>left</code>), and <code>bar</code> presentations; <code>squared</code>, <code>nobd</code>, <code>bg-0o</code>; <code>compact</code>/<code>.small</code> sizing; semantic colors.</p>
               <div class="stack g-5">
                 <div class="stack g-3">
                   <p class="b m-0 w-content">Regular</p>
@@ -1612,6 +1621,21 @@ const result = "fast, consistent styling"</code></pre>
                       <button class="tab" role="tab" aria-selected="false">Preview rules</button>
                     </div>
                     <div class="tabs primary">
+                      <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                      <button class="tab" role="tab" aria-selected="false">Activity</button>
+                      <button class="tab" role="tab" aria-selected="false">Settings</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Boxed</p>
+                  <div class="row wrap g-3">
+                    <div class="tabs boxed">
+                      <button class="tab active" role="tab" aria-selected="true">Edit file</button>
+                      <button class="tab" role="tab" aria-selected="false">Preview changes</button>
+                      <button class="tab" role="tab" aria-selected="false">Preview rules</button>
+                    </div>
+                    <div class="tabs boxed primary">
                       <button class="tab active" role="tab" aria-selected="true">Overview</button>
                       <button class="tab" role="tab" aria-selected="false">Activity</button>
                       <button class="tab" role="tab" aria-selected="false">Settings</button>

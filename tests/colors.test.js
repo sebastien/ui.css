@@ -53,22 +53,41 @@ describe("dark / light mode", () => {
 			"--color-neutral-dark: color-mix(in oklch, var(--color-gray), var(--color-ink) 54.7%);",
 		);
 		expect(output).toContain(
-			"--color-link-dark: color-mix(in oklch, var(--color-blue), var(--color-paper) 42.2%);",
+			"--color-link-dark: color-mix(in oklch, var(--color-blue), var(--color-paper) 24.3%);",
+		);
+		// Every role lifts its own light source to the dark non-text floor.
+		expect(output).toContain(
+			"--color-primary-dark: color-mix(in oklch, var(--color-primary-light), var(--color-paper) 3.1%);",
 		);
 		expect(output).toContain(
-			"--color-primary-dark: color-mix(in oklch, var(--color-blue), var(--color-paper) 25.2%);",
+			"--color-secondary-dark: color-mix(in oklch, var(--color-secondary-light), var(--color-paper) 7.3%);",
 		);
 		expect(output).toContain("--color-primary: var(--color-primary-dark);");
 		expect(output).toContain("--color-accent: var(--color-accent-dark);");
 	});
 
+	test("semantic roles publish solved foreground pairs that swap with the mode", () => {
+		expect(output).toContain("--color-primary-light: #2563eb;");
+		expect(output).toContain("--color-secondary-light: #7c3aed;");
+		expect(output).toContain(
+			"--color-warning-text-light: color-mix(in srgb, var(--color-warning-light), var(--color-ink) 44.5%);",
+		);
+		expect(output).toContain("--color-warning-text: var(--color-warning-text-dark);");
+		expect(output).toContain("--color-danger-text: var(--color-error-text);");
+		// .tx-{role} reads the foreground pair, not the fill.
+		expect(output).toContain(".tx-warning {\n\t\t--text-color-base: var(--color-warning-text);");
+	});
+
 	test("baseline channel opacities are solver values, not magic constants", () => {
 		expect(output).toContain("--border-color-opacity: 0.35;");
-		expect(output).toContain("--control-border-opacity: 0.749;");
+		// Control edges sit on the 3:1 non-text floor, solved over the page
+		// (light) and the raised surface (dark), worst case of both.
+		expect(output).toContain("--control-border-opacity: 0.498;");
 		expect(output).toContain("--outline-color-opacity: 0.79;");
-		// Control outlines are the focus rung: pole-based, solved to the
-		// 3:1 focus floor (spec-003).
-		expect(output).toContain("--control-outline-opacity: 0.498;");
+		// Control outlines are the focus rung: the mode-paired link color,
+		// solved to the 3:1 focus floor in both modes (spec-003).
+		expect(output).toContain("--control-outline-base: var(--color-link);");
+		expect(output).toContain("--control-outline-opacity: 0.775;");
 	});
 
 	test("border softness dial ships with tokens, clamp, and utilities", () => {

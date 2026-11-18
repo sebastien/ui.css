@@ -2,6 +2,10 @@ import { describe, expect, test } from "bun:test";
 import contrast, { metrics } from "../src/js/contrast.js";
 import { BLUE, GRAY, INK, PAPER } from "./support/colors.js";
 
+// Solver math is checked against values measured in Chromium for the legacy
+// ultramarine primary; the numbers are properties of the solver, not the theme.
+const ULTRAMARINE = "#0c31bf";
+
 const s = contrast();
 const close = (a, b, eps = 0.01) => Math.abs(a - b) <= eps;
 
@@ -41,7 +45,7 @@ describe("compositing and mixing", () => {
 		// oklch(0.649679 0.130032 264.811) ≈ #678cde: paper's near-zero chroma
 		// contributes no hue, so the result keeps blue's hue. A naive polar
 		// blend would drag the hue toward paper and overestimate saturation.
-		expect(s.mix(BLUE, PAPER, 0.417)).toBe("#678cde");
+		expect(s.mix(ULTRAMARINE, PAPER, 0.417)).toBe("#678cde");
 	});
 });
 
@@ -73,10 +77,25 @@ describe("mixFor: solved alpha over a surface", () => {
 	});
 });
 
+describe("shadeFor: solved srgb weights", () => {
+	test("shades a light hue toward ink until it reads as AA text", () => {
+		const amber = "#f59e0b";
+		const w = s.shadeFor(amber, PAPER, 4.6, INK);
+		expect(w).toBeGreaterThan(0);
+		expect(s.ratio(s.composite(INK, w, amber), PAPER)).toBeGreaterThanOrEqual(4.6);
+		// Minimal: a step less no longer reaches the target.
+		expect(s.ratio(s.composite(INK, w - 0.01, amber), PAPER)).toBeLessThan(4.6);
+	});
+
+	test("needs no shade when the color already clears the target", () => {
+		expect(s.shadeFor(INK, PAPER, 4.5, INK)).toBe(0);
+	});
+});
+
 describe("liftFor / recedeFor: solved oklch weights", () => {
 	test("lifts a dark accent toward paper until the dark-mode floor", () => {
-		const w = s.liftFor(BLUE, INK, 3.0, PAPER);
-		const lifted = s.mix(BLUE, PAPER, w);
+		const w = s.liftFor(ULTRAMARINE, INK, 3.0, PAPER);
+		const lifted = s.mix(ULTRAMARINE, PAPER, w);
 		expect(w).toBeGreaterThan(0);
 		expect(s.ratio(lifted, INK)).toBeGreaterThanOrEqual(3.0);
 		// Solved dark primary ≈ #346ed2 (measured 24.9% toward paper).

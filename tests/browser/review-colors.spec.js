@@ -28,8 +28,10 @@ test("nested mode focus rings and neutral outline text retain contrast", async (
 		expect(score.text).toBeGreaterThanOrEqual(4.5);
 		expect(score.ring).toBeGreaterThanOrEqual(2.95);
 	}
-	expect(scores[0].base).toBe("#1e293b");
-	expect(scores[1].base).toBe("#f8fafc");
+	// The ring rides the mode-paired link color: blue in light, the
+	// solver-lifted blue in dark.
+	expect(scores[0].base).toBe("#2563eb");
+	expect(scores[1].base).toContain("color-mix(in oklch, #2563eb, #f8fafc");
 	expect(scores[2]).toEqual(scores[0]);
 });
 

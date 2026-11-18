@@ -44,6 +44,7 @@ over bespoke selectors and one-off presentation markup.
 
 Author in this order:
 
+0. Choose the look once per project (see "Choosing a look").
 1. Choose semantic HTML or a built-in component.
 2. Choose its built-in semantic and presentation variants.
 3. Compose the parent and sibling layout.
@@ -54,6 +55,44 @@ Author in this order:
 7. Use component-scoped CSS for requirements inline styles cannot express,
    such as pseudo-classes, pseudo-elements, media queries, or container queries,
    or when sharing declarations within a component avoids duplication.
+
+# Choosing a look
+
+The defaults are designed to look finished on their own: slate neutrals, a
+blue primary and violet secondary, 6px radii, hairline edges with a soft
+resting shadow, 14px controls on 16px text. Decide the look once, at the root, and never hand-tune
+radii, shadows or spacing per component.
+
+- No style direction in the brief: keep the default, but **set a brand
+  primary** so the project has its own identity; fills, labels, text pairs
+  and checked controls follow:
+  `:root { --color-primary-light: #7c3aed; --color-primary-dark: #a78bfa; }`
+  Check a custom pair's contrast yourself; the solver runs at build time.
+- A direction in the brief: put the closest variant on `<html>`, then set the
+  accent:
+  - `.ui-crisp`: dense, sharp, bordered (dashboards, admin, data tools)
+  - `.ui-soft`: rounded, roomy, borderless cards on shadows (consumer, onboarding)
+  - `.ui-editorial`: serif headings, flat, prose-friendly (content, docs, marketing)
+- If something still feels off, change a dial (`--radius`, `--density`,
+  `--card-shadow`, `--font-heading-family`) at the root rather than restyling
+  components. See `docs/variants.md`.
+
+# What you get without classes
+
+Plain semantic HTML is already styled, so do not add classes to recreate it:
+
+- `h1`–`h6`: a title scale (28/20/17/16/14/13px), weight 600, no margins.
+  Use `h1` for the page title, `h2` for section and card titles, `h3` for
+  sub-sections and list-item titles.
+- `strong`/`b` are 600; `small` is 0.875em; inline `code` is a soft chip.
+- `table`: ruled rows, muted header, flush outer columns, tabular numbers.
+- `hr`: a hairline divider.
+- Fields, buttons, checkboxes, radios and switches (checked state uses the
+  accent).
+- `.card`: a raised white surface with a soft shadow and 20px padding.
+
+Use `.t` only for long-form prose (articles, docs), where headings and
+paragraphs need vertical rhythm.
 
 # Layout guidance
 
@@ -69,7 +108,9 @@ Common layout classes:
 
 - Flow and alignment: `.row`, `.stack`, `.wrap`, `.stretch`, `.top`, `.end`,
   `.fill`, `.filled`, `.justify-between`, `.items-baseline`
-- Gap scale: `.g-0` through `.g-10`
+- Gap scale: `.g-0` through `.g-10`. Spacing is on the 4px grid: steps 1–6
+  are `N × 4px` (`.g-3` = 12px, `.p-4` = 16px, `.p-6` = 24px), then 32, 40,
+  48, 64.
 - Grid: `.grid`, `.grid-items`, `.col-1` through `.col-8`, `.span-1` through
   `.span-8`
 - Positioning: `.rel`, `.abs`, `.fix`, `.sticky`, `.cover`, `.to-t`, `.to-r`,
@@ -86,9 +127,11 @@ Common layout classes:
 Prefer these patterns:
 
 - Toolbar: `.row g-2` (do not add `.middle`; `.row` already does that)
-- Form section: `.stack g-3`
-- Responsive card collection: `.grid-items g-3`
-- Fixed-column card collection: `.grid col-2 g-3`
+- Form: `.stack g-4`; fields inside a row: `.grid col-2 g-4`
+- Page sections: `.stack g-6` (or `g-8` between major sections)
+- Title + description: `<hgroup class="stack g-1">`
+- Responsive card collection: `.grid-items g-4`
+- Fixed-column card collection: `.grid col-2 g-4`
 - Expanding content beside a fixed control: parent `.row`, growing child `.fill`
 - Full-card overlay: parent `.rel`, overlay child `.cover`
 
@@ -121,10 +164,20 @@ Color composition:
 
 Useful standalone recipes:
 
+- Colored text: `.tx-{role}` (`tx-success`, `tx-error`, …) is already AA on
+  the page in both modes; do not darken it by hand.
+- Colored fills: `.bg.bg-{role}` picks a readable label on its own.
+- Secondary text (descriptions, metadata): `class="tx-muted"` (≥ 4.5:1 in
+  both modes). Tertiary text (section labels): `class="tx-subtle"` (≥ 3:1).
+  Do not build muted text from `tx-neutral`/`.dim`: those do not guarantee
+  contrast.
+- Hairline divider on one side: `class="bd-b"` (also `bd-t`, `bd-l`, `bd-r`)
 - Filled surface: `class="bg bg-primary bg-to-paper bg-2b tx"`
-- Soft border: `class="bd bd-neutral bd-to-paper bd-6b"`
 - Muted surface: `class="bg bg-neutral bg-to-paper bg-2b bg-6o"`
 - Emphasis text: `class="tx tx-primary tx-to-ink tx-7b"`
+
+Never paint a page region with a fixed pole (`bg-paper`, `bg-ink`): it does
+not follow dark mode. Page and cards already have mode-aware fills.
 
 Pairing `.bg` and `.tx` uses `contrast-color()` in supporting browsers. It is
 progressive enhancement, so prefer a component's semantic variant whenever it
@@ -155,6 +208,10 @@ Common variants:
 - Semantics: `.primary`, `.secondary`, `.success`, `.warning`, `.danger`,
   `.neutral`
 - Presentation: `.outline`, `.ghost`, `.blank`, `.icon`, `.compact`, `.onoff`
+- Pills: bare `.pill` is a neutral chip, `.pill.success` a tinted chip,
+  `.pill.solid.success` a filled one. Prefer the tinted default.
+- Tabs: bare `.tabs` is the underline strip; `.tabs.group` is the segmented
+  track; `.tabs.boxed` is the classic bordered strip.
 - Persistent state: native `checked`/`disabled`, `aria-pressed="true"`,
   `aria-selected="true"`, `.selected`, `.active`, or `.disabled` as required
 - Explicit visual state for demos or application state: `.hover`, `.focus`,
@@ -177,13 +234,16 @@ Common variants:
 Prefer these recipes:
 
 - Primary action: `<button class="primary">Save</button>`
-- Secondary action: `<button class="outline neutral">Cancel</button>`
+- Secondary action: `<button class="outline">Cancel</button>`
+- Tertiary / dismiss action: `<button class="ghost">Cancel</button>`
+- Destructive action: `<button class="danger">Delete</button>`
 - Quiet icon action: `<button class="ghost icon" aria-label="More options">…</button>`
 - Toggle action: `<button class="onoff primary" aria-pressed="true">Enabled</button>`
 - Plain field: `<input type="email" name="email">`
 - Variant field: `<input type="email" name="email" class="outline primary">`
-- Content card: `<article class="card stack g-2">…</article>`
-- Muted outline badge: `<span class="pill outline neutral">Draft</span>`
+- Content card: `<article class="card stack g-3">…</article>`
+- Status badge: `<span class="pill success">Active</span>`; neutral: `<span class="pill">Draft</span>`
+- Sidebar navigation item: `<a class="button ghost" href="…" aria-current="page">General</a>`
 - Color reset wrapper: `<section class="reset-bd">…</section>` resets inherited
   border recipes on direct children
 
@@ -248,6 +308,24 @@ existing component classes; add a local class only when needed. Do not use
 Select.js adds the component name class automatically, so a rule such as
 `.TagList input:focus-visible` needs no explicit `TagList` class in its template.
 
+# Polish checklist
+
+Before finishing, check the screen against these:
+
+- One primary button per region; pair it with `outline` (secondary) or
+  `ghost` (dismiss). Destructive actions use `.danger`.
+- A visible hierarchy: one `h1` per page, `h2` for sections and card titles,
+  descriptions in `.tx-muted` directly under their title.
+- Consistent rhythm: one gap step inside a component (`g-2`/`g-3`), one larger
+  step between components (`g-4`/`g-6`), one more between page sections.
+- Content width is limited (`.limit-page`, `.limit-content`, `.limit-text`)
+  and centered; nothing spans a 2000px line.
+- Status is a pill, not colored text; numbers in tables stay right-aligned
+  (`.t-right`) when they are compared.
+- Nothing hand-tuned: no custom radii, shadows, colors or pixel paddings.
+  If the result needs them, change a dial at the root instead.
+- Check dark mode by adding `.dark` to `<html>`.
+
 # Spacing and finish
 
 After structure and component choice are correct, use `style.js` and `text.js`
@@ -256,7 +334,8 @@ utilities sparingly:
 - Padding and margin: `.p-0` to `.p-8`, `.m-0` to `.m-8`, and directional
   variants such as `.pt-2`, `.mw-3`, `.pw-2`, `.ph-2`
 - Rounding: `.rounded`, `.rounder`, `.roundest`, `.rd`, `.rd-0` to `.rd-4`
-- Depth: `.sh-0` to `.sh-4`, `.raised`, `.inset`
+- Depth: `.sh-0` to `.sh-5` (soft vertical elevation; cards already have
+  `.sh-1`), `.raised`, `.inset`
 - Typography: `.b`, `.h1` through `.h7`, `.t` for prose, `.ellipsis`,
   `.clamp-2`, `.break`, `.break-anywhere`, `.nowrap`, `.t-center`
 - Visibility and interaction: `.dim`, `.dimmer`, `.skip`, `.pointer`, `.noev`
@@ -267,33 +346,121 @@ default; add them only to express a real visual difference.
 
 # Examples
 
-## Toolbar
+Complete app screens built only from these recipes live in
+`examples/apps/` (`dashboard.html`, `settings.html`).
+
+## App header
 
 ```html
-<header class="row g-2 p-2 bg bg-paper tx bd bd-neutral bd-to-paper bd-6b">
+<header class="row g-3 pw-6 ph-3 bd-b">
   <strong class="fill">Project</strong>
-  <button class="ghost">Cancel</button>
-  <button class="primary">Save</button>
+  <input type="search" placeholder="Search…" aria-label="Search" style="max-width: 16rem">
+  <button class="ghost">Docs</button>
+  <button class="primary">New project</button>
 </header>
+```
+
+## Page with a section header
+
+```html
+<main class="limit-page stack g-6 pw-6 ph-6" style="margin-inline: auto">
+  <section class="row g-3">
+    <hgroup class="fill stack g-1">
+      <h1>Projects</h1>
+      <p class="tx-muted">Everything deployed from your organisation.</p>
+    </hgroup>
+    <button class="outline">Export</button>
+    <button class="primary">New project</button>
+  </section>
+  …
+</main>
 ```
 
 ## Responsive cards
 
 ```html
-<section class="grid-items g-3 limit-page">
-  <article class="card stack g-2 sh-1">
+<section class="grid-items g-4">
+  <article class="card stack g-3">
     <div class="row g-2">
-      <span class="pill compact success">Active</span>
-      <strong class="fill">Account</strong>
-      <button class="ghost icon" aria-label="Account options">…</button>
+      <h3 class="fill">Account</h3>
+      <span class="pill success">Active</span>
+      <button class="ghost icon compact" aria-label="Account options">…</button>
     </div>
-    <p class="tx tx-neutral tx-to-ink tx-7b">Summary text</p>
+    <p class="tx-muted">Summary text</p>
     <footer class="row end g-2">
-      <button class="outline neutral">Details</button>
+      <button class="outline">Details</button>
       <button class="primary">Open</button>
     </footer>
   </article>
 </section>
+```
+
+## Stat card
+
+```html
+<article class="card stack g-1">
+  <small class="tx-muted">Requests</small>
+  <strong class="h3">1.28M</strong>
+  <small class="tx-muted"><span class="tx tx-success">+12%</span> from last week</small>
+</article>
+```
+
+## Settings form in a card
+
+```html
+<form class="card stack g-4">
+  <hgroup class="stack g-1">
+    <h2>Project settings</h2>
+    <p class="tx-muted">Changes apply on the next deploy.</p>
+  </hgroup>
+  <label class="field"><span>Name</span><input type="text" name="name"></label>
+  <label class="row g-2"><input type="checkbox" role="switch" checked> Enable autoscaling</label>
+  <hr>
+  <footer class="row end g-2">
+    <button type="button" class="ghost">Cancel</button>
+    <button class="primary">Save changes</button>
+  </footer>
+</form>
+```
+
+## Data table
+
+```html
+<table>
+  <thead><tr><th>Name</th><th>Role</th><th class="t-right">Seats</th></tr></thead>
+  <tbody>
+    <tr><td>Sam Kim</td><td><span class="pill primary">Owner</span></td><td class="t-right">4</td></tr>
+  </tbody>
+</table>
+```
+
+## Empty state
+
+```html
+<section class="card stack g-3 centered t-center p-8">
+  <h3>No integrations yet</h3>
+  <p class="tx-muted limit-text">Connect Slack or GitHub to get notified about deploys.</p>
+  <button class="primary">Add integration</button>
+</section>
+```
+
+## Sidebar app shell
+
+The sidebar is sticky and spans the full viewport height, so its edge runs
+the length of the page and it stays put while the content scrolls. `.row.top`
+on the shell keeps the main column at its natural height; `.noshrink` holds
+the sidebar width and `.overflow-y` scrolls a long nav. Section labels use
+`.pw-4` so they align with the link text inside the ghost buttons.
+
+```html
+<body class="row top" style="min-height: 100vh">
+  <nav class="sticky to-t noshrink overflow-y stack g-1 p-4 bd-r" style="width: 15rem; height: 100dvh" aria-label="Settings">
+    <small class="pw-4 pt-4 pb-1 tx-subtle caps">Workspace</small>
+    <a class="button ghost" href="#general" aria-current="page">General</a>
+    <a class="button ghost" href="#members">Members</a>
+  </nav>
+  <main class="fill stack g-8 pw-8 ph-6 limit-content">…</main>
+</body>
 ```
 
 ## Field without presentation classes
@@ -329,3 +496,5 @@ default; add them only to express a real visual difference.
 - Spacing and finish: `src/css/style.js`, `docs/style.md`
 - Typography: `src/css/text.js`, `docs/text.md`
 - Tokens and defaults: `src/css/tokens.js`, `docs/tokens.md`
+- Variants and dials: `src/css/variants.js`, `docs/variants.md`
+- Baseline elements: `src/css/reset.js`, `docs/reset.md`

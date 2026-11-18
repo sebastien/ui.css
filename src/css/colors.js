@@ -88,6 +88,15 @@ const overrideChannel = (short, channel, value) => {
 	return name ? { [`__${name}_${channel}`]: value } : {};
 };
 
+// Secondary/tertiary text recipes. Evaluated at the painted element so they
+// follow nested .light/.dark containers; --color-text-muted/-subtle pin them.
+const mutedText = vars.color.text.muted.or(
+	`color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} ${vars.text.muted_mix})`,
+);
+const subtleText = vars.color.text.subtle.or(
+	`color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} ${vars.text.subtle_mix})`,
+);
+
 const fades = {
 	t: "to top",
 	b: "to bottom",
@@ -140,21 +149,25 @@ function colormix(
 	blend = 1.0,
 	opacity = 1.0,
 ) {
+	// Spaces: the blend runs in oklab and the fade in srgb. Neither has a
+	// hue channel, so nothing can be dropped. In oklch, Chromium treats
+	// near-greys (chroma below ~0.02, e.g. slate-200) as hue `none` and
+	// renders the result at hue 0: a visible pink cast on neutral chrome.
+	// oklab also avoids the shortest-arc hue swings of oklch blends.
 	const wrap = (color) =>
 		opacity === undefined || opacity === 1
 			? color
-			: `color-mix(in oklch, ${color}, transparent calc(100% - 100% * ${opacity}))`;
-	// Full-strength blends collapse to the surviving color: a mix with a 0%
-	// weight side is degenerate in Chromium, which drops the surviving hue
-	// (oklch(… none) renders as hue 0). Only literal full-strength calls
-	// collapse; var()-driven blends keep the runtime-responsive expression.
+			: `color-mix(in srgb, ${color}, transparent calc(100% - 100% * ${opacity}))`;
+	// Full-strength blends collapse to the surviving color (no 0%-weight
+	// side). Only literal full-strength calls collapse; var()-driven blends
+	// keep the runtime-responsive expression.
 	if (blend === 1) {
 		return wrap(base);
 	}
 	if (blend === 0) {
 		return wrap(tint);
 	}
-	const inner = `color-mix(in oklch, ${base}, ${tint} calc(100% - 100% * ${blend}))`;
+	const inner = `color-mix(in oklab, ${base}, ${tint} calc(100% - 100% * ${blend}))`;
 	return wrap(inner);
 }
 
@@ -186,8 +199,11 @@ function modechannels(mode) {
 		// controls (which read --accent / --control-color-base) follow the mode.
 		__accent: `${vars.color.neutral}`,
 		__control_color_base: `${vars.color.neutral}`,
+		// Re-resolve the checked fill against this container's accent.
+		__control_checked: `${vars.color.accent}`,
 		// Inherited aliases have already substituted at their declaration site.
-		__control_outline_base: `${mode.surface_text}`,
+		// The focus ring rides the mode-paired link color.
+		__control_outline_base: `${mode.link}`,
 		__control_outline_tint: `${vars.color.tint}`,
 		__background_color_neutral: `${mode.background_neutral}`,
 		__background_color_base: `${vars.color.surface}`,
@@ -210,12 +226,23 @@ function modechannels(mode) {
 		__color_warning: `${mode.warning}`,
 		__color_error: `${mode.error}`,
 		__color_danger: vars.color.error,
+		// Foreground pairs: each role as AA text on this mode's page.
+		...Object.fromEntries(
+			TEXT_ROLES.map((role) => [`__color_${role}_text`, vars.color[`${role}_text_${mode.name}`]]),
+		),
+		__color_accent_text: vars.color.primary_text,
+		__color_danger_text: vars.color.error_text,
 	};
 }
+
+// Roles with a solved foreground pair (see ROLES in tokens.js).
+const TEXT_ROLES = ["primary", "secondary", "tertiary", "success", "info", "warning", "error"];
+const HAS_TEXT_PAIR = new Set([...TEXT_ROLES, "accent", "danger"]);
 
 // Mode-paired channel values. Surface text and tint swap with the page roles;
 // neutral/link/background-neutral switch to their dark counterparts.
 const lightchannels = {
+	name: "light",
 	tint: vars.color.paper,
 	surface_text: vars.color.ink,
 	neutral: vars.color.neutral_light,
@@ -232,6 +259,7 @@ const lightchannels = {
 };
 
 const darkchannels = {
+	name: "dark",
 	tint: vars.color.ink,
 	surface_text: vars.color.paper,
 	neutral: vars.color.neutral_dark,
@@ -315,6 +343,7 @@ function colors(colors = COLORS) {
 			__color_text: `${vars.color.ink}`,
 			__color_surface: `${vars.color.paper}`,
 			__color_surface_text: `${vars.color.ink}`,
+			__color_raised: `${vars.color.raised_light}`,
 			// Publish the structural border color once so components and the
 			// .lined/table separators share one mode-aware value.
 			__border_color: borderColor,
@@ -324,12 +353,16 @@ function colors(colors = COLORS) {
 			__focus_ring_color: focusRingColor,
 			color_scheme: "light",
 			color: `${vars.color.ink}`,
+			// Paint the page so raised surfaces (white cards and fields)
+			// read one step above it without opting into .light.
+			background_color: `${vars.color.paper}`,
 		}),
 		rule([`${where(root)}.light`, ".light"], {
 			__color_page: `${vars.color.paper}`,
 			__color_text: `${vars.color.ink}`,
 			__color_surface: `${vars.color.paper}`,
 			__color_surface_text: `${vars.color.ink}`,
+			__color_raised: `${vars.color.raised_light}`,
 			color_scheme: "light",
 			// Apply actual properties
 			background_color: `${vars.color.paper}`,
@@ -341,6 +374,7 @@ function colors(colors = COLORS) {
 			__color_text: `${vars.color.paper}`,
 			__color_surface: `${vars.color.ink}`,
 			__color_surface_text: `${vars.color.paper}`,
+			__color_raised: `${vars.color.raised_dark}`,
 			color_scheme: "dark",
 			// Apply actual properties with swapped colors
 			background_color: `${vars.color.ink}`,
@@ -353,6 +387,19 @@ function colors(colors = COLORS) {
 		rule(`.tx-def`, {
 			color: `${vars.color.text}`,
 		}),
+		// A colored .bg fill picks a readable label by default (black or
+		// white via contrast-color), so `.bg.bg-primary` is never ink on blue.
+		// Zero added specificity: any .tx-* or text utility still wins.
+		rule(
+			`.bg:where(${[...SEMANTIC, ...colors.filter((c) => !SEMANTIC.includes(c) && c !== "hi")]
+				.map((c) => `.bg-${c}`)
+				.join(", ")})`,
+			{ color: contrastPaint("inherit", contrast(`${vars.background.color}`)) },
+		),
+		// Secondary and tertiary text: the text pole receded toward the
+		// surface by solved weights (AA and 3:1 in both modes).
+		rule(".tx-muted", { color: mutedText }),
+		rule(".tx-subtle", { color: subtleText }),
 		// ------------------------------------------------------------------------
 		// APPLY CLASSES
 		// ------------------------------------------------------------------------
@@ -455,8 +502,12 @@ function colors(colors = COLORS) {
 		Object.keys(shorthands).flatMap((short) =>
 			SEMANTIC.map((semantic) =>
 				rule(`.${short}-${semantic}`, {
+					// Text reads the role's solved foreground pair (AA on the
+					// page in both modes) instead of the fill color.
 					[`__${shorthands[short].name.replaceAll("-", "_")}_base`]:
-						vars.color[semantic],
+						short === "tx" && HAS_TEXT_PAIR.has(semantic)
+							? vars.color[`${semantic}_text`]
+							: vars.color[semantic],
 					...(short === "bg"
 						? {
 								__background_color_tint: vars.color.tint,
@@ -621,6 +672,8 @@ export {
 	colorvars,
 	softopacity,
 	contrastPaint,
+	mutedText,
+	subtleText,
 	SEMANTIC,
 };
 export default Object.assign(colors, {

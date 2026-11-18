@@ -15,10 +15,10 @@ test("compact action padding overrides the action default", async ({ page }) => 
 		buttons.map((button) => getComputedStyle(button).padding),
 	);
 
-	// Tight adds a 0.75em font step, so its em padding resolves against 12px
-	// (0.1em 0.15em) and is intentionally smaller than compact's 16px base.
-	// Default 0.5em 0.75em, compact 0.375em 0.5em at the 16px base.
-	expect(padding).toEqual(["8px 12px", "6px 8px", "1.2px 1.8px"]);
+	// Controls run at 14px (0.875em of the 16px page): default 0.5em 1.125em,
+	// compact 0.375em 0.75em. Tight sets its own 0.75em size against the 16px
+	// parent, so its 0.1em 0.15em padding resolves against 12px.
+	expect(padding).toEqual(["7px 15.75px", "5.25px 10.5px", "1.2px 1.8px"]);
 });
 
 test("compact tabs tighten padding across every presentation", async ({ page }) => {
@@ -43,15 +43,17 @@ test("compact tabs tighten padding across every presentation", async ({ page }) 
 	);
 	const groupPadding = await page.$eval("#group-compact", (el) => getComputedStyle(el).padding);
 
-	// Compact padding wins over every presentation default (0.35em 0.5em @ 16px).
+	// Compact padding wins over every presentation default (0.35em 0.5em at
+	// the 14px control size tabs now use).
 	for (const id of ["plain-per-tab", "plain-container", "bar-container", "group-container", "outline-container"]) {
-		expect(padding[id]).toBe("5.6px 8px");
+		expect(padding[id]).toBe("4.9px 7px");
 	}
-	// Presentation defaults are untouched.
-	expect(padding["plain-default"]).toBe("8px 16px");
-	expect(padding["bar-default"]).toBe("8px 16px");
-	expect(padding["group-default"]).toBe("8px 13.6px");
-	expect(padding["outline-default"]).toBe("8px 13.6px");
+	// Presentation defaults are untouched. Bare .tabs is the underline strip,
+	// so it shares the .outline padding.
+	expect(padding["plain-default"]).toBe("7px 11.9px");
+	expect(padding["bar-default"]).toBe("7px 14px");
+	expect(padding["group-default"]).toBe("7px 11.9px");
+	expect(padding["outline-default"]).toBe("7px 11.9px");
 	// Only the group container (padded fill) tightens; joined strips stay at 0.
 	expect(groupPadding).toBe("3.2px");
 });
