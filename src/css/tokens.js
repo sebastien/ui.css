@@ -1,4 +1,4 @@
-import makeSolver from "../js/contrast.js";
+import makeSolver, { luminance } from "../js/contrast.js";
 import { group, tokens, vars } from "../js/uicss.js";
 import { colormix } from "./colors.js";
 
@@ -149,6 +149,15 @@ const ROLES = {
 const TEXT_TARGET = 4.6;
 const srgbMix = (from, toward, weight) =>
 	weight > 0 ? `color-mix(in srgb, ${from}, ${toward} ${pct(weight)})` : `${from}`;
+// Runtime guard for themed roles: caps the WCAG luminance so the text holds
+// TEXT_TARGET on the page whatever color a theme assigns. Scaling linear rgb
+// keeps the chromaticity (hue), and colors that already pass (every default)
+// are untouched.
+const TEXT_MAX_Y = Math.floor(((luminance(PAPER) + 0.05) / TEXT_TARGET - 0.05) * 1e4) / 1e4;
+const capText = (color) => {
+	const k = `min(1, ${TEXT_MAX_Y} / max(0.0001, 0.2126 * r + 0.7152 * g + 0.0722 * b))`;
+	return `color(from ${color} srgb-linear calc(r * ${k}) calc(g * ${k}) calc(b * ${k}))`;
+};
 
 function roleTokens(role, source) {
 	const light = vars.color[`${role}_light`];
@@ -167,7 +176,9 @@ function roleTokens(role, source) {
 		[`${role}_light`]: source,
 		[`${role}_dark`]: lifted(light, liftWeight),
 		[role]: light,
-		[`${role}_text_light`]: srgbMix(light, vars.color.ink, textLight),
+		// Shades the effective role color (not the *_light source) so a theme
+		// that overrides `--color-{role}` gets text in its own hue.
+		[`${role}_text_light`]: capText(srgbMix(vars.color[role], vars.color.ink, textLight)),
 		[`${role}_text_dark`]: srgbMix(dark, vars.color.paper, textDark),
 		[`${role}_text`]: vars.color[`${role}_text_light`],
 	};

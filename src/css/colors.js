@@ -97,6 +97,9 @@ const subtleText = vars.color.text.subtle.or(
 	`color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} ${vars.text.subtle_mix})`,
 );
 
+// Excludes translucent fills from the .bg auto-label (zero specificity).
+const opaqueFill = `:not(:where(${[...times(10, (i) => `.bg-${i}o`), ".bg-to-transparent"].join(", ")}))`;
+
 const fades = {
 	t: "to top",
 	b: "to bottom",
@@ -390,12 +393,18 @@ function colors(colors = COLORS) {
 		// A colored .bg fill picks a readable label by default (black or
 		// white via contrast-color), so `.bg.bg-primary` is never ink on blue.
 		// Zero added specificity: any .tx-* or text utility still wins.
+		// Translucent fills (.bg-0o…9o) keep the inherited text: they read as
+		// the surface below, and contrast-color() ignores alpha (a 10% slate
+		// tint would get white text). The paper/ink poles take the theme's
+		// ink/paper rather than pure black/white.
 		rule(
 			`.bg:where(${[...SEMANTIC, ...colors.filter((c) => !SEMANTIC.includes(c) && c !== "hi")]
 				.map((c) => `.bg-${c}`)
-				.join(", ")})`,
+				.join(", ")})${opaqueFill}`,
 			{ color: contrastPaint("inherit", contrast(`${vars.background.color}`)) },
 		),
+		rule(`.bg:where(.bg-paper, .bg-white)${opaqueFill}`, { color: vars.color.ink }),
+		rule(`.bg:where(.bg-ink, .bg-black)${opaqueFill}`, { color: vars.color.paper }),
 		// Secondary and tertiary text: the text pole receded toward the
 		// surface by solved weights (AA and 3:1 in both modes).
 		rule(".tx-muted", { color: mutedText }),

@@ -69,13 +69,25 @@ describe("dark / light mode", () => {
 	test("semantic roles publish solved foreground pairs that swap with the mode", () => {
 		expect(output).toContain("--color-primary-light: #2563eb;");
 		expect(output).toContain("--color-secondary-light: #7c3aed;");
+		// Shades the effective role (a theme's --color-warning override flows
+		// through), then caps its luminance so any theme hue stays AA.
 		expect(output).toContain(
-			"--color-warning-text-light: color-mix(in srgb, var(--color-warning-light), var(--color-ink) 44.5%);",
+			"--color-warning-text-light: color(from color-mix(in srgb, var(--color-warning), var(--color-ink) 44.5%) srgb-linear calc(r * min(1, 0.1681 /",
 		);
+		expect(output).toContain("--color-primary-text-light: color(from var(--color-primary) srgb-linear");
 		expect(output).toContain("--color-warning-text: var(--color-warning-text-dark);");
 		expect(output).toContain("--color-danger-text: var(--color-error-text);");
 		// .tx-{role} reads the foreground pair, not the fill.
 		expect(output).toContain(".tx-warning {\n\t\t--text-color-base: var(--color-warning-text);");
+	});
+
+	test(".bg auto-label skips translucent fills and keeps the theme poles", () => {
+		const opaque =
+			":not(:where(.bg-0o, .bg-1o, .bg-2o, .bg-3o, .bg-4o, .bg-5o, .bg-6o, .bg-7o, .bg-8o, .bg-9o, .bg-to-transparent))";
+		// contrast-color() ignores alpha: a 10% tint must inherit the text.
+		expect(output).toMatch(/\.bg:where\(\.bg-paper, \.bg-ink, .*\.bg-black\):not\(:where\(\.bg-0o, /);
+		expect(output).toContain(`.bg:where(.bg-paper, .bg-white)${opaque} {\n\t\tcolor: var(--color-ink);`);
+		expect(output).toContain(`.bg:where(.bg-ink, .bg-black)${opaque} {\n\t\tcolor: var(--color-paper);`);
 	});
 
 	test("baseline channel opacities are solver values, not magic constants", () => {

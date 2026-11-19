@@ -611,6 +611,58 @@ function status(...rest) {
 	);
 }
 
+// Vertical timeline: a list whose items sit on a rail, each marked by a dot.
+// Order is the author's choice (newest first for activity logs). A semantic
+// color on an item colors its dot; `--timeline-*` tune the geometry.
+function timeline(...rest) {
+	const indent = vars.timeline.indent.or("1.75em");
+	const dot = vars.timeline.dot.size.or("0.625em");
+	const top = vars.timeline.dot.top.or("0.35em");
+	return css.nesting(
+		[".timeline"],
+		{},
+		css.rule("&", {
+			list_style: "none",
+			margin: "0",
+			padding: "0",
+		}),
+		css.rule("& > *", {
+			position: "relative",
+			padding_left: indent,
+			padding_bottom: vars.timeline.gap.or("1.75em"),
+			__accent: vars.timeline.color.or(vars.color.neutral),
+		}),
+		css.rule("& > *:last-child", {
+			padding_bottom: "0",
+		}),
+		// Dot, centred on the rail.
+		css.rule("& > *::before", {
+			content: '""',
+			position: "absolute",
+			left: "0.125em",
+			top,
+			width: dot,
+			height: dot,
+			border_radius: "50%",
+			background_color: vars.accent,
+		}),
+		// Rail, from below this dot to the next item.
+		css.rule("& > *:not(:last-child)::after", {
+			content: '""',
+			position: "absolute",
+			left: `calc(0.125em + ${dot} / 2 - 0.5px)`,
+			top: `calc(${top} + ${dot} + 0.375em)`,
+			bottom: "0.375em",
+			width: "1px",
+			background_color: bd,
+		}),
+		...colors.semantic.map((color) =>
+			css.rule(`& > .${color}`, { __accent: vars.color[color] }),
+		),
+		...rest,
+	);
+}
+
 // Corner radii for an anchored popover, in tl/tr/br/bl order; `true` squares
 // that corner.
 const popoverCorners = (...square) =>
@@ -1820,6 +1872,7 @@ export default css.named({
 	section: section(),
 	panels: panels(),
 	tree: tree(),
+	timeline: timeline(),
 	popover: popover(),
 	alert: alert(),
 	avatar: avatar(),
