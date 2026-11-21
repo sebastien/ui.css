@@ -144,6 +144,11 @@ const fieldBorderOpacity = (fallback = 0.75) =>
 // it muted while clearing AA.
 const tabLabel = `color-mix(in srgb, ${vars.color.neutral}, ${vars.color.surface_text} 60%)`;
 
+// Selected segment of a `.selector.toggle`: the raised surface lifted toward
+// paper. White stays white in light mode; in dark mode the lift raises the
+// option a step above its track while the label keeps AA.
+const segmentSelected = `color-mix(in oklab, ${vars.color.raised}, ${vars.color.paper} 30%)`;
+
 const baseHosts = [
 	"button",
 	".button",
@@ -257,7 +262,12 @@ function basechrome() {
 			text_overflow: "ellipsis",
 			// Paint recipes are local: inherited text recipes must not restyle controls.
 			__text_color: "initial",
-			__control_color_base: vars.accent.or(vars.control.color.base),
+			// Never fall back to --control-color-base itself: a custom property
+			// that names itself, even in a fallback, is a cycle Gecko drops, so
+			// Firefox painted every field accent neutral (range fills, tinted
+			// fields, checked selector items). --accent is always set (root,
+			// mode containers, components); neutral is the bare default.
+			__control_color_base: vars.accent.or(vars.color.neutral),
 			border_width: vars.control.border.width.or("1px"),
 			border_radius: vars.control.border.radius.or("0.25em"),
 			border_color: control.border(),
@@ -442,6 +452,11 @@ function fieldslots() {
 		css.rule(hosts.map((s) => `${s} > :is(button, .button)`), {
 			height: "auto",
 		}),
+		// Icon actions (−/+ steppers, clear, reveal) keep their square and
+		// center on the row instead of hanging from the top.
+		css.rule(hosts.map((s) => `${s} > :is(button, .button).icon`), {
+			align_self: "center",
+		}),
 		css.rule(hosts.map((s) => `${s} > .note`), {
 			font_size: "0.875em",
 		}),
@@ -457,6 +472,9 @@ function fieldslots() {
 			background_color: "transparent",
 			border_width: "0px",
 			outline_width: "0px",
+			// The container carries the resting lift; a second one would line
+			// the bottom of the inner control.
+			box_shadow: "none",
 			font: "inherit",
 			color: vars.color.surface_text,
 			padding: `${vars.field.input_padding_block} 0px`,
@@ -464,12 +482,63 @@ function fieldslots() {
 		css.rule(hosts.map((s) => `${s}.compact > :is(input, textarea)`), {
 			padding: `${vars.field.input_padding_block_compact} 0px`,
 		}),
+		// An inline slider keeps its own height, centered on the row.
+		css.rule(hosts.map((s) => `${s} > input[type=range]`), {
+			align_self: "center",
+		}),
 		// Focus is expressed on the composite (border via :focus-within), not
 		// as an inner outline: the element-level control focus ring would
 		// otherwise paint inside the container.
 		css.rule(hosts.map((s) => `${s} > :is(input, textarea):focus`), {
 			outline_width: "0px",
 		}),
+		// A select inside a composite switches a unit or mode: chromeless,
+		// content-sized and in the slot color, like a trailing slot. `.unit`
+		// frames it as a unit segment instead (the segment rules above win on
+		// specificity). The composite clips, so an edge unit keeps the
+		// container's rounded corners even while its picker is open.
+		css.rule(hosts.map((s) => `${s}:has(> select)`), {
+			overflow: "clip",
+		}),
+		css.rule(hosts.map((s) => `${s} > select`), {
+			flex: "none",
+			width: "auto",
+			min_width: "0px",
+			height: "auto",
+			margin: "0px",
+			padding: "0em 0.125em",
+			border_width: "0px",
+			border_radius: "0px",
+			background_color: "transparent",
+			box_shadow: "none",
+			font: "inherit",
+			color: "inherit",
+		}),
+		css.rule(hosts.map((s) => `${s} > select:is(:focus, :focus-visible, :open)`), {
+			outline_width: "0px",
+		}),
+		// The field hover and focus rules repaint a select; inside a composite
+		// it stays on the container fill (or the unit tint) and only the label
+		// strengthens.
+		css.rule(
+			hosts.flatMap((s) => [
+				`${s} > select:not(.tinted):is(:hover, .hover)`,
+				`${s} > select:not(.nofocus):is(:focus, :focus-within)`,
+			]),
+			{
+				background_color: "transparent",
+				color: vars.color.surface_text,
+			},
+		),
+		css.rule(
+			hosts.flatMap((s) => [
+				`${s} > select.unit:not(.tinted):is(:hover, .hover)`,
+				`${s} > select.unit:not(.nofocus):is(:focus, :focus-within)`,
+			]),
+			{
+				background_color: vars.field.unit.background.or(vars.background.color.neutral, "transparent"),
+			},
+		),
 		css.rule(".textarea > textarea", {
 			padding: vars.field.input_padding_block,
 		}),
@@ -527,9 +596,10 @@ function fieldslots() {
 		),
 		// A disabled field control disables the composite. A disabled sibling
 		// action (a Reply button inside the box) must not: only the control
-		// counts. Paint hooks are optional; unset, the fallback is the field's
-		// own fill so the rule is a no-op.
+		// counts. It dims like a plain disabled field (and like `.input.disabled`);
+		// paint hooks are optional and fall back to the field's own fill.
 		css.rule(hosts.map((s) => `${s}:has(> :is(input, textarea, select):disabled)`), {
+			opacity: vars.field.disabled.opacity.or(vars.control.disabled.opacity, 0.5),
 			pointer_events: "none",
 			background_color: vars.control.disabled.background.or(
 				control.background(1.0, 0.8, vars.color.surface, vars.color.surface),
@@ -728,9 +798,10 @@ function fieldstates() {
 					`${s}:focus-visible:not(.nofocus)`,
 					`${s}.focus:not(.nofocus)`,
 				]),
-				...[".input", ".textarea"].map(
-					(s) => `${s}:has(> :is(input, textarea):focus-visible):not(.nofocus)`,
-				),
+				...[".input", ".textarea"].flatMap((s) => [
+					`${s}:has(> :is(input, textarea, select):focus-visible):not(.nofocus)`,
+					`${s}:has(> select:open):not(.nofocus)`,
+				]),
 				// Native select popups can move focus to an option.
 				"select:open:not(.nofocus)",
 			],
@@ -1186,6 +1257,19 @@ function action(selector, ...rest) {
 			css.rule('&[aria-current]:not([aria-current="false"])', {
 				background_color: control.background.base(),
 			}),
+			// A semantic current item fills with its accent (a macOS-style
+			// sidebar), so its label leaves the accent text (--control-text,
+			// which would vanish on the fill) for the filled-button label. A
+			// plain ghost keeps the mode text on its neutral wash.
+			css.rule(
+				`&:is(${[...TEXT_PAIR].map((name) => `.${name}`).join(", ")})[aria-current]:not([aria-current="false"])`,
+				{
+					color: contrastPaint(
+						vars.text.color.or(vars.color.ink),
+						vars.text.color.or(controlContrast()),
+					),
+				},
+			),
 			// Ghost stays on the opacity path. The solid disabled paints must
 			// not fill an icon button.
 			css.rule("&:is(:disabled, .disabled)", {
@@ -1198,6 +1282,8 @@ function action(selector, ...rest) {
 			}),
 		),
 		// On/off buttons are ghost-like until selected, then use the regular fill.
+		// `aria-pressed="true"` is the selected state too, so an accessible
+		// toggle needs no mirrored class.
 		css.nesting(
 			css.mods("&", "onoff"),
 			{
@@ -1213,7 +1299,7 @@ function action(selector, ...rest) {
 			css.rule("&:active, &.active", {
 				__control_background_opacity: 0.35,
 			}),
-			css.rule("&.on, &.selected", {
+			css.rule('&.on, &.selected, &[aria-pressed="true"]', {
 				__control_background_base: vars.control.color.base,
 				__control_background_tint: vars.control.color.base,
 				__control_background_blend: 1.0,
@@ -1471,12 +1557,15 @@ function toggle() {
 			min_width: width,
 			height: height,
 			min_height: height,
-			// Off track is a visible gray — pin the whole recipe so field chrome cannot wash it.
+			// The channels feed the checked fill; pin them so field chrome
+			// cannot wash it.
 			__control_background_base: vars.control.color.base.or(vars.color.neutral),
 			__control_background_tint: vars.color.surface,
-			__control_background_blend: 0.45,
 			__control_background_opacity: 1.0,
-			background_color: control.background(0.45, 1.0),
+			// Off track: the solved switch grey (tokens.js), opaque and the same
+			// in both modes, so it keeps 3:1 against the surface and the paper
+			// knob on the page, on cards, light or dark.
+			background_color: vars.toggle.track,
 			// Border
 			// Pill track by default (.squared / --toggle-border-radius reshape).
 			border_radius: vars.toggle.border.radius.or("999px"),
@@ -1581,8 +1670,7 @@ function toggle() {
 				"0 1px 3px oklch(0% 0 0 / 0.22), 0 0 0 0.5px oklch(0% 0 0 / 0.06)",
 		}),
 		css.rule("&:hover, &.hover", {
-			__control_background_blend: 0.55,
-			background_color: control.background(0.55, 1.0),
+			background_color: vars.toggle.track_hover,
 		}),
 		css.rule("&:checked:hover, &.checked.hover", {
 			__control_background_blend: 0.82,
@@ -1616,6 +1704,15 @@ function toggle() {
 }
 
 function range() {
+	// Track edge: ink at the solved 3:1 strength (WCAG 1.4.11); the old
+	// neutral-on-paper edge measured well under 3:1. Translucent, so the same
+	// ring reads on the empty track and over the progress fill.
+	const edge = `inset 0 0 0 ${vars.control.border.width.or("1px")} ${colors.mixed(
+		vars.color.surface_text,
+		vars.color.surface,
+		1.0,
+		vars.range.track.border_opacity.or(0.5),
+	)}`;
 	return field(
 		["input[type=range]", ".range"],
 		css.rule("&", {
@@ -1624,6 +1721,8 @@ function range() {
 			margin: "0em",
 			border_width: "0px",
 			background: "transparent",
+			// The field chrome's resting lift would shade the invisible box.
+			box_shadow: "none",
 			height: vars.range.height.or("1.5em"),
 			min_height: vars.range.height.or("1.5em"),
 			cursor: "pointer",
@@ -1646,14 +1745,9 @@ function range() {
 			border: "0",
 			// Track stays neutral; only progress and thumb carry the accent.
 			// NOTE: no --control-* pins here, the thumb inherits from the track.
-			// Track edge: ink at the solved 3:1 strength (WCAG 1.4.11); the
-			// old neutral-on-paper edge measured well under 3:1.
-			box_shadow: `inset 0 0 0 ${vars.control.border.width.or("1px")} ${colors.mixed(
-				vars.color.surface_text,
-				vars.color.surface,
-				1.0,
-				vars.range.track.border_opacity.or(0.5),
-			)}`,
+			// The edge paints over the .tinted gradient, so it rings the
+			// progress fill too.
+			box_shadow: edge,
 			background_color: colors.mixed(
 				vars.color.neutral,
 				vars.color.page.or(vars.color.paper),
@@ -1681,15 +1775,8 @@ function range() {
 			height: vars.range.track.height.or("0.45em"),
 			border_radius: vars.range.track.radius.or("999px"),
 			border: "0",
-			// Track stays neutral; only progress and thumb carry the accent
-			// Track edge: ink at the solved 3:1 strength (WCAG 1.4.11); the
-			// old neutral-on-paper edge measured well under 3:1.
-			box_shadow: `inset 0 0 0 ${vars.control.border.width.or("1px")} ${colors.mixed(
-				vars.color.surface_text,
-				vars.color.surface,
-				1.0,
-				vars.range.track.border_opacity.or(0.5),
-			)}`,
+			// Track stays neutral; only progress and thumb carry the accent.
+			box_shadow: edge,
 			background_color: colors.mixed(
 				vars.color.neutral,
 				vars.color.page.or(vars.color.paper),
@@ -1697,9 +1784,13 @@ function range() {
 				0.95,
 			),
 		}),
+		// Gecko paints the fill as its own box over the track, hiding the
+		// track's edge: ring it the same, so the filled and empty parts share
+		// one border (WebKit's .tinted gradient already sits under the edge).
 		css.rule("&::-moz-range-progress", {
 			height: vars.range.track.height.or("0.45em"),
 			border_radius: vars.range.track.radius.or("999px"),
+			box_shadow: edge,
 			background_color: control.color(1.0, 1.0, vars.color.ink),
 		}),
 		css.rule("&.tinted::-webkit-slider-runnable-track", {
@@ -2116,11 +2207,14 @@ function selector() {
 				flex: "1",
 			}),
 		),
-		// Segmented button group. Track chrome matches the switch (.toggle):
-		// filled gray, no visible border; .outline / .shadow / .rounded apply.
+		// Segmented button group: a light neutral track the labels sit on, no
+		// visible border; .outline / .shadow / .rounded apply.
+		// The track takes the field row height and the buttons stretch into
+		// it, so a toggle lines up with the fields beside it.
 		css.rule(".selector.toggle", {
 			display: "inline-flex",
-			align_items: "center",
+			align_items: "stretch",
+			height: vars.control.height.or("2.25em"),
 			width: "fit-content",
 			padding: "0.25em",
 			gap: "0.125em",
@@ -2141,6 +2235,15 @@ function selector() {
 		}),
 		css.rule(".selector.toggle.compact", {
 			padding: "1px",
+			height: vars.control.height.compact.or("2em"),
+		}),
+		// Fills its container (a panel row, a grid cell) with equal buttons.
+		css.rule(".selector.toggle.stretch", {
+			width: "100%",
+		}),
+		css.rule(".selector.toggle.stretch > button", {
+			flex: "1 1 0%",
+			min_width: "0px",
 		}),
 		css.rule(".selector.toggle.smaller", {
 			font_size: vars.toggle.font.size.smaller.or("0.875em"),
@@ -2165,6 +2268,9 @@ function selector() {
 		}),
 		css.rule(".selector.toggle > button", {
 			appearance: "none",
+			// Stretched to the track, not the standalone button row height.
+			height: "auto",
+			justify_content: "center",
 			padding: "0.3em 0.75em",
 			border: "0",
 			border_width: vars.control.border.width.or("1px"),
@@ -2183,6 +2289,12 @@ function selector() {
 		css.rule(".selector.toggle.rounded > button", {
 			border_radius: "999px",
 		}),
+		// Icon-only options stay square: the stretched height sets the width.
+		css.rule(".selector.toggle > button.icon", {
+			width: "auto",
+			aspect_ratio: "1 / 1",
+			padding: "0px",
+		}),
 		// Keyboard focus lands on the option itself, hugging the pill.
 		css.rule(".selector.toggle > button:focus-visible, .selector.toggle > button.focus", {
 			outline_offset: "0px",
@@ -2198,15 +2310,18 @@ function selector() {
 				cursor: "not-allowed",
 			},
 		),
+		// The selected option is a raised surface: white in light mode, and in
+		// dark mode lifted toward paper so it reads a step above the track
+		// instead of as a paper-white pill. Mode roles, so .dark follows.
 		css.rule(
 			".selector.toggle > button[aria-pressed=true], .selector.toggle > button.selected",
 			{
-				__control_background_base: vars.color.paper,
-				__control_background_tint: vars.color.paper,
+				__control_background_base: segmentSelected,
+				__control_background_tint: segmentSelected,
 				__control_background_blend: 0,
 				__control_background_opacity: 1.0,
-				background_color: vars.color.paper,
-				color: vars.color.ink,
+				background_color: segmentSelected,
+				color: vars.color.surface_text,
 				box_shadow: "none",
 			},
 		),
@@ -2607,7 +2722,7 @@ function fileinput() {
 		css.rule(["&.compact", "&.tight"], {
 			padding: "0 0.75em 0 0",
 		}),
-		// Row heights from the shared tokens; the button stretches to fill.
+		// Row heights from the shared tokens; the button fills them.
 		css.rule("&:not(.compact, .tight)", {
 			height: vars.control.height.or("2.25em"),
 		}),
@@ -2617,6 +2732,13 @@ function fileinput() {
 		css.rule("&::file-selector-button", {
 			font: "inherit",
 			appearance: "none",
+			// Full field height, flush with the edges (the field clips its
+			// corners). Engines lay the button out inside the input, out of
+			// reach of the host's flex stretch, so it takes the row height
+			// itself; a .tight field has no fixed height and keeps the content
+			// height.
+			box_sizing: "border-box",
+			height: "100%",
 			margin: "0",
 			margin_inline_end: "0.75em",
 			// Field padding: the 1px field border is already part of the 2.25em
@@ -2658,6 +2780,136 @@ function fileinput() {
 	);
 }
 
+// Color input: a square swatch at the field row height (`.compact`: the
+// compact row). The field chrome (edge, fill, focus) frames the native swatch,
+// inset by the padding. Inside a composite `.input` it shrinks to an
+// icon-sized chip beside the value. WebKit and Gecko name the swatch
+// differently, and a selector list with an alien pseudo-element is dropped,
+// so each engine gets its own rule.
+function colorinput() {
+	const swatch = {
+		border: "none",
+		border_radius: vars.radius.small,
+		// A faint edge in the text color keeps a white (or black) swatch visible.
+		box_shadow: "inset 0 0 0 1px color-mix(in srgb, currentColor 15%, transparent)",
+	};
+	return css.group(
+		css.rule("input[type=color]", {
+			flex: "none",
+			width: vars.control.height.or("2.25em"),
+			height: vars.control.height.or("2.25em"),
+			padding: "0.25em",
+			cursor: "pointer",
+		}),
+		css.rule("input[type=color].compact", {
+			width: vars.control.height.compact.or("2em"),
+			height: vars.control.height.compact.or("2em"),
+			padding: "0.1875em",
+		}),
+		css.rule("input[type=color]::-webkit-color-swatch-wrapper", { padding: "0px" }),
+		css.rule("input[type=color]::-webkit-color-swatch", swatch),
+		css.rule("input[type=color]::-moz-color-swatch", swatch),
+		// Declared after the composite slot rules, which it must outrank. The
+		// input clips its swatch, so it takes the swatch radius: the field
+		// radius would round a chip this small into a disc.
+		css.rule(".input > input[type=color]", {
+			flex: "none",
+			width: vars.field.icon_size,
+			height: vars.field.icon_size,
+			padding: "0px",
+			align_self: "center",
+			border_radius: vars.radius.small,
+			box_shadow: "none",
+		}),
+	);
+}
+
+// Number fields inside a composite `.input`, or marked `.nospin`, drop the
+// native steppers: dense panels type values in, and the arrow keys still step.
+function numberinput() {
+	const hosts = [".input > input[type=number]", "input[type=number].nospin"];
+	return css.group(
+		css.rule(hosts, { appearance: "textfield" }),
+		css.rule(
+			hosts.flatMap((s) => [`${s}::-webkit-inner-spin-button`, `${s}::-webkit-outer-spin-button`]),
+			{ appearance: "none", margin: "0px" },
+		),
+	);
+}
+
+// Progress field: in `.input.progress` the range covers the whole field and
+// fills it up to the value, like a progress bar (the slider fields of 3D and
+// motion tools). A click anywhere sets the value, a drag scrubs it, and the
+// arrow keys step it; the slots sit above the fill and let pointer events
+// through. The fill is the thumb's shadow (WebKit) or the native progress
+// (Gecko), so the bar needs no script; the value text is application-owned.
+function progressfield() {
+	const fill = vars.field.progress.fill.or(
+		`color-mix(in srgb, ${vars.control.checked} 20%, transparent)`,
+	);
+	const range = ".input.progress > input[type=range]";
+	const track = { height: "100%", border_radius: "0px", box_shadow: "none", background: "transparent" };
+	// A hairline handle at the value edge.
+	const thumb = {
+		width: "2px",
+		border_radius: "0px",
+		background_color: vars.control.checked,
+	};
+	return css.group(
+		css.rule(".input.progress", {
+			position: "relative",
+			isolation: "isolate",
+			overflow: "clip",
+			justify_content: "space-between",
+		}),
+		css.rule(".input.progress > :not(input)", {
+			position: "relative",
+			z_index: "1",
+			pointer_events: "none",
+		}),
+		css.rule(range, {
+			position: "absolute",
+			inset: "0px",
+			z_index: "0",
+			width: "100%",
+			height: "100%",
+			min_height: "0px",
+			margin: "0px",
+			padding: "0px",
+			border_radius: "inherit",
+			// Clips the thumb shadow (the fill) to the field.
+			overflow: "hidden",
+			cursor: "ew-resize",
+		}),
+		css.rule(`${range}::-webkit-slider-runnable-track`, track),
+		css.rule(`${range}::-webkit-slider-thumb`, {
+			...thumb,
+			// Taller than any row; the range clips it to the field height.
+			height: "100vmax",
+			margin_top: "0px",
+			box_shadow: `-100vmax 0 0 100vmax ${fill}`,
+		}),
+		css.rule(`${range}:dir(rtl)::-webkit-slider-thumb`, {
+			box_shadow: `100vmax 0 0 100vmax ${fill}`,
+		}),
+		// The pressed-thumb scale would shrink the fill with it.
+		css.rule(`${range}:active::-webkit-slider-thumb`, {
+			transform: "none",
+		}),
+		css.rule(`${range}::-moz-range-track`, track),
+		css.rule(`${range}::-moz-range-progress`, {
+			height: "100%",
+			border_radius: "0px",
+			background_color: fill,
+		}),
+		css.rule(`${range}::-moz-range-thumb`, {
+			...thumb,
+			height: "100%",
+			box_shadow: "none",
+		}),
+	);
+}
+
 // Customizable select (progressive enhancement). The popup is anchored under
 // the control, so it squares its top corners and, while open, the control
 // squares its bottom corners: field and list read as one continuous shape.
@@ -2690,6 +2942,17 @@ function selectpicker() {
 			transition: `rotate ${vars.motion.duration.normal} ${vars.motion.easing.emphasized}`,
 		}),
 		css.rule(`${single}:open::picker-icon`, { rotate: "180deg" }),
+		// Inside a composite `.input` the select is a slot: a smaller chevron,
+		// and a complete popup (not joined to a bordered control) offset below.
+		css.rule(`.input > ${single}::picker-icon`, {
+			width: "0.875em",
+			height: "0.875em",
+		}),
+		css.rule(`.input > ${single}::picker(select)`, {
+			margin_block: "0.25em",
+			border_top_width: vars.control.border.width.or("1px"),
+			border_radius: radius,
+		}),
 		// The picker is a popover: only lay it out while open, or `display`
 		// would override the UA's closed `display: none` and leave it showing.
 		css.rule(`${single}:open::picker(select)`, {
@@ -2736,6 +2999,9 @@ export default css.named({
 	fieldslots: fieldslots(),
 	colorvariants: colorvariants(),
 	fileinput: fileinput(),
+	colorinput: colorinput(),
+	numberinput: numberinput(),
+	progressfield: progressfield(),
 	actions: action([
 		"button",
 		".button",
@@ -2758,11 +3024,11 @@ export default css.named({
 		// Sibling rule: nesting under the field hosts would turn these into
 		// descendant selectors. Excludes the .group > :not(...) catch-all,
 		// which must not stretch arbitrary children, and self-sizing controls
-		// (checkbox, radio, range, file, button-like inputs).
+		// (checkbox, radio, range, file, color swatch, button-like inputs).
 		css.rule(
 			[
 				".input",
-				"input:where(:not([type=submit],[type=button],[type=reset],[type=image],[type=checkbox],[type=radio],[type=range],[type=file]):not(.button))",
+				"input:where(:not([type=submit],[type=button],[type=reset],[type=image],[type=checkbox],[type=radio],[type=range],[type=file],[type=color]):not(.button))",
 				"textarea",
 				".textarea",
 				"select",

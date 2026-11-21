@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import css from "../src/js/uicss.js";
 import all from "../src/css/all.js";
+import contrast from "../src/js/contrast.js";
+import { INK, PAPER } from "./support/colors.js";
 
 const output = [...css(all())].join("\n");
 
@@ -572,5 +574,73 @@ describe("controls color model", () => {
 		expect(fieldbase).toContain(
 			"font-weight: var(--field-font-weight, var(--control-font-weight, var(--font-controls-weight)));",
 		);
+	});
+});
+
+describe("switch track, selected segment and current ghost", () => {
+	const solver = contrast();
+	// Weight of an ink→paper token recipe, e.g. `--toggle-track: color-mix(… 48%)`.
+	const weight = (name) => {
+		const match = output.match(new RegExp(`--${name}: color-mix\\(in oklch, var\\(--color-ink\\), var\\(--color-paper\\) ([\\d.]+)%\\);`));
+		expect(match).not.toBeNull();
+		return Number(match[1]) / 100;
+	};
+
+	test("the solved off track keeps 3:1 against the knob and every surface, at rest and on hover", () => {
+		const raisedDark = solver.mix(INK, PAPER, 0.05);
+		for (const name of ["toggle-track", "toggle-track-hover"]) {
+			const track = solver.mix(INK, PAPER, weight(name));
+			// The paper knob and light page, white cards, the ink page, dark cards.
+			for (const surface of [PAPER, "#ffffff", INK, raisedDark]) {
+				expect(solver.ratio(track, surface)).toBeGreaterThanOrEqual(3);
+			}
+		}
+		// Hover deepens the track; it never lightens toward the knob.
+		expect(weight("toggle-track-hover")).toBeLessThan(weight("toggle-track"));
+	});
+
+	test("switches paint the solved track, not the semantic channel", () => {
+		expect(output).toContain("background-color: var(--toggle-track);");
+		expect(output).toContain("background-color: var(--toggle-track-hover);");
+	});
+
+	test("the selected segment is a lifted raised surface with the mode text", () => {
+		const rule = output.match(/\.selector\.toggle > button\[aria-pressed=true\], \.selector\.toggle > button\.selected \{[^}]*\}/)[0];
+		expect(rule).toContain("background-color: color-mix(in oklab, var(--color-raised), var(--color-paper) 30%);");
+		expect(rule).toContain("color: var(--color-surface-text);");
+		expect(rule).not.toContain("color: var(--color-ink);");
+	});
+
+	test("semantic current ghosts take the filled-button label", () => {
+		expect(output).toContain(
+			'&:is(.primary, .secondary, .tertiary, .success, .info, .warning, .error, .danger, .accent)[aria-current]:not([aria-current="false"]) {',
+		);
+	});
+});
+
+describe("file input", () => {
+	test("the selector button takes the full field height", () => {
+		expect(output).toMatch(/&::file-selector-button \{[^}]*box-sizing: border-box;[^}]*height: 100%;/);
+	});
+});
+
+describe("cross-engine paint", () => {
+	test("no custom property references itself, even in a fallback", () => {
+		// Gecko treats any self-reference as a cycle and drops the property:
+		// `--control-color-base: var(--accent, var(--control-color-base))`
+		// left every Firefox field without its accent.
+		const cycles = [...output.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;{}]+);/g)]
+			.filter(([, name, value]) => new RegExp(`var\\(\\s*${name}\\s*[,)]`).test(value))
+			.map(([declaration]) => declaration);
+		expect(cycles).toEqual([]);
+	});
+
+	test("the Gecko range fill carries the same edge as the track", () => {
+		const shadow = (selector) => {
+			const rule = output.match(new RegExp(`${selector.replace(/[-:&]/g, "\\$&")} \\{[^}]*\\}`))[0];
+			return rule.match(/box-shadow: ([^;]+);/)[1];
+		};
+		expect(shadow("&::-moz-range-progress")).toBe(shadow("&::-moz-range-track"));
+		expect(shadow("&::-moz-range-track")).toBe(shadow("&::-webkit-slider-runnable-track"));
 	});
 });

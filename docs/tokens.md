@@ -95,6 +95,9 @@ Controls use shared `--control-*` and per-kind `--field-*`/`--action-*` namespac
   ahead of the `--control-*` tokens, so a modifier class reaches interactive chrome without the
   `.bd` / `.ol` apply class. Precedence for fields is `--field-border-*` → `--border-color-*` → `--control-border-*`.
 - Component namespaces provide sizing and geometry tokens such as `--checkbox-size`, `--radio-dot-size`, `--toggle-width`, `--range-track-height`, `--badge-size`, and `--tab-padding` / `--tab-padding-compact`.
+- `--toggle-track` / `--toggle-track-hover`: the switch off-track. One opaque ink→paper mix for both modes, solved at build time inside the window where it keeps 3:1 against the paper knob, the light page and the dark raised surface; the track sits mid-window and hover takes the window's dark edge. Override both together and check the knob and surfaces yourself.
+- `--card-color-base` / `--card-color-tint`: override hooks only (no root value), so a card falls back to the per-element `--color-neutral` / `--color-surface` and follows nested `.light` / `.dark` containers.
+- `--pill-gap`: override hook for the space between a pill's icon or dot and its label; the default is 4px at the 12px pill size, independent of the surrounding layout gap.
 
 ### Scale indices:
 

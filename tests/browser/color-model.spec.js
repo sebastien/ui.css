@@ -182,7 +182,7 @@ test("pagination uses selector-like spacing and current-page fill", async ({ pag
 		}),
 	);
 
-	expect(pages[0].padding).toBe("8px 16px");
+	expect(pages[0].padding).toBe("8px 12px");
 	expect(pages[0].borderStyle).toBe("solid");
 	expect(pages[0].borderLeftWidth).toBe("1px");
 	expect(pages[1].borderLeftWidth).toBe("0px");
@@ -306,4 +306,39 @@ test("color and blend utilities reach control borders and outlines", async ({ pa
 		return match ? Number(match[1]) : 1;
 	});
 	expect(outline).toBeCloseTo(0.3, 2);
+});
+
+test("page number cells are squares, joined edge included", async ({ page }) => {
+	await render(
+		page,
+		`<ol class="pagination"><li><a href="#">Previous</a></li><li><a href="#">1</a></li><li><a aria-current="page" href="#">2</a></li><li><a href="#">10</a></li><li><a href="#">Next</a></li></ol>`,
+	);
+	const cells = await page.$$eval(".pagination a", (links) =>
+		links.map((link) => {
+			const box = link.getBoundingClientRect();
+			// A joined cell's visible square starts at the previous cell's edge.
+			const shared = parseFloat(getComputedStyle(link).borderLeftWidth) === 0 ? 1 : 0;
+			return { label: link.textContent, width: box.width + shared, height: box.height };
+		}),
+	);
+	for (const cell of cells.filter((c) => /^\d+$/.test(c.label))) {
+		expect(Math.abs(cell.width - cell.height), cell.label).toBeLessThan(0.5);
+	}
+	// Labels keep their natural width; every cell shares the row height.
+	expect(cells[0].width).toBeGreaterThan(cells[0].height);
+	expect(new Set(cells.map((c) => c.height)).size).toBe(1);
+});
+
+test("the file selector button fills the field height", async ({ page }) => {
+	await render(
+		page,
+		`<input type="file" id="default"><input type="file" class="primary" id="primary"><input type="file" class="compact" id="compact">`,
+	);
+	for (const id of ["default", "primary", "compact"]) {
+		const { inner, button } = await page.$eval(`#${id}`, (input) => ({
+			inner: input.clientHeight,
+			button: parseFloat(getComputedStyle(input, "::file-selector-button").height),
+		}));
+		expect(button, id).toBe(inner);
+	}
 });

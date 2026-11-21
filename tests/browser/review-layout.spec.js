@@ -87,3 +87,32 @@ test("grouped width aliases and row/grid dividers remain equivalent", async ({ p
 		await expect(page.locator(`.${name} > :last-child`)).toHaveCSS("border-right-width", "0px");
 	}
 });
+
+test("layout containers own their gap instead of inheriting an ancestor's", async ({ page }) => {
+	await page.setContent(`<style>${stylesheet}</style><div class="stack g-6">
+		<div class="row g-3" id="outer">
+			<div class="stack" id="bare"><span>Title</span><span>Subtitle</span></div>
+			<div class="stack g-1" id="own"><span>Title</span><span>Subtitle</span></div>
+			<div class="grid col-2" id="grid"><span>A</span><span>B</span></div>
+			<div class="row" id="inline" style="--gap: 6px"><span>A</span><span>B</span></div>
+			<span class="pill dot" id="pill"><span>Live</span></span>
+		</div>
+		<div class="stack" id="top"><span>Title</span><span>Subtitle</span></div>
+	</div>`);
+	// Space actually rendered between a container's first two children.
+	const space = (id) => page.locator(`#${id}`).evaluate((element) => {
+		const [a, b] = [...element.children].map((child) => child.getBoundingClientRect());
+		return getComputedStyle(element).flexDirection === "column" ? b.top - a.bottom : b.left - a.right;
+	});
+	expect(await space("outer")).toBe(12);
+	// A bare container nested in a g-3 row matches a bare top-level one: no gap.
+	expect(await space("bare")).toBe(0);
+	expect(await space("top")).toBe(0);
+	expect(await space("own")).toBe(4);
+	expect(await space("grid")).toBe(0);
+	expect(await space("inline")).toBe(6);
+	// Pills space their dot or icon on their own scale, not the row's.
+	await expect(page.locator("#pill")).toHaveCSS("column-gap", "4px");
+	const dot = await page.locator("#pill > span").evaluate((element) => getComputedStyle(element, "::before").marginRight);
+	expect(dot).toBe("4px");
+});

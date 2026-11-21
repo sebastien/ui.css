@@ -86,16 +86,20 @@ test("border and outline resets clear all control overrides but child utilities 
 
 test("switch states declare their intended blend instead of inheriting the off blend", async ({ page }) => {
 	await render(page, `<input type="checkbox" role="switch" id="switch" class="primary">
-		<input type="checkbox" role="switch" id="outline" class="outline primary">`);
+		<input type="checkbox" role="switch" id="outline" class="outline primary">
+		<i id="track" style="background: var(--toggle-track)"></i><i id="track-hover" style="background: var(--toggle-track-hover)"></i>`);
 	const state = (id) => page.locator(id).evaluate((element) => {
 		const style = getComputedStyle(element);
 		return [style.getPropertyValue("--control-background-blend").trim(), style.backgroundColor];
 	});
+	const paint = (id) => page.locator(id).evaluate((element) => getComputedStyle(element).backgroundColor);
+	// Off and hover paint the solved track tokens, never the checked channel:
+	// a semantic class only colors the on state.
 	const off = await state("#switch");
-	expect(off[0]).toBe("0.45");
+	expect(off[1]).toBe(await paint("#track"));
 	await page.locator("#switch").hover();
 	const hover = await state("#switch");
-	expect(hover[0]).toBe("0.55");
+	expect(hover[1]).toBe(await paint("#track-hover"));
 	expect(hover[1]).not.toBe(off[1]);
 	await page.locator("#switch").check();
 	expect((await state("#switch"))[0]).toBe("0.82");
@@ -135,4 +139,70 @@ test("selector radios and checkboxes remain keyboard operable with visible label
 	await expect(page.locator('label[for="check"]')).toHaveCSS("outline-width", "2px");
 	await page.keyboard.press("Space");
 	await expect(page.locator("#check")).toBeChecked();
+});
+
+test("switch tracks clear the non-text floor against the surface and the knob in both modes", async ({ page }) => {
+	const set = (mode, state) => `<div class="${mode}" style="padding: 8px">
+		<input type="checkbox" role="switch" class="${state}" data-case="${mode}/page/${state}">
+		<input type="checkbox" role="switch" class="primary ${state}" data-case="${mode}/semantic/${state}">
+		<div class="card"><input type="checkbox" role="switch" class="${state}" data-case="${mode}/card/${state}"></div>
+	</div>`;
+	await render(page, ["light", "dark"].flatMap((mode) => ["rest", "hover"].map((state) => set(mode, state))).join(""));
+	await installContrast(page);
+	const cases = await page.$$eval("input[role=switch]", (inputs) => inputs.map((input) => {
+		const { rgba, over, ratio, effectiveBg } = window.__contrast;
+		const surface = effectiveBg(input.parentElement);
+		const track = over(rgba(getComputedStyle(input).backgroundColor), surface);
+		const knob = over(rgba(getComputedStyle(input, "::before").backgroundColor), track);
+		return { name: input.dataset.case, track: getComputedStyle(input).backgroundColor, edge: ratio(track, surface), knob: ratio(knob, track) };
+	}));
+	for (const { name, edge, knob } of cases) {
+		expect(edge, `${name} track vs surface`).toBeGreaterThanOrEqual(3);
+		expect(knob, `${name} knob vs track`).toBeGreaterThanOrEqual(3);
+	}
+	// A semantic class only colors the on state.
+	const track = (name) => cases.find((c) => c.name === name).track;
+	expect(track("light/semantic/rest")).toBe(track("light/page/rest"));
+	expect(track("dark/semantic/rest")).toBe(track("dark/page/rest"));
+});
+
+test("selected segments are a raised step above the track in both modes", async ({ page }) => {
+	await render(page, ["light", "dark"].map((mode) => `<div class="${mode}" style="padding: 8px">
+		<div class="selector toggle" data-mode="${mode}"><button aria-pressed="true">On</button><button aria-pressed="false">Off</button></div>
+		<div class="card"><div class="selector toggle" data-mode="${mode}"><button aria-pressed="true">On</button><button aria-pressed="false">Off</button></div></div>
+	</div>`).join(""));
+	await installContrast(page);
+	const groups = await page.$$eval(".selector.toggle", (elements) => elements.map((group) => {
+		const { rgba, over, ratio, lum, effectiveBg } = window.__contrast;
+		const track = over(rgba(getComputedStyle(group).backgroundColor), effectiveBg(group.parentElement));
+		const [on, off] = group.children;
+		const fill = over(rgba(getComputedStyle(on).backgroundColor), track);
+		return { mode: group.dataset.mode, fill: lum(fill), track: lum(track), label: ratio(rgba(getComputedStyle(on).color), fill), idle: ratio(rgba(getComputedStyle(off).color), track) };
+	}));
+	for (const group of groups) {
+		expect(group.fill).toBeGreaterThan(group.track);
+		expect(group.label).toBeGreaterThanOrEqual(4.5);
+		expect(group.idle).toBeGreaterThanOrEqual(4.5);
+	}
+	// Dark mode lifts the raised surface instead of painting a paper-white pill.
+	for (const group of groups.filter((g) => g.mode === "dark")) expect(group.fill).toBeLessThan(0.3);
+	for (const group of groups.filter((g) => g.mode === "light")) expect(group.fill).toBeGreaterThan(0.9);
+});
+
+test("current ghost items keep a readable label with or without an accent", async ({ page }) => {
+	await render(page, ["light", "dark"].map((mode) => `<nav class="${mode} stack" style="padding: 8px">
+		${["", "primary", "secondary", "success", "danger", "warning"].map((name) =>
+			`<a class="button ghost ${name}" href="#" aria-current="page" data-case="${mode}/${name || "plain"}">Item</a>`).join("")}
+	</nav>`).join(""));
+	await installContrast(page);
+	const cases = await page.$$eval("a", (links) => links.map((link) => {
+		const style = getComputedStyle(link);
+		return { name: link.dataset.case, label: window.__contrast.score(link), color: style.color, text: getComputedStyle(link.parentElement).color };
+	}));
+	for (const { name, label } of cases) expect(label, name).toBeGreaterThanOrEqual(4.5);
+	// A plain current item keeps the mode text on its neutral wash.
+	for (const mode of ["light", "dark"]) {
+		const plain = cases.find((c) => c.name === `${mode}/plain`);
+		expect(plain.color).toBe(plain.text);
+	}
 });

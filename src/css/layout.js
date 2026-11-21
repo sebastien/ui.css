@@ -88,6 +88,13 @@ export default named({
 		),
 	),
 	gap: group(
+		// Layout containers own their gap: without a g-* class they start at
+		// zero instead of inheriting --gap from an ancestor (a bare .stack in a
+		// .row.g-3 would space its lines 12px apart). Zero specificity, so the
+		// element's own g-* class or an inline --gap still wins.
+		rule(`:where(${[".row", ".stack", ".grid", ".grid-items", ...times(8, (_) => `.col-${_ + 1}`)].join(", ")})`, {
+			__gap: "initial",
+		}),
 		sizes.map((_, i) =>
 			rule(`.g-${i}`, {
 				gap: `${vars.gap[i]}`,

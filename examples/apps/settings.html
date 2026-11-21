@@ -5,113 +5,230 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Settings · ui.css app fixture</title>
     <link rel="stylesheet" href="../../dist/ui.css" />
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js" defer></script>
+    <script>
+      // Theme: Light, Dark or Auto (follows the system).
+      const media = matchMedia("(prefers-color-scheme: dark)")
+      let theme = "auto"
+      const applyTheme = () => {
+        const dark = theme === "dark" || (theme === "auto" && media.matches)
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.classList.toggle("light", !dark)
+      }
+      media.addEventListener("change", applyTheme)
+      applyTheme()
+      // Segmented settings: one pressed option per group.
+      document.addEventListener("click", (event) => {
+        const option = event.target.closest(".selector.toggle > button")
+        if (!option) return
+        for (const item of option.parentElement.children) item.setAttribute("aria-pressed", item === option)
+        if (option.parentElement.dataset.setting === "theme") {
+          theme = option.value
+          applyTheme()
+        }
+      })
+    </script>
   </head>
-  <!-- App fixture: sidebar app shell with a settings form, members table and
-       an empty state. Written strictly with ui.css primitives. -->
-  <body class="row top" style="min-height: 100vh">
-    <nav class="sticky to-t noshrink overflow-y stack g-1 p-4 bd-r" style="width: 15rem; height: 100dvh" aria-label="Settings">
-      <strong class="pw-4 ph-2">Northwind</strong>
-      <small class="pw-4 pt-4 pb-1 tx-subtle caps">Workspace</small>
-      <a class="button ghost" href="#general" aria-current="page">General</a>
-      <a class="button ghost" href="#members">Members</a>
-      <a class="button ghost" href="#billing">Billing</a>
-      <a class="button ghost" href="#integrations">Integrations</a>
-      <small class="pw-4 pt-4 pb-1 tx-subtle caps">Account</small>
-      <a class="button ghost" href="#profile">Profile</a>
-      <a class="button ghost" href="#security">Security</a>
-    </nav>
-    <main class="fill stack g-8 pw-8 ph-6 limit-content">
-      <hgroup class="stack g-1">
-        <h1>General</h1>
-        <p class="tx-muted">Manage how your workspace appears to members and guests.</p>
-      </hgroup>
-
-      <section class="stack g-4">
-        <h2>Workspace</h2>
-        <div class="grid col-2 g-4">
-          <label class="field">
-            <span>Workspace name</span>
-            <input type="text" value="Northwind" />
-          </label>
-          <label class="field">
-            <span>URL</span>
-            <span class="input"><span class="unit">app.example.com/</span><input value="northwind" /></span>
-          </label>
+  <!-- App fixture: a desktop-style settings window — sidebar with icon tiles,
+       title bar, and inset grouped rows (label and description on the left,
+       control on the right). Styled strictly with ui.css primitives; the script
+       only drives the segmented options and the Light / Dark / Auto theme. -->
+  <body class="fill-screen centered p-6 bg bg-violet bg-9o bg-fade-b">
+    <div class="card p-0 row stretch noflow sh-5 small fit-w" style="max-width: 54rem; height: min(46rem, 100vh - 3rem)">
+      <aside class="w-2bl noshrink stack g-4 p-3 bd-r overflow-y sb-thin bg bg-neutral bg-2o">
+        <div class="row g-2 pw-2 pt-1" aria-hidden="true">
+          <span class="circle bg bg-red w-3"></span>
+          <span class="circle bg bg-amber w-3"></span>
+          <span class="circle bg bg-green w-3"></span>
         </div>
-        <label class="field">
-          <span>Description</span>
-          <textarea rows="3">Shared workspace for the Northwind product and data teams.</textarea>
-          <small class="hint">Shown on the workspace invite page.</small>
+        <label class="input compact">
+          <span class="leading" aria-hidden="true"><iconify-icon icon="lucide:search" width="1.1em" height="1.1em"></iconify-icon></span>
+          <input type="search" placeholder="Search" aria-label="Search settings" />
         </label>
-        <fieldset class="stack g-2">
-          <legend class="pb-2">Default visibility</legend>
-          <label class="row g-2"><input type="radio" name="vis" checked /> Members only</label>
-          <label class="row g-2"><input type="radio" name="vis" /> Anyone with the link</label>
-          <label class="row g-2"><input type="radio" name="vis" disabled /> Public (Enterprise)</label>
-        </fieldset>
-        <div class="row end g-2">
-          <button class="outline">Reset</button>
-          <button class="primary">Save</button>
-        </div>
-      </section>
-
-      <hr />
-
-      <section class="stack g-4">
-        <div class="row g-3">
-          <hgroup class="fill stack g-1">
-            <h2>Members</h2>
-            <p class="tx-muted">4 of 10 seats used.</p>
-          </hgroup>
-          <button class="outline">Export</button>
-          <button class="primary">Invite</button>
-        </div>
-        <table>
-          <thead>
-            <tr><th>Name</th><th>Email</th><th>Role</th><th></th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><div class="row g-2"><span class="avatar small">SK</span>Sam Kim</div></td>
-              <td class="tx-muted">sam@northwind.dev</td>
-              <td><span class="pill primary">Owner</span></td>
-              <td class="t-right"><button class="ghost compact">Edit</button></td>
-            </tr>
-            <tr>
-              <td><div class="row g-2"><span class="avatar small">AR</span>Alex Rivera</div></td>
-              <td class="tx-muted">alex@northwind.dev</td>
-              <td><span class="pill">Admin</span></td>
-              <td class="t-right"><button class="ghost compact">Edit</button></td>
-            </tr>
-            <tr>
-              <td><div class="row g-2"><span class="avatar small">JO</span>Jo Okafor</div></td>
-              <td class="tx-muted">jo@northwind.dev</td>
-              <td><span class="pill">Member</span></td>
-              <td class="t-right"><button class="ghost compact">Edit</button></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-
-      <section class="card stack g-3 centered t-center p-8">
-        <h3>No integrations yet</h3>
-        <p class="tx-muted limit-text">Connect Slack, GitHub or a webhook to get notified about deploys.</p>
-        <div class="row g-2">
-          <button class="outline">Browse catalog</button>
-          <button class="primary">Add integration</button>
-        </div>
-      </section>
-
-      <section class="stack g-3">
-        <h2>Danger zone</h2>
-        <div class="card row g-4">
-          <div class="fill stack g-1">
-            <strong>Delete workspace</strong>
-            <p class="tx-muted">Permanently remove all projects, members and history.</p>
+        <div class="row g-3 pw-2">
+          <span class="circle bg bg-violet p-2" aria-hidden="true"><iconify-icon icon="lucide:wind" width="1.5em" height="1.5em"></iconify-icon></span>
+          <div class="stack">
+            <strong>Northwind</strong>
+            <small class="tx-muted">Team workspace</small>
           </div>
-          <button class="danger">Delete</button>
         </div>
-      </section>
-    </main>
+        <nav class="stack g-4" aria-label="Settings">
+          <div class="stack">
+            <a class="button ghost primary" href="#general" aria-current="page">
+              <span class="square bg bg-slate rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:settings" width="1em" height="1em"></iconify-icon></span>
+              General
+            </a>
+            <a class="button ghost" href="#notifications">
+              <span class="square bg bg-red rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:bell" width="1em" height="1em"></iconify-icon></span>
+              Notifications
+            </a>
+            <a class="button ghost" href="#keyboard">
+              <span class="square bg bg-zinc rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:keyboard" width="1em" height="1em"></iconify-icon></span>
+              Keyboard
+            </a>
+          </div>
+          <div class="stack">
+            <a class="button ghost" href="#members">
+              <span class="square bg bg-blue rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:users" width="1em" height="1em"></iconify-icon></span>
+              Members
+            </a>
+            <a class="button ghost" href="#billing">
+              <span class="square bg bg-green rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:credit-card" width="1em" height="1em"></iconify-icon></span>
+              Billing
+            </a>
+            <a class="button ghost" href="#integrations">
+              <span class="square bg bg-indigo rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:blocks" width="1em" height="1em"></iconify-icon></span>
+              Integrations
+            </a>
+          </div>
+          <div class="stack">
+            <a class="button ghost" href="#profile">
+              <span class="square bg bg-orange rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:user" width="1em" height="1em"></iconify-icon></span>
+              Profile
+            </a>
+            <a class="button ghost" href="#security">
+              <span class="square bg bg-sky rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:lock" width="1em" height="1em"></iconify-icon></span>
+              Security
+            </a>
+          </div>
+          <div class="stack">
+            <a class="button ghost" href="https://example.com/help">
+              <span class="square bg bg-pink rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:life-buoy" width="1em" height="1em"></iconify-icon></span>
+              <span class="fill t-left">Help center</span>
+              <iconify-icon class="tx-muted" icon="lucide:arrow-up-right" width="1em" height="1em" aria-hidden="true"></iconify-icon>
+            </a>
+            <a class="button ghost" href="https://example.com/changelog">
+              <span class="square bg bg-amber rd rd-4 p-1" aria-hidden="true"><iconify-icon icon="lucide:sparkles" width="1em" height="1em"></iconify-icon></span>
+              <span class="fill t-left">What’s new</span>
+              <iconify-icon class="tx-muted" icon="lucide:arrow-up-right" width="1em" height="1em" aria-hidden="true"></iconify-icon>
+            </a>
+          </div>
+        </nav>
+      </aside>
+      <main class="fill stack min-w-0">
+        <header class="row g-1 pw-4 ph-3 bd-b">
+          <button class="ghost icon compact" aria-label="Back"><iconify-icon icon="lucide:chevron-left" width="1.25em" height="1.25em"></iconify-icon></button>
+          <button class="ghost icon compact" aria-label="Forward" disabled><iconify-icon icon="lucide:chevron-right" width="1.25em" height="1.25em"></iconify-icon></button>
+          <h1 class="h3 pl-2">General</h1>
+        </header>
+        <div class="fill overflow-y sb-thin stack g-6 p-6">
+          <p class="alert ghost">
+            <iconify-icon icon="lucide:info" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon>
+            Changes save automatically. Workspace settings apply to every member.
+          </p>
+          <section class="card p-0 pw-4 stack lined" aria-label="Workspace">
+            <label class="row g-4 ph-2">
+              <span class="fill">Workspace name</span>
+              <input class="compact w-2bl" type="text" value="Northwind" />
+            </label>
+            <label class="row g-4 ph-2">
+              <span class="fill">Workspace URL</span>
+              <span class="input compact w-2bl"><input value="northwind" /><span class="unit">.example.com</span></span>
+            </label>
+            <label class="row g-4 ph-2">
+              <span class="fill">Time zone</span>
+              <select class="ghost compact fit-content">
+                <option>Pacific/Auckland</option>
+                <option>Europe/London</option>
+                <option>America/New_York</option>
+              </select>
+            </label>
+          </section>
+          <section class="stack g-2">
+            <h2 class="h5 pw-4">Appearance</h2>
+            <div class="card p-0 pw-4 stack lined">
+              <div class="row g-4 ph-2">
+                <span class="fill">Theme</span>
+                <div class="selector toggle compact" role="group" aria-label="Theme" data-setting="theme">
+                  <button type="button" value="light" aria-pressed="false">Light</button>
+                  <button type="button" value="dark" aria-pressed="false">Dark</button>
+                  <button type="button" value="auto" aria-pressed="true">Auto</button>
+                </div>
+              </div>
+              <label class="row g-4 ph-2">
+                <span class="fill stack g-1">
+                  <span>Reduce motion</span>
+                  <small class="tx-muted">Turns off transitions when moving between pages.</small>
+                </span>
+                <input type="checkbox" role="switch" />
+              </label>
+            </div>
+          </section>
+          <section class="stack g-2">
+            <h2 class="h5 pw-4">Access</h2>
+            <div class="card p-0 pw-4 stack lined">
+              <div class="row g-4 ph-2">
+                <span class="fill stack g-1">
+                  <span>Default visibility</span>
+                  <small class="tx-muted">Who can open new projects without an invite.</small>
+                </span>
+                <div class="selector toggle compact" role="group" aria-label="Default visibility">
+                  <button type="button" aria-pressed="true">Members</button>
+                  <button type="button" aria-pressed="false">Anyone with link</button>
+                  <button type="button" aria-pressed="false" disabled>Public</button>
+                </div>
+              </div>
+              <label class="row g-4 ph-2">
+                <span class="fill">Require two-factor authentication</span>
+                <input type="checkbox" role="switch" checked />
+              </label>
+              <label class="row g-4 ph-2">
+                <span class="fill stack g-1">
+                  <span>Guest access</span>
+                  <small class="tx-muted">Guests can view shared projects but can’t create or edit them.</small>
+                </span>
+                <input type="checkbox" role="switch" />
+              </label>
+              <label class="row g-4 ph-2">
+                <span class="fill">Sign out after</span>
+                <select class="ghost compact fit-content">
+                  <option>1 hour</option>
+                  <option selected>8 hours</option>
+                  <option>7 days</option>
+                  <option>Never</option>
+                </select>
+              </label>
+            </div>
+          </section>
+          <section class="stack g-2">
+            <h2 class="h5 pw-4">Owners &amp; admins</h2>
+            <div class="card p-0 pw-4 stack lined">
+              <div class="row g-3 ph-2">
+                <figure class="avatar small"><abbr title="Sam Kim">SK</abbr></figure>
+                <div class="fill stack">
+                  <span>Sam Kim</span>
+                  <small class="tx-muted">sam@northwind.dev</small>
+                </div>
+                <span class="pill primary">Owner</span>
+              </div>
+              <div class="row g-3 ph-2">
+                <figure class="avatar small"><abbr title="Alex Rivera">AR</abbr></figure>
+                <div class="fill stack">
+                  <span>Alex Rivera</span>
+                  <small class="tx-muted">alex@northwind.dev</small>
+                </div>
+                <span class="pill">Admin</span>
+              </div>
+              <div class="row g-3 ph-2">
+                <small class="fill tx-muted">4 of 10 seats used</small>
+                <a class="button compact" href="#members">Manage members…</a>
+              </div>
+            </div>
+          </section>
+          <section class="stack g-2">
+            <h2 class="h5 pw-4">Danger zone</h2>
+            <div class="card p-0 pw-4 stack lined">
+              <div class="row g-4 ph-2">
+                <span class="fill stack g-1">
+                  <span>Delete workspace</span>
+                  <small class="tx-muted">Permanently remove all projects, members and history.</small>
+                </span>
+                <button class="danger compact" aria-label="Delete workspace">Delete…</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

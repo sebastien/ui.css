@@ -112,6 +112,22 @@ const linkDarkWeight = solved(
 	solver.liftFor(BLUE, INK, TARGETS.link, PAPER),
 	"the dark link target",
 );
+// Switch off-track: one opaque ink→paper mix for both modes. The paper knob
+// and the light page cap how light it may be, the dark raised surface how
+// dark; the track sits mid-window so both clear the non-text floor with
+// margin, and hover deepens it to the window's dark edge (still on the floor).
+const toggleTrackMin = solved(
+	solver.liftFor(INK, RAISED_DARK, TARGETS.interactive, PAPER),
+	"the dark switch track target",
+);
+const toggleTrackMax = solved(
+	solver.recedeFor(INK, PAPER, TARGETS.interactive, PAPER),
+	"the light switch track target",
+);
+if (toggleTrackMin > toggleTrackMax) {
+	throw new Error("contrast solver could not fit a switch track that reads in both modes");
+}
+const toggleTrackWeight = (toggleTrackMin + toggleTrackMax) / 2;
 // Focus ring: the mode-paired link color (blue) at the alpha that clears the
 // focus floor on the page and on raised surfaces.
 const focusRingOpacity = worst(
@@ -784,12 +800,14 @@ export default group(
 				radius: vars.radius.large,
 			},
 			color: {
-				base: vars.color.neutral,
-				// No root tint token: the recipes fall back to
-				// var(--card-color-tint, var(--color-surface)), which resolves
-				// per element and so follows .light/.dark. --card-color-tint
-				// remains a theme override hook (docs/hooks.md); a root alias
-				// would freeze to the light pole at :root.
+				// No root base or tint token: the recipes fall back to
+				// var(--card-color-base, var(--color-neutral)) and
+				// var(--card-color-tint, var(--color-surface)), which resolve
+				// per element and so follow .light/.dark. Both remain theme
+				// override hooks (docs/hooks.md); a root alias would freeze to
+				// the light pole at :root, and a card in a nested .dark would
+				// hand its controls the light neutral as their accent.
+				base: undefined,
 				blend: 0,
 				alpha: 1.0,
 			},
@@ -811,6 +829,10 @@ export default group(
 			width: "2.75em",
 			height: "1.5em",
 			inset: "0.125em",
+			// Solved off-track (see toggleTrackWeight): the same grey in both
+			// modes, so it composes the fixed poles rather than the mode roles.
+			track: `color-mix(in oklch, ${vars.color.ink}, ${vars.color.paper} ${pct(toggleTrackWeight)})`,
+			track_hover: `color-mix(in oklch, ${vars.color.ink}, ${vars.color.paper} ${pct(toggleTrackMin)})`,
 			// No root radius: the switch falls back to a pill track and the
 			// segmented .selector.toggle to the control radius. Set
 			// --toggle-border-radius to reshape both.

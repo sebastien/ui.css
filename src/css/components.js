@@ -1,5 +1,5 @@
 import css, { keyframes, motionOrigin, vars } from "../js/uicss.js";
-import { colormix, softopacity, contrastPaint } from "./colors.js";
+import { colormix, softopacity, contrastPaint, mutedText } from "./colors.js";
 import colors from "./colors.js";
 
 // Structural border recipe, resolved at the painted element so local
@@ -17,6 +17,9 @@ const bd = colormix(
 const menuDanger = `color-mix(in srgb, ${vars.color.danger}, ${vars.color.surface_text} 60%)`;
 
 function pill(...rest) {
+	// 4px between icon or dot and label at the 12px chip size. Never the
+	// inherited --gap: a pill would space its dot like the row it sits in.
+	const gap = vars.pill.gap.or("calc(4em / 12)");
 	return css.nesting(
 		[".pill", ".badge", ".count"],
 		{},
@@ -28,7 +31,7 @@ function pill(...rest) {
 			font_weight: "500",
 			align_items: "center",
 			white_space: "nowrap",
-			gap: vars.pill.gap.or(vars.gap),
+			gap: gap,
 			line_height: vars.pill.line_height,
 			// Border — transparent by default (borderless like the reference);
 			// the outline variant re-enables it.
@@ -52,7 +55,7 @@ function pill(...rest) {
 			content: '""',
 			width: vars.pill.dot_size,
 			height: vars.pill.dot_size,
-			margin_right: vars.pill.gap.or(vars.gap),
+			margin_right: gap,
 			border_radius: "50%",
 			background_color: vars.pill.dot_color.or("currentColor"),
 		}),
@@ -1288,6 +1291,13 @@ function attachment() {
 
 function native() {
 	return css.group(
+		// The reset strips outlines from summary, which left every disclosure
+		// without a keyboard cue. The ring is inset so a panel edge or a joined
+		// accordion group cannot clip it.
+		css.rule("summary:focus-visible", {
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
+			outline_offset: `calc(-1 * ${vars.control.outline.width.or("2px")})`,
+		}),
 		css.rule("details.accordion", {
 			border: `1px solid ${bd}`,
 			border_radius: "0",
@@ -1554,6 +1564,12 @@ function native() {
 			cursor: "text",
 			transition: "border-color 120ms ease, outline-color 120ms ease",
 		}),
+		// Compact: the compact field row, so a tag field lines up with
+		// .input.compact fields in a dense panel.
+		css.rule(".tags.compact", {
+			min_height: vars.control.height.compact.or("2em"),
+			padding: "0.125em 0.375em",
+		}),
 		css.rule(".tags:hover", { border_color: tagEdge(0.95) }),
 		// Suggestions: a sibling .popover opens flush under the field. Anchor
 		// it with --popover-anchor (the field needs a matching anchor-name),
@@ -1658,6 +1674,179 @@ function native() {
 	);
 }
 
+// Property grid: the data-driven counterpart of the visual inspector, after
+// the property windows of Visual Basic, Delphi and Visual Studio. One ruled
+// row per property: a name cell beside a chromeless native editor that fills
+// the value cell. Categories are `details` directly in `.props` (the summary
+// is the band); rows sit in a category or directly in `.props`. A row is a
+// `label` when its editor only takes focus (text, number, select, date) and
+// a `div` when a click would act (checkbox, color, button), so clicking a
+// name never changes a value. A `details` inside a category is an
+// expandable property: its summary is a row (name, value preview) and its
+// rows indent. The row carries hover and selection (`:focus-within` or
+// `.selected`); `--props-split` sets the name column. Living in the
+// components layer, these rules outrank every field state rule.
+function props() {
+	const rows = [
+		".props > :is(label, div)",
+		".props details > :is(label, div)",
+		".props details details > summary",
+	];
+	const cell = (n, filter = "") => rows.map((row) => `${row} > :nth-child(${n})${filter}`);
+	const editors = ":is(input:not([type=checkbox], [type=radio], [type=range], [type=color]), select, textarea, .input)";
+	const editor = cell(2, editors);
+	const height = vars.control.height.compact.or("2em");
+	const gutter = vars.props.gutter.or("1.5em");
+	const line = `1px solid ${bd}`;
+	const wash = (amount) => `color-mix(in srgb, ${vars.color.surface_text} ${amount}%, transparent)`;
+	const ring = vars.control.outline.width.or("2px");
+	// Border-drawn chevron in a 1em slot: points right, turns down when open.
+	// Border-box, so the stroke stays inside the slot and names line up.
+	const chevron = {
+		content: '""',
+		box_sizing: "border-box",
+		flex: "none",
+		width: "0.375em",
+		height: "0.375em",
+		margin_inline: "0.3125em",
+		border_right: "max(1.5px, 0.12em) solid currentColor",
+		border_bottom: "max(1.5px, 0.12em) solid currentColor",
+		rotate: "-45deg",
+		opacity: "0.6",
+		transition: `rotate ${vars.motion.duration.fast} ${vars.motion.easing.standard}`,
+	};
+	return css.group(
+		// One type size for names and values: the editors inherit it.
+		css.rule(".props", {
+			font_size: vars.control.font.size.or("0.875em"),
+			line_height: vars.control.font.line.or("1.25em"),
+			color: vars.color.surface_text,
+		}),
+		css.rule(".props > details > summary", {
+			display: "flex",
+			align_items: "center",
+			gap: "0.25em",
+			min_height: height,
+			padding_inline: "0.25em 0.5em",
+			border_top: line,
+			background_color: wash(5),
+			font_weight: vars.font.weight.bold.or("600"),
+			cursor: "pointer",
+			user_select: "none",
+		}),
+		css.rule(".props > details > summary:hover", { background_color: wash(8) }),
+		css.rule(".props > details > summary::before", chevron),
+		css.rule(rows, {
+			display: "grid",
+			grid_template_columns: `${vars.props.split.or("40%")} minmax(0, 1fr)`,
+			min_height: height,
+			border_top: line,
+		}),
+		css.rule(
+			[
+				".props > :first-child",
+				".props > details:first-child > summary",
+				// Bands hidden (a flat, sorted view) hand the edge to the first row.
+				".props > details:first-child > summary[hidden] + *",
+			],
+			{ border_top_width: "0px" },
+		),
+		// The row rules set a display, which would defeat `hidden` (filters).
+		css.rule(".props [hidden]", { display: "none" }),
+		css.rule(".props details details > summary", { cursor: "pointer" }),
+		css.rule(rows.map((row) => `${row}:hover`), { background_color: wash(4) }),
+		// Selection paints the name cell, like the classic grids.
+		css.rule(
+			rows.flatMap((row) => [`${row}:focus-within > :first-child`, `${row}.selected > :first-child`]),
+			{ background_color: `color-mix(in srgb, ${vars.control.checked} 16%, transparent)` },
+		),
+		// Name cell: names line up after a gutter that holds the expanders.
+		css.rule(cell(1), {
+			display: "block",
+			align_content: "center",
+			min_width: "0px",
+			padding_inline: `${gutter} 0.5em`,
+			border_inline_end: line,
+			overflow: "hidden",
+			white_space: "nowrap",
+			text_overflow: "ellipsis",
+		}),
+		css.rule(".props details details > :is(label, div) > :first-child", {
+			padding_inline_start: `calc(${gutter} + ${vars.props.indent.or("1em")})`,
+		}),
+		css.rule(".props details details > summary > :first-child", {
+			padding_inline_start: "0.25em",
+		}),
+		css.rule(".props details details > summary > :first-child::before", {
+			...chevron,
+			display: "inline-block",
+			margin_inline: "0.3125em 0.5625em",
+			vertical_align: "0.1em",
+		}),
+		css.rule(
+			[".props > details[open] > summary::before", ".props details details[open] > summary > :first-child::before"],
+			{ rotate: "45deg" },
+		),
+		// Editors fill their cell, chromeless: the row draws the rules.
+		css.rule(editor, {
+			width: "100%",
+			height: "auto",
+			min_height: "0px",
+			margin: "0px",
+			padding_block: "0px",
+			padding_inline: "0.5em",
+			border_width: "0px",
+			border_radius: "0px",
+			background_color: "transparent",
+			box_shadow: "none",
+			outline_width: "0px",
+			font: "inherit",
+			color: "inherit",
+		}),
+		css.rule(
+			editor.flatMap((rule) => [`${rule}:focus-visible`, `${rule}:has(:focus-visible)`]),
+			{ outline: `${ring} solid var(--focus-ring-color)`, outline_offset: `calc(-1 * ${ring})` },
+		),
+		css.rule(cell(2, `${editors}[aria-invalid="true"]`), {
+			box_shadow: `inset 0 0 0 1px ${vars.field.error.border.or(vars.color.error)}`,
+		}),
+		// Read-only values and expandable-property previews are quiet text.
+		css.rule(cell(2, ":is(span, output):not(.input)"), {
+			display: "block",
+			align_content: "center",
+			min_width: "0px",
+			padding_inline: "0.5em",
+			overflow: "hidden",
+			white_space: "nowrap",
+			text_overflow: "ellipsis",
+			color: mutedText,
+		}),
+		// Scoped like the editor rule above, which it must outrank.
+		css.rule(cell(2, `${editors}[readonly]`), { color: mutedText }),
+		css.rule(cell(2, ":is([type=checkbox], [type=radio])"), {
+			justify_self: "start",
+			align_self: "center",
+			margin_inline: "0.5em",
+		}),
+		// Values are typed in: no native steppers.
+		css.rule(".props input[type=number]", { appearance: "textfield" }),
+		css.rule(
+			[".props input[type=number]::-webkit-inner-spin-button", ".props input[type=number]::-webkit-outer-spin-button"],
+			{ appearance: "none", margin: "0px" },
+		),
+		// A select's picker floats as a complete popup under its cell.
+		css.supports(
+			"(appearance: base-select)",
+			css.rule(".props select::picker(select)", {
+				margin_block: "0.25em",
+				border_top_width: vars.control.border.width.or("1px"),
+				border_radius: vars.field.border.radius.or(vars.control.border.radius, "0.25em"),
+			}),
+			css.rule(".props select::picker-icon", { width: "0.875em", height: "0.875em" }),
+		),
+	);
+}
+
 function meter() {
 	// Composed with the other components, including standalone module output.
 	// WebKit and Gecko use different pseudo-elements, so emit per-engine rules
@@ -1715,7 +1904,9 @@ function meter() {
 			border_radius: "999px",
 			box_shadow: "none",
 		}),
-		css.rule(mozValue, bg(meterColor)),
+		// The value keeps the track's pill ends in every engine: a square end
+		// reads as a cut, and the empty track as a separate stub.
+		css.rule(mozValue, { ...bg(meterColor), border_radius: "999px" }),
 		...colors.semantic.map((name) =>
 			css.rule(
 				[
@@ -1806,6 +1997,10 @@ function feedback() {
 }
 
 function pagination() {
+	const edge = vars.control.border.width.or("1px");
+	// Row height: line box, block padding and both edges. Cells are at least
+	// this wide, so page numbers (up to two digits) are squares.
+	const size = `calc(1lh + 1em + 2 * ${edge})`;
 	return css.group(
 		css.rule(".pagination", {
 			display: "inline-flex",
@@ -1820,8 +2015,14 @@ function pagination() {
 			display: "inline-flex",
 			align_items: "center",
 			justify_content: "center",
-			padding: "0.5em 1em",
-			border_width: vars.control.border.width.or("1px"),
+			// An icon and its label sit side by side, both centered on the row.
+			// Prefer an icon to ←/→ characters: their height is up to the font.
+			gap: "0.375em",
+			// Tight sides keep two-digit pages square; the end cells (previous
+			// and next labels, by convention) get roomier sides below.
+			padding: "0.5em",
+			min_width: size,
+			border_width: edge,
 			border_style: "solid",
 			border_color: bd,
 			background_color: "transparent",
@@ -1830,6 +2031,8 @@ function pagination() {
 		}),
 		css.rule(".pagination > *:not(:first-child) > :is(a, .button)", {
 			border_left_width: "0",
+			// The shared edge belongs to the previous cell.
+			min_width: `calc(${size} - ${edge})`,
 		}),
 		...colors.semantic.map((name) =>
 			css.rule(
@@ -1840,10 +2043,12 @@ function pagination() {
 			),
 		),
 		css.rule(".pagination > *:first-child > :is(a, .button)", {
+			padding_inline: "0.75em",
 			border_top_left_radius: vars.selector.border.radius.or("0.25em"),
 			border_bottom_left_radius: vars.selector.border.radius.or("0.25em"),
 		}),
 		css.rule(".pagination > *:last-child > :is(a, .button)", {
+			padding_inline: "0.75em",
 			border_top_right_radius: vars.selector.border.radius.or("0.25em"),
 			border_bottom_right_radius: vars.selector.border.radius.or("0.25em"),
 		}),
@@ -1878,6 +2083,7 @@ export default css.named({
 	avatar: avatar(),
 	attachment: attachment(),
 	native: native(),
+	props: props(),
 	meter: meter(),
 	feedback: feedback(),
 	pagination: pagination(),

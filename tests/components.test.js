@@ -168,3 +168,18 @@ describe("CSS-first components", () => {
 		expect(output).toContain("@keyframes attachment-pulse");
 	});
 });
+
+describe("value bars and pagination cells", () => {
+	test("the value bar keeps the track's pill ends in every engine", () => {
+		// WebKit already rounds its value; Gecko's bar needs the same radius.
+		expect(output).toMatch(/progress::-webkit-progress-value, [^{]*\{[^}]*border-radius: 999px;/);
+		expect(output).toMatch(/progress::-moz-progress-bar, meter::-moz-meter-bar \{[^}]*border-radius: 999px;/);
+	});
+
+	test("page cells are at least as wide as the row is tall, with an icon gap", () => {
+		const size = "calc(1lh + 1em + 2 * var(--control-border-width, 1px))";
+		expect(output).toMatch(new RegExp(`\\.pagination > \\* > :is\\(a, \\.button\\) \\{[^}]*gap: 0\\.375em;[^}]*min-width: ${size.replace(/[()*+.]/g, "\\$&")};`));
+		// Joined cells drop the shared edge, which belongs to the previous cell.
+		expect(output).toContain(`min-width: calc(${size} - var(--control-border-width, 1px));`);
+	});
+});

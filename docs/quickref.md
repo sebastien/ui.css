@@ -55,6 +55,10 @@ Compose interfaces in layers. Before writing custom CSS, reach for these classes
 | `.g-1` – `.g-6` | `N × 4px` (4, 8, 12, 16, 20, 24) |
 | `.g-7` – `.g-10` | 32, 40, 48, 64px |
 
+A gap belongs to its container: a `.row` / `.stack` / `.grid` without a `g-*`
+class has no gap, even inside a `.row.g-3`, so a nested title and subtitle
+stack sits tight without `.g-0`.
+
 ### Positioning
 
 | Class | CSS |
@@ -245,7 +249,7 @@ Unnumbered `.{prop}o` = full opacity (1.0).
 | (none) | Filled, neutral |
 | `.primary`, `.secondary`, etc. | Filled, semantic color |
 | `.outline` | Transparent fill, visible border |
-| `.onoff` | Ghost-like until `.selected`, then filled |
+| `.onoff` | Ghost-like until `.selected` (or `aria-pressed="true"`), then filled |
 | `.ghost` | No fill, no border, subtle hover |
 | `.blank` | No visual chrome |
 | `.icon` | 1:1 aspect ratio, compact |
@@ -297,6 +301,25 @@ Unnumbered `.{prop}o` = full opacity (1.0).
 | `.tinted` | Accent background at low opacity |
 | `.colored` | Accent text + accent border |
 | `.compact` | Reduced padding |
+| `.nospin` | Number input without native steppers (implicit inside `.input`) |
+| `.progress` | On a composite `.input` holding a range: a field that fills to its value (click selects, drag scrubs) |
+
+`input[type=color]` is a square swatch on the field row; inside a composite
+`.input` it shrinks to an icon-sized chip beside the value. Inside a composite
+`.input`, ghost `.icon` buttons make −/+ steppers, a `select` is a unit menu
+(`.unit` frames it), and a range is an inline slider.
+
+```html
+<span class="input compact">
+    <input type="number" value="16" aria-label="Font size">
+    <select aria-label="Font size unit"><option>px</option><option>rem</option></select>
+</span>
+<label class="input compact progress">
+    <span class="leading">Opacity</span>
+    <input type="range" value="80" aria-label="Opacity">
+    <span class="trailing">80%</span>
+</label>
+```
 
 ### Checkbox, Radio, Toggle
 
@@ -307,7 +330,8 @@ Unnumbered `.{prop}o` = full opacity (1.0).
 <label><input type="checkbox" class="toggle rounded"> Rounded toggle</label>
 ```
 
-Switches use `role="switch"` on a checkbox. The knob is flat by default; add
+Switches use `role="switch"` on a checkbox. The off track is a solved grey
+(`--toggle-track`, 3:1 in both modes). The knob is flat by default; add
 `.shadow` for a knob shadow and `.outline` for a transparent off-state track:
 
 ```html
@@ -509,6 +533,10 @@ value changes. It is a percentage such as `60%`.
 </nav>
 ```
 
+Page numbers are square cells. For arrows, put an icon beside the label
+(`<a href="/next">Next <svg …></a>`): it is centered on the row, while `→`
+characters sit wherever the font draws them.
+
 ### Progress / Meter
 
 ```html
@@ -539,6 +567,28 @@ value changes. It is a percentage such as `60%`.
     <input type="text" placeholder="Add tag...">
 </div>
 ```
+
+Add `.compact` to `.tags` for the compact row (dense panels).
+
+### Property grid
+
+```html
+<div class="props">
+    <details open>
+        <summary>Validation</summary>
+        <label><span>Pattern</span><input value="^\S+@\S+$"></label>
+        <div><span>Required</span><input type="checkbox" checked aria-label="Required"></div>
+        <details>
+            <summary><span>Length</span><span>5, 254</span></summary>
+            <label><span>Minimum</span><input type="number" value="5"></label>
+            <label><span>Maximum</span><input class="b" type="number" value="254"></label>
+        </details>
+    </details>
+</div>
+```
+
+A `label` row for editors that only take focus, a `div` row (editor named by
+`aria-label`) when a click would act. `.b` marks non-default values.
 
 ### Panels (sliding views)
 
@@ -757,6 +807,34 @@ The `.t` class auto-styles child elements as prose: paragraphs get margins, head
     <button class="ghost">Cancel</button>
     <button class="primary">Save</button>
 </div>
+```
+
+### Property panel
+
+`.small` on the panel scales every em-based control down; `.compact` on each
+control takes the compact row, so fields, swatches, segmented toggles and tag
+fields share one row height. Name each input: the prefix letter is not a label.
+
+```html
+<aside class="card p-0 small stack lined w-2bl" aria-label="Design properties">
+    <section class="stack g-2 p-3">
+        <header class="row g-2">
+            <h3 class="h6 m-0 fill">Frame</h3>
+            <button class="onoff icon compact" aria-pressed="true" aria-label="Constrain proportions">…</button>
+        </header>
+        <div class="grid col-2 g-2">
+            <label class="input compact"><span class="leading">W</span><input type="number" value="320" aria-label="Width"></label>
+            <label class="input compact"><span class="leading">H</span><input type="number" value="200" aria-label="Height"></label>
+        </div>
+    </section>
+    <section class="stack g-2 p-3">
+        <h3 class="h6 m-0">Fill</h3>
+        <span class="input compact">
+            <input type="color" value="#3b82f6" aria-label="Fill color">
+            <input value="3B82F6" aria-label="Fill hex">
+        </span>
+    </section>
+</aside>
 ```
 
 ### Card grid

@@ -9,21 +9,26 @@ The `controls.js` module provides comprehensive styling for interactive elements
 - `button`, `.button`: Standard button styling with configurable fonts and colors.
 - `.selectable`: Base class for interactive items (list items, cards) that share button-like state logic but may have different layouts.
 - `input`, `.input`: Standard text input styling.
-- `input[type="file"]`, `.input.file`, `.file`: The `::file-selector-button` is styled as the field's action part, joined to the filename like a button group. Semantic colors (`.primary`, `.danger`, …) retint only the button; `.compact` / `.tight` and `:disabled` apply.
+- `input[type="file"]`, `.input.file`, `.file`: The `::file-selector-button` is styled as the field's action part, joined to the filename like a button group, and fills the full row height (flush with the field's edges). Semantic colors (`.primary`, `.danger`, …) retint only the button; `.compact` / `.tight` and `:disabled` apply.
+- `input[type="color"]`: A square swatch at the field row height (`.compact`: the compact row), framed by the field chrome. Inside a composite `.input` it becomes an icon-sized chip (`--field-icon-size`) beside the value, for swatch + hex fields.
+- `input[type="number"]`: Inside a composite `.input`, or with `.nospin`, the native steppers are hidden; the arrow keys still step the value.
+- Composite `.input` slots beyond text: a `button.icon` (−/+ steppers, clear, reveal) centers on the row; a `select` is a content-sized unit or mode switcher in the slot color (add `.unit` to frame it as a tinted segment), needing no script to switch; an `input[type=range]` is an inline slider between the leading label and the value.
+- `.input.progress`: Progress field. The range covers the whole field and fills it up to the value with a hairline handle, like the slider fields of 3D and motion tools: a click anywhere selects a value, a drag scrubs it, and the arrow keys step it. The bar is pure CSS; the value text in a slot is application-owned. The fill and handle follow `--control-checked` (semantic classes re-point it); set `--field-progress-fill` to retheme the fill.
 - `textarea`, `.textarea`: Multi-line text input styling.
 - `input[type="checkbox"]`, `.checkbox`: Custom styled checkboxes with `:checked` markers.
 - Checked checkboxes, radios and switches fill with `--control-checked` (the accent, primary by default) and a contrasting mark. A semantic class re-points it (`.success`, `.danger`, …); add `.neutral` for the quiet grey look.
 - `input[type="radio"]`, `.radio`: Custom styled radio buttons.
 - `.toggle`: Switch/toggle control (often used with a hidden checkbox).
-- `input[type=checkbox][role=switch]`: Switch control with a pill track (set `--toggle-border-radius` or add `.squared` to reshape). The knob is flat by default; add `.shadow` for a knob shadow.
+- `input[type=checkbox][role=switch]`: Switch control with a pill track (set `--toggle-border-radius` or add `.squared` to reshape). The knob is flat by default; add `.shadow` for a knob shadow. The off track is `--toggle-track`, one opaque grey solved at build time to keep 3:1 against the surface and the paper knob in both modes (page or card); hover deepens it to `--toggle-track-hover`. A semantic class only colors the on state.
 - `.smaller`, `.smallest` on switch controls: Reduced track sizes; both sizes can be themed with `--toggle-width-smaller`, `--toggle-height-smaller`, `--toggle-width-smallest`, and `--toggle-height-smallest`.
 
 ### Style Variants:
 
 - `.neutral`, `.primary`, `.secondary`, `.success`, `.warning`, `.danger`: Semantic color variants. `.neutral` is explicit on filled buttons (light surface) and on `.outline` / `.ghost` (medium chrome); bare `.outline` / `.ghost` default to ink.
 - `.outline`: Transparent background with a visible border of the current color.
-- `.onoff`: Ghost-like button with no border by default; add `.selected` to show the filled semantic state.
+- `.onoff`: Ghost-like button with no border by default; add `.selected` or `aria-pressed="true"` to show the filled semantic state.
 - `.ghost`: Fully transparent background and border; only shows state on interaction. Hover and focus keep the borderless chrome — only a state class (`.success`, `.complete`, `.warning`, `.error`, `.danger`) or `.tinted` adds a border.
+- `.ghost[aria-current]`: The current item of a navigation list keeps a solid neutral wash with the mode text. Add a semantic class to the current item (`.ghost.primary[aria-current="page"]`) for an accent-filled selection, as in a macOS sidebar; its label switches to the filled-button label that contrasts with the accent.
 - `.blank`: No visual chrome at all (no background, border, outline, or padding).
 - `.icon`: 1:1 aspect ratio button with minimal padding.
 - `.compact`: reduced padding for buttons, fields, selectors, tabs, and listbox options.
@@ -34,14 +39,15 @@ The `controls.js` module provides comprehensive styling for interactive elements
 - Text-size utilities such as `.small` and `.smaller` can be combined with `.expandable` to scale the text and its `em`-sized collapsed icon control.
 - `.default`: Emphasized button style with a visible outline.
 - `.tinted` (fields / `.selector`): Pure accent at low opacity (no paper blend); hover/focus do not force full opacity.
-- `.tinted` (range): Accent progress track; set `--range-progress` to the current percentage for the WebKit gradient implementation.
+- `.tinted` (range): Accent progress track; set `--range-progress` to the current percentage for the WebKit gradient implementation. The filled and empty parts share one track edge in every engine (Firefox also fills untinted ranges natively, in the accent).
 - `.shadow` on switches: Adds a shadow to the knob; switches are flat by default.
 - `.outline` on switches: Transparent track when off, neutral when checked without a semantic class, and semantic-colored when checked with a color class.
 - Fields: semantic color always drives the border; text stays ink unless `.colored`.
 - `.colored` (fields / `.selector`): Accent text (and stronger border on fields). On `.selector`, unselected labels also get accent text/border; only the checked option is accent-filled by default.
 - `.selector` item colors: Add a semantic color class to an individual label; its checked, active, tinted, and colored states use that item color.
 - `.selector.horizontal`, `.selector.vertical`: Joined horizontal or vertical selector items. Horizontal is the default.
-- `.selector.toggle`: Segmented pill button group. Direct `button` children select with `[aria-pressed=true]` or `.selected`; `aria-pressed=false` (or `.selected` absent) is the resting state. Use it for view/range switchers, including buttons that open a dialog.
+- `.selector.toggle`: Segmented pill button group. Direct `button` children select with `[aria-pressed=true]` or `.selected`; `aria-pressed=false` (or `.selected` absent) is the resting state. Use it for view/range switchers, including buttons that open a dialog. The track takes the field row height (`.compact`: the compact row) and its buttons stretch into it, so a toggle lines up with the fields beside it; `.icon` options stay square. The selected option is the raised surface: white in light mode, lifted toward paper in dark mode so it reads a step above the track, with the mode text.
+- `.selector.toggle.stretch`: Fills its container (a panel row, a grid cell) and shares the width equally between options.
 - `.selector.toggle.smaller`, `.selector.toggle.smallest`: Reduced segmented toggle typography and button padding.
 - `.tabs`: Underline strip (default): a hairline rule, muted inactive tabs, and a 2px active indicator (`--tab-indicator`). `.tabs.outline` is an alias.
 - `.tabs.boxed`: Classic bordered tab strip with the selected tab visually joined to the content below.
@@ -65,7 +71,7 @@ The `controls.js` module provides comprehensive styling for interactive elements
   Error ARIA state takes precedence over success/warning; applications own validation.
   Without a state token, the standard focus-outline recipe remains in effect.
 - `.selected`, `:checked`, `.checked`: Persistently selected state.
-- `:disabled`, `.disabled`: Visual dimming and `pointer-events: none`. On `.selector`, either mark the hidden `input` with `disabled` or add `.disabled` to a `label` (or to the whole `.selector`) to disable individual items; on `.tabs`, add `disabled` / `.disabled` to a `.tab`.
+- `:disabled`, `.disabled`: Visual dimming and `pointer-events: none`. On `.selector`, either mark the hidden `input` with `disabled` or add `.disabled` to a `label` (or to the whole `.selector`) to disable individual items; on `.tabs`, add `disabled` / `.disabled` to a `.tab`. A composite `.input` whose field control is `disabled` dims like a plain disabled field; a disabled sibling button inside it does not.
 
 ### Color model
 
@@ -188,6 +194,38 @@ each driven by four variables: `base`, `tint`, `blend`, `opacity`.
 <input class="range tinted primary" type="range" min="0" max="100" value="60" style="--range-progress: 60%">
 <input type="checkbox" role="switch" class="shadow">
 <input type="checkbox" role="switch" class="outline primary" checked>
+
+<!-- Dense property rows: .small scales every em-based control down, .compact
+     takes the compact row. The prefix letter is not a label: name each input. -->
+<div class="small grid col-2 g-2">
+    <label class="input compact"><span class="leading">X</span><input type="number" value="120" aria-label="X position"></label>
+    <label class="input compact"><span class="leading">Y</span><input type="number" value="48" aria-label="Y position"></label>
+    <span class="input compact span-2">
+        <input type="color" value="#3b82f6" aria-label="Fill color">
+        <input value="3B82F6" aria-label="Fill hex">
+    </span>
+    <div class="selector toggle compact stretch span-2" role="group" aria-label="Text align">
+        <button class="icon" type="button" aria-pressed="true" aria-label="Align left">…</button>
+        <button class="icon" type="button" aria-pressed="false" aria-label="Align center">…</button>
+    </div>
+    <!-- −/+ steppers: the application calls stepUp()/stepDown() on click -->
+    <span class="input compact">
+        <input type="number" value="1" step="0.5" aria-label="Stroke weight">
+        <button class="ghost icon" type="button" tabindex="-1" aria-label="Decrease stroke weight">−</button>
+        <button class="ghost icon" type="button" tabindex="-1" aria-label="Increase stroke weight">+</button>
+    </span>
+    <!-- Unit menu: a native select, no script -->
+    <span class="input compact">
+        <input type="number" value="100" aria-label="Width">
+        <select aria-label="Width unit"><option>px</option><option selected>%</option></select>
+    </span>
+    <!-- Progress field: the application updates the value text on input -->
+    <label class="input compact progress span-2">
+        <span class="leading">Opacity</span>
+        <input type="range" min="0" max="100" value="80" aria-label="Opacity" aria-valuetext="80%">
+        <span class="trailing">80%</span>
+    </label>
+</div>
 ```
 
 Native `select` options are browser-owned UI, so `select.horizontal` cannot be

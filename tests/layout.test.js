@@ -101,3 +101,19 @@ describe("style utility behavior", () => {
 		expect(output).toContain("border-collapse: collapse;");
 	});
 });
+
+describe("layout gap ownership", () => {
+	test("bare layout containers reset --gap at zero specificity so their own g-* wins", () => {
+		const reset = ":where(.row, .stack, .grid, .grid-items, .col-1, .col-2, .col-3, .col-4, .col-5, .col-6, .col-7, .col-8) {";
+		expect(output).toContain(reset);
+		expect(output).toMatch(/:where\(\.row, [^)]*\) \{\s*--gap: initial;\s*\}/);
+		// Same layer, declared before the scale.
+		expect(output.indexOf(reset)).toBeLessThan(output.indexOf(".g-0 {"));
+	});
+
+	test("pills space their dot and icon on their own scale", () => {
+		expect(output).toContain("gap: var(--pill-gap, calc(4em / 12));");
+		expect(output).toContain("margin-right: var(--pill-gap, calc(4em / 12));");
+		expect(output).not.toContain("var(--pill-gap, var(--gap))");
+	});
+});

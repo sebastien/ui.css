@@ -110,7 +110,8 @@ Common layout classes:
   `.fill`, `.filled`, `.justify-between`, `.items-baseline`
 - Gap scale: `.g-0` through `.g-10`. Spacing is on the 4px grid: steps 1–6
   are `N × 4px` (`.g-3` = 12px, `.p-4` = 16px, `.p-6` = 24px), then 32, 40,
-  48, 64.
+  48, 64. A gap belongs to its container: a nested `.row` / `.stack` without
+  a `g-*` class has none, so a title + subtitle stack needs no `.g-0`.
 - Grid: `.grid`, `.grid-items`, `.col-1` through `.col-8`, `.span-1` through
   `.span-8`
 - Positioning: `.rel`, `.abs`, `.fix`, `.sticky`, `.cover`, `.to-t`, `.to-r`,
@@ -134,6 +135,16 @@ Prefer these patterns:
 - Fixed-column card collection: `.grid col-2 g-4`
 - Expanding content beside a fixed control: parent `.row`, growing child `.fill`
 - Full-card overlay: parent `.rel`, overlay child `.cover`
+- Property panel (inspector): `.small` on the panel, `.compact` on every
+  control, `.grid col-2 g-2` rows of `label.input` fields with `.leading`
+  letters or icons and an `aria-label` on each input. Inside a field, ghost
+  `.icon` buttons are −/+ steppers and a `select` is a unit menu;
+  `.input.progress` around a range is a slider field (see the Inspector
+  sections of `examples/specimen.html`)
+- Data property grid (Visual Basic / Visual Studio style): `.props` with
+  `details` categories; one `label` row (name `span`, native editor) per
+  property, or a `div` row with an `aria-label` on a checkbox, color or
+  button editor
 
 Avoid custom flex/grid declarations and hardcoded dimensions before trying
 `.row`, `.stack`, `.grid`, `.grid-items`, `.fill`, `.wrap`, `.col-*`,
@@ -243,7 +254,9 @@ Prefer these recipes:
 - Variant field: `<input type="email" name="email" class="outline primary">`
 - Content card: `<article class="card stack g-3">…</article>`
 - Status badge: `<span class="pill success">Active</span>`; neutral: `<span class="pill">Draft</span>`
-- Sidebar navigation item: `<a class="button ghost" href="…" aria-current="page">General</a>`
+- Sidebar navigation item: `<a class="button ghost" href="…" aria-current="page">General</a>`;
+  for an accent-filled selection (macOS-style sidebar) add a semantic class to
+  the current item only: `<a class="button ghost primary" href="…" aria-current="page">`
 - Color reset wrapper: `<section class="reset-bd">…</section>` resets inherited
   border recipes on direct children
 

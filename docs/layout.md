@@ -33,7 +33,7 @@ The `layout.js` module provides a comprehensive suite of utilities for controlli
 
 ### Sizing and Gaps:
 
-- `.g-{0-10}`: Grid/Flex gap.
+- `.g-{0-10}`: Grid/Flex gap. Layout containers (`.row`, `.stack`, `.grid`, `.grid-items`, `.col-*`) own their gap: without a `g-*` class they have none, even when nested in a container that has one. An inline `--gap` still applies.
 - `.w-{0-10}`, `.h-{0-10}`: Width and height token scale.
 - `.min-w-0`, `.min-h-0`: Allow flex/grid children to shrink below their content size.
 - `.w`, `.h`: Width and height from `--width` / `--height`. Runtime values, same contract as `--range-progress`.

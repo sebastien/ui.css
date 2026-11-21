@@ -87,3 +87,28 @@ test("details-content height interpolates toward auto when opening", async ({ pa
 	expect(result.mid).toBeGreaterThan(0);
 	expect(result.mid).toBeLessThan(result.final);
 });
+
+test("summaries show a ring on keyboard focus only", async ({ page }) => {
+	await page.setContent(
+		`<style>${stylesheet}</style>
+		<button id="before">Before</button>
+		<details class="accordion"><summary id="keyboard">Keyboard</summary><p>Body</p></details>
+		<details><summary id="pointer">Pointer</summary><p>Body</p></details>`,
+	);
+
+	const ring = (id) =>
+		page.$eval(`#${id}`, (el) => {
+			const cs = getComputedStyle(el);
+			return { focused: document.activeElement === el, style: cs.outlineStyle, width: cs.outlineWidth };
+		});
+
+	await page.focus("#before");
+	await page.keyboard.press("Tab");
+	expect(await ring("keyboard")).toEqual({ focused: true, style: "solid", width: "2px" });
+
+	// A pointer click focuses the summary without the keyboard cue.
+	await page.click("#pointer");
+	const pointer = await ring("pointer");
+	expect(pointer.focused).toBe(true);
+	expect(pointer.width).toBe("0px");
+});
