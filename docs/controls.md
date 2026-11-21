@@ -6,7 +6,7 @@ The `controls.js` module provides comprehensive styling for interactive elements
 
 ### Main Components:
 
-- `button`, `.button`: Standard button styling with configurable fonts and colors.
+- `button`, `.button`: Standard button styling with configurable fonts and colors. Native `button`/`input` actions center their label, so a full-width (stretched) button stays centered; `.button` hosts such as navigation links keep start alignment.
 - `.selectable`: Base class for interactive items (list items, cards) that share button-like state logic but may have different layouts.
 - `input`, `.input`: Standard text input styling.
 - `input[type="file"]`, `.input.file`, `.file`: The `::file-selector-button` is styled as the field's action part, joined to the filename like a button group, and fills the full row height (flush with the field's edges). Semantic colors (`.primary`, `.danger`, …) retint only the button; `.compact` / `.tight` and `:disabled` apply.

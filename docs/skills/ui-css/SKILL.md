@@ -239,6 +239,9 @@ Common variants:
 - Feedback: `progress`, `meter`, `.skeleton.line`, `.skeleton.box`,
   `[aria-busy="true"].loading`
 - Overlays: native `dialog`, `[popover]`, `.popover`, and `.tooltip`
+- Choice rows: `label.choice` around a native radio/checkbox for question
+  and approval option lists (`.choice.danger` for a destructive option);
+  `.choice.expanded` with a leading `.media` icon tile for guided flows
 - Other composition: `.avatar`/`.avatars`, `.attachment`, `.divider`,
   `.toast`/`.toasts`, `.panels`
 

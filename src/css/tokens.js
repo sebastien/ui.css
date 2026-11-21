@@ -458,7 +458,9 @@ export default group(
 			},
 			code: {
 				padding: { horizontal: "1em", vertical: "0.75em" },
-				background: `color-mix(in oklch, ${vars.color.ink}, transparent 94%)`,
+				// currentColor resolves where the chip is used, so it follows dark mode
+				// (a fixed --color-ink stays dark and vanishes on dark surfaces).
+				background: "color-mix(in oklch, currentColor, transparent 92%)",
 				radius: "3px",
 			},
 			dt: {
@@ -738,8 +740,9 @@ export default group(
 			unit_background: undefined,
 		},
 		pill: {
-			// 12px label on a 20px chip at the default body size.
-			font_size: "0.75em",
+			// 12px label on a 20px chip at the default body size, floored at
+			// 11px so a pill inside .small / .smaller text stays legible.
+			font_size: "max(0.75em, 0.6875rem)",
 			line_height: "calc(16em / 12)",
 			padding: "calc(2em / 12) calc(8em / 12)",
 			padding_compact: "0em calc(6em / 12)",

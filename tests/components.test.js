@@ -167,6 +167,26 @@ describe("CSS-first components", () => {
 		expect(output).toContain(".attachment.vertical {");
 		expect(output).toContain("@keyframes attachment-pulse");
 	});
+
+	test("styles choice rows from the checked control's accent", () => {
+		expect(output).toContain(".choice {");
+		expect(output).toContain(".choice:has(:checked) {");
+		expect(output).toContain(".choice:has(:focus-visible) {");
+		expect(output).toContain(".choice:has(:disabled), .choice.disabled {");
+		expect(output).toMatch(/\.choice\.danger \{\s*--control-checked: var\(--color-danger\)/);
+		expect(output).toContain(".choice.expanded {");
+		expect(output).toContain(".choice:has(:checked) > .media {");
+	});
+
+	test("timeline rails leave the same gap above and below, tunable to a connected path", () => {
+		expect(output).toContain("top: calc(var(--timeline-dot-top, 0.35em) + var(--timeline-dot-size, 0.625em) + var(--timeline-rail-gap, 0.375em));");
+		expect(output).toContain("bottom: calc(var(--timeline-rail-gap, 0.375em) - var(--timeline-dot-top, 0.35em));");
+	});
+
+	test("hidden wins over component display and native buttons center their label", () => {
+		expect(output).toMatch(/\[hidden\]:not\(\[hidden=until-found\]\) \{\s*display: none !important;/);
+		expect(output).toMatch(/&:is\(button, input\) \{\s*justify-content: center;/);
+	});
 });
 
 describe("value bars and pagination cells", () => {

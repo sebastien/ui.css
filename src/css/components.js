@@ -81,8 +81,8 @@ function pill(...rest) {
 			line_height: "1",
 			font_size: "0.75rem",
 		}),
-		// Color variants: a soft wash of the semantic color with a hairline
-		// ring and hue-keeping text, mixed toward the text pole in srgb so it
+		// Color variants: a soft wash of the semantic color with hue-keeping
+		// text (borderless; .outline adds the edge), mixed toward the text pole in srgb so it
 		// clears AA on the wash (see the oklch hue-arc note under .outline).
 		...colors.semantic.map((color) =>
 			css.rule(css.mods("&", color), {
@@ -100,7 +100,6 @@ function pill(...rest) {
 				color: vars.pill.text.or(
 					`color-mix(in srgb, ${vars.accent}, ${vars.color.surface_text} 55%)`,
 				),
-				box_shadow: `inset 0 0 0 1px color-mix(in oklch, ${vars.accent}, transparent 72%)`,
 			},
 		),
 		// Solid: the accent fill with a contrasting label. Counters are solid
@@ -155,11 +154,17 @@ function pill(...rest) {
 			__background_color_tint: vars.color.paper,
 			__background_color_blend: 1.0,
 			__background_color_opacity: 0,
-			border_width: "1px",
-			border_color: `color-mix(in oklch, ${vars.accent}, transparent 60%)`,
+			// An inset ring, not a border, so an outlined pill keeps the chip size.
+			box_shadow: `inset 0 0 0 1px color-mix(in oklch, ${vars.accent}, transparent 60%)`,
 			color: `color-mix(in srgb, ${vars.accent}, ${vars.color.surface_text} 60%)`,
-			box_shadow: "none",
 		}),
+		// Semantic outline keeps its wash: an edged chip rather than a hollow one.
+		css.rule(
+			colors.semantic
+				.filter((color) => !["neutral", "paper", "ink"].includes(color))
+				.map((color) => `&.${color}.outline:not(.count, .solid)`),
+			{ __background_color_opacity: 1.0 },
+		),
 		...rest,
 	);
 }
@@ -472,7 +477,7 @@ function divider() {
 			background_color: bd,
 		}),
 		css.rule(".divider:focus-visible", {
-			outline: `2px solid ${vars.outline.color}`,
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
 			outline_offset: "2px",
 		}),
 		css.rule([".divider.horizontal", ".divider[aria-orientation=horizontal]"], {
@@ -621,6 +626,7 @@ function timeline(...rest) {
 	const indent = vars.timeline.indent.or("1.75em");
 	const dot = vars.timeline.dot.size.or("0.625em");
 	const top = vars.timeline.dot.top.or("0.35em");
+	const railGap = vars.timeline.rail.gap.or("0.375em");
 	return css.nesting(
 		[".timeline"],
 		{},
@@ -649,13 +655,16 @@ function timeline(...rest) {
 			border_radius: "50%",
 			background_color: vars.accent,
 		}),
-		// Rail, from below this dot to the next item.
+		// Rail, from below this dot to above the next one, with the same gap
+		// at both ends: the next dot sits `top` into its item, so the rail
+		// reaches past this item's bottom by that offset, less the gap.
+		// --timeline-rail-gap 0 draws a continuous path (steppers).
 		css.rule("& > *:not(:last-child)::after", {
 			content: '""',
 			position: "absolute",
 			left: `calc(0.125em + ${dot} / 2 - 0.5px)`,
-			top: `calc(${top} + ${dot} + 0.375em)`,
-			bottom: "0.375em",
+			top: `calc(${top} + ${dot} + ${railGap})`,
+			bottom: `calc(${railGap} - ${top})`,
 			width: "1px",
 			background_color: bd,
 		}),
@@ -1159,7 +1168,7 @@ function attachment() {
 			border_color: vars.color.primary,
 		}),
 		css.rule(".attachment:focus-within", {
-			outline: `2px solid ${vars.outline.color}`,
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
 			outline_offset: "2px",
 		}),
 		// Media
@@ -1286,6 +1295,78 @@ function attachment() {
 			top: "0.75em",
 			right: "0.75em",
 		}),
+	);
+}
+
+// Choice: an option row, a `label` around a native radio or checkbox plus its
+// text. The row takes the checked control's accent (--control-checked, which
+// a semantic class re-points for the row and its input together), so a set
+// of rows reads as one answer. A `.blank` text input in a row makes an
+// "other" option.
+function choice() {
+	const accent = vars.control.checked;
+	return css.group(
+		css.rule(".choice", {
+			display: "flex",
+			align_items: "center",
+			gap: "0.75em",
+			min_width: "0",
+			padding: "0.5em 0.75em",
+			border: `${vars.border.width} solid ${bd}`,
+			border_radius: vars.radius,
+			cursor: "pointer",
+			transition: "background-color 120ms ease, border-color 120ms ease",
+		}),
+		css.rule(".choice:hover", {
+			background_color: `color-mix(in srgb, ${vars.color.surface_text} 4%, transparent)`,
+		}),
+		css.rule(".choice:has(:checked)", {
+			border_color: accent,
+			background_color: `color-mix(in srgb, ${accent} 7%, transparent)`,
+		}),
+		css.rule(".choice:has(:focus-visible)", {
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
+			outline_offset: "1px",
+		}),
+		css.rule([".choice:has(:disabled)", ".choice.disabled"], {
+			opacity: vars.control.disabled.opacity.or("0.5"),
+			cursor: "default",
+			pointer_events: "none",
+		}),
+		// Roomy rows for guided, one-question-per-screen flows (the pill and
+		// action `.expanded` vocabulary: more padding, same text size). The
+		// answer is the content, so the label steps up to medium weight.
+		css.rule(".choice.expanded", {
+			padding: "0.75em 1em",
+			border_radius: vars.radius.large,
+			font_weight: vars.font.weight.medium.or("500"),
+		}),
+		// Media: an icon tile that leads the row. Neutral at rest, it takes the
+		// accent with the row, so a grid of options stays quiet until chosen.
+		// A leading tile insets the row evenly on its top, left and bottom.
+		css.rule(".choice > .media", {
+			display: "inline-flex",
+			flex: "none",
+			align_items: "center",
+			justify_content: "center",
+			width: "2.25em",
+			height: "2.25em",
+			border_radius: vars.radius,
+			color: `color-mix(in srgb, ${vars.color.surface_text}, ${vars.color.surface} 30%)`,
+			background_color: `color-mix(in srgb, ${vars.color.surface_text} 6%, transparent)`,
+			transition: "background-color 120ms ease, color 120ms ease",
+		}),
+		css.rule(".choice:has(:checked) > .media", {
+			// Pulled toward the text pole in srgb (the pill recipe): keeps the
+			// hue and holds non-text contrast on the tinted tile in both modes.
+			color: `color-mix(in srgb, ${accent}, ${vars.color.surface_text} 35%)`,
+			background_color: `color-mix(in srgb, ${accent} 14%, transparent)`,
+		}),
+		css.rule(".choice:has(> .media:first-child)", {
+			padding_block: "0.5em",
+			padding_left: "0.5em",
+		}),
+		...colors.semantic.map((color) => css.rule(`.choice.${color}`, { __control_checked: vars.color[color] })),
 	);
 }
 
@@ -1468,6 +1549,7 @@ function native() {
 				border: "0",
 				font: "inherit",
 				text_align: "left",
+				justify_content: "flex-start",
 				cursor: "pointer",
 			},
 		),
@@ -2082,6 +2164,7 @@ export default css.named({
 	alert: alert(),
 	avatar: avatar(),
 	attachment: attachment(),
+	choice: choice(),
 	native: native(),
 	props: props(),
 	meter: meter(),

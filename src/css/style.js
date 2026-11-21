@@ -225,16 +225,18 @@ export default named({
 			border_top_right_radius: vars.border.radius,
 			border_bottom_right_radius: vars.border.radius,
 		}),
+		// Radii follow the line height, floored in em so controls with no line
+		// height (icon buttons) still round.
 		rule(".rounded", {
-			__border_radius: "0.25lh",
+			__border_radius: "max(0.25lh, 0.25em)",
 			border_radius: vars.border.radius,
 		}),
 		rule(".rounder", {
-			__border_radius: "0.5lh",
+			__border_radius: "max(0.5lh, 0.5em)",
 			border_radius: vars.border.radius,
 		}),
 		rule(".roundest", {
-			__border_radius: "1.5lh",
+			__border_radius: "max(1.5lh, 1.5em)",
 			border_radius: vars.border.radius,
 		}),
 		// Switches: .rounded is the Apple-like pill (overrides the utility radius)

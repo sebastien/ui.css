@@ -966,6 +966,8 @@ function fieldstates() {
 				outline_width: "0px",
 				outline_color: "transparent !important",
 				padding: "unset",
+				// Chrome-less: drop the resting lift too (focus rings set box-shadow directly).
+				__field_shadow: "none",
 			},
 		),
 		css.rule(
@@ -1056,6 +1058,10 @@ function action(selector, ...rest) {
 		css.rule("&", {
 			padding: vars.action.padding.or(vars.control.padding, "0.5em 0.75em"),
 		}),
+		// Native buttons center their label like the UA default, so a
+		// stretched (full-width) button stays centered. .button hosts (links
+		// used as nav items) keep start alignment.
+		css.rule("&:is(button, input)", { justify_content: "center" }),
 		css.rule("&", {
 			font_size: vars.action.font.size.or(vars.control.font.size, "1em"),
 			font_weight: vars.action.font.weight.or(
@@ -2577,6 +2583,7 @@ function tab() {
 		css.rule(".tabs:not(.group, .bar, .boxed).vertical .tab", {
 			top: "0",
 			text_align: "start",
+			justify_content: "flex-start",
 		}),
 		css.rule(".tabs:not(.group, .bar, .boxed).vertical .tab[aria-selected=true], .tabs:not(.group, .bar, .boxed).vertical .tab.active", {
 			margin_bottom: "0",

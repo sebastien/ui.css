@@ -31,6 +31,9 @@
         background-color: color-mix(in srgb, var(--color-surface-text) 10%, transparent);
         color: var(--color-surface-text); font-weight: 600;
       }
+      /* Form patterns: a composer rings as one field around its blank textarea. */
+      .FormPatterns .composer:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent); }
+      .FormPatterns .composer textarea { resize: none; }
     </style>
     <script>
       // Tag inputs: Enter adds a chip, Backspace on an empty field removes the last.
@@ -230,6 +233,49 @@
         if (parts) parts.querySelector(":scope > summary > :nth-child(2)").textContent = [...parts.querySelectorAll(":scope > label input")].map((input) => input.value).join(", ")
       })
 
+      // Guided questions: ranked picks number themselves in pick order, a
+      // choice reveals its follow-up, the amount form estimates a weekly
+      // repayment, and consent enables its action. Demo wiring only.
+      const rank = (form) => form.querySelectorAll("input[type=checkbox]").forEach((box) => {
+        const badge = box.closest("label").querySelector(".count")
+        const place = form.order.indexOf(box)
+        badge.hidden = place < 0
+        badge.textContent = place + 1
+      })
+      const estimate = (form) => {
+        const amount = Number(form.elements.amount.value) || 0
+        const years = Number(form.querySelector("[name=gq-term]:checked").value)
+        const weekly = (amount * (1 + 0.12 * years)) / (years * 52)
+        form.querySelector("output").textContent = "$" + Math.round(weekly).toLocaleString()
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("form[data-ranked]").forEach((form) => (form.order = [...form.querySelectorAll("input[type=checkbox]:checked")]))
+        document.querySelectorAll("form[data-estimate]").forEach(estimate)
+      })
+      document.addEventListener("change", (event) => {
+        const input = event.target
+        const ranked = input.closest?.("form[data-ranked]")
+        if (ranked && input.type === "checkbox") {
+          ranked.order = ranked.order.filter((box) => box !== input)
+          if (input.checked) ranked.order.push(input)
+          rank(ranked)
+        }
+        const reveal = input.closest?.("[data-reveal]")
+        if (reveal) document.getElementById(reveal.dataset.reveal).hidden = reveal.querySelector(":checked")?.value !== "yes"
+        if (input.matches?.("[data-enables]")) document.getElementById(input.getAttribute("aria-controls")).disabled = !input.checked
+      })
+      document.addEventListener("input", (event) => {
+        const form = event.target.closest?.("form[data-estimate]")
+        if (form) estimate(form)
+      })
+      document.addEventListener("click", (event) => {
+        const form = event.target.closest?.("[data-clear]")?.closest("form[data-ranked]")
+        if (!form) return
+        form.querySelectorAll("input[type=checkbox]").forEach((box) => (box.checked = false))
+        form.order = []
+        rank(form)
+      })
+
       // Property grid: the pane describes the focused property, the search
       // filters rows, and the order switches between categories and A–Z.
       const propsItems = (grid) => [...grid.querySelectorAll(":scope > details")].flatMap((category) => [...category.children].filter((item) => item.localName !== "summary"))
@@ -306,6 +352,10 @@
             <div class="stack g-1">
               <strong class="upper small dim">Form Controls</strong>
               <a href="#buttons-demo">Buttons</a><a href="#button-group-demo">Button Groups</a><a href="#text-inputs-demo">Text Inputs and Fields</a><a href="#select-demo">Select</a><a href="#selector-demo">Selector</a><a href="#checkbox-demo">Checkboxes</a><a href="#radio-demo">Radios</a><a href="#switch-demo">Switches</a><a href="#range-demo">Range Inputs</a><a href="#file-demo">File Input</a><a href="#taginput-demo">Tag Input</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Form Patterns</strong>
+              <a href="#choice-question-demo">Choice Question</a><a href="#approval-demo">Approval</a><a href="#composer-demo">Chat Composer</a><a href="#guided-questions-demo">Guided Questions</a>
             </div>
             <div class="stack g-1">
               <strong class="upper small dim">Inspector</strong>
@@ -1712,6 +1762,272 @@ const result = "fast, consistent styling"</code></pre>
                   <p class="m-0 dim small">The browser's own suggestions on a plain input (not styleable).</p>
                   <input class="fit-w" list="specimen-fruits" aria-label="Type a fruit name" placeholder="Type a fruit name" />
                   <datalist id="specimen-fruits"><option>Apple</option><option>Apricot</option><option>Banana</option><option>Cherry</option><option>Mango</option><option>Melon</option></datalist>
+                </div>
+              </div>
+            </section>
+            <section id="choice-question-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Choice Question</h2>
+              <p class="m-0 dim w-content">A compact question card for a chat stream or side panel: a <code>fieldset</code> of <code>label.choice</code> rows around a native radio or checkbox, a <code>.blank</code> input as a free-text "other" row, and a footer with <code>kbd</code> hints. A checked row takes its control's accent; semantic classes (<code>.choice.danger</code>) recolor the row and its input together; a disabled input dims its row.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <small class="fill tx-subtle caps">Question 2 of 3</small>
+                    <button type="button" class="ghost icon compact" aria-label="Dismiss question"><iconify-icon icon="lucide:x" width="14" height="14"></iconify-icon></button>
+                  </div>
+                  <fieldset class="stack g-2 m-0 p-0 nobd">
+                    <legend class="h5 pb-3">Which headline leads the page?</legend>
+                    <label class="choice">
+                      <input type="radio" name="headline" checked />
+                      <span class="fill stack"><strong>Ship faster with fewer meetings</strong><small class="tx-muted">Outcome · 31 characters</small></span>
+                      <kbd>1</kbd>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="headline" />
+                      <span class="fill stack"><strong>The planning tool your team will open</strong><small class="tx-muted">Habit · 37 characters</small></span>
+                      <kbd>2</kbd>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="headline" />
+                      <span class="fill stack"><strong>Roadmaps, without the spreadsheet</strong><small class="tx-muted">Contrast · 33 characters</small></span>
+                      <kbd>3</kbd>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="headline" />
+                      <input class="blank fill p-0" type="text" placeholder="Write your own…" aria-label="Your own headline" onfocus="this.previousElementSibling.checked = true" />
+                      <kbd>4</kbd>
+                    </label>
+                  </fieldset>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> answer · <kbd>esc</kbd> skip</small>
+                    <button type="button" class="ghost compact">Skip</button>
+                    <button class="primary compact">Answer</button>
+                  </div>
+                </form>
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <small class="fill tx-subtle caps">Question 3 of 3</small>
+                    <button type="button" class="ghost icon compact" aria-label="Dismiss question"><iconify-icon icon="lucide:x" width="14" height="14"></iconify-icon></button>
+                  </div>
+                  <fieldset class="stack g-1 m-0 p-0 nobd">
+                    <legend class="pb-3"><span class="h5">Which sections should stay?</span> <small class="tx-muted">Pick any</small></legend>
+                    <label class="choice"><input type="checkbox" checked /><span class="fill">Hero and headline</span><small class="tx-muted">above fold</small></label>
+                    <label class="choice"><input type="checkbox" checked /><span class="fill">Customer logos</span><small class="tx-muted">12 logos</small></label>
+                    <label class="choice"><input type="checkbox" /><span class="fill">Feature grid</span><small class="tx-muted">6 cards</small></label>
+                    <label class="choice"><input type="checkbox" /><span class="fill">Pricing table</span><small class="tx-muted">3 tiers</small></label>
+                    <label class="choice"><input type="checkbox" checked /><span class="fill">FAQ</span><small class="tx-muted">8 items</small></label>
+                    <label class="choice"><input type="checkbox" checked disabled /><span class="fill">Footer</span><small class="tx-muted">required</small></label>
+                  </fieldset>
+                  <div class="row g-2">
+                    <small class="fill tx-muted">4 of 6 selected</small>
+                    <button type="button" class="ghost compact">Back</button>
+                    <button class="primary compact">Finish</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <section id="approval-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Approval</h2>
+              <p class="m-0 dim w-content">A permission request inline in a thread: what will happen, its scope, and three graded answers. The decision is a radio set, so a single primary action confirms it.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-warning" icon="lucide:terminal" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Run a command?</strong>
+                    <span class="pill warning">Writes files</span>
+                  </div>
+                  <pre class="m-0 pw-3 ph-2 rounded" style="background-color: var(--text-code-background)"><code>make deploy ENV=staging</code></pre>
+                  <fieldset class="stack g-1 m-0 p-0 nobd">
+                    <legend class="skip">Decision</legend>
+                    <label class="choice"><input type="radio" name="approval" checked /><span class="fill">Allow once</span><kbd>1</kbd></label>
+                    <label class="choice"><input type="radio" name="approval" /><span class="fill">Always allow <code>make deploy</code> here</span><kbd>2</kbd></label>
+                    <label class="choice danger"><input type="radio" name="approval" /><input class="blank fill p-0" type="text" placeholder="Deny, and say what to do instead…" aria-label="Deny with instructions" onfocus="this.previousElementSibling.checked = true" /><kbd>3</kbd></label>
+                  </fieldset>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> confirm</small>
+                    <button class="primary compact">Confirm</button>
+                  </div>
+                </form>
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-danger" icon="lucide:trash-2" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Delete 14 draft pages?</strong>
+                  </div>
+                  <p class="m-0 tx-muted">They move to the trash for 30 days. Published pages are not affected.</p>
+                  <label class="field"><span>Type <code>delete</code> to confirm</span><input class="compact" type="text" autocomplete="off" /></label>
+                  <div class="row end g-2">
+                    <button type="button" class="ghost compact">Cancel</button>
+                    <button class="danger compact">Delete pages</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <section id="composer-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Chat Composer</h2>
+              <p class="m-0 dim w-content">A message box that rings as one field: attachments on top, a <code>blank</code> textarea, and a toolbar of ghost icon actions, a context menu, and a single send action. A one-line variant fits threads and comments.</p>
+              <div class="stack g-5">
+                <form class="composer card stack g-2 p-3 bd small" style="max-width: 40rem" onsubmit="event.preventDefault()">
+                  <div class="row wrap g-2">
+                    <div class="attachment smaller">
+                      <div class="media"><iconify-icon icon="lucide:file-text" width="14" height="14"></iconify-icon></div>
+                      <div class="content"><span class="title">brief.pdf</span><span class="description">PDF · 240 KB</span></div>
+                      <div class="actions"><button type="button" class="action" aria-label="Remove brief.pdf">×</button></div>
+                    </div>
+                    <div class="attachment smaller">
+                      <div class="media"><iconify-icon icon="lucide:image" width="14" height="14"></iconify-icon></div>
+                      <div class="content"><span class="title">hero-v2.png</span><span class="description">PNG · 1.2 MB</span></div>
+                      <div class="actions"><button type="button" class="action" aria-label="Remove hero-v2.png">×</button></div>
+                    </div>
+                  </div>
+                  <textarea class="blank fit-w p-0" rows="2" aria-label="Message" placeholder="Ask anything, @ to mention, / for commands"></textarea>
+                  <div class="row g-1">
+                    <button type="button" class="ghost icon compact" aria-label="Attach files"><iconify-icon icon="lucide:paperclip" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="ghost icon compact" aria-label="Mention"><iconify-icon icon="lucide:at-sign" width="16" height="16"></iconify-icon></button>
+                    <select class="ghost compact" style="width: auto" aria-label="Context">
+                      <option>Landing page</option>
+                      <option>Whole site</option>
+                      <option>No context</option>
+                    </select>
+                    <span class="fill"></span>
+                    <small class="tx-subtle"><kbd>⇧↵</kbd> new line</small>
+                    <button class="primary icon compact" aria-label="Send"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
+                  </div>
+                </form>
+                <form class="composer row g-2 pw-2 ph-1 bd roundest small" style="max-width: 40rem" onsubmit="event.preventDefault()">
+                  <button type="button" class="ghost icon compact roundest" aria-label="Attach files"><iconify-icon icon="lucide:plus" width="16" height="16"></iconify-icon></button>
+                  <input class="blank fill p-0" type="text" aria-label="Reply" placeholder="Reply in thread…" />
+                  <button class="primary icon compact roundest" aria-label="Send reply"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
+                </form>
+              </div>
+            </section>
+            <section id="guided-questions-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Guided Questions</h2>
+              <p class="m-0 dim w-content">One question per screen for occasional, non-expert users: a large question, one line of help, and <code>.choice.expanded</code> rows as tap targets, led by a <code>.media</code> icon tile with the control at the end. A single choice moves on by itself; anything else confirms with one full-width action. Progress is a <code>progress</code> bar plus an <code>ol.timeline</code> of sections.</p>
+              <div class="stack g-6">
+                <div class="card row stretch p-0 overflow-hidden">
+                  <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                    <strong>Personal loan</strong>
+                    <ol class="timeline small" style="--timeline-gap: 0.875em; --timeline-indent: 1.5em; --timeline-rail-gap: 0em">
+                      <li class="primary" aria-current="step"><strong>Loan details</strong></li>
+                      <li class="tx-muted">About you</li>
+                      <li class="tx-muted">Work</li>
+                      <li class="tx-muted">Income and expenses</li>
+                      <li class="tx-muted">Documents</li>
+                    </ol>
+                  </nav>
+                  <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question" disabled><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="1" max="12" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">1 of 12</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-purpose" class="h1">What's the loan for?</h3>
+                      <p class="tx-muted">Pick the closest match. You can change it later.</p>
+                    </hgroup>
+                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-purpose">
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:car" width="20" height="20"></iconify-icon></span><span class="fill">A car</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:hammer" width="20" height="20"></iconify-icon></span><span class="fill">Home renovation</span><input type="radio" name="gq-purpose" checked /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:layers" width="20" height="20"></iconify-icon></span><span class="fill">Combining debts</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:plane" width="20" height="20"></iconify-icon></span><span class="fill">Travel</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:heart" width="20" height="20"></iconify-icon></span><span class="fill">Wedding</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:graduation-cap" width="20" height="20"></iconify-icon></span><span class="fill">Study</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:stethoscope" width="20" height="20"></iconify-icon></span><span class="fill">Medical</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:ellipsis" width="20" height="20"></iconify-icon></span><span class="fill">Something else</span><input type="radio" name="gq-purpose" /></label>
+                    </fieldset>
+                    <small class="tx-muted">Choosing an answer takes you to the next question.</small>
+                  </form>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <form class="card stack g-5 p-6" data-ranked onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="2" max="12" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">2 of 12</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-priorities" class="h2">What matters most to you?</h3>
+                      <p class="row g-2 tx-muted"><span class="fill">Pick in order of importance. You don't have to pick them all.</span><button type="button" class="ghost compact" data-clear>Clear</button></p>
+                    </hgroup>
+                    <fieldset class="stack g-2 m-0 p-0 nobd" aria-labelledby="gq-priorities">
+                      <label class="choice expanded"><span class="fill">Low repayments</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                      <label class="choice expanded"><span class="fill">The best rate</span><span class="count primary">1</span><input type="checkbox" checked /></label>
+                      <label class="choice expanded"><span class="fill">A fast decision</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                      <label class="choice expanded"><span class="fill">Paying it off early</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                    </fieldset>
+                    <button class="primary large">Continue</button>
+                  </form>
+                  <form class="card stack g-5 p-6" data-estimate onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="3" max="12" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">3 of 12</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-amount" class="h2">How much would you like to borrow?</h3>
+                      <p class="tx-muted">An estimate is fine. Lenders confirm the final amount.</p>
+                    </hgroup>
+                    <div class="stack g-3" data-sync>
+                      <span class="input large">
+                        <span class="prefix">$</span>
+                        <input type="number" name="amount" min="1000" max="80000" step="500" value="15000" aria-labelledby="gq-amount" />
+                      </span>
+                      <input class="range primary tinted fit-w" type="range" min="1000" max="80000" step="500" value="15000" aria-label="Amount" />
+                      <div class="row justify-between"><small class="tx-muted">$1,000</small><small class="tx-muted">$80,000</small></div>
+                    </div>
+                    <div class="stack g-2">
+                      <span id="gq-term">Over how long?</span>
+                      <div class="selector stretch primary tinted" role="radiogroup" aria-labelledby="gq-term">
+                        <input id="gq-term-1" type="radio" name="gq-term" value="1" /><label for="gq-term-1">1 year</label>
+                        <input id="gq-term-2" type="radio" name="gq-term" value="2" /><label for="gq-term-2">2 years</label>
+                        <input id="gq-term-3" type="radio" name="gq-term" value="3" checked /><label for="gq-term-3">3 years</label>
+                        <input id="gq-term-5" type="radio" name="gq-term" value="5" /><label for="gq-term-5">5 years</label>
+                      </div>
+                    </div>
+                    <p class="row g-2 m-0 pw-4 ph-3 rounded" style="background-color: var(--text-code-background)">
+                      <span class="fill tx-muted">Estimated repayment</span><strong><output>$121</output> a week</strong>
+                    </p>
+                    <button class="primary large">Continue</button>
+                  </form>
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="7" max="12" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">7 of 12</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-home" class="h2">Do you own your home?</h3>
+                      <p class="tx-muted">Including with a mortgage.</p>
+                    </hgroup>
+                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-home" data-reveal="gq-home-value">
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span><span class="fill">Yes</span><input type="radio" name="gq-home" value="yes" checked /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:key-round" width="20" height="20"></iconify-icon></span><span class="fill">No, I rent</span><input type="radio" name="gq-home" value="no" /></label>
+                    </fieldset>
+                    <label id="gq-home-value" class="field">
+                      <span>Roughly what is it worth?</span>
+                      <span class="input large"><span class="prefix">$</span><input type="text" inputmode="numeric" placeholder="650,000" /></span>
+                      <small class="hint">Your best guess. We don't check this.</small>
+                    </label>
+                    <button class="primary large">Continue</button>
+                  </form>
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="12" max="12" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">12 of 12</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Where can we send your matches?</h3>
+                      <p class="tx-muted">We'll text you a code to confirm it's you.</p>
+                    </hgroup>
+                    <div class="stack g-3">
+                      <label class="field"><span>Full name</span><input class="large" type="text" autocomplete="name" /></label>
+                      <label class="field"><span>Mobile number</span><input class="large" type="tel" autocomplete="tel" placeholder="021 123 4567" /></label>
+                      <label class="field"><span>Email</span><input class="large" type="email" autocomplete="email" placeholder="you@example.com" /></label>
+                    </div>
+                    <label class="row top g-3"><input type="checkbox" aria-controls="gq-send" data-enables /><small class="tx-muted">I agree to the <a href="#guided-questions-demo">terms</a> and to being contacted about my application.</small></label>
+                    <button id="gq-send" class="primary large" disabled>Send me the code</button>
+                    <small class="row g-2 tx-muted"><iconify-icon icon="lucide:lock" width="14" height="14" aria-hidden="true"></iconify-icon>No impact on your credit score.</small>
+                  </form>
                 </div>
               </div>
             </section>

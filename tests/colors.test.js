@@ -161,10 +161,10 @@ describe("dark / light mode", () => {
 
 	test("pill outline keeps accent hue instead of mixing toward the poles", () => {
 		// oklch mixes toward the ink/paper poles interpolate hue by shortest
-		// arc (~260), swinging amber→pink and red→magenta. The border fades
-		// with alpha; the text mixes toward the text pole in srgb.
+		// arc (~260), swinging amber→pink and red→magenta. The edge (an inset
+		// ring) fades with alpha; the text mixes toward the text pole in srgb.
 		expect(output).toContain(
-			"border-color: color-mix(in oklch, var(--accent), transparent 60%);",
+			"box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--accent), transparent 60%);",
 		);
 		expect(output).toContain(
 			"color: color-mix(in srgb, var(--accent), var(--color-surface-text) 60%);",

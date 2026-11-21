@@ -96,6 +96,8 @@ export default layer(
 		letter_spacing: vars.heading.tracking,
 		text_wrap: "balance",
 	}),
+	// `hidden` always wins over a component's display (pills, flex rows, …).
+	rule("[hidden]:not([hidden=until-found])", { display: "none !important" }),
 	rule("p", { text_wrap: "pretty" }),
 	rule(["strong", "b"], { font_weight: vars.font.weight.bold.or("600") }),
 	rule(["em", "i"], { font_style: "italic" }),
@@ -106,6 +108,17 @@ export default layer(
 	}),
 	rule(":not(pre) > code", {
 		padding: "0.125em 0.375em",
+		border_radius: vars.radius.small,
+		background_color: vars.text.code.background,
+	}),
+	// A key cap: the code chip plus a hairline edge, centered for single keys.
+	rule("kbd", {
+		display: "inline-block",
+		min_width: "1.75em",
+		padding: "0 0.375em",
+		line_height: "1.5",
+		text_align: "center",
+		border: `${vars.border.width} solid ${hairline}`,
 		border_radius: vars.radius.small,
 		background_color: vars.text.code.background,
 	}),

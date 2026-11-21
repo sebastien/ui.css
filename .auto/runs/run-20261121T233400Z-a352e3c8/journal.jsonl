@@ -1,0 +1,454 @@
+{"count":5,"index":0,"name":"rev","type":"ScriptItemStarted","value":"rzswqzqstmox"}
+{"content":"r=rzswqzqstmox; test -z \"$(jj log --no-graph -r \"$r\" -T description)\"","lifecycle":true,"name":"pre","type":"ScriptAction"}
+{"name":"session","type":"ScriptMeta","value":"ses1bb88a1dc7a74a689759942462638059"}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"access":"use","content":"completed","detail":"ls -a","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":2560,"cache_write":0,"input":10408,"output":19,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":12987}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"running","detail":"jj diff --from rzswqzqs-1 --to rzswqzqstmox","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":2560,"cache_write":0,"input":10408,"output":19,"reasoning":0,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":12987}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from rzswqzqs-1 --to rzswqzqstmox","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":15360,"cache_write":0,"input":10703,"output":55,"reasoning":0,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26118}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj log -r 'rzswqzqstmox' --no-graph -T 'commit_id ++ \" \" ++ change_id ++ \" \" ++ parents.map(|p| p.change_id()).join(\",\") ++ \"\\n'","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":28288,"cache_write":0,"input":10936,"output":123,"reasoning":13,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":39360}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj log -r rzswqzqstmox --no-graph","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":41344,"cache_write":0,"input":11209,"output":154,"reasoning":13,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":52720}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from 'rzswqzqstmox-' --to rzswqzqstmox","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":54528,"cache_write":0,"input":11429,"output":192,"reasoning":13,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":66162}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":54528,"cache_write":0,"input":11429,"output":192,"reasoning":13,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":66162}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"sdk-symbols .auto/runs/run-20261121T233400Z-a352e3c8/active.json .auto/runs/run-20261121T233400Z-a352e3c8/journal.jsonl","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":67840,"cache_write":0,"input":13110,"output":258,"reasoning":52,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":81260}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":67840,"cache_write":0,"input":13110,"output":258,"reasoning":52,"turns":7}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":81260}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"[New] `.auto` run metadata: Record an active automation run\n\nAdds runtime metadata for an automation run started on 2026-11-21. The record marks the run as `Running`; its journal captures the script’s initial events. No breaking changes to external contracts or data schemas.\n\nAdded:\n- `.auto/runs/run-20261121T233400Z-a352e3c8`: Active run metadata and an initial journal.","type":"ScriptMessage"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":82688,"cache_write":0,"input":13552,"output":355,"reasoning":92,"turns":7}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":96687}}
+{"content":"sed -n '1p' | grep -qE '^\\[[A-Za-z]+\\] ' || { echo 'Expected the first line to start with a type such as [Update] followed by a space' >&2; exit 1; }","lifecycle":true,"name":"post","type":"ScriptAction"}
+{"content":"jj describe -r rzswqzqstmox --stdin","lifecycle":true,"name":"apply","type":"ScriptAction"}
+{"index":0,"name":"rev","output":"[New] `.auto` run metadata: Record an active automation run\n\nAdds runtime metadata for an automation run started on 2026-11-21. The record marks the run as `Running`; its journal captures the script’s initial events. No breaking changes to external contracts or data schemas.\n\nAdded:\n- `.auto/runs/run-20261121T233400Z-a352e3c8`: Active run metadata and an initial journal.","status":"Succeeded","type":"ScriptItemEnded","value":"rzswqzqstmox"}
+{"count":5,"index":1,"name":"rev","type":"ScriptItemStarted","value":"wxknqkqquvxw"}
+{"content":"r=wxknqkqquvxw; test -z \"$(jj log --no-graph -r \"$r\" -T description)\"","lifecycle":true,"name":"pre","type":"ScriptAction"}
+{"name":"session","type":"ScriptMeta","value":"ses746d09aa0a254d5e837a7d8695df9082"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":0}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":0}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"access":"use","content":"running","detail":"ls -a | grep -E '^\\.jj$' && jj diff --from wxknqkqquvxw- --to wxknqkqquvxw --stat || git diff wxknqkqquvxw^ wxknqkqquvxw --stat","name":"shell","type":"ScriptAction"}
+{"access":"use","content":"running","detail":"git status --short && git rev-parse --show-toplevel","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"access":"use","content":"completed","detail":"ls -a | grep -E '^\\.jj$' && jj diff --from wxknqkqquvxw- --to wxknqkqquvxw --stat || git diff wxknqkqquvxw^ wxknqkqquvxw --stat","name":"shell","type":"ScriptAction"}
+{"access":"use","content":"completed","detail":"git status --short && git rev-parse --show-toplevel","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":13168,"output":143,"reasoning":0,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":13311}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from wxknqkqquvxw- --to wxknqkqquvxw","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":13056,"cache_write":0,"input":13780,"output":202,"reasoning":24,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":27062}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":13056,"cache_write":0,"input":13780,"output":202,"reasoning":24,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":27062}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":13056,"cache_write":0,"input":13780,"output":202,"reasoning":24,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":27062}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from wxknqkqquvxw- --to wxknqkqquvxw -- src/css/components.js src/css/controls.js src/css/layout.js src/css/tokens.js docs/components.md docs/controls.md docs/layout.md docs/quickref.md doc…","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":26624,"cache_write":0,"input":29117,"output":308,"reasoning":69,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":56118}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":26624,"cache_write":0,"input":29117,"output":308,"reasoning":69,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":56118}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"command -v sdk-symbols || true; jj diff --from wxknqkqquvxw- --to wxknqkqquvxw -- src/css/components.js | head -n 450","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":55424,"cache_write":0,"input":44767,"output":382,"reasoning":96,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":100669}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":55424,"cache_write":0,"input":44767,"output":382,"reasoning":96,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":100669}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":55424,"cache_write":0,"input":44767,"output":382,"reasoning":96,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":100669}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"sdk-symbols --help | head -80","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":99712,"cache_write":0,"input":48770,"output":424,"reasoning":155,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":149061}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":99712,"cache_write":0,"input":48770,"output":424,"reasoning":155,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":149061}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":99712,"cache_write":0,"input":48770,"output":424,"reasoning":155,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":149061}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":99712,"cache_write":0,"input":48770,"output":424,"reasoning":155,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":149061}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":99712,"cache_write":0,"input":48770,"output":424,"reasoning":155,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":149061}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":99712,"cache_write":0,"input":48770,"output":424,"reasoning":155,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":149061}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"[Update] components and controls: Add inspector-oriented controls and improve cross-mode, cross-browser behavior\n\nThis revision adds a set of compact controls and component patterns for settings panels and visual inspectors, including a property grid, color swatches, unit selects, progress fields, and stretched segmented toggles. It also refines switch and selected-state contrast, layout gap behavior, pagination sizing, and focus treatment, with expanded examples, documentation, and browser coverage.\n\nNo breaking changes to data schemas or external contracts. Existing CSS behavior is refined; new classes and token hooks are additive.\n\nChanged:\n- Controls: Align composite fields, compact tag fields, segmented toggles, and file-input buttons to shared row heights; improve disabled-state dimming, focus handling, and range-track edges.\n- Color and contrast: Solve switch off-track colors for readable contrast in both modes; improve selected segments, current ghost items, and nested-mode card color inheritance.\n- Layout: Reset gaps on layout containers so bare nested containers do not inherit ancestor gaps; keep pill spacing independent of layout gaps.\n- Components: Make pagination number cells square, round progress and meter fills consistently, and restore visible keyboard focus on disclosure summaries.\n- Examples and docs: Expand the settings and specimen pages and document inspector patterns, new control classes, and token hooks.\n- Tests: Add unit and browser coverage for the new components and behavior.\n\nAdded:\n- Components: `.props` property grids with categories, expandable properties, chromeless editors, selection, and configurable column sizing.\n- Controls: Color-input swatches, `.nospin` number fields, `.input.progress` range fields, and `.selector.toggle.stretch`.\n- Tokens: `--toggle-track`, `--toggle-track-hover`, and `--pill-gap` defaults, plus card color override hooks without root defaults.\n\nRemoved:\n- Controls: Self-referential custom-property fallback for control color, which could cause Firefox to discard the property.","type":"ScriptMessage"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":147840,"cache_write":0,"input":49070,"output":819,"reasoning":193,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":197922}}
+{"content":"sed -n '1p' | grep -qE '^\\[[A-Za-z]+\\] ' || { echo 'Expected the first line to start with a type such as [Update] followed by a space' >&2; exit 1; }","lifecycle":true,"name":"post","type":"ScriptAction"}
+{"content":"jj describe -r wxknqkqquvxw --stdin","lifecycle":true,"name":"apply","type":"ScriptAction"}
+{"index":1,"name":"rev","output":"[Update] components and controls: Add inspector-oriented controls and improve cross-mode, cross-browser behavior\n\nThis revision adds a set of compact controls and component patterns for settings panels and visual inspectors, including a property grid, color swatches, unit selects, progress fields, and stretched segmented toggles. It also refines switch and selected-state contrast, layout gap behavior, pagination sizing, and focus treatment, with expanded examples, documentation, and browser coverage.\n\nNo breaking changes to data schemas or external contracts. Existing CSS behavior is refined; new classes and token hooks are additive.\n\nChanged:\n- Controls: Align composite fields, compact tag fields, segmented toggles, and file-input buttons to shared row heights; improve disabled-state dimming, focus handling, and range-track edges.\n- Color and contrast: Solve switch off-track colors for readable contrast in both modes; improve selected segments, current ghost items, and nested-mode card color inheritance.\n- Layout: Reset gaps on layout containers so bare nested containers do not inherit ancestor gaps; keep pill spacing independent of layout gaps.\n- Components: Make pagination number cells square, round progress and meter fills consistently, and restore visible keyboard focus on disclosure summaries.\n- Examples and docs: Expand the settings and specimen pages and document inspector patterns, new control classes, and token hooks.\n- Tests: Add unit and browser coverage for the new components and behavior.\n\nAdded:\n- Components: `.props` property grids with categories, expandable properties, chromeless editors, selection, and configurable column sizing.\n- Controls: Color-input swatches, `.nospin` number fields, `.input.progress` range fields, and `.selector.toggle.stretch`.\n- Tokens: `--toggle-track`, `--toggle-track-hover`, and `--pill-gap` defaults, plus card color override hooks without root defaults.\n\nRemoved:\n- Controls: Self-referential custom-property fallback for control color, which could cause Firefox to discard the property.","status":"Succeeded","type":"ScriptItemEnded","value":"wxknqkqquvxw"}
+{"count":5,"index":2,"name":"rev","type":"ScriptItemStarted","value":"mwluorllltto"}
+{"content":"r=mwluorllltto; test -z \"$(jj log --no-graph -r \"$r\" -T description)\"","lifecycle":true,"name":"pre","type":"ScriptAction"}
+{"name":"session","type":"ScriptMeta","value":"ses8d84bfcef0c74be8aed7bf4ecbd18748"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":0}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"access":"use","content":"completed","detail":"ls -a | grep -E '^\\.jj$'","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":12970,"output":28,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":12998}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from mwluorllltto- --to mwluorllltto","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":12800,"cache_write":0,"input":13181,"output":63,"reasoning":0,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26044}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"running","detail":"jj log -r 'mwluorllltto-' --no-graph -T 'commit_id'","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":12800,"cache_write":0,"input":13181,"output":63,"reasoning":0,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26044}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj log -r 'mwluorllltto-' --no-graph -T 'commit_id'","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":25728,"cache_write":0,"input":16648,"output":101,"reasoning":0,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":42477}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"running","detail":"for f in docs/components.md src/css/colors.js src/css/components.js src/css/tokens.js tests/colors.test.js; do echo \"--- $f\"; sdk-symbols \"$f\"; done","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":25728,"cache_write":0,"input":16648,"output":101,"reasoning":0,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":42477}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"for f in docs/components.md src/css/colors.js src/css/components.js src/css/tokens.js tests/colors.test.js; do echo \"--- $f\"; sdk-symbols \"$f\"; done","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":41984,"cache_write":0,"input":16871,"output":157,"reasoning":0,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":59012}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":41984,"cache_write":0,"input":16871,"output":157,"reasoning":0,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":59012}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"[Update] components: Add timelines and improve theme-aware text contrast\n\nThis revision adds a vertical timeline component and improves text-color handling for custom themes and translucent backgrounds. These are additive changes; no existing external contracts are removed or made incompatible.\n\nChanged:\n- `src/css/tokens.js`: Generate semantic text shades from the effective role color and cap their luminance to preserve readable contrast for themed role colors.\n- `src/css/colors.js`: Keep inherited text on translucent background utilities and use theme ink/paper colors for opaque black and white backgrounds.\n\nAdded:\n- `src/css/components.js`: Add `.timeline` lists with a vertical rail, item dots, semantic dot colors, and customizable geometry.\n- `docs/components.md`: Document timeline usage and its customization variables.\n- `tests/colors.test.js`: Cover theme-aware semantic text colors and background auto-label behavior.\n\nRemoved:\n- None.","type":"ScriptMessage"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":58368,"cache_write":0,"input":31522,"output":338,"reasoning":0,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":90228}}
+{"content":"sed -n '1p' | grep -qE '^\\[[A-Za-z]+\\] ' || { echo 'Expected the first line to start with a type such as [Update] followed by a space' >&2; exit 1; }","lifecycle":true,"name":"post","type":"ScriptAction"}
+{"content":"jj describe -r mwluorllltto --stdin","lifecycle":true,"name":"apply","type":"ScriptAction"}
+{"index":2,"name":"rev","output":"[Update] components: Add timelines and improve theme-aware text contrast\n\nThis revision adds a vertical timeline component and improves text-color handling for custom themes and translucent backgrounds. These are additive changes; no existing external contracts are removed or made incompatible.\n\nChanged:\n- `src/css/tokens.js`: Generate semantic text shades from the effective role color and cap their luminance to preserve readable contrast for themed role colors.\n- `src/css/colors.js`: Keep inherited text on translucent background utilities and use theme ink/paper colors for opaque black and white backgrounds.\n\nAdded:\n- `src/css/components.js`: Add `.timeline` lists with a vertical rail, item dots, semantic dot colors, and customizable geometry.\n- `docs/components.md`: Document timeline usage and its customization variables.\n- `tests/colors.test.js`: Cover theme-aware semantic text colors and background auto-label behavior.\n\nRemoved:\n- None.","status":"Succeeded","type":"ScriptItemEnded","value":"mwluorllltto"}
+{"count":5,"index":3,"name":"rev","type":"ScriptItemStarted","value":"kplrpxyzsuyt"}
+{"content":"r=kplrpxyzsuyt; test -z \"$(jj log --no-graph -r \"$r\" -T description)\"","lifecycle":true,"name":"pre","type":"ScriptAction"}
+{"name":"session","type":"ScriptMeta","value":"ses010af934b41f4fdeb8bb8fa68220a4f1"}
+{"access":"use","content":"running","detail":"jj status","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"access":"use","content":"completed","detail":"jj status","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":12288,"cache_write":0,"input":1064,"output":18,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":13370}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"running","detail":"jj diff --from kplrpxyzsuyt- --to kplrpxyzsuyt","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":12288,"cache_write":0,"input":1064,"output":18,"reasoning":0,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":13370}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from kplrpxyzsuyt- --to kplrpxyzsuyt","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":25472,"cache_write":0,"input":1400,"output":64,"reasoning":49,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26985}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":25472,"cache_write":0,"input":1400,"output":64,"reasoning":49,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26985}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from kplrpxyzsuyt- --to kplrpxyzsuyt --stat","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":38912,"cache_write":0,"input":17578,"output":107,"reasoning":120,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":56717}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":38912,"cache_write":0,"input":17578,"output":107,"reasoning":120,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":56717}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from kplrpxyzsuyt- --to kplrpxyzsuyt -- src/css/all.js src/css/reset.js src/css/colors.js src/css/components.js src/css/style.js package.json","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":68352,"cache_write":0,"input":18343,"output":171,"reasoning":171,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":87037}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":68352,"cache_write":0,"input":18343,"output":171,"reasoning":171,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":87037}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":68352,"cache_write":0,"input":18343,"output":171,"reasoning":171,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":87037}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":68352,"cache_write":0,"input":18343,"output":171,"reasoning":171,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":87037}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":68352,"cache_write":0,"input":18343,"output":171,"reasoning":171,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":87037}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":68352,"cache_write":0,"input":18343,"output":171,"reasoning":171,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":87037}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"[Update] design-system: Refresh defaults, semantic colors, and theme variants\n\nPolishes the baseline UI across colors, controls, components, and semantic HTML. Adds mode-aware raised surfaces, contrast-paired semantic text colors, a density/shape/elevation token system, and three composable `.ui-*` variants. Documentation and examples are updated to show the new design system.\n\n**Breaking visual change:** bare `.tabs` now renders as an underline strip; use `.tabs.boxed` for the former bordered presentation. Control sizing, semantic color values, and several component defaults also change, so existing pages may look different. No data-schema changes are introduced.\n\nChanged:\n- Colors and tokens: Rework semantic role palettes and mode-paired foregrounds; improve muted/subtle text contrast; add raised surfaces, spacing density, radii, elevation, and updated control sizing.\n- Controls and components: Refresh field and card surfaces, checked-choice fills, pills, and tab presentations. Update color blending to avoid unwanted hue shifts on neutral chrome.\n- Reset and style: Give bare headings, text, tables, and other semantic elements a more finished baseline; use the elevation scale for shadow utilities.\n- Documentation and examples: Revise usage guidance and specimen; add dashboard and settings examples.\n- Tests: Update expectations for the new defaults and add coverage for contrast, semantic elements, and variants.\n\nAdded:\n- Variants: Add `.ui-crisp`, `.ui-soft`, and `.ui-editorial` presets, included in the main stylesheet and exported as `./css/variants.js`.\n- Contrast: Add the `shadeFor` solver for finding sRGB shading weights that meet a contrast target.\n\nRemoved:\n- Tabs: Bare `.tabs` no longer selects the bordered-strip style by default; opt into it with `.boxed`.","type":"ScriptMessage"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":98432,"cache_write":0,"input":23739,"output":541,"reasoning":234,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":122946}}
+{"content":"sed -n '1p' | grep -qE '^\\[[A-Za-z]+\\] ' || { echo 'Expected the first line to start with a type such as [Update] followed by a space' >&2; exit 1; }","lifecycle":true,"name":"post","type":"ScriptAction"}
+{"content":"jj describe -r kplrpxyzsuyt --stdin","lifecycle":true,"name":"apply","type":"ScriptAction"}
+{"index":3,"name":"rev","output":"[Update] design-system: Refresh defaults, semantic colors, and theme variants\n\nPolishes the baseline UI across colors, controls, components, and semantic HTML. Adds mode-aware raised surfaces, contrast-paired semantic text colors, a density/shape/elevation token system, and three composable `.ui-*` variants. Documentation and examples are updated to show the new design system.\n\n**Breaking visual change:** bare `.tabs` now renders as an underline strip; use `.tabs.boxed` for the former bordered presentation. Control sizing, semantic color values, and several component defaults also change, so existing pages may look different. No data-schema changes are introduced.\n\nChanged:\n- Colors and tokens: Rework semantic role palettes and mode-paired foregrounds; improve muted/subtle text contrast; add raised surfaces, spacing density, radii, elevation, and updated control sizing.\n- Controls and components: Refresh field and card surfaces, checked-choice fills, pills, and tab presentations. Update color blending to avoid unwanted hue shifts on neutral chrome.\n- Reset and style: Give bare headings, text, tables, and other semantic elements a more finished baseline; use the elevation scale for shadow utilities.\n- Documentation and examples: Revise usage guidance and specimen; add dashboard and settings examples.\n- Tests: Update expectations for the new defaults and add coverage for contrast, semantic elements, and variants.\n\nAdded:\n- Variants: Add `.ui-crisp`, `.ui-soft`, and `.ui-editorial` presets, included in the main stylesheet and exported as `./css/variants.js`.\n- Contrast: Add the `shadeFor` solver for finding sRGB shading weights that meet a contrast target.\n\nRemoved:\n- Tabs: Bare `.tabs` no longer selects the bordered-strip style by default; opt into it with `.boxed`.","status":"Succeeded","type":"ScriptItemEnded","value":"kplrpxyzsuyt"}
+{"count":5,"index":4,"name":"rev","type":"ScriptItemStarted","value":"kyrzzvnsmutu"}
+{"content":"r=kyrzzvnsmutu; test -z \"$(jj log --no-graph -r \"$r\" -T description)\"","lifecycle":true,"name":"pre","type":"ScriptAction"}
+{"name":"session","type":"ScriptMeta","value":"sesb7bc27a8279d4ca9a77de434da2f209f"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":0,"cache_write":0,"input":0,"output":0,"reasoning":0,"turns":0}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":0}}
+{"access":"use","content":"completed","detail":"ls -d .jj 2>/dev/null || true","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":2560,"cache_write":0,"input":10402,"output":28,"reasoning":0,"turns":1}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":12990}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj diff --from kyrzzvns- --to kyrzzvnsmutu","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":15360,"cache_write":0,"input":10605,"output":65,"reasoning":0,"turns":2}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26030}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":15360,"cache_write":0,"input":10605,"output":65,"reasoning":0,"turns":3}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":26030}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"jj log -r 'kyrzzvnsmutu | kyrzzvnsmutu-' --no-graph","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":28160,"cache_write":0,"input":17684,"output":105,"reasoning":41,"turns":4}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":45990}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"command -v sdk-symbols","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"streaming","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":47872,"cache_write":0,"input":18038,"output":127,"reasoning":41,"turns":5}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":66078}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"access":"use","content":"completed","detail":"sdk-symbols docs/components.md examples/specimen.html src/css/components.js tests/browser/design-pass.spec.js","name":"shell","type":"ScriptAction"}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":67840,"cache_write":0,"input":18179,"output":163,"reasoning":41,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":86223}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":67840,"cache_write":0,"input":18179,"output":163,"reasoning":41,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":86223}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":67840,"cache_write":0,"input":18179,"output":163,"reasoning":41,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":86223}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":67840,"cache_write":0,"input":18179,"output":163,"reasoning":41,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":86223}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"name":"runtime","type":"ScriptMeta","value":{"model":"gpt-6-luna","provider":"openai"}}
+{"content":"[Update] components: Improve tag inputs, popover menus, and toast styling\n\nRefine the component styles and examples around tag entry, suggestions, checkable menu items, and toast sizing. Tag fields now provide a unified input surface with container-level focus styling, semantic-color chips, and clearer remove-button states. Popover menus support listbox options and checked menu items; toasts are more compact and scale with shared text-size classes. No breaking changes to external APIs or data contracts.\n\nChanged:\n- Components: Restyle `.tags` and `.tag` for a unified, accessible field and more legible, color-coded chips; make toasts compact, content-sized, and scalable with `.small` and `.large`.\n- Popovers: Style `role=\"option\"` items, including hover and keyboard-selected states; add check indicators and leading space for checked menu items.\n- Documentation: Document toast sizing and checkable popover menu items.\n- Browser design test: Verify tag-field focus styling appears on the container, not its input.\n\nAdded:\n- Specimen: Demonstrate tag creation/removal, semantic tag colors, empty fields, custom autocomplete with keyboard navigation, and native datalist suggestions; show toast size variants.","type":"ScriptMessage"}
+{"name":"tokens","type":"ScriptMeta","value":{"cache_read":87808,"cache_write":0,"input":31360,"output":412,"reasoning":41,"turns":6}}
+{"name":"usage","type":"ScriptMeta","value":{"cost":0,"tokens":119621}}
+{"content":"sed -n '1p' | grep -qE '^\\[[A-Za-z]+\\] ' || { echo 'Expected the first line to start with a type such as [Update] followed by a space' >&2; exit 1; }","lifecycle":true,"name":"post","type":"ScriptAction"}
+{"content":"jj describe -r kyrzzvnsmutu --stdin","lifecycle":true,"name":"apply","type":"ScriptAction"}
+{"index":4,"name":"rev","output":"[Update] components: Improve tag inputs, popover menus, and toast styling\n\nRefine the component styles and examples around tag entry, suggestions, checkable menu items, and toast sizing. Tag fields now provide a unified input surface with container-level focus styling, semantic-color chips, and clearer remove-button states. Popover menus support listbox options and checked menu items; toasts are more compact and scale with shared text-size classes. No breaking changes to external APIs or data contracts.\n\nChanged:\n- Components: Restyle `.tags` and `.tag` for a unified, accessible field and more legible, color-coded chips; make toasts compact, content-sized, and scalable with `.small` and `.large`.\n- Popovers: Style `role=\"option\"` items, including hover and keyboard-selected states; add check indicators and leading space for checked menu items.\n- Documentation: Document toast sizing and checkable popover menu items.\n- Browser design test: Verify tag-field focus styling appears on the container, not its input.\n\nAdded:\n- Specimen: Demonstrate tag creation/removal, semantic tag colors, empty fields, custom autocomplete with keyboard navigation, and native datalist suggestions; show toast size variants.","status":"Succeeded","type":"ScriptItemEnded","value":"kyrzzvnsmutu"}
+{"output":[{"name":"rev","output":"[New] `.auto` run metadata: Record an active automation run\n\nAdds runtime metadata for an automation run started on 2026-11-21. The record marks the run as `Running`; its journal captures the script’s initial events. No breaking changes to external contracts or data schemas.\n\nAdded:\n- `.auto/runs/run-20261121T233400Z-a352e3c8`: Active run metadata and an initial journal.","status":"Succeeded","value":"rzswqzqstmox"},{"name":"rev","output":"[Update] components and controls: Add inspector-oriented controls and improve cross-mode, cross-browser behavior\n\nThis revision adds a set of compact controls and component patterns for settings panels and visual inspectors, including a property grid, color swatches, unit selects, progress fields, and stretched segmented toggles. It also refines switch and selected-state contrast, layout gap behavior, pagination sizing, and focus treatment, with expanded examples, documentation, and browser coverage.\n\nNo breaking changes to data schemas or external contracts. Existing CSS behavior is refined; new classes and token hooks are additive.\n\nChanged:\n- Controls: Align composite fields, compact tag fields, segmented toggles, and file-input buttons to shared row heights; improve disabled-state dimming, focus handling, and range-track edges.\n- Color and contrast: Solve switch off-track colors for readable contrast in both modes; improve selected segments, current ghost items, and nested-mode card color inheritance.\n- Layout: Reset gaps on layout containers so bare nested containers do not inherit ancestor gaps; keep pill spacing independent of layout gaps.\n- Components: Make pagination number cells square, round progress and meter fills consistently, and restore visible keyboard focus on disclosure summaries.\n- Examples and docs: Expand the settings and specimen pages and document inspector patterns, new control classes, and token hooks.\n- Tests: Add unit and browser coverage for the new components and behavior.\n\nAdded:\n- Components: `.props` property grids with categories, expandable properties, chromeless editors, selection, and configurable column sizing.\n- Controls: Color-input swatches, `.nospin` number fields, `.input.progress` range fields, and `.selector.toggle.stretch`.\n- Tokens: `--toggle-track`, `--toggle-track-hover`, and `--pill-gap` defaults, plus card color override hooks without root defaults.\n\nRemoved:\n- Controls: Self-referential custom-property fallback for control color, which could cause Firefox to discard the property.","status":"Succeeded","value":"wxknqkqquvxw"},{"name":"rev","output":"[Update] components: Add timelines and improve theme-aware text contrast\n\nThis revision adds a vertical timeline component and improves text-color handling for custom themes and translucent backgrounds. These are additive changes; no existing external contracts are removed or made incompatible.\n\nChanged:\n- `src/css/tokens.js`: Generate semantic text shades from the effective role color and cap their luminance to preserve readable contrast for themed role colors.\n- `src/css/colors.js`: Keep inherited text on translucent background utilities and use theme ink/paper colors for opaque black and white backgrounds.\n\nAdded:\n- `src/css/components.js`: Add `.timeline` lists with a vertical rail, item dots, semantic dot colors, and customizable geometry.\n- `docs/components.md`: Document timeline usage and its customization variables.\n- `tests/colors.test.js`: Cover theme-aware semantic text colors and background auto-label behavior.\n\nRemoved:\n- None.","status":"Succeeded","value":"mwluorllltto"},{"name":"rev","output":"[Update] design-system: Refresh defaults, semantic colors, and theme variants\n\nPolishes the baseline UI across colors, controls, components, and semantic HTML. Adds mode-aware raised surfaces, contrast-paired semantic text colors, a density/shape/elevation token system, and three composable `.ui-*` variants. Documentation and examples are updated to show the new design system.\n\n**Breaking visual change:** bare `.tabs` now renders as an underline strip; use `.tabs.boxed` for the former bordered presentation. Control sizing, semantic color values, and several component defaults also change, so existing pages may look different. No data-schema changes are introduced.\n\nChanged:\n- Colors and tokens: Rework semantic role palettes and mode-paired foregrounds; improve muted/subtle text contrast; add raised surfaces, spacing density, radii, elevation, and updated control sizing.\n- Controls and components: Refresh field and card surfaces, checked-choice fills, pills, and tab presentations. Update color blending to avoid unwanted hue shifts on neutral chrome.\n- Reset and style: Give bare headings, text, tables, and other semantic elements a more finished baseline; use the elevation scale for shadow utilities.\n- Documentation and examples: Revise usage guidance and specimen; add dashboard and settings examples.\n- Tests: Update expectations for the new defaults and add coverage for contrast, semantic elements, and variants.\n\nAdded:\n- Variants: Add `.ui-crisp`, `.ui-soft`, and `.ui-editorial` presets, included in the main stylesheet and exported as `./css/variants.js`.\n- Contrast: Add the `shadeFor` solver for finding sRGB shading weights that meet a contrast target.\n\nRemoved:\n- Tabs: Bare `.tabs` no longer selects the bordered-strip style by default; opt into it with `.boxed`.","status":"Succeeded","value":"kplrpxyzsuyt"},{"name":"rev","output":"[Update] components: Improve tag inputs, popover menus, and toast styling\n\nRefine the component styles and examples around tag entry, suggestions, checkable menu items, and toast sizing. Tag fields now provide a unified input surface with container-level focus styling, semantic-color chips, and clearer remove-button states. Popover menus support listbox options and checked menu items; toasts are more compact and scale with shared text-size classes. No breaking changes to external APIs or data contracts.\n\nChanged:\n- Components: Restyle `.tags` and `.tag` for a unified, accessible field and more legible, color-coded chips; make toasts compact, content-sized, and scalable with `.small` and `.large`.\n- Popovers: Style `role=\"option\"` items, including hover and keyboard-selected states; add check indicators and leading space for checked menu items.\n- Documentation: Document toast sizing and checkable popover menu items.\n- Browser design test: Verify tag-field focus styling appears on the container, not its input.\n\nAdded:\n- Specimen: Demonstrate tag creation/removal, semantic tag colors, empty fields, custom autocomplete with keyboard navigation, and native datalist suggestions; show toast size variants.","status":"Succeeded","value":"kyrzzvnsmutu"}],"status":"Succeeded","type":"ScriptEnded"}
+{"output":[{"name":"rev","output":"[New] `.auto` run metadata: Record an active automation run\n\nAdds runtime metadata for an automation run started on 2026-11-21. The record marks the run as `Running`; its journal captures the script’s initial events. No breaking changes to external contracts or data schemas.\n\nAdded:\n- `.auto/runs/run-20261121T233400Z-a352e3c8`: Active run metadata and an initial journal.","status":"Succeeded","value":"rzswqzqstmox"},{"name":"rev","output":"[Update] components and controls: Add inspector-oriented controls and improve cross-mode, cross-browser behavior\n\nThis revision adds a set of compact controls and component patterns for settings panels and visual inspectors, including a property grid, color swatches, unit selects, progress fields, and stretched segmented toggles. It also refines switch and selected-state contrast, layout gap behavior, pagination sizing, and focus treatment, with expanded examples, documentation, and browser coverage.\n\nNo breaking changes to data schemas or external contracts. Existing CSS behavior is refined; new classes and token hooks are additive.\n\nChanged:\n- Controls: Align composite fields, compact tag fields, segmented toggles, and file-input buttons to shared row heights; improve disabled-state dimming, focus handling, and range-track edges.\n- Color and contrast: Solve switch off-track colors for readable contrast in both modes; improve selected segments, current ghost items, and nested-mode card color inheritance.\n- Layout: Reset gaps on layout containers so bare nested containers do not inherit ancestor gaps; keep pill spacing independent of layout gaps.\n- Components: Make pagination number cells square, round progress and meter fills consistently, and restore visible keyboard focus on disclosure summaries.\n- Examples and docs: Expand the settings and specimen pages and document inspector patterns, new control classes, and token hooks.\n- Tests: Add unit and browser coverage for the new components and behavior.\n\nAdded:\n- Components: `.props` property grids with categories, expandable properties, chromeless editors, selection, and configurable column sizing.\n- Controls: Color-input swatches, `.nospin` number fields, `.input.progress` range fields, and `.selector.toggle.stretch`.\n- Tokens: `--toggle-track`, `--toggle-track-hover`, and `--pill-gap` defaults, plus card color override hooks without root defaults.\n\nRemoved:\n- Controls: Self-referential custom-property fallback for control color, which could cause Firefox to discard the property.","status":"Succeeded","value":"wxknqkqquvxw"},{"name":"rev","output":"[Update] components: Add timelines and improve theme-aware text contrast\n\nThis revision adds a vertical timeline component and improves text-color handling for custom themes and translucent backgrounds. These are additive changes; no existing external contracts are removed or made incompatible.\n\nChanged:\n- `src/css/tokens.js`: Generate semantic text shades from the effective role color and cap their luminance to preserve readable contrast for themed role colors.\n- `src/css/colors.js`: Keep inherited text on translucent background utilities and use theme ink/paper colors for opaque black and white backgrounds.\n\nAdded:\n- `src/css/components.js`: Add `.timeline` lists with a vertical rail, item dots, semantic dot colors, and customizable geometry.\n- `docs/components.md`: Document timeline usage and its customization variables.\n- `tests/colors.test.js`: Cover theme-aware semantic text colors and background auto-label behavior.\n\nRemoved:\n- None.","status":"Succeeded","value":"mwluorllltto"},{"name":"rev","output":"[Update] design-system: Refresh defaults, semantic colors, and theme variants\n\nPolishes the baseline UI across colors, controls, components, and semantic HTML. Adds mode-aware raised surfaces, contrast-paired semantic text colors, a density/shape/elevation token system, and three composable `.ui-*` variants. Documentation and examples are updated to show the new design system.\n\n**Breaking visual change:** bare `.tabs` now renders as an underline strip; use `.tabs.boxed` for the former bordered presentation. Control sizing, semantic color values, and several component defaults also change, so existing pages may look different. No data-schema changes are introduced.\n\nChanged:\n- Colors and tokens: Rework semantic role palettes and mode-paired foregrounds; improve muted/subtle text contrast; add raised surfaces, spacing density, radii, elevation, and updated control sizing.\n- Controls and components: Refresh field and card surfaces, checked-choice fills, pills, and tab presentations. Update color blending to avoid unwanted hue shifts on neutral chrome.\n- Reset and style: Give bare headings, text, tables, and other semantic elements a more finished baseline; use the elevation scale for shadow utilities.\n- Documentation and examples: Revise usage guidance and specimen; add dashboard and settings examples.\n- Tests: Update expectations for the new defaults and add coverage for contrast, semantic elements, and variants.\n\nAdded:\n- Variants: Add `.ui-crisp`, `.ui-soft`, and `.ui-editorial` presets, included in the main stylesheet and exported as `./css/variants.js`.\n- Contrast: Add the `shadeFor` solver for finding sRGB shading weights that meet a contrast target.\n\nRemoved:\n- Tabs: Bare `.tabs` no longer selects the bordered-strip style by default; opt into it with `.boxed`.","status":"Succeeded","value":"kplrpxyzsuyt"},{"name":"rev","output":"[Update] components: Improve tag inputs, popover menus, and toast styling\n\nRefine the component styles and examples around tag entry, suggestions, checkable menu items, and toast sizing. Tag fields now provide a unified input surface with container-level focus styling, semantic-color chips, and clearer remove-button states. Popover menus support listbox options and checked menu items; toasts are more compact and scale with shared text-size classes. No breaking changes to external APIs or data contracts.\n\nChanged:\n- Components: Restyle `.tags` and `.tag` for a unified, accessible field and more legible, color-coded chips; make toasts compact, content-sized, and scalable with `.small` and `.large`.\n- Popovers: Style `role=\"option\"` items, including hover and keyboard-selected states; add check indicators and leading space for checked menu items.\n- Documentation: Document toast sizing and checkable popover menu items.\n- Browser design test: Verify tag-field focus styling appears on the container, not its input.\n\nAdded:\n- Specimen: Demonstrate tag creation/removal, semantic tag colors, empty fields, custom autocomplete with keyboard navigation, and native datalist suggestions; show toast size variants.","status":"Succeeded","value":"kyrzzvnsmutu"}],"outputPath":"/home/sebastien/Workspace/Perso/ui.css/.auto/runs/run-20261121T233400Z-a352e3c8/output.json","run":"run-20261121T233400Z-a352e3c8","status":"Succeeded","type":"ScriptEnded"}

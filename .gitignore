@@ -1,4 +1,4 @@
 deps/*
-.fallow
+.auto
 run/*
 test-results/
