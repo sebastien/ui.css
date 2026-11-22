@@ -1,0 +1,104 @@
+            <section id="containers-well" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Well</h2>
+              <p class="m-0 dim w-content"><code>.well</code> is a recessed, muted area inside a card or on the page: a summary of figures, a document preview, an inline editor. It is a translucent wash of the surface text color with the card radius; add padding and layout classes as needed.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-6 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Summary of figures</span>
+                      <dl class="well row wrap g-6 m-0 pw-4 ph-3">
+                        <div class="stack"><dt class="tx-muted">Borrowing</dt><dd class="m-0 b">$18,000</dd></div>
+                        <div class="stack"><dt class="tx-muted">Term</dt><dd class="m-0 b">4 years</dd></div>
+                        <div class="stack"><dt class="tx-muted">Weekly</dt><dd class="m-0 b">$104.62</dd></div>
+                      </dl>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Document preview</span>
+                      <div class="well stack g-2 p-4 small">
+                        <strong>Loan agreement, page 1 of 6</strong>
+                        <p class="m-0">This agreement is between Kōwhai Finance Ltd and Sam Taylor and Alex Taylor (the borrowers) for a personal loan of $18,000 NZD, repaid weekly over 4 years.</p>
+                        <p class="m-0 tx-muted">Interest is charged daily at 11.95% p.a. fixed for the term.</p>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Inline editor</span>
+                      <div class="well stack g-3 p-4">
+                        <strong>Edit vehicle</strong>
+                        <label class="field"><span>Make and model</span><input type="text" value="Toyota Corolla" /></label>
+                        <div class="grid col-2 g-3">
+                          <label class="field"><span>Year</span><input type="text" inputmode="numeric" value="2019" /></label>
+                          <label class="field"><span>Worth about</span><span class="input"><span class="prefix">$</span><input type="text" inputmode="numeric" value="14,500" /></span></label>
+                        </div>
+                        <div class="row g-2">
+                          <span class="fill"></span>
+                          <button type="button" class="ghost compact">Cancel</button>
+                          <button type="button" class="primary compact">Save vehicle</button>
+                        </div>
+                      </div>
+                      <p class="m-0 dim small w-content">Fields inside a well stay raised.</p>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Filling a bordered frame</span>
+                      <div class="bd rounder stack">
+                        <div class="row g-2 p-3"><strong class="fill">Payslip, November</strong><button type="button" class="ghost compact">Download</button></div>
+                        <div class="well rd-0 p-4 small tx-muted">Net pay $2,140.18 · Tui Builders Ltd · paid 20 Nov</div>
+                      </div>
+                      <p class="m-0 dim small w-content"><code>.rd-0</code> drops the radius when the well fills a frame edge to edge.</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="grid col-2 g-4 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Light</span>
+                      <div class="card stack g-3">
+                        <strong>Repayments</strong>
+                        <div class="well row g-6 p-3"><span class="stack"><small class="tx-muted">Weekly</small><b>$104.62</b></span><span class="stack"><small class="tx-muted">Total</small><b>$21,760</b></span></div>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Dark</span>
+                      <div class="dark stack g-3 p-4 rounder">
+                        <div class="card stack g-3">
+                          <strong>Repayments</strong>
+                          <div class="well row g-6 p-3"><span class="stack"><small class="tx-muted">Weekly</small><b>$104.62</b></span><span class="stack"><small class="tx-muted">Total</small><b>$21,760</b></span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="m-0 dim small w-content">The wash follows the mode and the surface it sits on: on the page, or on a raised card.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="grid col-2 g-6 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Inside a card</span>
+                      <section class="card stack g-4" aria-labelledby="well-card-title">
+                        <hgroup class="stack g-1">
+                          <h4 id="well-card-title" class="h4 m-0">Your loan offer</h4>
+                          <p class="m-0 tx-muted">Ready for Sam Taylor and Alex Taylor to accept.</p>
+                        </hgroup>
+                        <dl class="well grid col-2 g-3 m-0 p-4">
+                          <div class="stack"><dt class="tx-muted small">Amount</dt><dd class="m-0 b">$18,000 NZD</dd></div>
+                          <div class="stack"><dt class="tx-muted small">Interest</dt><dd class="m-0 b">11.95% p.a.</dd></div>
+                          <div class="stack"><dt class="tx-muted small">Weekly repayment</dt><dd class="m-0 b">$104.62</dd></div>
+                          <div class="stack"><dt class="tx-muted small">Total to repay</dt><dd class="m-0 b">$21,760</dd></div>
+                        </dl>
+                        <div class="row g-2"><span class="fill"></span><button type="button" class="ghost">Not now</button><button type="button" class="primary">Accept offer</button></div>
+                      </section>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">On the page</span>
+                      <div class="well row g-3 pw-4 ph-3">
+                        <span class="fill small">2 documents selected</span>
+                        <button type="button" class="ghost compact">Clear</button>
+                        <button type="button" class="outline danger compact">Remove</button>
+                      </div>
+                      <p class="m-0 dim small w-content">A bulk-action bar above a table or list of items.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

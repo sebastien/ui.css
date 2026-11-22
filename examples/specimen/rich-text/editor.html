@@ -1,0 +1,103 @@
+            <section id="rich-text-editor" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Editor</h2>
+              <p class="m-0 dim w-content">A <code>[contenteditable]</code> area with <code>.t</code> typography inside a <code>.card.bd</code> frame (<code>.input</code> is sized for one-line controls). The toolbar sits on top behind a <code>.bd-b</code> rule and a status row closes it.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Document editor</h3>
+                  <div class="card stack p-0 bd" style="max-width: 44rem">
+                    <div class="row wrap g-1 p-1 bd-b" role="toolbar" aria-label="Formatting">
+                      <select class="ghost compact" style="width: auto" aria-label="Block type">
+                        <option>Paragraph</option>
+                        <option>Heading 1</option>
+                        <option>Heading 2</option>
+                        <option>Quote</option>
+                      </select>
+                      <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Bold"><iconify-icon icon="lucide:bold" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="true" aria-label="Italic"><iconify-icon icon="lucide:italic" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Underline"><iconify-icon icon="lucide:underline" width="16" height="16"></iconify-icon></button>
+                      <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Bulleted list"><iconify-icon icon="lucide:list" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Numbered list"><iconify-icon icon="lucide:list-ordered" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Quote"><iconify-icon icon="lucide:quote" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact" aria-label="Insert link"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon></button>
+                      <span class="fill"></span>
+                      <button type="button" class="ghost icon compact" aria-label="Undo"><iconify-icon icon="lucide:undo-2" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact" aria-label="Redo"><iconify-icon icon="lucide:redo-2" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <div class="t pw-4 ph-3" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Assessment notes" style="min-height: 12rem">
+                      <h4>Assessment notes: Sam Taylor</h4>
+                      <p>Sam is applying for <strong>NZ$18,500</strong> over 36 months to consolidate two credit cards. Income is <em>stable and verified</em> from two consecutive payslips.</p>
+                      <h5>Conditions</h5>
+                      <ul>
+                        <li>Both cards closed on settlement</li>
+                        <li>Alex Taylor added as co-applicant</li>
+                        <li>Soft credit check for both applicants</li>
+                      </ul>
+                      <blockquote>Repayments of NZ$614 a month leave a comfortable surplus after living costs.</blockquote>
+                      <p>See the <a href="#rich-text-editor">lending policy, section 4.2</a> for the debt-to-income threshold.</p>
+                    </div>
+                    <div class="row g-2 pw-4 ph-2 bd-t small tx-muted">
+                      <span class="fill">128 words · 742 characters</span>
+                      <span class="row g-1"><iconify-icon class="tx-success" icon="lucide:check" width="14" height="14" aria-hidden="true"></iconify-icon>Saved 2:41 pm</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Comment editor</h3>
+                  <p class="m-0 dim small w-content">Compact: <code>.small</code> frame, a short editable area, marks and the submit action share the footer row.</p>
+                  <form class="card stack p-0 bd small" style="max-width: 32rem" onsubmit="event.preventDefault()">
+                    <div class="t pw-3 ph-2" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Comment" style="min-height: 3rem">
+                      <p>@Jordan Lee can we waive the <strong>establishment fee</strong> for returning customers?</p>
+                    </div>
+                    <div class="row g-1 p-1" role="toolbar" aria-label="Comment formatting">
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Bold"><iconify-icon icon="lucide:bold" width="14" height="14"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Italic"><iconify-icon icon="lucide:italic" width="14" height="14"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact" aria-label="Insert link"><iconify-icon icon="lucide:link" width="14" height="14"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact" aria-label="Mention"><iconify-icon icon="lucide:at-sign" width="14" height="14"></iconify-icon></button>
+                      <span class="fill"></span>
+                      <small class="tx-subtle"><kbd>⌘↵</kbd></small>
+                      <button type="button" class="ghost compact">Cancel</button>
+                      <button class="primary compact">Comment</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Read-only view</h3>
+                  <p class="m-0 dim small w-content">The same content in a <code>.card</code> without the toolbar; an edit action replaces it.</p>
+                  <article class="card stack g-3 bd" style="max-width: 44rem">
+                    <div class="row g-2 small">
+                      <figure class="avatar small" aria-label="Jordan Lee"><abbr title="Jordan Lee">JL</abbr></figure>
+                      <span class="fill stack min-w-0"><strong>Jordan Lee</strong><small class="tx-muted">Edited yesterday at 4:58 pm</small></span>
+                      <span class="pill">Read only</span>
+                      <button type="button" class="ghost icon compact" aria-label="Edit notes"><iconify-icon icon="lucide:pencil" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <div class="t" contenteditable="false">
+                      <h5>Decision</h5>
+                      <p><strong>Approved</strong> at 11.95% p.a., subject to both cards being closed on settlement.</p>
+                      <ol>
+                        <li>Send the loan agreement to Sam and Alex</li>
+                        <li>Disburse to the two card accounts directly</li>
+                      </ol>
+                    </div>
+                  </article>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Empty</h3>
+                  <p class="m-0 dim small w-content">There is no placeholder for <code>[contenteditable]</code> yet: <code>aria-placeholder</code> names it for assistive tech and the status row carries the visible hint.</p>
+                  <div class="card stack p-0 bd" style="max-width: 44rem">
+                    <div class="row g-1 p-1 bd-b" role="toolbar" aria-label="Formatting">
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Bold"><iconify-icon icon="lucide:bold" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Italic"><iconify-icon icon="lucide:italic" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Bulleted list"><iconify-icon icon="lucide:list" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact" aria-label="Insert link"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <div class="t pw-4 ph-3" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note for the assessor" aria-placeholder="Write a note for the assessor…" style="min-height: 6rem"></div>
+                    <div class="row g-2 pw-4 ph-2 bd-t small tx-subtle">
+                      <span class="fill">Write a note for the assessor…</span>
+                      <span>0 words</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

@@ -16,6 +16,15 @@ const bd = colormix(
 // the alert/pill text recipe (raw red is ~3.6:1 on a light menu).
 const menuDanger = `color-mix(in srgb, ${vars.color.danger}, ${vars.color.surface_text} 60%)`;
 
+// Where menu styling applies: an open popover menu, a menu inside an open
+// popover, or a static `.menu` in the page flow. A bare <menu> is not a menu
+// surface. Items are actions and listbox options alike.
+const menuRoots = "menu[popover]:popover-open, [popover]:popover-open menu, .menu";
+const menu = `:is(${menuRoots})`;
+const items = ":is(a, button, [role=menuitem], [role=option])";
+const menuItem = `${menu} ${items}`;
+const labels = ":is(span, small, strong, header, p, h1, h2, h3, h4, h5, h6)";
+
 function pill(...rest) {
 	// 4px between icon or dot and label at the 12px chip size. Never the
 	// inherited --gap: a pill would space its dot like the row it sits in.
@@ -421,6 +430,14 @@ function buttongroup(...rest) {
 		}),
 		css.rule(".buttons > *", { display: "flex" }),
 		css.rule(".buttons > * > :not(:first-child)", { margin_left: "0" }),
+		// Icon buttons take the row height of their text siblings (any size
+		// step) and stay square, instead of their own shorter 2em box.
+		css.rule(".buttons > * > .icon", {
+			align_self: "stretch",
+			height: "auto",
+			width: "auto",
+			min_height: "2em",
+		}),
 		css.rule(".buttons > *:not(:first-child) > *", {
 			margin_left: "0",
 			border_top_left_radius: "0",
@@ -716,12 +733,15 @@ const popoverCorners = (...square) =>
 	square.map((flat) => (flat ? "0px" : String(vars.popover.radius.or("0.375em")))).join(" ");
 
 function popover(...rest) {
+	// Any popover opens next to the control that invoked it (its implicit
+	// anchor), not at the viewport origin the margin reset would leave it at.
+	// Zero specificity, so a popover placed by hand still wins.
 	return css.nesting(
-		[".popover"],
+		[".popover", ":where([popover]:not(dialog))"],
 		{},
 		css.rule("&", {
 			position: "fixed",
-			position_anchor: vars.popover.anchor.or("top"),
+			position_anchor: vars.popover.anchor.or("auto"),
 			position_area: vars.popover.area.or("block-end span-inline-end"),
 			position_try_fallbacks: vars.popover.fallbacks.or(
 				"flip-block, flip-inline, flip-block flip-inline",
@@ -995,14 +1015,20 @@ function panels() {
 }
 
 function tree() {
-	const border = bd;
 	return css.group(
 		css.rule("details.tree", {
 			__tree_indent: "1em",
-			border_top: `1px solid ${border}`,
-			border_collapse: "collapse",
 		}),
-		css.rule("details.tree[open]", {}),
+		// Rows are unruled by default; .lined on a tree rules the rows below it
+		// (and sibling lined roots) with a light hairline, --tree-border-opacity.
+		css.rule(["details.tree.lined details.tree", "details.tree.lined ~ details.tree.lined"], {
+			border_top: `1px solid ${colormix(
+				vars.border.color.base,
+				vars.border.color.tint,
+				vars.border.color.blend,
+				softopacity(vars.tree.border.opacity.or(0.12)),
+			)}`,
+		}),
 		css.rule("details.tree summary", {
 			cursor: "pointer",
 			user_select: "none",
@@ -1668,105 +1694,130 @@ function native() {
 				css.rule(".popover:popover-open::before", { border_radius: radius }),
 			),
 		),
+		// Menus: one surface wherever it appears. An open popover menu (or a menu
+		// inside an open popover) and a static `.menu` in the page flow (a command
+		// palette, a block menu preview) share every rule below; a bare <menu>
+		// stays untouched. `menuItem` covers actions and listbox options.
+		css.rule(menu, {
+			display: "flex",
+			flex_direction: "column",
+			margin: "0",
+			padding: "0.25em",
+			list_style: "none",
+		}),
+		// Menus set type at the control size, like the buttons that open them;
+		// the shared .small / .smaller / .large text sizes (a later layer)
+		// resize the whole menu, since rows, padding and gaps are all em-based.
+		css.rule(":where(menu[popover], [popover] menu, [popover] .menu, .menu)", {
+			font_size: vars.menu.font.size.or(vars.control.font.size),
+			line_height: vars.font.controls.line.or("1.25em"),
+		}),
+		css.rule(menuItem, {
+			display: "flex",
+			align_items: "center",
+			gap: "0.5em",
+			width: "100%",
+			// A height-capped menu scrolls rather than squashing its rows.
+			flex_shrink: "0",
+			// Rows size from their padding, not the standalone control height, so
+			// an option with a second line grows to fit it.
+			height: "auto",
+			min_height: "0",
+			padding: vars.menu.item.padding.or("0.375em 0.625em"),
+			line_height: "inherit",
+			border_radius: "0.25em",
+			color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 30%)`,
+			background: "transparent",
+			border: "0",
+			font: "inherit",
+			text_align: "left",
+			justify_content: "flex-start",
+			cursor: "pointer",
+		}),
+		css.rule([`${menuItem}.compact`, `:is(${menuRoots}).compact ${items}`], {
+			padding: vars.menu.item.padding.compact.or("0.25em 0.5em"),
+		}),
+		// Rich options: a leading `.media` icon tile, a `.fill` label whose
+		// `small` child is a muted second line, then a trailing kbd shortcut.
+		css.rule(`${menuItem} > .media`, {
+			display: "inline-flex",
+			flex: "none",
+			align_items: "center",
+			justify_content: "center",
+			width: "2em",
+			height: "2em",
+			border_radius: vars.radius,
+			color: `color-mix(in srgb, ${vars.color.surface_text}, ${vars.color.surface} 30%)`,
+			background_color: `color-mix(in srgb, ${vars.color.surface_text} 6%, transparent)`,
+		}),
+		// The label stays inline content (marks such as a bold match keep flowing);
+		// only the description drops to its own line.
+		css.rule(`${menuItem} > .fill`, { min_width: "0" }),
+		css.rule(`${menuItem} > .fill > small`, {
+			display: "block",
+			font_size: "0.85em",
+			color: mutedText,
+		}),
+		// Shortcut hints fit inside the row's line box, so rows with and without
+		// a kbd keep one height. They read as quiet trailing text, as in native
+		// menus, rather than as key caps.
+		css.rule(`${menuItem} kbd`, {
+			min_width: "0",
+			padding: "0",
+			border: "0",
+			background: "none",
+			font_family: "inherit",
+			font_size: "0.85em",
+			line_height: "1",
+			color: mutedText,
+		}),
+		// Section labels (a span or heading leading a group, or the menu itself)
+		// line up with the item text column instead of hugging the menu edge.
+		css.rule(`:is(${menuRoots}, :is(${menuRoots}) :is(menu, [role=group])) > ${labels}`, {
+			display: "block",
+			margin: "0",
+			padding: vars.menu.item.padding.or("0.375em 0.625em"),
+			padding_bottom: "0.125em",
+			flex_shrink: "0",
+		}),
+		// Hover, the keyboard-active option (aria-selected under
+		// aria-activedescendant, or .active) and focus share one highlight.
 		css.rule(
-			[
-				"menu[popover]:popover-open",
-				"[popover]:popover-open menu",
-				"[popover]:popover-open .menu",
-			],
-			{
-				display: "flex",
-				flex_direction: "column",
-				margin: "0",
-				padding: "0.25em",
-				list_style: "none",
-			},
-		),
-		css.rule(
-			[
-				"menu[popover]:popover-open :is(a, button, [role=menuitem], [role=option])",
-				"[popover]:popover-open menu :is(a, button, [role=menuitem], [role=option])",
-			],
-			{
-				display: "flex",
-				align_items: "center",
-				gap: "0.5em",
-				width: "100%",
-				padding: "0.5em 0.75em",
-				border_radius: "0.25em",
-				color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 30%)`,
-				background: "transparent",
-				border: "0",
-				font: "inherit",
-				text_align: "left",
-				justify_content: "flex-start",
-				cursor: "pointer",
-			},
-		),
-		css.rule(
-			[
-				"menu[popover]:popover-open :is(a, button, [role=menuitem]).compact",
-				"menu.compact[popover]:popover-open :is(a, button, [role=menuitem])",
-				"[popover]:popover-open menu :is(a, button, [role=menuitem]).compact",
-				"[popover]:popover-open menu.compact :is(a, button, [role=menuitem])",
-			],
-			{
-				padding: "0.35em 0.5em",
-			},
-		),
-		css.rule(
-			[
-				"menu[popover]:popover-open :is(a, button, [role=menuitem]):hover",
-				"[popover]:popover-open menu :is(a, button, [role=menuitem]):hover",
-				// Listbox options: the active (keyboard) option reads like hover.
-				"menu[popover]:popover-open [role=option]:hover",
-				"menu[popover]:popover-open [role=option][aria-selected=true]",
-			],
+			[":hover", "[aria-selected=true]", ".active", ":focus-visible"].map((state) => `${menuItem}${state}`),
 			{
 				background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 90%)`,
 				color: vars.color.surface_text,
 			},
 		),
+		css.rule(`${menuItem}:is(.danger, [data-variant=danger])`, {
+			color: menuDanger,
+		}),
 		css.rule(
-			[
-				"menu[popover]:popover-open :is(.danger, [data-variant=danger])",
-				"[popover]:popover-open menu :is(.danger, [data-variant=danger])",
-			],
-			{
-				color: menuDanger,
-			},
-		),
-		css.rule(
-			[
-				"menu[popover]:popover-open :is(.danger, [data-variant=danger]):hover",
-				"[popover]:popover-open menu :is(.danger, [data-variant=danger]):hover",
-			],
+			[":hover", "[aria-selected=true]", ".active", ":focus-visible"].map(
+				(state) => `${menuItem}:is(.danger, [data-variant=danger])${state}`,
+			),
 			{
 				background_color: `color-mix(in oklch, ${vars.color.danger}, transparent 90%)`,
 				color: menuDanger,
 			},
 		),
-		css.rule(["menu[popover] hr", "[popover] menu hr"], {
+		css.rule(`:is(${menuRoots}) hr`, {
+			flex_shrink: "0",
 			border: "0",
 			border_top: `1px solid ${bd}`,
 			margin: "0.25em 0",
 		}),
 		// Checkable menu items reserve a leading slot and show a check when
 		// aria-checked="true", so toggles and choices need no extra markup.
-		css.rule(
-			[
-				"menu[popover]:popover-open :is([role=menuitemcheckbox], [role=menuitemradio])",
-				"[popover]:popover-open menu :is([role=menuitemcheckbox], [role=menuitemradio])",
-			],
-			{ padding_left: "2em", position: "relative" },
-		),
-		css.rule(
-			[
-				"menu[popover]:popover-open :is([role=menuitemcheckbox], [role=menuitemradio])[aria-checked=true]::before",
-				"[popover]:popover-open menu :is([role=menuitemcheckbox], [role=menuitemradio])[aria-checked=true]::before",
-			],
-			{ content: '"✓"', position: "absolute", left: "0.75em" },
-		),
+		css.rule(`:is(${menuRoots}) :is([role=menuitemcheckbox], [role=menuitemradio])`, {
+			padding_left: "2em",
+			position: "relative",
+		}),
+		css.rule(`:is(${menuRoots}) :is([role=menuitemcheckbox], [role=menuitemradio])[aria-checked=true]::before`, {
+			content: '"✓"',
+			position: "absolute",
+			left: "0.625em",
+		}),
 		css.rule("[popover].card:popover-open", {
 			padding: vars.card.padding.or("1em"),
 		}),

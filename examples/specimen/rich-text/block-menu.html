@@ -1,0 +1,105 @@
+            <section id="rich-text-block-menu" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Block Menu</h2>
+              <p class="m-0 dim w-content">The block-creation menu of block editors (Notion, Fibery): typing <kbd>/</kbd> in a block, or the <code>+</code> handle in the gutter, opens a list of block types. It is one <code>.menu</code> surface, static here or in a live <code>menu[popover]</code>, with rich options: a <code>.media</code> icon tile, a <code>.fill</code> label whose <code>small</code> is a muted second line, and a <code>kbd</code> markdown shortcut. <code>aria-selected="true"</code> marks the option the arrow keys are on.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Slash command</h3>
+                  <p class="m-0 dim small w-content">The menu opens under the caret, grouped by kind and scrolling within a fixed height; the query is kept in the block until a type is picked or <kbd>Esc</kbd> dismisses it.</p>
+                  <div class="card stack p-0 bd" style="max-width: 44rem">
+                    <div class="t stack g-3 p-4">
+                      <h4 class="m-0">Assessment notes: Sam Taylor</h4>
+                      <p class="m-0">Income is stable and verified from two consecutive payslips.</p>
+                      <p class="m-0">/<span class="tx-muted">Type to filter…</span></p>
+                    </div>
+                    <div class="pw-4 pb-4">
+                      <div class="card stack p-0" style="width: 20rem">
+                        <div class="menu overflow-y" role="listbox" aria-label="Insert a block" style="max-height: 19rem">
+                          <span class="small dim" role="presentation">Basic blocks</span>
+                          <div role="option" aria-selected="true"><span class="media"><iconify-icon icon="lucide:type" width="16" height="16"></iconify-icon></span><span class="fill">Text<small>Plain paragraph</small></span></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:heading-1" width="16" height="16"></iconify-icon></span><span class="fill">Heading 1<small>Big section heading</small></span><kbd>#</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:heading-2" width="16" height="16"></iconify-icon></span><span class="fill">Heading 2<small>Medium section heading</small></span><kbd>##</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:list-todo" width="16" height="16"></iconify-icon></span><span class="fill">To-do list<small>Track tasks with checkboxes</small></span><kbd>[]</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:list" width="16" height="16"></iconify-icon></span><span class="fill">Bulleted list<small>A simple bulleted list</small></span><kbd>-</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:list-ordered" width="16" height="16"></iconify-icon></span><span class="fill">Numbered list<small>A list with numbering</small></span><kbd>1.</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:quote" width="16" height="16"></iconify-icon></span><span class="fill">Quote<small>Capture a quotation</small></span><kbd>"</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:minus" width="16" height="16"></iconify-icon></span><span class="fill">Divider<small>Separate sections visually</small></span><kbd>---</kbd></div>
+                          <span class="small dim" role="presentation">Media</span>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:image" width="16" height="16"></iconify-icon></span><span class="fill">Image<small>Upload or embed with a link</small></span></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:paperclip" width="16" height="16"></iconify-icon></span><span class="fill">File<small>Attach a payslip or statement</small></span></div>
+                          <span class="small dim" role="presentation">Insert</span>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:at-sign" width="16" height="16"></iconify-icon></span><span class="fill">Mention a person<small>Notify someone on the application</small></span><kbd>@</kbd></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:calendar" width="16" height="16"></iconify-icon></span><span class="fill">Date<small>Insert a date or reminder</small></span></div>
+                          <div role="option"><span class="media"><iconify-icon icon="lucide:table" width="16" height="16"></iconify-icon></span><span class="fill">Table<small>Rows and columns of figures</small></span></div>
+                        </div>
+                        <div class="row g-2 pw-3 ph-2 bd-t small tx-muted">
+                          <span class="fill"><kbd>↑</kbd> <kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to insert</span><span><kbd>Esc</kbd> to close</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Filtered</h3>
+                  <p class="m-0 dim small w-content">Typing after the slash narrows the list and drops the group labels; the matched part of each name is bold. When nothing matches, the menu says so and keeps the way out.</p>
+                  <div class="row wrap top g-6">
+                    <div class="stack g-2">
+                      <span class="small b">/he</span>
+                      <div class="card menu p-1" role="listbox" aria-label="Insert a block matching “he”" style="width: 20rem">
+                        <div role="option" aria-selected="true"><span class="media"><iconify-icon icon="lucide:heading-1" width="16" height="16"></iconify-icon></span><span class="fill"><b>He</b>ading 1<small>Big section heading</small></span><kbd>#</kbd></div>
+                        <div role="option"><span class="media"><iconify-icon icon="lucide:heading-2" width="16" height="16"></iconify-icon></span><span class="fill"><b>He</b>ading 2<small>Medium section heading</small></span><kbd>##</kbd></div>
+                        <div role="option"><span class="media"><iconify-icon icon="lucide:heading-3" width="16" height="16"></iconify-icon></span><span class="fill"><b>He</b>ading 3<small>Small section heading</small></span><kbd>###</kbd></div>
+                        <div role="option"><span class="media"><iconify-icon icon="lucide:list-collapse" width="16" height="16"></iconify-icon></span><span class="fill">Toggle <b>he</b>ading<small>A heading that hides its content</small></span></div>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">/xyz</span>
+                      <div class="card stack g-1 p-3 small" style="width: 20rem" role="status">
+                        <span>No blocks match “xyz”</span>
+                        <span class="tx-muted">Keep typing to write it as text, or press <kbd>Esc</kbd>.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Block handles</h3>
+                  <p class="m-0 dim small w-content">Hovering a block reveals two quiet gutter buttons (<code>.hover-undim.dim</code> on a <code>.hovered</code> row): <code>+</code> opens the insert menu for a new block below, the grip opens the block's own actions. Both are live popovers here.</p>
+                  <div class="card stack g-1 p-4 bd" style="max-width: 44rem">
+                    <div class="row top g-1 hovered">
+                      <button type="button" class="ghost icon compact hover-undim dim" popovertarget="bm-insert" aria-label="Insert a block below"><iconify-icon icon="lucide:plus" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact hover-undim dim" popovertarget="bm-actions" aria-label="Block actions"><iconify-icon icon="lucide:grip-vertical" width="16" height="16"></iconify-icon></button>
+                      <p class="fill m-0 pt-1">Repayments of NZ$614 a month leave a comfortable surplus after living costs.</p>
+                    </div>
+                    <div class="row top g-1 hovered">
+                      <button type="button" class="ghost icon compact hover-undim dim" popovertarget="bm-insert" aria-label="Insert a block below"><iconify-icon icon="lucide:plus" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact hover-undim dim" popovertarget="bm-actions" aria-label="Block actions"><iconify-icon icon="lucide:grip-vertical" width="16" height="16"></iconify-icon></button>
+                      <p class="fill m-0 pt-1 tx-muted">Press <kbd>/</kbd> for commands</p>
+                    </div>
+                    <menu class="popover" popover id="bm-insert" role="menu" aria-label="Insert a block">
+                      <div role="group">
+                        <span class="small dim">Basic blocks</span>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:type" width="16" height="16"></iconify-icon></span><span class="fill">Text<small>Plain paragraph</small></span></button>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:heading-1" width="16" height="16"></iconify-icon></span><span class="fill">Heading 1<small>Big section heading</small></span><kbd>#</kbd></button>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:list-todo" width="16" height="16"></iconify-icon></span><span class="fill">To-do list<small>Track tasks with checkboxes</small></span><kbd>[]</kbd></button>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:list" width="16" height="16"></iconify-icon></span><span class="fill">Bulleted list<small>A simple bulleted list</small></span><kbd>-</kbd></button>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:quote" width="16" height="16"></iconify-icon></span><span class="fill">Quote<small>Capture a quotation</small></span><kbd>"</kbd></button>
+                      </div>
+                      <hr />
+                      <div role="group">
+                        <span class="small dim">Insert</span>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:paperclip" width="16" height="16"></iconify-icon></span><span class="fill">File<small>Attach a payslip or statement</small></span></button>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:at-sign" width="16" height="16"></iconify-icon></span><span class="fill">Mention a person<small>Notify someone on the application</small></span><kbd>@</kbd></button>
+                        <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:table" width="16" height="16"></iconify-icon></span><span class="fill">Table<small>Rows and columns of figures</small></span></button>
+                      </div>
+                    </menu>
+                    <menu class="popover compact" popover id="bm-actions" role="menu" aria-label="Block actions">
+                      <button type="button" role="menuitem"><iconify-icon icon="lucide:repeat-2" width="16" height="16"></iconify-icon><span class="fill">Turn into</span><iconify-icon icon="lucide:chevron-right" width="14" height="14"></iconify-icon></button>
+                      <button type="button" role="menuitem"><iconify-icon icon="lucide:copy" width="16" height="16"></iconify-icon><span class="fill">Duplicate</span><kbd>⌘D</kbd></button>
+                      <button type="button" role="menuitem"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon><span class="fill">Copy link to block</span></button>
+                      <button type="button" role="menuitem"><iconify-icon icon="lucide:message-square" width="16" height="16"></iconify-icon><span class="fill">Comment</span><kbd>⌘⇧M</kbd></button>
+                      <hr />
+                      <button type="button" class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon><span class="fill">Delete</span><kbd>Del</kbd></button>
+                    </menu>
+                  </div>
+                </div>
+              </div>
+            </section>

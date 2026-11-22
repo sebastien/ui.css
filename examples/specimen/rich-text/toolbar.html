@@ -1,0 +1,93 @@
+            <section id="rich-text-toolbar" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Toolbar</h2>
+              <p class="m-0 dim w-content">A <code>[role=toolbar]</code> row of <code>button.ghost.icon.compact</code> actions, <code>button.onoff</code> marks pressed with <code>aria-pressed</code>, an exclusive <code>.selector.toggle</code> for alignment, a block-type <code>select.compact</code>, and <code>.bd-l</code> separators.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Full toolbar</h3>
+                  <p class="m-0 dim small w-content">Marks are independent toggles; alignment is one choice among four. Bold and the bulleted list are on.</p>
+                  <div class="row wrap g-1 p-1 bd rounder" role="toolbar" aria-label="Formatting">
+                    <button type="button" class="ghost icon compact" aria-label="Undo"><iconify-icon icon="lucide:undo-2" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="ghost icon compact" aria-label="Redo" disabled><iconify-icon icon="lucide:redo-2" width="16" height="16"></iconify-icon></button>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <select class="ghost compact" style="width: auto" aria-label="Block type">
+                      <option>Paragraph</option>
+                      <option>Heading 1</option>
+                      <option>Heading 2</option>
+                      <option>Heading 3</option>
+                      <option>Code block</option>
+                    </select>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <button type="button" class="onoff icon compact" aria-pressed="true" aria-label="Bold"><iconify-icon icon="lucide:bold" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Italic"><iconify-icon icon="lucide:italic" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Underline"><iconify-icon icon="lucide:underline" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Strikethrough"><iconify-icon icon="lucide:strikethrough" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Inline code"><iconify-icon icon="lucide:code" width="16" height="16"></iconify-icon></button>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <div class="selector toggle compact" role="group" aria-label="Alignment">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Align left"><iconify-icon icon="lucide:align-left" width="16" height="16"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align center"><iconify-icon icon="lucide:align-center" width="16" height="16"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align right"><iconify-icon icon="lucide:align-right" width="16" height="16"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Justify"><iconify-icon icon="lucide:align-justify" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <button type="button" class="onoff icon compact" aria-pressed="true" aria-label="Bulleted list"><iconify-icon icon="lucide:list" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Numbered list"><iconify-icon icon="lucide:list-ordered" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Quote"><iconify-icon icon="lucide:quote" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="ghost icon compact" aria-label="Insert link"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon></button>
+                    <span class="fill"></span>
+                    <button type="button" class="ghost icon compact" aria-label="Clear formatting"><iconify-icon icon="lucide:remove-formatting" width="16" height="16"></iconify-icon></button>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Compact toolbar</h3>
+                  <p class="m-0 dim small w-content">For comments and side panels: <code>.small</code> scales the controls, <code>.selector.toggle.smaller</code> the segmented group, and only the common marks remain.</p>
+                  <div class="row g-1 small w-max" role="toolbar" aria-label="Comment formatting">
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Bold"><iconify-icon icon="lucide:bold" width="14" height="14"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="true" aria-label="Italic"><iconify-icon icon="lucide:italic" width="14" height="14"></iconify-icon></button>
+                    <button type="button" class="ghost icon compact" aria-label="Insert link"><iconify-icon icon="lucide:link" width="14" height="14"></iconify-icon></button>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <div class="selector toggle compact smaller" role="group" aria-label="List type">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="No list"><iconify-icon icon="lucide:pilcrow" width="14" height="14"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Bulleted list"><iconify-icon icon="lucide:list" width="14" height="14"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Numbered list"><iconify-icon icon="lucide:list-ordered" width="14" height="14"></iconify-icon></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Floating selection toolbar</h3>
+                  <p class="m-0 dim small w-content">A <code>.card</code> bubble with the marks for the current selection; anchoring it to the selection is left to script.</p>
+                  <div class="stack g-2 w-content">
+                    <div class="card row g-1 p-1 bd rounder w-max" role="toolbar" aria-label="Selection formatting">
+                      <button type="button" class="onoff icon compact" aria-pressed="true" aria-label="Bold"><iconify-icon icon="lucide:bold" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Italic"><iconify-icon icon="lucide:italic" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Underline"><iconify-icon icon="lucide:underline" width="16" height="16"></iconify-icon></button>
+                      <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                      <button type="button" class="ghost icon compact" aria-label="Insert link"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon></button>
+                      <button type="button" class="ghost icon compact" aria-label="Comment"><iconify-icon icon="lucide:message-square-plus" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <p class="m-0">The applicant, Sam Taylor, earns <strong class="bg bg-primary bg-2o">NZ$5,240 net per month</strong> and has two credit cards to consolidate.</p>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Disabled and read-only</h3>
+                  <p class="m-0 dim small w-content">While a document is locked for review every control is <code>disabled</code>; pressed states still show the marks at the caret.</p>
+                  <div class="row wrap g-1 p-1 bd rounder" role="toolbar" aria-label="Formatting (read only)" aria-disabled="true">
+                    <button type="button" class="ghost icon compact" aria-label="Undo" disabled><iconify-icon icon="lucide:undo-2" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="ghost icon compact" aria-label="Redo" disabled><iconify-icon icon="lucide:redo-2" width="16" height="16"></iconify-icon></button>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <select class="ghost compact" style="width: auto" aria-label="Block type" disabled>
+                      <option>Heading 2</option>
+                    </select>
+                    <span class="bd-l h-1em" role="separator" aria-orientation="vertical"></span>
+                    <button type="button" class="onoff icon compact" aria-pressed="true" aria-label="Bold" disabled><iconify-icon icon="lucide:bold" width="16" height="16"></iconify-icon></button>
+                    <button type="button" class="onoff icon compact" aria-pressed="false" aria-label="Italic" disabled><iconify-icon icon="lucide:italic" width="16" height="16"></iconify-icon></button>
+                    <div class="selector toggle compact" role="group" aria-label="Alignment">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Align left" disabled><iconify-icon icon="lucide:align-left" width="16" height="16"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align center" disabled><iconify-icon icon="lucide:align-center" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <span class="fill"></span>
+                    <span class="row g-1 small tx-muted"><iconify-icon icon="lucide:lock" width="14" height="14" aria-hidden="true"></iconify-icon>Locked by Jordan Lee</span>
+                  </div>
+                </div>
+              </div>
+            </section>

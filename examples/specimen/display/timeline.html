@@ -1,0 +1,94 @@
+            <section id="display-timeline" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Timeline</h2>
+              <p class="m-0 dim w-content"><code>.timeline</code> on an <code>ol</code> or <code>ul</code> puts each item on a vertical rail marked by a dot, with a hairline joining consecutive items. Marking one item <code>aria-current="step"</code> turns it into a stepper, shown in <a href="#navigation-stepper">Stepper</a>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-6 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Activity log, newest first</span>
+                      <ol class="timeline" reversed>
+                        <li class="stack g-1"><span>Loan offer accepted</span><small class="tx-muted">Sam Taylor · today, 10:12</small></li>
+                        <li class="stack g-1"><span>Income verified</span><small class="tx-muted">Kōwhai Finance · yesterday, 16:40</small></li>
+                        <li class="stack g-1"><span>Bank statements uploaded</span><small class="tx-muted">Alex Taylor · 18 Nov, 09:05</small></li>
+                        <li class="stack g-1"><span>Application started</span><small class="tx-muted">Sam Taylor · 12 Nov, 20:31</small></li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">One line per item</span>
+                      <ul class="timeline">
+                        <li>Application started</li>
+                        <li>Documents uploaded</li>
+                        <li>Credit check run</li>
+                        <li>Offer sent</li>
+                      </ul>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Rich entries</span>
+                      <ol class="timeline">
+                        <li class="stack g-2">
+                          <span class="row g-2"><strong class="fill">Jordan Lee left a note</strong><small class="tx-muted nowrap">2 h ago</small></span>
+                          <div class="well p-3 small">Payslips match the declared income. Ready for the credit check.</div>
+                        </li>
+                        <li class="stack g-2">
+                          <span class="row g-2"><strong class="fill">Documents requested</strong><small class="tx-muted nowrap">Yesterday</small></span>
+                          <span class="row wrap g-2"><span class="pill">Payslip</span><span class="pill">Bank statement</span></span>
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="grid col-2 g-6 items-start">
+                    <ol class="timeline">
+                      <li class="success stack g-1"><span>Loan funded, $18,000 NZD</span><small class="tx-muted">Today, 11:00</small></li>
+                      <li class="primary stack g-1"><span>Agreement signed by both applicants</span><small class="tx-muted">Today, 10:12</small></li>
+                      <li class="warning stack g-1"><span>Alex Taylor's ID needed a second look</span><small class="tx-muted">Yesterday</small></li>
+                      <li class="danger stack g-1"><span>Direct debit authority rejected</span><small class="tx-muted">20 Nov</small></li>
+                      <li class="stack g-1"><span>Application started</span><small class="tx-muted">12 Nov</small></li>
+                    </ol>
+                    <ul class="timeline">
+                      <li class="secondary">Secondary</li>
+                      <li class="tertiary">Tertiary</li>
+                      <li class="neutral">Neutral (default)</li>
+                    </ul>
+                  </div>
+                  <p class="m-0 dim small w-content">A semantic class on an <code>li</code> colors its dot; <code>--timeline-color</code> sets the default.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="grid col-3 g-6 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Regular</span>
+                      <ul class="timeline"><li>Started</li><li>Uploaded</li><li>Approved</li></ul>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Small text</span>
+                      <ul class="timeline small"><li>Started</li><li>Uploaded</li><li>Approved</li></ul>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Tight geometry</span>
+                      <ul class="timeline" style="--timeline-gap: 0.75em; --timeline-dot-size: 0.5em; --timeline-indent: 1.25em"><li>Started</li><li>Uploaded</li><li>Approved</li></ul>
+                    </div>
+                  </div>
+                  <p class="m-0 dim small w-content">Geometry is em-based, so text size scales it; tune it with <code>--timeline-gap</code>, <code>--timeline-dot-size</code>, <code>--timeline-indent</code>, <code>--timeline-dot-top</code> and <code>--timeline-rail-gap</code>.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <section class="card stack g-4 w-3bl" aria-labelledby="timeline-card-title">
+                    <div class="row g-2">
+                      <h4 id="timeline-card-title" class="h4 m-0 fill">Application activity</h4>
+                      <span class="pill primary">In review</span>
+                    </div>
+                    <ol class="timeline small">
+                      <li class="primary stack g-1"><span><strong>Jordan Lee</strong> started the credit check</span><small class="tx-muted">Today, 09:20</small></li>
+                      <li class="success stack g-1"><span>Income verified from 3 payslips</span><small class="tx-muted">Yesterday, 16:40</small></li>
+                      <li class="stack g-1"><span><strong>Alex Taylor</strong> uploaded 2 bank statements</span><small class="tx-muted">18 Nov, 09:05</small></li>
+                      <li class="stack g-1"><span><strong>Sam Taylor</strong> applied for $18,000 NZD over 4 years</span><small class="tx-muted">12 Nov, 20:31</small></li>
+                    </ol>
+                    <button type="button" class="ghost compact">Show all activity</button>
+                  </section>
+                </div>
+              </div>
+            </section>

@@ -1544,6 +1544,11 @@ function toggle() {
 	const inset = vars.toggle.inset.or("0.125em");
 	const height = vars.toggle.height.or("1.5em");
 	const width = vars.toggle.width.or("2.75em");
+	const edge = vars.control.border.width.or("1px");
+	// The knob fills the padding box less the inset on each side. It is laid
+	// out with plain lengths (no percentage transforms), so it never lands on
+	// a half pixel that snaps when the slide starts or ends.
+	const knob = (h) => `calc(${h} - 2 * ${edge} - 2 * ${inset})`;
 	return field(
 		[
 			":not(.selector) input[type=checkbox].toggle",
@@ -1565,6 +1570,7 @@ function toggle() {
 			min_width: width,
 			height: height,
 			min_height: height,
+			__toggle_knob_size: knob(height),
 			// The channels feed the checked fill; pin them so field chrome
 			// cannot wash it.
 			__control_background_base: vars.control.color.base.or(vars.color.neutral),
@@ -1577,7 +1583,7 @@ function toggle() {
 			// Border
 			// Pill track by default (.squared / --toggle-border-radius reshape).
 			border_radius: vars.toggle.border.radius.or("999px"),
-			border_width: vars.control.border.width.or("1px"),
+			border_width: edge,
 			border_color: "transparent",
 			// Outline
 			outline_color: control.outline(0.8, 0.6),
@@ -1587,16 +1593,14 @@ function toggle() {
 		css.rule("&::before", {
 			// Content
 			content: '""',
-			// Box — height from padding-box; translateY centers (ignores border asymmetry)
+			// Box — a square inset from the padding box; only `left` moves.
 			display: "block",
 			position: "absolute",
 			box_sizing: "border-box",
-			top: "50%",
+			top: inset,
 			left: inset,
-			height: `calc(100% - 2 * ${inset})`,
-			aspect_ratio: "1/1",
-			width: "auto",
-			transform: "translateY(-50%)",
+			width: vars.toggle.knob.size,
+			height: vars.toggle.knob.size,
 			// Border — radius matches the track (squared vs pill)
 			border_style: "solid",
 			border_radius: vars.toggle.knob.border.radius.or("inherit"),
@@ -1609,7 +1613,7 @@ function toggle() {
 			background_color: vars.color.paper,
 			box_shadow: "none",
 			transition:
-				"left 140ms ease, transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, border-radius 140ms ease",
+				"left 140ms ease, border-color 140ms ease, box-shadow 140ms ease, border-radius 140ms ease",
 		}),
 		css.rule("&.shadow::before", {
 			box_shadow: "0 1px 2px oklch(0% 0 0 / 0.16)",
@@ -1622,8 +1626,7 @@ function toggle() {
 			background_color: control.background(control.color.blend(0.9), 1.0),
 		}),
 		css.rule("&:checked::before, &.checked::before", {
-			left: `calc(100% - ${inset})`,
-			transform: "translate(-100%, -50%)",
+			left: `calc(100% - ${inset} - ${vars.toggle.knob.size})`,
 			// The knob contrasts with its own checked track (white on the
 			// usual mid-tone fills, black on a light track such as amber or
 			// a themed near-paper primary).
@@ -1701,25 +1704,28 @@ function toggle() {
 			min_width: vars.toggle.width.smaller.or("2.25em"),
 			height: vars.toggle.height.smaller.or("1.25em"),
 			min_height: vars.toggle.height.smaller.or("1.25em"),
+			__toggle_knob_size: knob(vars.toggle.height.smaller.or("1.25em")),
 		}),
 		css.rule("&.smallest", {
 			width: vars.toggle.width.smallest.or("1.75em"),
 			min_width: vars.toggle.width.smallest.or("1.75em"),
 			height: vars.toggle.height.smallest.or("1em"),
 			min_height: vars.toggle.height.smallest.or("1em"),
+			__toggle_knob_size: knob(vars.toggle.height.smallest.or("1em")),
 		}),
 	);
 }
 
 function range() {
-	// Track edge: ink at the solved 3:1 strength (WCAG 1.4.11); the old
-	// neutral-on-paper edge measured well under 3:1. Translucent, so the same
-	// ring reads on the empty track and over the progress fill.
+	// Track edge: a translucent ink hairline, so the same ring reads on the
+	// empty track and over the progress fill. The thumb's ring carries the
+	// 3:1 indicator (WCAG 1.4.11); a 3:1 track edge read as a dark outline.
+	// --range-track-border-opacity raises it back where a strong edge is wanted.
 	const edge = `inset 0 0 0 ${vars.control.border.width.or("1px")} ${colors.mixed(
 		vars.color.surface_text,
 		vars.color.surface,
 		1.0,
-		vars.range.track.border_opacity.or(0.5),
+		vars.range.track.border_opacity.or(0.22),
 	)}`;
 	return field(
 		["input[type=range]", ".range"],

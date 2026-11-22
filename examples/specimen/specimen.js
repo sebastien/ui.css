@@ -123,7 +123,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)")?.matches ?? false
   themeSwitch.checked = prefersDark
   applyTheme(prefersDark)
-  themeSwitch.addEventListener("change", () => applyTheme(themeSwitch.checked))
+  // Recoloring the whole specimen is one long restyle that would freeze the
+  // knob mid-slide and start thousands of color transitions: let the knob
+  // finish, then switch with transitions off for that one frame.
+  const noTransitions = document.createElement("style")
+  noTransitions.textContent = "*, *::before, *::after { transition: none !important }"
+  let pending
+  themeSwitch.addEventListener("change", () => {
+    clearTimeout(pending)
+    pending = setTimeout(() => {
+      document.head.append(noTransitions)
+      applyTheme(themeSwitch.checked)
+      document.body.offsetHeight
+      requestAnimationFrame(() => noTransitions.remove())
+    }, 160)
+  })
 
   document.querySelectorAll("input[type=range].tinted").forEach((range) => {
     const updateProgress = () => {

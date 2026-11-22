@@ -1,0 +1,134 @@
+            <section id="chat-thread" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Thread</h2>
+              <p class="m-0 dim w-content">A conversation composed from primitives: <code>.avatar</code> rows for the assistant, right-aligned <code>.bg.bg-primary.bg-1o</code> bubbles for the person, <code>.attachment</code> and <code>.pill</code> for status, <code>.skeleton</code> while replying, and <code>.hr</code> for day separators.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Basic exchange</h3>
+                  <div class="stack g-4 small" style="max-width: 40rem">
+                    <div class="row g-2 pb-2 bd-b">
+                      <figure class="avatar small" aria-label="Kōwhai assistant"><iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon></figure>
+                      <span class="fill stack min-w-0"><strong>Personal loan application</strong><small class="tx-muted ellipsis">Kōwhai Finance · KF-20418</small></span>
+                      <span class="badge primary count" aria-label="2 unread">2</span>
+                      <button type="button" class="ghost icon compact" aria-label="Thread options"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button>
+                    </div>
+                    <div class="end stack g-1" style="max-width: 75%">
+                      <p class="m-0 pw-3 ph-2 rounder bg bg-primary bg-1o">Kia ora, I’d like to borrow $18,500 to pay off two credit cards. Can I spread it over three years?</p>
+                      <small class="end tx-muted">Sam Taylor · 2:14 pm</small>
+                    </div>
+                    <div class="row top g-2">
+                      <figure class="avatar small" aria-label="Kōwhai assistant"><iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon></figure>
+                      <div class="stack g-1 fill min-w-0">
+                        <span><strong>Kōwhai assistant</strong> <small class="tx-muted">2:14 pm</small></span>
+                        <p class="m-0">Yes. A 36-month term at 11.95% p.a. comes to about <strong>NZ$614 a month</strong>. I’ll need your last two payslips and the card statements to confirm the rate.</p>
+                        <div class="row g-1">
+                          <button type="button" class="ghost icon compact" aria-label="Copy"><iconify-icon icon="lucide:copy" width="14" height="14"></iconify-icon></button>
+                          <button type="button" class="ghost icon compact" aria-label="Helpful"><iconify-icon icon="lucide:thumbs-up" width="14" height="14"></iconify-icon></button>
+                          <button type="button" class="ghost icon compact" aria-label="Not helpful"><iconify-icon icon="lucide:thumbs-down" width="14" height="14"></iconify-icon></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Attachments and status</h3>
+                  <p class="m-0 dim small w-content">Files ride under the bubble as <code>.attachment</code> with their own <code>data-state</code>; the reply reports the outcome with a <code>.pill</code> per document.</p>
+                  <div class="stack g-4 small" style="max-width: 40rem">
+                    <div class="end stack g-2" style="max-width: 75%">
+                      <p class="end m-0 pw-3 ph-2 rounder bg bg-primary bg-1o">Here are my payslips for October and November.</p>
+                      <div class="end row wrap g-2">
+                        <div class="attachment small" data-state="done">
+                          <div class="media"><iconify-icon icon="lucide:file-text" width="14" height="14"></iconify-icon></div>
+                          <div class="content"><span class="title">payslip-oct.pdf</span><span class="description">PDF · 182 KB</span></div>
+                        </div>
+                        <div class="attachment small" data-state="uploading">
+                          <div class="media"><iconify-icon icon="lucide:file-text" width="14" height="14"></iconify-icon></div>
+                          <div class="content"><span class="title">payslip-nov.pdf</span><span class="description">Uploading · 64%</span></div>
+                        </div>
+                      </div>
+                      <small class="end tx-muted">Sam Taylor · 2:19 pm</small>
+                    </div>
+                    <div class="row top g-2">
+                      <figure class="avatar small" aria-label="Kōwhai assistant"><iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon></figure>
+                      <div class="stack g-2 fill min-w-0">
+                        <span><strong>Kōwhai assistant</strong> <small class="tx-muted">2:20 pm</small></span>
+                        <p class="m-0">Thanks, Sam. I’ve read the first one:</p>
+                        <div class="well stack g-2 p-3">
+                          <div class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="14" height="14" aria-hidden="true"></iconify-icon><span class="fill">October payslip · NZ$5,240 net</span><span class="pill success">Verified</span></div>
+                          <div class="row g-2"><iconify-icon class="tx-muted" icon="lucide:clock" width="14" height="14" aria-hidden="true"></iconify-icon><span class="fill">November payslip</span><span class="pill">Waiting</span></div>
+                          <div class="row g-2"><iconify-icon class="tx-warning" icon="lucide:alert-triangle" width="14" height="14" aria-hidden="true"></iconify-icon><span class="fill">Credit card statements</span><span class="pill warning">Missing</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Assistant replying</h3>
+                  <p class="m-0 dim small w-content">Skeleton lines hold the place of the answer; a <code>.spinner</code> line names the step in progress.</p>
+                  <div class="stack g-4 small" style="max-width: 40rem">
+                    <div class="row top g-2">
+                      <figure class="avatar small" aria-label="Kōwhai assistant"><iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon></figure>
+                      <div class="stack g-2 fill min-w-0" aria-busy="true" aria-live="polite">
+                        <span><strong>Kōwhai assistant</strong> <small class="tx-muted">now</small></span>
+                        <span class="row g-2 tx-muted"><span class="spinner" aria-hidden="true"></span>Checking your credit file with Centrix…</span>
+                        <span class="skeleton line"></span>
+                        <span class="skeleton line"></span>
+                        <span class="skeleton line" style="width: 60%"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Day separator and system note</h3>
+                  <div class="stack g-4 small" style="max-width: 40rem">
+                    <div class="hr tx-muted">Yesterday</div>
+                    <div class="row top g-2">
+                      <figure class="avatar small" aria-label="Jordan Lee"><abbr title="Jordan Lee">JL</abbr></figure>
+                      <div class="stack g-1 fill min-w-0">
+                        <span><strong>Jordan Lee</strong> <small class="tx-muted">Lending officer · 4:52 pm</small></span>
+                        <p class="m-0">I’ve picked up your application. Adding Alex as co-applicant should improve the rate.</p>
+                      </div>
+                    </div>
+                    <p class="row centered g-2 m-0 tx-muted"><iconify-icon icon="lucide:user-plus" width="14" height="14" aria-hidden="true"></iconify-icon>Alex Taylor joined as co-applicant · 5:03 pm</p>
+                    <div class="hr tx-muted">Today</div>
+                    <div class="end stack g-1" style="max-width: 75%">
+                      <p class="m-0 pw-3 ph-2 rounder bg bg-primary bg-1o">Great, Alex has uploaded their ID too.</p>
+                      <small class="end tx-muted">Sam Taylor · 9:12 am</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Inline request and reply</h3>
+                  <p class="m-0 dim small w-content">The thread hosts embedded-form cards as assistant messages, and ends on a one-line composer.</p>
+                  <div class="stack g-4 small" style="max-width: 40rem">
+                    <div class="row top g-2">
+                      <figure class="avatar small" aria-label="Kōwhai assistant"><iconify-icon icon="lucide:sparkles" width="16" height="16"></iconify-icon></figure>
+                      <div class="stack g-2 fill min-w-0">
+                        <span><strong>Kōwhai assistant</strong> <small class="tx-muted">9:14 am</small></span>
+                        <form class="card stack g-3" onsubmit="event.preventDefault()">
+                          <div class="row g-2">
+                            <iconify-icon class="tx-warning" icon="lucide:shield-check" width="16" height="16" aria-hidden="true"></iconify-icon>
+                            <strong class="fill">Run a credit check for both applicants?</strong>
+                            <span class="pill warning">Soft enquiry</span>
+                          </div>
+                          <fieldset class="stack g-1 m-0 p-0 nobd">
+                            <legend class="skip">Decision</legend>
+                            <label class="choice"><input type="radio" name="th-credit-check" checked /><span class="fill">Check Sam and Alex</span><kbd>1</kbd></label>
+                            <label class="choice"><input type="radio" name="th-credit-check" /><span class="fill">Check Sam only</span><kbd>2</kbd></label>
+                            <label class="choice danger"><input type="radio" name="th-credit-check" /><span class="fill">Not now</span><kbd>3</kbd></label>
+                          </fieldset>
+                          <div class="row g-2">
+                            <small class="fill tx-muted"><kbd>↵</kbd> confirm</small>
+                            <button class="primary compact">Confirm</button>
+                          </div>
+                        </form>
+                      </div>
+                    </div>
+                    <form class="composer row g-2 pw-2 ph-1 bd roundest" onsubmit="event.preventDefault()">
+                      <button type="button" class="ghost icon compact roundest" aria-label="Attach files"><iconify-icon icon="lucide:plus" width="16" height="16"></iconify-icon></button>
+                      <input class="blank fill p-0" type="text" aria-label="Message" placeholder="Message Kōwhai assistant…" />
+                      <button class="primary icon compact roundest" aria-label="Send"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>

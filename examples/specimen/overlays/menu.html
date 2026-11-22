@@ -1,6 +1,6 @@
             <section id="overlays-menu" class="stack g-4 p-8">
               <h2 class="h3 m-0">Menu</h2>
-              <p class="m-0 dim w-content">Triggered menus (<code>menu.popover[popover]</code> + <code>popovertarget</code>): item lists with icons, <code>kbd</code> hints, <code>hr</code> separators and <code>role="group"</code> sections; <code>danger</code>, <code>disabled</code> and checkable (<code>menuitemcheckbox</code>/<code>menuitemradio</code>) items; <code>.compact</code> rows.</p>
+              <p class="m-0 dim w-content">Triggered menus (<code>menu.popover[popover]</code> + <code>popovertarget</code>): item lists with icons, <code>kbd</code> hints, <code>hr</code> separators and <code>role="group"</code> sections; <code>danger</code>, <code>disabled</code> and checkable (<code>menuitemcheckbox</code>/<code>menuitemradio</code>) items; <code>.compact</code> rows and the shared text sizes.</p>
               <div class="stack g-5">
                 <div class="stack g-3">
                   <h3 class="h6 m-0">Variants</h3>
@@ -47,20 +47,98 @@
                         </menu>
                       </div>
                     </div>
+                    <div class="stack g-1">
+                      <span class="small b">Rich options</span>
+                      <div>
+                        <button type="button" class="outline" popovertarget="specimen-menu-rich">Share <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover" popover id="specimen-menu-rich" role="menu">
+                          <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon></span><span class="fill">Copy link<small>Anyone with the link can view</small></span><kbd>⌘L</kbd></button>
+                          <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:user-plus" width="16" height="16"></iconify-icon></span><span class="fill">Invite people<small>They can comment and edit</small></span></button>
+                          <button type="button" role="menuitem"><span class="media"><iconify-icon icon="lucide:file-down" width="16" height="16"></iconify-icon></span><span class="fill">Export as PDF<small>For the applicant's records</small></span></button>
+                        </menu>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stack g-1">
+                    <span class="small b">Static <code>.menu</code></span>
+                    <p class="m-0 dim small w-content">The same surface in the page flow, for command palettes and inline listboxes; <code>aria-selected</code> marks the keyboard-active option.</p>
+                    <div class="card menu p-1" role="listbox" aria-label="Move to" style="width: 18rem">
+                      <span class="small dim" role="presentation">Move to</span>
+                      <div role="option" aria-selected="true"><span class="media"><iconify-icon icon="lucide:inbox" width="16" height="16"></iconify-icon></span><span class="fill">New applications<small>12 waiting</small></span></div>
+                      <div role="option"><span class="media"><iconify-icon icon="lucide:search-check" width="16" height="16"></iconify-icon></span><span class="fill">In assessment<small>5 with an assessor</small></span></div>
+                      <div role="option"><span class="media"><iconify-icon icon="lucide:archive" width="16" height="16"></iconify-icon></span><span class="fill">Archive<small>Closed and declined</small></span></div>
+                    </div>
                   </div>
                 </div>
                 <div class="stack g-3">
                   <h3 class="h6 m-0">Sizes</h3>
-                  <p class="m-0 dim small w-content"><code>.compact</code> on the <code>menu</code> tightens every row (or put it on a single item).</p>
-                  <div>
-                    <button type="button" class="outline small" popovertarget="specimen-menu-compact">Compact menu <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
-                    <menu class="popover compact" popover id="specimen-menu-compact" role="menu">
-                      <button type="button" role="menuitem">Rename</button>
-                      <button type="button" role="menuitem">Duplicate</button>
-                      <button type="button" role="menuitem">Move to…</button>
-                      <hr />
-                      <button type="button" class="danger" role="menuitem">Delete</button>
-                    </menu>
+                  <p class="m-0 dim small w-content">Menus set type at the control size; the shared <code>.smaller</code>, <code>.small</code> and <code>.large</code> text sizes scale the whole menu. <code>.compact</code> on the <code>menu</code> tightens every row (or put it on a single item).</p>
+                  <div class="row wrap g-4">
+                    <div class="stack g-1">
+                      <span class="small b">Smaller</span>
+                      <div>
+                        <button type="button" class="outline smaller" popovertarget="specimen-menu-smaller">Actions <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover smaller" popover id="specimen-menu-smaller" role="menu">
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:pencil" width="16" height="16"></iconify-icon><span class="fill">Rename</span><kbd>F2</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:copy" width="16" height="16"></iconify-icon><span class="fill">Duplicate</span><kbd>Cmd+D</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:folder-input" width="16" height="16"></iconify-icon> Move to…</button>
+                          <hr />
+                          <button type="button" class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon> Delete</button>
+                        </menu>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Small</span>
+                      <div>
+                        <button type="button" class="outline small" popovertarget="specimen-menu-small">Actions <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover small" popover id="specimen-menu-small" role="menu">
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:pencil" width="16" height="16"></iconify-icon><span class="fill">Rename</span><kbd>F2</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:copy" width="16" height="16"></iconify-icon><span class="fill">Duplicate</span><kbd>Cmd+D</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:folder-input" width="16" height="16"></iconify-icon> Move to…</button>
+                          <hr />
+                          <button type="button" class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon> Delete</button>
+                        </menu>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Default</span>
+                      <div>
+                        <button type="button" class="outline" popovertarget="specimen-menu-default">Actions <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover" popover id="specimen-menu-default" role="menu">
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:pencil" width="16" height="16"></iconify-icon><span class="fill">Rename</span><kbd>F2</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:copy" width="16" height="16"></iconify-icon><span class="fill">Duplicate</span><kbd>Cmd+D</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:folder-input" width="16" height="16"></iconify-icon> Move to…</button>
+                          <hr />
+                          <button type="button" class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon> Delete</button>
+                        </menu>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Large</span>
+                      <div>
+                        <button type="button" class="outline large" popovertarget="specimen-menu-large">Actions <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover large" popover id="specimen-menu-large" role="menu">
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:pencil" width="16" height="16"></iconify-icon><span class="fill">Rename</span><kbd>F2</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:copy" width="16" height="16"></iconify-icon><span class="fill">Duplicate</span><kbd>Cmd+D</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:folder-input" width="16" height="16"></iconify-icon> Move to…</button>
+                          <hr />
+                          <button type="button" class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon> Delete</button>
+                        </menu>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Compact</span>
+                      <div>
+                        <button type="button" class="outline compact" popovertarget="specimen-menu-compact">Actions <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover compact" popover id="specimen-menu-compact" role="menu">
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:pencil" width="16" height="16"></iconify-icon><span class="fill">Rename</span><kbd>F2</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:copy" width="16" height="16"></iconify-icon><span class="fill">Duplicate</span><kbd>Cmd+D</kbd></button>
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:folder-input" width="16" height="16"></iconify-icon> Move to…</button>
+                          <hr />
+                          <button type="button" class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon> Delete</button>
+                        </menu>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div class="stack g-3">

@@ -1,0 +1,169 @@
+            <section id="navigation-stepper" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Stepper</h2>
+              <p class="m-0 dim w-content">An <code>ol.timeline</code> with one <code>li[aria-current="step"]</code>: earlier steps show as done (a check on a connected accent rail), the current one as a ring around a dot, and later ones as hollow rings. Only the current step is marked; a semantic class on one item recolors that step.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="row wrap g-8 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">With descriptions</span>
+                      <ol class="timeline" aria-label="Application progress">
+                        <li><div class="stack"><span>Eligibility</span><small class="tx-muted">Resident, over 18, steady income</small></div></li>
+                        <li><div class="stack"><span>Loan details</span><small class="tx-muted">$18,500 over 4 years</small></div></li>
+                        <li aria-current="step"><div class="stack"><strong>About you</strong><small class="tx-muted">Contact details and address</small></div></li>
+                        <li><div class="stack"><span class="tx-muted">Income and expenses</span><small class="tx-muted">About 5 minutes</small></div></li>
+                        <li><div class="stack"><span class="tx-muted">Review and sign</span><small class="tx-muted">Check everything, then sign</small></div></li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Labels only</span>
+                      <ol class="timeline" aria-label="Application progress">
+                        <li>Eligibility</li>
+                        <li>Loan details</li>
+                        <li aria-current="step"><strong>About you</strong></li>
+                        <li class="tx-muted">Income and expenses</li>
+                        <li class="tx-muted">Review and sign</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="row wrap g-8 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Default (primary)</span>
+                      <ol class="timeline small">
+                        <li>Documents</li>
+                        <li aria-current="step"><strong>Credit check</strong></li>
+                        <li class="tx-muted">Offer</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Whole list</span>
+                      <ol class="timeline small" style="--timeline-active: var(--color-success)">
+                        <li>Documents</li>
+                        <li aria-current="step"><strong>Credit check</strong></li>
+                        <li class="tx-muted">Offer</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Failed step</span>
+                      <ol class="timeline small">
+                        <li>Documents</li>
+                        <li class="danger" aria-current="step"><strong>Credit check</strong><br /><small class="tx-muted">We couldn't verify your address</small></li>
+                        <li class="tx-muted">Offer</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Needs attention</span>
+                      <ol class="timeline small">
+                        <li>Documents</li>
+                        <li class="warning">Credit check</li>
+                        <li aria-current="step"><strong>Offer</strong></li>
+                      </ol>
+                    </div>
+                  </div>
+                  <p class="m-0 dim small w-content">The step accent is <code>--timeline-active</code>: set it on the list to recolor every done and current step. A semantic class on an item (<code>li.danger</code>, <code>li.warning</code>) recolors only that step.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="row wrap g-8 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Regular</span>
+                      <ol class="timeline">
+                        <li>Loan details</li>
+                        <li aria-current="step"><strong>About you</strong></li>
+                        <li class="tx-muted">Review</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Small</span>
+                      <ol class="timeline small">
+                        <li>Loan details</li>
+                        <li aria-current="step"><strong>About you</strong></li>
+                        <li class="tx-muted">Review</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Smaller</span>
+                      <ol class="timeline smaller">
+                        <li>Loan details</li>
+                        <li aria-current="step"><strong>About you</strong></li>
+                        <li class="tx-muted">Review</li>
+                      </ol>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="row wrap g-8 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">First step</span>
+                      <ol class="timeline small">
+                        <li aria-current="step"><strong>Eligibility</strong></li>
+                        <li class="tx-muted">Loan details</li>
+                        <li class="tx-muted">About you</li>
+                        <li class="tx-muted">Review and sign</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Middle step</span>
+                      <ol class="timeline small">
+                        <li>Eligibility</li>
+                        <li aria-current="step"><strong>Loan details</strong></li>
+                        <li class="tx-muted">About you</li>
+                        <li class="tx-muted">Review and sign</li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Last step</span>
+                      <ol class="timeline small">
+                        <li>Eligibility</li>
+                        <li>Loan details</li>
+                        <li>About you</li>
+                        <li aria-current="step"><strong>Review and sign</strong></li>
+                      </ol>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Complete</span>
+                      <ol class="timeline small">
+                        <li>Eligibility</li>
+                        <li>Loan details</li>
+                        <li>About you</li>
+                        <li class="success" aria-current="step"><strong>Signed</strong></li>
+                      </ol>
+                    </div>
+                  </div>
+                  <p class="m-0 dim small w-content">Without an <code>aria-current</code> item the list is a plain timeline, so a finished flow keeps its last step current and colors it <code>.success</code>.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="card row stretch p-0 overflow-hidden">
+                    <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                      <strong>Personal loan</strong>
+                      <ol class="timeline small">
+                        <li>Eligibility</li>
+                        <li>Loan details</li>
+                        <li aria-current="step"><strong>About you</strong></li>
+                        <li class="tx-muted">Work</li>
+                        <li class="tx-muted">Income and expenses</li>
+                        <li class="tx-muted">Documents</li>
+                        <li class="tx-muted">Review and sign</li>
+                      </ol>
+                    </nav>
+                    <form class="fill stack g-5 pw-8 ph-6" onsubmit="event.preventDefault()">
+                      <hgroup class="stack g-2">
+                        <h4 class="h2">Where do you live?</h4>
+                        <p class="tx-muted">Your current home address in New Zealand.</p>
+                      </hgroup>
+                      <label class="field">Street address<input class="fit-w" value="14 Kōwhai Street" /></label>
+                      <div class="grid col-2 g-3">
+                        <label class="field">Suburb<input class="fit-w" value="Northcote" /></label>
+                        <label class="field">City<input class="fit-w" value="Auckland" /></label>
+                      </div>
+                      <div class="row end g-2"><button class="outline">Back</button><button class="primary">Continue</button></div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>

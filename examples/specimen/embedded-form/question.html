@@ -1,0 +1,62 @@
+            <section id="embedded-form-question" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Question</h2>
+              <p class="m-0 dim w-content">A typed answer asked inline in a thread: a header row naming the question, compact <code>.field</code>s with composite <code>.input</code>s (a <code>.prefix</code>, a <code>select.unit</code>) that set the format, a <code>kbd</code> hint footer and one primary action. Once sent, it collapses to a record of the answer.</p>
+              <div class="grid col-2 g-6 items-start">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Short answer</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-muted" icon="lucide:wallet" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">How much would you like to borrow?</strong>
+                      <button type="button" class="ghost icon compact" aria-label="Dismiss question"><iconify-icon icon="lucide:x" width="14" height="14"></iconify-icon></button>
+                    </div>
+                    <p class="m-0 tx-muted">An estimate is fine. Between $1,000 and $80,000.</p>
+                    <span class="input compact">
+                      <span class="prefix">$</span>
+                      <input type="text" inputmode="numeric" placeholder="15,000" aria-label="Amount to borrow" aria-controls="eq-amount-send" data-enables />
+                    </span>
+                    <div class="row g-2">
+                      <small class="fill tx-muted"><kbd>↵</kbd> answer · <kbd>esc</kbd> skip</small>
+                      <button type="button" class="ghost compact">Skip</button>
+                      <button id="eq-amount-send" class="primary compact" disabled>Answer</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Contact details</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-muted" icon="lucide:contact" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Where can we reach you?</strong>
+                      <span class="pill">2 of 2</span>
+                    </div>
+                    <label class="field"><span>Mobile number</span><span class="input compact"><select class="unit" aria-label="Country code"><option>+64</option><option>+61</option><option>+44</option></select><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="21 123 4567" /></span></label>
+                    <label class="field"><span>Email</span><span class="input compact"><span class="leading"><iconify-icon icon="lucide:mail" width="1.25em" height="1.25em"></iconify-icon></span><input type="email" inputmode="email" autocomplete="email" value="sam.taylor@example" aria-invalid="true" /></span><small class="hint">Check the address: it needs a domain such as <code>.co.nz</code>.</small></label>
+                    <div class="row g-2">
+                      <small class="fill tx-muted"><kbd>tab</kbd> next · <kbd>↵</kbd> send</small>
+                      <button class="primary compact">Send</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Answered</h3>
+                  <p class="m-0 dim small w-content">Once sent, the question collapses to the answer given, with a way to change it.</p>
+                  <div class="card stack g-1 small">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Borrowing $15,000</strong>
+                      <button type="button" class="ghost compact">Change</button>
+                    </div>
+                    <small class="tx-muted">Answered by Sam Taylor · 2:16 pm</small>
+                  </div>
+                  <div class="card stack g-1 small">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">+64 21 123 4567 · sam.taylor@example.co.nz</strong>
+                      <span class="pill success">Verified</span>
+                    </div>
+                    <small class="tx-muted">Answered by Sam Taylor · 2:18 pm</small>
+                  </div>
+                </div>
+              </div>
+            </section>

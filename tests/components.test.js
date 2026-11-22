@@ -149,9 +149,11 @@ describe("CSS-first components", () => {
 	});
 
 	test("interactive menu items expose a compact padding variant", () => {
-		expect(output).toContain(
-			"menu[popover]:popover-open :is(a, button, [role=menuitem]).compact",
-		);
+		// One scope for popover menus and static `.menu` surfaces, on items or the menu.
+		const scope = ":is(menu[popover]:popover-open, [popover]:popover-open menu, .menu)";
+		const items = ":is(a, button, [role=menuitem], [role=option])";
+		expect(output).toContain(`${scope} ${items}.compact`);
+		expect(output).toContain(`${scope}.compact ${items}`);
 		expect(output).toContain("padding: 0.35rem 0.5rem;");
 	});
 

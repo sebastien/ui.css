@@ -1,0 +1,133 @@
+            <section id="display-item" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Item</h2>
+              <p class="m-0 dim w-content"><code>.item</code> is a neutral row for one thing (a person, a property, a file): an optional leading <code>.media</code> tile or <code>.avatar</code>, a <code>.fill</code> label with a <code>small</code> second line, then details, status pills and one action. Rows stand apart in a <code>stack</code> or join in <code>.items</code>; <code>a.item</code> opens the thing.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-4 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Label only</span>
+                      <div class="item"><span class="fill">Personal loan application</span></div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Media tile and second line</span>
+                      <div class="item">
+                        <span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span>
+                        <span class="fill stack min-w-0"><span class="ellipsis">12 Kōwhai Street, Wellington</span><small class="tx-muted">Home · $650,000</small></span>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Avatar, detail and status</span>
+                      <div class="item">
+                        <figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure>
+                        <span class="fill stack min-w-0"><span>Alex Taylor</span><small class="tx-muted">Joint applicant</small></span>
+                        <small class="tx-muted nowrap">2 days ago</small>
+                        <span class="pill warning">Pending</span>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">With one action</span>
+                      <div class="item">
+                        <span class="media"><iconify-icon icon="lucide:file-text" width="20" height="20"></iconify-icon></span>
+                        <span class="fill stack min-w-0"><span class="ellipsis">Payslip, November</span><small class="tx-muted">PDF · 184 KB</small></span>
+                        <button type="button" class="ghost compact">Replace</button>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="m-0 dim small w-content">A button overlaps the row's padding, so rows with and without an action keep one height.</p>
+                  <div class="stack g-2 w-3bl">
+                    <span class="small b">Link rows</span>
+                    <div class="items">
+                      <a class="item" href="#display-item"><span class="media"><iconify-icon icon="lucide:id-card" width="20" height="20"></iconify-icon></span><span class="fill stack min-w-0"><span>Driver licence</span><small class="tx-muted">Uploaded 12 Nov</small></span><iconify-icon class="tx-muted" icon="lucide:chevron-right" width="16" height="16" aria-hidden="true"></iconify-icon></a>
+                      <a class="item" href="#display-item"><span class="media"><iconify-icon icon="lucide:landmark" width="20" height="20"></iconify-icon></span><span class="fill stack min-w-0"><span>Bank statement, October</span><small class="tx-muted">Uploaded 18 Nov</small></span><iconify-icon class="tx-muted" icon="lucide:chevron-right" width="16" height="16" aria-hidden="true"></iconify-icon></a>
+                    </div>
+                    <p class="m-0 dim small w-content"><code>a.item</code> gets a hover wash and a focus ring.</p>
+                  </div>
+                  <div class="grid col-2 g-4 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Apart, in a <code>stack</code></span>
+                      <ul class="stack g-2 m-0 p-0">
+                        <li class="item"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill">Sam Taylor</span><span class="pill success">Signed</span></li>
+                        <li class="item"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill">Alex Taylor</span><span class="pill warning">Pending</span></li>
+                        <li class="item"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill">Jordan Lee</span><span class="pill">Invited</span></li>
+                      </ul>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Joined, in <code>.items</code></span>
+                      <ul class="items">
+                        <li class="item"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill">Sam Taylor</span><span class="pill success">Signed</span></li>
+                        <li class="item"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill">Alex Taylor</span><span class="pill warning">Pending</span></li>
+                        <li class="item"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill">Jordan Lee</span><span class="pill">Invited</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="grid col-2 g-4 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Regular</span>
+                      <div class="item">
+                        <span class="media"><iconify-icon icon="lucide:car" width="20" height="20"></iconify-icon></span>
+                        <span class="fill stack min-w-0"><span>Toyota Corolla, 2019</span><small class="tx-muted">Vehicle · $14,500</small></span>
+                        <button type="button" class="ghost compact">Edit</button>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Expanded</span>
+                      <div class="item expanded">
+                        <span class="media"><iconify-icon icon="lucide:car" width="20" height="20"></iconify-icon></span>
+                        <span class="fill stack min-w-0"><span>Toyota Corolla, 2019</span><small class="tx-muted">Vehicle · $14,500</small></span>
+                        <button type="button" class="ghost compact">Edit</button>
+                      </div>
+                    </div>
+                    <div class="stack g-2 small">
+                      <span class="small b">Small text</span>
+                      <div class="item">
+                        <iconify-icon class="tx-muted" icon="lucide:file-text" width="16" height="16" aria-hidden="true"></iconify-icon>
+                        <span class="fill ellipsis">Loan agreement</span>
+                        <small class="tx-muted nowrap">22 Nov</small>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="m-0 dim small w-content"><code>.item.expanded</code> is the roomy row for guided flows: more padding, the card radius and a medium-weight label; secondary <code>small</code> lines stay regular. Compact lists sit in <code>.small</code> text.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="grid col-2 g-4 items-start">
+                    <div class="stack g-2">
+                      <span class="small b">Hidden rows in <code>.items</code></span>
+                      <ul class="items">
+                        <li class="item" hidden><span class="fill">Bank statement, September</span><span class="pill warning">Review</span></li>
+                        <li class="item"><span class="fill">Bank statement, October</span><span class="pill success">Checked</span></li>
+                        <li class="item"><span class="fill">Payslip, November</span><span class="pill success">Checked</span></li>
+                        <li class="item" hidden><span class="fill">Loan agreement</span><span class="pill">Signed</span></li>
+                      </ul>
+                      <p class="m-0 dim small w-content">The first and last rows are <code>[hidden]</code>; the edges follow the visible rows, with no doubled line or lost corner.</p>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Status pills</span>
+                      <div class="stack g-2">
+                        <div class="item"><span class="fill">Identity check</span><span class="pill success">Verified</span></div>
+                        <div class="item"><span class="fill">Credit check</span><span class="pill warning">In progress</span></div>
+                        <div class="item"><span class="fill">Income check</span><span class="pill danger">Failed</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <section class="card stack g-4 w-3bl" aria-labelledby="item-card-title">
+                    <hgroup class="stack g-1">
+                      <h4 id="item-card-title" class="h4 m-0">Who needs to sign</h4>
+                      <p class="m-0 tx-muted">Kōwhai Finance personal loan, $18,000 NZD over 4 years.</p>
+                    </hgroup>
+                    <ul class="items">
+                      <li class="item"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack min-w-0"><span>Sam Taylor</span><small class="tx-muted ellipsis">Applicant · signed today, 9:41</small></span><span class="pill success">Signed</span></li>
+                      <li class="item"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack min-w-0"><span>Alex Taylor</span><small class="tx-muted ellipsis">Joint applicant · signing on their phone</small></span><span class="pill warning">Waiting</span><button type="button" class="ghost compact">Remind</button></li>
+                      <li class="item"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack min-w-0"><span>Jordan Lee</span><small class="tx-muted ellipsis">Guarantor · invited yesterday</small></span><span class="pill">Invited</span><button type="button" class="ghost compact">Remind</button></li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </section>

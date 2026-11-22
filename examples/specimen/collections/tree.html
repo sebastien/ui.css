@@ -1,0 +1,85 @@
+            <section id="collections-tree" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Tree</h2>
+              <p class="m-0 dim w-content">Nested <code>details.tree</code> rows, indented one <code>--tree-indent</code> per level; add <code>.lined</code> to the root to rule the rows with a hairline. A node with children shows a <code>▸</code> that turns when open, a leaf shows a dot, and <code>summary[data-icon]</code> replaces the marker with a glyph of your own.</p>
+              <div class="stack g-5">
+                <div class="grid col-2 g-6 items-start">
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">File tree <code class="small">.lined</code></h3>
+                    <div class="card p-4 small" aria-label="Application documents">
+                      <details class="tree lined" open>
+                        <summary><iconify-icon icon="lucide:folder-open" width="14" height="14" aria-hidden="true"></iconify-icon> KF-20431 Sam Taylor</summary>
+                        <details class="tree" open>
+                          <summary><iconify-icon icon="lucide:folder-open" width="14" height="14" aria-hidden="true"></iconify-icon> Identity</summary>
+                          <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-image" width="14" height="14" aria-hidden="true"></iconify-icon> drivers-licence.jpg</summary></details>
+                          <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-text" width="14" height="14" aria-hidden="true"></iconify-icon> proof-of-address.pdf</summary></details>
+                        </details>
+                        <details class="tree" open>
+                          <summary><iconify-icon icon="lucide:folder-open" width="14" height="14" aria-hidden="true"></iconify-icon> Income</summary>
+                          <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-text" width="14" height="14" aria-hidden="true"></iconify-icon> payslip-october.pdf</summary></details>
+                          <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-text" width="14" height="14" aria-hidden="true"></iconify-icon> payslip-november.pdf</summary></details>
+                          <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-spreadsheet" width="14" height="14" aria-hidden="true"></iconify-icon> bank-statements.csv</summary></details>
+                        </details>
+                        <details class="tree">
+                          <summary><iconify-icon icon="lucide:folder" width="14" height="14" aria-hidden="true"></iconify-icon> Joint applicant</summary>
+                          <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-text" width="14" height="14" aria-hidden="true"></iconify-icon> alex-taylor-payslip.pdf</summary></details>
+                        </details>
+                        <details class="tree"><summary data-icon=""><iconify-icon icon="lucide:file-signature" width="14" height="14" aria-hidden="true"></iconify-icon> loan-agreement-draft.pdf</summary></details>
+                      </details>
+                    </div>
+                    <p class="m-0 dim small w-content">Leaves use an empty <code>data-icon</code> to keep the marker column blank, so file icons line up under their folder.</p>
+                  </div>
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">Document outline</h3>
+                    <nav class="card p-4" aria-label="Loan agreement outline">
+                      <details class="tree" open>
+                        <summary>Personal loan agreement</summary>
+                        <details class="tree" open>
+                          <summary>1. Your loan</summary>
+                          <details class="tree"><summary>1.1 Amount and term</summary></details>
+                          <details class="tree"><summary class="b tx-primary" aria-current="true">1.2 Interest rate</summary></details>
+                          <details class="tree"><summary>1.3 Fees</summary></details>
+                        </details>
+                        <details class="tree">
+                          <summary>2. Repayments</summary>
+                          <details class="tree"><summary>2.1 Fortnightly schedule</summary></details>
+                          <details class="tree"><summary>2.2 Paying early</summary></details>
+                        </details>
+                        <details class="tree">
+                          <summary>3. Hardship and missed payments</summary>
+                          <details class="tree"><summary>3.1 Asking for help</summary></details>
+                        </details>
+                        <details class="tree"><summary data-icon="✎">Signatures</summary></details>
+                      </details>
+                    </nav>
+                    <p class="m-0 dim small w-content">The current section is marked with <code>aria-current</code> and set in <code>.b.tx-primary</code>; the tree has no current-row style of its own.</p>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Permission picker</h3>
+                  <fieldset class="card stack g-3 p-4 m-0 w-content" aria-labelledby="tree-perm-title">
+                    <hgroup class="stack g-1">
+                      <h4 id="tree-perm-title" class="h5">What can Jordan Lee do?</h4>
+                      <p class="tx-muted small">Broker access to Kōwhai Finance applications. Ticking a group gives everything in it.</p>
+                    </hgroup>
+                    <div>
+                      <details class="tree lined" open>
+                        <summary><label><input type="checkbox" checked /> Applications</label></summary>
+                        <details class="tree"><summary><label><input type="checkbox" checked /> View applications</label></summary></details>
+                        <details class="tree"><summary><label><input type="checkbox" checked /> Create applications</label></summary></details>
+                        <details class="tree" open>
+                          <summary><label><input type="checkbox" /> Decisions</label></summary>
+                          <details class="tree"><summary><label><input type="checkbox" /> Approve loans up to $20,000</label></summary></details>
+                          <details class="tree"><summary><label><input type="checkbox" disabled /> Approve loans over $20,000 <small class="tx-muted">Credit team only</small></label></summary></details>
+                        </details>
+                      </details>
+                      <details class="tree lined">
+                        <summary><label><input type="checkbox" /> Customers</label></summary>
+                        <details class="tree"><summary><label><input type="checkbox" /> View contact details</label></summary></details>
+                        <details class="tree"><summary><label><input type="checkbox" /> Export customer data</label></summary></details>
+                      </details>
+                    </div>
+                    <div class="row end g-2"><button class="outline">Cancel</button><button class="primary">Save access</button></div>
+                  </fieldset>
+                </div>
+              </div>
+            </section>
