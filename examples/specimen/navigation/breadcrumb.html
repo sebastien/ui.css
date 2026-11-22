@@ -1,0 +1,71 @@
+            <section id="navigation-breadcrumb" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Breadcrumb</h2>
+              <p class="m-0 dim w-content"><code>ol.breadcrumbs</code> in a labelled <code>nav</code>: items wrap and are separated by a drawn chevron; mark the current item with <code>aria-current="page"</code>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="stack g-2">
+                    <span class="small b">Links with the current page</span>
+                    <nav aria-label="Breadcrumb">
+                      <ol class="breadcrumbs">
+                        <li><a href="#navigation-breadcrumb">Home</a></li>
+                        <li><a href="#navigation-breadcrumb">Projects</a></li>
+                        <li><a href="#navigation-breadcrumb">Oat Docs</a></li>
+                        <li aria-current="page"><strong>Breadcrumb</strong></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">With a leading icon</span>
+                    <nav aria-label="Breadcrumb, with icon">
+                      <ol class="breadcrumbs">
+                        <li><a href="#navigation-breadcrumb" aria-label="Home"><iconify-icon icon="lucide:house" width="16" height="16" aria-hidden="true"></iconify-icon></a></li>
+                        <li><a href="#navigation-breadcrumb">Settings</a></li>
+                        <li aria-current="page"><strong>Members</strong></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Collapsed middle</span>
+                    <nav aria-label="Breadcrumb, collapsed">
+                      <ol class="breadcrumbs">
+                        <li><a href="#navigation-breadcrumb">Home</a></li>
+                        <li><span class="dim" aria-label="Hidden levels">…</span></li>
+                        <li><a href="#navigation-breadcrumb">Invoices</a></li>
+                        <li aria-current="page"><strong>INV-0042</strong></li>
+                      </ol>
+                    </nav>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content">The trail follows the text size; the separator keeps its fixed size.</p>
+                  <nav aria-label="Breadcrumb, large" class="large">
+                    <ol class="breadcrumbs">
+                      <li><a href="#navigation-breadcrumb">Home</a></li>
+                      <li><a href="#navigation-breadcrumb">Projects</a></li>
+                      <li aria-current="page"><strong>Large</strong></li>
+                    </ol>
+                  </nav>
+                  <nav aria-label="Breadcrumb, small" class="small">
+                    <ol class="breadcrumbs">
+                      <li><a href="#navigation-breadcrumb">Home</a></li>
+                      <li><a href="#navigation-breadcrumb">Projects</a></li>
+                      <li aria-current="page"><strong>Small</strong></li>
+                    </ol>
+                  </nav>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <header class="stack g-1">
+                    <nav aria-label="Breadcrumb, page header" class="small dim">
+                      <ol class="breadcrumbs">
+                        <li><a href="#navigation-breadcrumb">Workspace</a></li>
+                        <li><a href="#navigation-breadcrumb">Clients</a></li>
+                      </ol>
+                    </nav>
+                    <h4 class="h4 m-0">Harbour &amp; Co.</h4>
+                  </header>
+                </div>
+              </div>
+            </section>

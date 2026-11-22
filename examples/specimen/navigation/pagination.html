@@ -1,0 +1,86 @@
+            <section id="navigation-pagination" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Pagination</h2>
+              <p class="m-0 dim w-content"><code>ol.pagination</code> of links (or <code>.button</code>s) joined into one bordered strip: page numbers are square cells, the first and last cells take roomier sides for previous/next, and <code>aria-current="page"</code> (or <code>.active</code>) fills the current page with the accent.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="stack g-2">
+                    <span class="small b">Previous and next</span>
+                    <nav aria-label="Pagination">
+                      <ol class="pagination">
+                        <li><a href="#navigation-pagination"><iconify-icon icon="lucide:chevron-left" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon>Previous</a></li>
+                        <li><a href="#navigation-pagination">1</a></li>
+                        <li><a href="#navigation-pagination">2</a></li>
+                        <li><a aria-current="page" href="#navigation-pagination">3</a></li>
+                        <li><a href="#navigation-pagination">4</a></li>
+                        <li><a href="#navigation-pagination">5</a></li>
+                        <li><a href="#navigation-pagination">Next<iconify-icon icon="lucide:chevron-right" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon></a></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Icon-only arrows, with a gap</span>
+                    <nav aria-label="Pagination, compact">
+                      <ol class="pagination">
+                        <li><a href="#navigation-pagination" aria-label="Previous page"><iconify-icon icon="lucide:chevron-left" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon></a></li>
+                        <li><a href="#navigation-pagination">1</a></li>
+                        <li><a aria-disabled="true">…</a></li>
+                        <li><a href="#navigation-pagination">11</a></li>
+                        <li><a aria-current="page" href="#navigation-pagination">12</a></li>
+                        <li><a href="#navigation-pagination">13</a></li>
+                        <li><a aria-disabled="true">…</a></li>
+                        <li><a href="#navigation-pagination">42</a></li>
+                        <li><a href="#navigation-pagination" aria-label="Next page"><iconify-icon icon="lucide:chevron-right" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon></a></li>
+                      </ol>
+                    </nav>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Buttons</span>
+                    <p class="m-0 dim small w-content">For in-page paging driven by script, use <code>button.button</code> cells and mark the current one <code>.active</code>.</p>
+                    <ol class="pagination" aria-label="Pages">
+                      <li><button type="button" class="button">First</button></li>
+                      <li><button type="button" class="button active" aria-pressed="true">1</button></li>
+                      <li><button type="button" class="button">2</button></li>
+                      <li><button type="button" class="button">3</button></li>
+                      <li><button type="button" class="button">Last</button></li>
+                    </ol>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <p class="m-0 dim small w-content">A semantic class on the list (or on one cell) sets the accent of the current page; the default is neutral.</p>
+                  <div class="row wrap g-4">
+                    <ol class="pagination primary" aria-label="Primary pagination"><li><a href="#navigation-pagination">1</a></li><li><a aria-current="page" href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">3</a></li></ol>
+                    <ol class="pagination secondary" aria-label="Secondary pagination"><li><a href="#navigation-pagination">1</a></li><li><a aria-current="page" href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">3</a></li></ol>
+                    <ol class="pagination success" aria-label="Success pagination"><li><a href="#navigation-pagination">1</a></li><li><a aria-current="page" href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">3</a></li></ol>
+                    <ol class="pagination warning" aria-label="Warning pagination"><li><a href="#navigation-pagination">1</a></li><li><a aria-current="page" href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">3</a></li></ol>
+                    <ol class="pagination danger" aria-label="Danger pagination"><li><a href="#navigation-pagination">1</a></li><li><a aria-current="page" href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">3</a></li></ol>
+                    <ol class="pagination" aria-label="Per-cell color pagination"><li><a href="#navigation-pagination">1</a></li><li><a class="tertiary" aria-current="page" href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">3</a></li></ol>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content">Cells are em-based, so the shared text sizes scale the strip.</p>
+                  <div class="row wrap g-4 items-center">
+                    <ol class="pagination large" aria-label="Large pagination"><li><a href="#navigation-pagination">Previous</a></li><li><a aria-current="page" href="#navigation-pagination">1</a></li><li><a href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">Next</a></li></ol>
+                    <ol class="pagination" aria-label="Regular pagination"><li><a href="#navigation-pagination">Previous</a></li><li><a aria-current="page" href="#navigation-pagination">1</a></li><li><a href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">Next</a></li></ol>
+                    <ol class="pagination small" aria-label="Small pagination"><li><a href="#navigation-pagination">Previous</a></li><li><a aria-current="page" href="#navigation-pagination">1</a></li><li><a href="#navigation-pagination">2</a></li><li><a href="#navigation-pagination">Next</a></li></ol>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="card row wrap g-3 items-center">
+                    <span class="small dim fill">Showing 21–30 of 412 invoices</span>
+                    <nav aria-label="Invoice pages">
+                      <ol class="pagination small">
+                        <li><a href="#navigation-pagination"><iconify-icon icon="lucide:chevron-left" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon>Previous</a></li>
+                        <li><a href="#navigation-pagination">2</a></li>
+                        <li><a aria-current="page" href="#navigation-pagination">3</a></li>
+                        <li><a href="#navigation-pagination">4</a></li>
+                        <li><a href="#navigation-pagination">Next<iconify-icon icon="lucide:chevron-right" width="1.25em" height="1.25em" aria-hidden="true"></iconify-icon></a></li>
+                      </ol>
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            </section>

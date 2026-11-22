@@ -1,0 +1,26 @@
+            <section id="inspector-paint" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Paint</h2>
+              <p class="m-0 dim w-content">Fill and stroke rows built from color inputs: actions stay quiet until the row is hovered or holds focus (<code>.hovered</code> on the row, <code>.hover-undim.dim</code> on the actions); a hidden paint dims its field, and differing fills show <em>Mixed</em>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Paint rows</h3>
+                  <div class="small stack g-2 w-2bl">
+                    <div class="row g-2 hovered">
+                      <span class="input compact fill"><input type="color" value="#3b82f6" aria-label="Fill 1 color" /><input value="3B82F6" spellcheck="false" aria-label="Fill 1 hex" /><input class="t-right" type="number" value="100" min="0" max="100" aria-label="Fill 1 opacity" style="flex: none; width: 3ch" /><span class="trailing">%</span></span>
+                      <button class="ghost icon compact hover-undim dim" type="button" aria-label="Hide fill 1"><iconify-icon icon="lucide:eye" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="ghost icon compact hover-undim dim" type="button" aria-label="Remove fill 1"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                    <div class="row g-2 hovered">
+                      <span class="input compact fill dim"><input type="color" value="#22c55e" aria-label="Fill 2 color" /><input value="22C55E" spellcheck="false" aria-label="Fill 2 hex" /><input class="t-right" type="number" value="40" min="0" max="100" aria-label="Fill 2 opacity" style="flex: none; width: 3ch" /><span class="trailing">%</span></span>
+                      <button class="ghost icon compact hover-undim dim" type="button" aria-label="Show fill 2"><iconify-icon icon="lucide:eye-off" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="ghost icon compact hover-undim dim" type="button" aria-label="Remove fill 2"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                    <div class="row g-2 hovered">
+                      <label class="input compact fill"><span class="leading"><iconify-icon icon="lucide:blend" width="1.25em" height="1.25em"></iconify-icon></span><input placeholder="Mixed" aria-label="Fill 3 color" /></label>
+                      <button class="ghost icon compact hover-undim dim" type="button" aria-label="Hide fill 3"><iconify-icon icon="lucide:eye" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="ghost icon compact hover-undim dim" type="button" aria-label="Remove fill 3"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

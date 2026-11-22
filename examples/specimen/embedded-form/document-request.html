@@ -1,0 +1,58 @@
+            <section id="embedded-form-document-request" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Document Request</h2>
+              <p class="m-0 dim w-content">Asking for a document mid-conversation: the acceptable documents as <code>.choice</code> rows, then Photo or Attach. Attached pages are <code>.attachment.small</code> chips, as in the composer, with Add page and a single Send.</p>
+              <div class="grid col-2 g-6 items-start">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Pick a document</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-muted" icon="lucide:file-up" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Proof of income</strong>
+                      <span class="pill warning">Needed</span>
+                    </div>
+                    <fieldset class="stack g-1 m-0 p-0 nobd">
+                      <legend class="pb-2 tx-muted">Which document can you share?</legend>
+                      <label class="choice"><input type="radio" name="em-doc" checked /><span class="fill">Bank statement</span><small class="tx-muted">last 3 months</small><kbd>1</kbd></label>
+                      <label class="choice"><input type="radio" name="em-doc" /><span class="fill">Payslips</span><small class="tx-muted">two most recent</small><kbd>2</kbd></label>
+                      <label class="choice"><input type="radio" name="em-doc" /><span class="fill">Tax summary</span><small class="tx-muted">last tax year</small><kbd>3</kbd></label>
+                    </fieldset>
+                    <div class="row g-2">
+                      <small class="fill tx-muted">PDF, JPG or PNG · up to 10 MB</small>
+                      <button type="button" class="ghost compact" data-pick aria-controls="em-photo"><iconify-icon icon="lucide:camera" width="14" height="14" aria-hidden="true"></iconify-icon>Photo</button>
+                      <button type="button" class="primary compact" data-pick aria-controls="em-file"><iconify-icon icon="lucide:paperclip" width="14" height="14" aria-hidden="true"></iconify-icon>Attach</button>
+                    </div>
+                    <input id="em-photo" type="file" accept="image/*" capture="environment" hidden data-pages-input="em-pages" />
+                    <input id="em-file" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="em-pages" />
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Attached pages</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-muted" icon="lucide:landmark" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Bank statement</strong>
+                      <button type="button" class="ghost icon compact" aria-label="Dismiss"><iconify-icon icon="lucide:x" width="14" height="14"></iconify-icon></button>
+                    </div>
+                    <p class="m-0 tx-muted">Is that every page? Statements are often 3 or 4 pages long.</p>
+                    <div id="em-pages" class="row wrap g-2" data-page-list aria-label="Attached pages">
+                      <div class="attachment small">
+                        <div class="media"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='22' height='5' rx='1'/%3E%3Crect x='7' y='22' width='46' height='2' rx='1'/%3E%3Crect x='7' y='28' width='40' height='2' rx='1'/%3E%3Crect x='7' y='34' width='46' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                        <div class="content"><span class="title">Page 1</span><span class="description">JPG · 1.2 MB</span></div>
+                        <div class="actions"><button type="button" class="action" aria-label="Remove page 1">×</button></div>
+                      </div>
+                      <div class="attachment small" data-state="uploading">
+                        <div class="media"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='46' height='2' rx='1'/%3E%3Crect x='7' y='15' width='40' height='2' rx='1'/%3E%3Crect x='7' y='25' width='46' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                        <div class="content"><span class="title">Page 2</span><span class="description">Uploading · 60%</span></div>
+                        <div class="actions"><button type="button" class="action" aria-label="Remove page 2">×</button></div>
+                      </div>
+                    </div>
+                    <div class="row g-2">
+                      <small class="fill tx-muted"><kbd>↵</kbd> send</small>
+                      <button type="button" class="ghost compact" data-pick aria-controls="em-page"><iconify-icon icon="lucide:plus" width="14" height="14" aria-hidden="true"></iconify-icon>Add page</button>
+                      <button class="primary compact">Send</button>
+                    </div>
+                    <input id="em-page" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="em-pages" />
+                  </form>
+                </div>
+              </div>
+            </section>

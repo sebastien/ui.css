@@ -1,0 +1,60 @@
+            <section id="embedded-form-signing" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Signing</h2>
+              <p class="m-0 dim w-content">Signing in a thread. One signer types their name. Several people take turns on a compact pad (Draw or Type): signed rows are marked, the selected row signs next, and someone signing on their own device waits in a static row.</p>
+              <div class="grid col-2 g-6 items-start">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Typed signature</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-muted" icon="lucide:pen-line" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Direct debit authority</strong>
+                      <small class="tx-muted">1 signature</small>
+                    </div>
+                    <p class="m-0 tx-muted">Lets Kōwhai Finance take $121 each week from your account ending 4821.</p>
+                    <label class="field">
+                      <span>Type your full name to sign</span>
+                      <input class="fit-w" type="text" autocomplete="name" placeholder="Sam Taylor" aria-controls="em-sign-typed" data-enables style="font-size: 1.5em; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                    </label>
+                    <div class="row g-2">
+                      <small class="fill tx-muted">Same effect as signing on paper.</small>
+                      <button id="em-sign-typed" class="primary compact" disabled>Sign</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sign in turn</h3>
+                  <form class="card stack g-3 small" data-sign onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-muted" icon="lucide:signature" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Loan agreement</strong>
+                      <small class="tx-muted">3 signatures</small>
+                    </div>
+                    <div class="stack g-1">
+                      <fieldset class="stack g-1 m-0 p-0 nobd" aria-label="Who's signing?">
+                        <label class="choice" data-signed><input type="radio" name="em-signer" value="Sam Taylor" data-signer /><span class="fill">Sam Taylor</span><small class="tx-muted">you</small><span class="pill success">Signed</span></label>
+                        <label class="choice"><input type="radio" name="em-signer" value="Alex Taylor" checked data-signer /><span class="fill">Alex Taylor</span><small class="tx-muted">co-applicant</small></label>
+                      </fieldset>
+                      <div class="item"><iconify-icon class="tx-muted" icon="lucide:clock" width="15" height="15" aria-hidden="true"></iconify-icon><span class="fill">Jordan Lee</span><small class="tx-muted">guarantor</small><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                    </div>
+                    <div class="row g-2">
+                      <span class="fill"><strong data-signer-name>Alex Taylor</strong>, sign below</span>
+                      <div class="selector toggle" role="group" aria-label="How to sign" data-pad-part>
+                        <button type="button" aria-pressed="true" data-mode="draw">Draw</button>
+                        <button type="button" aria-pressed="false" data-mode="type">Type</button>
+                      </div>
+                    </div>
+                    <div class="rel bd rounded overflow-hidden" style="height: 6.5rem; background-color: var(--color-raised)" data-pad>
+                      <canvas class="abs cover" style="width: 100%; height: 100%; touch-action: none; cursor: crosshair" role="img" aria-label="Signature drawing area"></canvas>
+                      <span class="abs row g-2 tx-subtle noev" style="left: 0.875rem; right: 0.875rem; bottom: 1.375rem; border-bottom: 1px dashed currentColor" aria-hidden="true">×</span>
+                      <span class="abs cover centered tx-subtle noev" data-pad-hint>Sign here</span>
+                      <input class="blank abs t-center" type="text" hidden placeholder="Type your full name" aria-label="Type your full name" autocomplete="name" style="left: 0.875rem; right: 0.875rem; bottom: 1.5rem; font-size: 1.5rem; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                    </div>
+                    <div class="row end g-2">
+                      <small class="fill tx-muted" data-pad-part>Same effect as signing on paper.</small>
+                      <button type="button" class="ghost compact" data-pad-clear data-pad-part>Clear</button>
+                      <button class="primary compact" disabled data-sign-submit>Sign as Alex Taylor</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>

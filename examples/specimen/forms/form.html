@@ -1,0 +1,28 @@
+            <section id="forms-form" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Form</h2>
+              <p class="m-0 dim w-content">Fields laid out on a <code>.grid.col-2</code> (<code>.span-2</code> for full-width rows), with the actions in a trailing row.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <form class="stack g-4" onsubmit="event.preventDefault()">
+                    <div class="grid col-2 g-3">
+                      <label class="field">Name<input class="fit-w" placeholder="Enter your name" /></label>
+                      <label class="field">Email<input class="fit-w" type="email" placeholder="you@example.com" /></label>
+                      <label class="field">Password<input class="fit-w" type="password" placeholder="Password" /><small class="hint">This is a small hint</small></label>
+                      <label class="field">Select<select class="fit-w"><option>Select an option</option><option>Option A</option><option>Option B</option></select></label>
+                      <label class="field span-2">Message
+                        <textarea class="fit-w" rows="3" placeholder="Your message..."></textarea>
+                      </label>
+                      <label class="field">File<input type="file" /></label>
+                      <label class="field">Date<input class="fit-w" type="date" /></label>
+                      <label class="field">Date and time<input class="fit-w" type="datetime-local" /></label>
+                      <label class="field">Disabled<input class="fit-w" disabled placeholder="Disabled" /><small class="hint">This is a hint</small></label>
+                    </div>
+                    <div class="row g-2 justify-end">
+                      <button type="reset" class="ghost">Reset</button>
+                      <button class="primary">Submit</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>

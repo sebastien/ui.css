@@ -1,0 +1,109 @@
+            <section id="controls-switch" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Switch</h2>
+              <p class="m-0 dim w-content"><code>input[type=checkbox][role=switch]</code> (or <code>input.toggle</code>): pill or square track (<code>--toggle-border-radius</code>), <code>rounded</code>, <code>shadow</code> knob, <code>outline</code>; a semantic class colors the on state; sizes from the text size, <code>smaller</code>, <code>smallest</code>; <code>disabled</code>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-3">
+                    <div class="stack g-2">
+                      <span class="small b">Default (flat)</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" /> Pill off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" checked /> Pill on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" /> Square off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" checked /> Square on</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Outline</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline" /> Pill off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline" checked /> Pill on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="outline" /> Square off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="outline" checked /> Square on</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Shadow</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="shadow" /> Notifications</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="shadow" checked /> Confabulation</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Class form</span>
+                      <label class="row g-2"><input class="toggle" type="checkbox" checked /> <code>input.toggle</code></label>
+                      <label class="row g-2"><input class="toggle rounded" type="checkbox" /> <code>input.toggle.rounded</code></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="grid col-2 g-3">
+                    <div class="stack g-2">
+                      <span class="small b">Filled</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="neutral" checked /> Neutral on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="primary" checked /> Primary on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="success" checked /> Success on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="warning" checked /> Warning on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="danger" checked /> Danger on</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Outline</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline primary" /> Primary off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded primary" checked /> Primary on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline success" checked /> Success on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded danger" checked /> Danger on</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content">The shared <code>.small</code> text size scales the em-based track and knob; <code>.smaller</code> and <code>.smallest</code> shrink the track itself.</p>
+                  <div class="grid col-4 g-3">
+                    <div class="stack g-2">
+                      <span class="small b">Default</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" checked /> Pill on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" checked /> Square on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="outline rounded primary" checked /> Primary on</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Small</span>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="small" /> Pill off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="small" checked /> Pill on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="small" /> Square off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" style="--toggle-border-radius: var(--radius)" class="small" checked /> Square on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="small outline rounded primary" checked /> Primary on</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Smaller</span>
+                      <label class="row middle g-2"><input class="toggle smaller" type="checkbox" checked /> Toggle</label>
+                      <label class="row middle g-2"><input type="checkbox" role="switch" class="smaller" checked /> Switch</label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Smallest</span>
+                      <label class="row middle g-2"><input class="toggle smallest" type="checkbox" checked /> Toggle</label>
+                      <label class="row middle g-2"><input type="checkbox" role="switch" class="smallest" checked /> Switch</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="grid col-2 g-3">
+                    <div class="stack g-2">
+                      <label class="row g-2"><input type="checkbox" role="switch" class="hover" /> Hover off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="hover" checked /> Hover on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="focus" checked /> Focus</label>
+                    </div>
+                    <div class="stack g-2">
+                      <label class="row g-2"><input type="checkbox" role="switch" disabled /> Disabled off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" checked disabled /> Disabled on</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="rounded" disabled /> Rounded off</label>
+                      <label class="row g-2"><input type="checkbox" role="switch" class="rounded" checked disabled /> Rounded on</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="card stack g-3 w-2bl">
+                    <label class="row g-2"><span class="fill">Two-factor authentication</span><input type="checkbox" role="switch" class="success" checked /></label>
+                    <label class="row g-2"><span class="fill">Login alerts</span><input type="checkbox" role="switch" checked /></label>
+                    <label class="row g-2"><span class="fill">Share usage data</span><input type="checkbox" role="switch" /></label>
+                  </div>
+                </div>
+              </div>
+            </section>

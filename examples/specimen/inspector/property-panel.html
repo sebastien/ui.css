@@ -1,0 +1,177 @@
+            <section id="inspector-property-panel" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Property Panel</h2>
+              <p class="m-0 dim w-content">Inspector panels composed from the controls above. <code>.small</code> on the panel scales every em-based control and gap down, and <code>.compact</code> on each control takes the compact row, so fields, swatches, segmented toggles and tag fields share one row height. The Variant switch previews both panels in every look; Crisp is the closest to pro tools.</p>
+              <div class="row top wrap g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Design panel</h3>
+                  <aside class="card p-0 small stack lined w-2bl" aria-label="Design properties">
+                    <div class="tabs compact pw-2" role="tablist" aria-label="Inspector mode">
+                      <button class="tab active" role="tab" aria-selected="true">Design</button>
+                      <button class="tab" role="tab" aria-selected="false">Prototype</button>
+                    </div>
+                    <section class="stack g-2 p-3">
+                      <header class="row g-2">
+                        <h4 class="h6 m-0 fill">Frame</h4>
+                        <button class="onoff icon compact" type="button" aria-pressed="true" aria-label="Constrain proportions" aria-controls="pp-width pp-height" data-lock><iconify-icon icon="lucide:link-2" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </header>
+                      <div class="grid col-2 g-2">
+                        <label class="input compact"><span class="leading">W</span><input id="pp-width" type="number" value="320" min="0" aria-label="Width" /></label>
+                        <label class="input compact"><span class="leading">H</span><input id="pp-height" type="number" value="200" min="0" aria-label="Height" /></label>
+                        <label class="input compact"><span class="leading">X</span><input type="number" value="120" aria-label="X position" /></label>
+                        <label class="input compact"><span class="leading">Y</span><input type="number" value="48" aria-label="Y position" /></label>
+                        <label class="input compact"><span class="leading"><iconify-icon icon="lucide:rotate-cw" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="0" aria-label="Rotation" /><span class="trailing">°</span></label>
+                        <label class="input compact"><span class="leading"><iconify-icon icon="lucide:square-round-corner" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="8" min="0" aria-label="Corner radius" /></label>
+                      </div>
+                    </section>
+                    <section class="stack g-2 p-3">
+                      <header class="row g-2">
+                        <h4 class="h6 m-0 fill">Auto layout</h4>
+                        <button class="ghost icon compact" type="button" aria-label="Remove auto layout"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </header>
+                      <div class="grid col-2 g-2">
+                        <div class="selector toggle compact stretch span-2" role="group" aria-label="Direction">
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Vertical"><iconify-icon icon="lucide:arrow-down" width="1.25em" height="1.25em"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="true" aria-label="Horizontal"><iconify-icon icon="lucide:arrow-right" width="1.25em" height="1.25em"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Wrap"><iconify-icon icon="lucide:wrap-text" width="1.25em" height="1.25em"></iconify-icon></button>
+                        </div>
+                        <label class="input compact"><span class="leading"><iconify-icon icon="lucide:move-horizontal" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="16" min="0" aria-label="Gap" /></label>
+                        <label class="input compact"><span class="leading"><iconify-icon icon="lucide:square-dashed" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="24" min="0" aria-label="Padding" /></label>
+                      </div>
+                    </section>
+                    <section class="stack g-2 p-3">
+                      <header class="row g-2">
+                        <h4 class="h6 m-0 fill">Appearance</h4>
+                        <button class="ghost icon compact" type="button" aria-label="Hide layer"><iconify-icon icon="lucide:eye" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </header>
+                      <div class="grid col-2 g-2">
+                        <label class="input compact progress"><span class="leading"><iconify-icon icon="lucide:blend" width="1.25em" height="1.25em"></iconify-icon></span><input type="range" min="0" max="100" value="100" aria-label="Opacity" aria-valuetext="100%" /><span class="trailing" data-unit="%">100%</span></label>
+                        <select class="compact" aria-label="Blend mode"><option>Normal</option><option>Multiply</option><option>Screen</option><option>Overlay</option></select>
+                      </div>
+                    </section>
+                    <section class="stack g-2 p-3">
+                      <header class="row g-2">
+                        <h4 class="h6 m-0 fill">Fill</h4>
+                        <button class="ghost icon compact" type="button" aria-label="Add fill"><iconify-icon icon="lucide:plus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </header>
+                      <div class="row g-2 hovered">
+                        <span class="input compact fill"><input type="color" value="#3b82f6" aria-label="Fill color" /><input value="3B82F6" spellcheck="false" aria-label="Fill hex" /><input class="t-right" type="number" value="100" min="0" max="100" aria-label="Fill opacity" style="flex: none; width: 3ch" /><span class="trailing">%</span></span>
+                        <button class="ghost icon compact hover-undim dim" type="button" aria-label="Hide fill"><iconify-icon icon="lucide:eye" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="ghost icon compact hover-undim dim" type="button" aria-label="Remove fill"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </div>
+                    </section>
+                    <section class="stack g-2 p-3">
+                      <header class="row g-2">
+                        <h4 class="h6 m-0 fill">Stroke</h4>
+                        <button class="ghost icon compact" type="button" aria-label="Add stroke"><iconify-icon icon="lucide:plus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </header>
+                      <div class="row g-2 hovered">
+                        <span class="input compact fill"><input type="color" value="#0f172a" aria-label="Stroke color" /><input value="0F172A" spellcheck="false" aria-label="Stroke hex" /><input class="t-right" type="number" value="12" min="0" max="100" aria-label="Stroke opacity" style="flex: none; width: 3ch" /><span class="trailing">%</span></span>
+                        <button class="ghost icon compact hover-undim dim" type="button" aria-label="Hide stroke"><iconify-icon icon="lucide:eye" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="ghost icon compact hover-undim dim" type="button" aria-label="Remove stroke"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </div>
+                      <div class="grid col-2 g-2">
+                        <label class="input compact"><span class="leading"><iconify-icon icon="lucide:menu" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="1" min="0" aria-label="Stroke weight" /></label>
+                        <select class="compact" aria-label="Stroke position"><option>Inside</option><option>Center</option><option>Outside</option></select>
+                      </div>
+                    </section>
+                    <section class="stack g-2 p-3">
+                      <header class="row g-2">
+                        <h4 class="h6 m-0 fill">Effects</h4>
+                        <button class="ghost icon compact" type="button" aria-label="Add effect"><iconify-icon icon="lucide:plus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </header>
+                      <div class="row g-2 hovered">
+                        <select class="compact fill" aria-label="Effect"><option>Drop shadow</option><option>Inner shadow</option><option>Layer blur</option><option>Background blur</option></select>
+                        <button class="ghost icon compact hover-undim dim" type="button" aria-label="Hide effect"><iconify-icon icon="lucide:eye" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="ghost icon compact hover-undim dim" type="button" aria-label="Remove effect"><iconify-icon icon="lucide:minus" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </div>
+                    </section>
+                  </aside>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Style panel</h3>
+                  <aside class="card p-0 small stack lined w-2bl" aria-label="Style properties">
+                    <div class="tabs compact pw-2" role="tablist" aria-label="Panel">
+                      <button class="tab active" role="tab" aria-selected="true">Style</button>
+                      <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      <button class="tab" role="tab" aria-selected="false">Interactions</button>
+                    </div>
+                    <div class="stack g-2 p-3">
+                      <div class="row g-2">
+                        <small class="tx-muted fill">Selector</small>
+                        <select class="compact" aria-label="State" style="width: auto"><option>None</option><option>Hover</option><option>Pressed</option><option>Focused</option></select>
+                      </div>
+                      <div class="tags compact"><span class="tag primary">card<button aria-label="Remove card">×</button></span><span class="tag">featured<button aria-label="Remove featured">×</button></span><input aria-label="Add a class" /></div>
+                    </div>
+                    <details open>
+                      <summary class="row g-2 p-3 pointer"><iconify-icon class="open-rotate r-90 tx-muted" icon="lucide:chevron-right" width="1.25em" height="1.25em"></iconify-icon><h4 class="h6 m-0">Layout</h4></summary>
+                      <div class="grid g-2 pw-3 pb-3 items-middle" style="grid-template-columns: auto minmax(0, 1fr)">
+                        <small class="tx-muted">Display</small>
+                        <div class="selector toggle compact stretch" role="group" aria-label="Display">
+                          <button type="button" aria-pressed="false">Block</button>
+                          <button type="button" aria-pressed="true">Flex</button>
+                          <button type="button" aria-pressed="false">Grid</button>
+                          <button type="button" aria-pressed="false">None</button>
+                        </div>
+                        <small class="tx-muted">Direction</small>
+                        <div class="selector toggle compact stretch" role="group" aria-label="Direction">
+                          <button class="icon" type="button" aria-pressed="true" aria-label="Horizontal"><iconify-icon icon="lucide:arrow-right" width="1.25em" height="1.25em"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Vertical"><iconify-icon icon="lucide:arrow-down" width="1.25em" height="1.25em"></iconify-icon></button>
+                        </div>
+                        <small class="tx-muted">Align</small>
+                        <div class="selector toggle compact stretch" role="group" aria-label="Align items">
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Start"><iconify-icon icon="lucide:align-start-horizontal" width="1.25em" height="1.25em"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="true" aria-label="Center"><iconify-icon icon="lucide:align-center-horizontal" width="1.25em" height="1.25em"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="false" aria-label="End"><iconify-icon icon="lucide:align-end-horizontal" width="1.25em" height="1.25em"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Stretch"><iconify-icon icon="lucide:stretch-vertical" width="1.25em" height="1.25em"></iconify-icon></button>
+                        </div>
+                      </div>
+                    </details>
+                    <details open>
+                      <summary class="row g-2 p-3 pointer"><iconify-icon class="open-rotate r-90 tx-muted" icon="lucide:chevron-right" width="1.25em" height="1.25em"></iconify-icon><h4 class="h6 m-0">Spacing</h4></summary>
+                      <div class="pw-3 pb-3">
+                        <div class="rel grid g-1 p-1 rounded bg bg-neutral bg-1o items-middle" role="group" aria-label="Margin" style="grid-template-columns: auto minmax(0, 1fr) auto; justify-items: center">
+                          <span class="abs to-tl p-1 tx-muted caps smaller">Margin</span>
+                          <span></span><input class="ghost tight nospin t-center" type="number" value="0" aria-label="Margin top" style="width: 2.5em" /><span></span>
+                          <input class="ghost tight nospin t-center" type="number" value="0" aria-label="Margin left" style="width: 2.5em" />
+                          <div class="rel grid g-1 p-1 rounded bd fit-w items-middle" role="group" aria-label="Padding" style="grid-template-columns: auto minmax(0, 1fr) auto; justify-items: center">
+                            <span class="abs to-tl p-1 tx-muted caps smaller">Padding</span>
+                            <span></span><input class="ghost tight nospin t-center" type="number" value="16" aria-label="Padding top" style="width: 2.5em" /><span></span>
+                            <input class="ghost tight nospin t-center" type="number" value="24" aria-label="Padding left" style="width: 2.5em" />
+                            <span class="bd dashed rounded fit-w" style="height: 1.5em" aria-hidden="true"></span>
+                            <input class="ghost tight nospin t-center" type="number" value="24" aria-label="Padding right" style="width: 2.5em" />
+                            <span></span><input class="ghost tight nospin t-center" type="number" value="16" aria-label="Padding bottom" style="width: 2.5em" /><span></span>
+                          </div>
+                          <input class="ghost tight nospin t-center" type="number" value="0" aria-label="Margin right" style="width: 2.5em" />
+                          <span></span><input class="ghost tight nospin t-center" type="number" value="0" aria-label="Margin bottom" style="width: 2.5em" /><span></span>
+                        </div>
+                      </div>
+                    </details>
+                    <details open>
+                      <summary class="row g-2 p-3 pointer"><iconify-icon class="open-rotate r-90 tx-muted" icon="lucide:chevron-right" width="1.25em" height="1.25em"></iconify-icon><h4 class="h6 m-0">Size</h4></summary>
+                      <div class="grid col-2 g-2 pw-3 pb-3">
+                        <div class="stack g-1"><small class="tx-muted">Width</small><span class="input compact"><input type="number" value="100" min="0" aria-label="Width" /><select aria-label="Width unit"><option>px</option><option selected>%</option><option>vw</option><option>em</option></select></span></div>
+                        <div class="stack g-1"><small class="tx-muted">Height</small><span class="input compact"><input type="number" value="640" min="0" aria-label="Height" /><select aria-label="Height unit"><option>px</option><option>%</option><option>vh</option><option>em</option></select></span></div>
+                        <div class="stack g-1"><small class="tx-muted">Min W</small><span class="input compact"><input type="number" value="0" min="0" aria-label="Minimum width" /><select aria-label="Minimum width unit"><option>px</option><option>%</option><option>vw</option><option>em</option></select></span></div>
+                        <div class="stack g-1"><small class="tx-muted">Max W</small><span class="input compact"><input type="number" value="1200" min="0" aria-label="Maximum width" /><select aria-label="Maximum width unit"><option>px</option><option>%</option><option>vw</option><option>em</option></select></span></div>
+                      </div>
+                    </details>
+                    <details>
+                      <summary class="row g-2 p-3 pointer"><iconify-icon class="open-rotate r-90 tx-muted" icon="lucide:chevron-right" width="1.25em" height="1.25em"></iconify-icon><h4 class="h6 m-0">Typography</h4></summary>
+                      <div class="stack g-2 pw-3 pb-3">
+                        <select class="compact" aria-label="Font family"><option>Inter</option><option>IBM Plex Sans</option><option>Source Serif 4</option></select>
+                        <div class="grid col-2 g-2">
+                          <select class="compact" aria-label="Font weight"><option>Regular</option><option selected>Medium</option><option>Semibold</option></select>
+                          <span class="input compact"><input type="number" value="16" min="1" aria-label="Font size" /><select aria-label="Font size unit"><option>px</option><option>em</option><option>rem</option></select></span>
+                        </div>
+                      </div>
+                    </details>
+                    <details>
+                      <summary class="row g-2 p-3 pointer"><iconify-icon class="open-rotate r-90 tx-muted" icon="lucide:chevron-right" width="1.25em" height="1.25em"></iconify-icon><h4 class="h6 m-0">Backgrounds</h4></summary>
+                      <div class="pw-3 pb-3">
+                        <span class="input compact"><input type="color" value="#ffffff" aria-label="Background color" /><input value="FFFFFF" spellcheck="false" aria-label="Background hex" /></span>
+                      </div>
+                    </details>
+                  </aside>
+                </div>
+              </div>
+            </section>

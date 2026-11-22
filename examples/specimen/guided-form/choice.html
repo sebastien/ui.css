@@ -1,0 +1,92 @@
+            <section id="guided-form-choice" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Choice</h2>
+              <p class="m-0 dim w-content">One question per screen answered by picking: <code>.choice.expanded</code> rows as tap targets, led by a <code>.media</code> icon tile with the control at the end. A single choice moves on by itself; anything else confirms with one full-width action. Section progress is an <code>ol.timeline</code> that becomes a stepper once one item is <code>aria-current="step"</code>.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Single choice</h3>
+                  <div class="card row stretch p-0 overflow-hidden">
+                    <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                      <strong>Personal loan</strong>
+                      <ol class="timeline small">
+                        <li>Eligibility</li>
+                        <li aria-current="step"><strong>Loan details</strong></li>
+                        <li class="tx-muted">About you</li>
+                        <li class="tx-muted">Work</li>
+                        <li class="tx-muted">Income and expenses</li>
+                        <li class="tx-muted">Documents</li>
+                        <li class="tx-muted">Review and sign</li>
+                      </ol>
+                    </nav>
+                    <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
+                      <div class="row g-3">
+                        <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                        <progress class="fill primary" value="3" max="19" aria-label="Application progress"></progress>
+                        <small class="tx-muted nowrap">3 of 19</small>
+                      </div>
+                      <hgroup class="stack g-2">
+                        <h4 id="gq-purpose" class="h1">What's the loan for?</h4>
+                        <p class="tx-muted">Pick the closest match. You can change it later.</p>
+                      </hgroup>
+                      <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-purpose">
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:car" width="20" height="20"></iconify-icon></span><span class="fill">A car</span><input type="radio" name="gq-purpose" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:hammer" width="20" height="20"></iconify-icon></span><span class="fill">Home renovation</span><input type="radio" name="gq-purpose" checked /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:layers" width="20" height="20"></iconify-icon></span><span class="fill">Combining debts</span><input type="radio" name="gq-purpose" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:plane" width="20" height="20"></iconify-icon></span><span class="fill">Travel</span><input type="radio" name="gq-purpose" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:heart" width="20" height="20"></iconify-icon></span><span class="fill">Wedding</span><input type="radio" name="gq-purpose" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:graduation-cap" width="20" height="20"></iconify-icon></span><span class="fill">Study</span><input type="radio" name="gq-purpose" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:stethoscope" width="20" height="20"></iconify-icon></span><span class="fill">Medical</span><input type="radio" name="gq-purpose" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:ellipsis" width="20" height="20"></iconify-icon></span><span class="fill">Something else</span><input type="radio" name="gq-purpose" /></label>
+                      </fieldset>
+                      <small class="tx-muted">Choosing an answer takes you to the next question.</small>
+                    </form>
+                  </div>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">Ranked choice</h3>
+                    <form class="card stack g-5 p-6" data-ranked onsubmit="event.preventDefault()">
+                      <div class="row g-3">
+                        <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                        <progress class="fill primary" value="4" max="19" aria-label="Application progress"></progress>
+                        <small class="tx-muted nowrap">4 of 19</small>
+                      </div>
+                      <hgroup class="stack g-2">
+                        <h4 id="gq-priorities" class="h2">What matters most to you?</h4>
+                        <p class="row g-2 tx-muted"><span class="fill">Pick in order of importance. You don't have to pick them all.</span><button type="button" class="ghost compact" data-clear>Clear</button></p>
+                      </hgroup>
+                      <fieldset class="stack g-2 m-0 p-0 nobd" aria-labelledby="gq-priorities">
+                        <label class="choice expanded"><span class="fill">Low repayments</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                        <label class="choice expanded"><span class="fill">The best rate</span><span class="count primary">1</span><input type="checkbox" checked /></label>
+                        <label class="choice expanded"><span class="fill">A fast decision</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                        <label class="choice expanded"><span class="fill">Paying it off early</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                      </fieldset>
+                      <button class="primary large">Continue</button>
+                    </form>
+                  </div>
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">Yes or no, with a follow-up</h3>
+                    <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                      <div class="row g-3">
+                        <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                        <progress class="fill primary" value="9" max="19" aria-label="Application progress"></progress>
+                        <small class="tx-muted nowrap">9 of 19</small>
+                      </div>
+                      <hgroup class="stack g-2">
+                        <h4 id="gq-home" class="h2">Do you own your home?</h4>
+                        <p class="tx-muted">Including with a mortgage.</p>
+                      </hgroup>
+                      <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-home" data-reveal="gq-home-value">
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span><span class="fill">Yes</span><input type="radio" name="gq-home" value="yes" checked /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:key-round" width="20" height="20"></iconify-icon></span><span class="fill">No, I rent</span><input type="radio" name="gq-home" value="no" /></label>
+                      </fieldset>
+                      <label id="gq-home-value" class="field">
+                        <span>Roughly what is it worth?</span>
+                        <span class="input large"><span class="prefix">$</span><input type="text" inputmode="numeric" placeholder="650,000" /></span>
+                        <small class="hint">Your best guess. We don't check this.</small>
+                      </label>
+                      <button class="primary large">Continue</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>

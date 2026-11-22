@@ -1,0 +1,106 @@
+            <section id="guided-form-document-request" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Document Request</h2>
+              <p class="m-0 dim w-content">Paperwork as guided steps: pick a document (<code>.choice.expanded</code> rows with a status <code>.pill</code>), upload it as a photo or a file into a dashed drop area, then add more pages as <code>.attachment.vertical.small</code> thumbnails.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Pick a document</h3>
+                  <div class="card row stretch p-0 overflow-hidden">
+                    <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                      <strong>Personal loan</strong>
+                      <ol class="timeline small">
+                        <li>Eligibility</li>
+                        <li>Loan details</li>
+                        <li>About you</li>
+                        <li>Work</li>
+                        <li>Income and expenses</li>
+                        <li aria-current="step"><strong>Documents</strong></li>
+                        <li class="tx-muted">Review and sign</li>
+                      </ol>
+                    </nav>
+                    <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
+                      <div class="row g-3">
+                        <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                        <progress class="fill primary" value="15" max="19" aria-label="Application progress"></progress>
+                        <small class="tx-muted nowrap">15 of 19</small>
+                      </div>
+                      <hgroup class="stack g-2">
+                        <h4 id="gq-doc" class="h1">Which document would you like to upload?</h4>
+                        <p class="tx-muted">We have your proof of identity. We still need proof of income.</p>
+                      </hgroup>
+                      <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-doc">
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:id-card" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Driver licence</span><small class="tx-muted">Front and back</small></span><span class="pill success">Uploaded</span><input type="radio" name="gq-doc" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:book-user" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Passport</span><small class="tx-muted">The photo page</small></span><input type="radio" name="gq-doc" /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:landmark" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Bank statement</span><small class="tx-muted">Last 3 months, every page</small></span><input type="radio" name="gq-doc" checked /></label>
+                        <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:receipt-text" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Payslips</span><small class="tx-muted">Your two most recent</small></span><input type="radio" name="gq-doc" /></label>
+                      </fieldset>
+                      <small class="tx-muted">Choosing a document takes you to the upload.</small>
+                    </form>
+                  </div>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">Upload</h3>
+                    <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                      <div class="row g-3">
+                        <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                        <progress class="fill primary" value="16" max="19" aria-label="Application progress"></progress>
+                        <small class="tx-muted nowrap">16 of 19</small>
+                      </div>
+                      <hgroup class="stack g-2">
+                        <h4 class="h2">Upload your bank statement</h4>
+                        <p class="tx-muted">A PDF from your bank's website, or a clear photo of each page.</p>
+                      </hgroup>
+                      <div class="stack g-4 centered t-center p-6 bd dashed rounder">
+                        <iconify-icon class="tx-muted" icon="lucide:file-up" width="28" height="28" aria-hidden="true"></iconify-icon>
+                        <div class="stack g-1">
+                          <strong>Drop your statement here</strong>
+                          <small class="tx-muted">PDF, JPG or PNG, up to 10 MB</small>
+                        </div>
+                        <div class="row wrap g-2 centered">
+                          <button type="button" class="outline" data-pick aria-controls="gq-photo"><iconify-icon icon="lucide:camera" width="16" height="16" aria-hidden="true"></iconify-icon>Take a photo</button>
+                          <button type="button" class="primary" data-pick aria-controls="gq-file"><iconify-icon icon="lucide:upload" width="16" height="16" aria-hidden="true"></iconify-icon>Choose a file</button>
+                        </div>
+                        <input id="gq-photo" type="file" accept="image/*" capture="environment" hidden data-pages-input="gq-pages" />
+                        <input id="gq-file" type="file" accept="application/pdf,image/*" hidden data-pages-input="gq-pages" />
+                      </div>
+                      <ul class="stack g-2 small tx-muted">
+                        <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>All four corners in view</li>
+                        <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>No glare or shadows</li>
+                        <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>Your name and the dates are readable</li>
+                      </ul>
+                    </form>
+                  </div>
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">More pages</h3>
+                    <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                      <div class="row g-3">
+                        <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                        <progress class="fill primary" value="17" max="19" aria-label="Application progress"></progress>
+                        <small class="tx-muted nowrap">17 of 19</small>
+                      </div>
+                      <hgroup class="stack g-2">
+                        <h4 class="h2">Does it have more pages?</h4>
+                        <p class="tx-muted">Add every page, in order. Statements are often 3 or 4 pages long.</p>
+                      </hgroup>
+                      <div id="gq-pages" class="row wrap g-3" data-page-list aria-label="Uploaded pages">
+                        <div class="attachment vertical small">
+                          <div class="media" style="aspect-ratio: 3 / 4"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='22' height='5' rx='1'/%3E%3Crect x='7' y='22' width='46' height='2' rx='1'/%3E%3Crect x='7' y='28' width='40' height='2' rx='1'/%3E%3Crect x='7' y='34' width='46' height='2' rx='1'/%3E%3Crect x='7' y='44' width='46' height='2' rx='1'/%3E%3Crect x='7' y='50' width='34' height='2' rx='1'/%3E%3Crect x='7' y='60' width='46' height='2' rx='1'/%3E%3Crect x='7' y='66' width='28' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                          <div class="content"><span class="title">Page 1</span><span class="description">JPG · 1.2 MB</span></div>
+                          <div class="actions"><button type="button" class="action" aria-label="Remove page 1">×</button></div>
+                        </div>
+                        <div class="attachment vertical small" data-state="uploading">
+                          <div class="media" style="aspect-ratio: 3 / 4"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='46' height='2' rx='1'/%3E%3Crect x='7' y='15' width='40' height='2' rx='1'/%3E%3Crect x='7' y='25' width='46' height='2' rx='1'/%3E%3Crect x='7' y='31' width='46' height='2' rx='1'/%3E%3Crect x='7' y='37' width='30' height='2' rx='1'/%3E%3Crect x='7' y='47' width='46' height='2' rx='1'/%3E%3Crect x='7' y='53' width='38' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                          <div class="content"><span class="title">Page 2</span><span class="description">Uploading · 60%</span></div>
+                          <div class="actions"><button type="button" class="action" aria-label="Remove page 2">×</button></div>
+                        </div>
+                      </div>
+                      <div class="stack g-3">
+                        <button type="button" class="outline large" data-pick aria-controls="gq-page"><iconify-icon icon="lucide:plus" width="18" height="18" aria-hidden="true"></iconify-icon>Add another page</button>
+                        <input id="gq-page" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="gq-pages" />
+                        <button class="primary large">That's every page</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </section>

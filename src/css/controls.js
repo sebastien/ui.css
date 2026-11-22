@@ -349,8 +349,10 @@ const fieldHosts = [
 ];
 
 // Fields whose border a state color paints. A ghost variant must leave these
-// alone, so the list is named once here and reused as a guard.
-const stateClasses = '.success, .complete, .warning, .error, .danger, [aria-invalid="true"]';
+// alone, so the list is named once here and reused as a guard. A composite
+// `.input` is invalid when the control it wraps is.
+const invalid = '[aria-invalid="true"], :has(> [aria-invalid="true"])';
+const stateClasses = `.success, .complete, .warning, .error, .danger, ${invalid}`;
 
 const outlineFieldHosts = [
 	".input",
@@ -896,7 +898,7 @@ function fieldstates() {
 		...[
 			[".success, .complete", vars.field.success.border, vars.color.success],
 			[".warning", vars.field.warning.border, vars.color.warning],
-			['.error, .danger, [aria-invalid="true"]', vars.field.error.border, vars.color.error],
+			[`.error, .danger, ${invalid}`, vars.field.error.border, vars.color.error],
 		].map(([extra, hook, semantic]) =>
 			css.rule(
 				outlineFieldHosts.flatMap((s) => [

@@ -1155,6 +1155,15 @@ function avatar() {
 			width: vars.avatar.large,
 			height: vars.avatar.large,
 		}),
+		// A group size applies to every avatar in it; an avatar's own size still wins.
+		css.rule(":where(.avatars.small) > :is(.avatar, figure[data-avatar])", {
+			width: vars.avatar.small,
+			height: vars.avatar.small,
+		}),
+		css.rule(":where(.avatars.large) > :is(.avatar, figure[data-avatar])", {
+			width: vars.avatar.large,
+			height: vars.avatar.large,
+		}),
 		css.rule(".avatars", { display: "flex", padding_left: "0.35rem" }),
 		css.rule(".avatars > :is(.avatar, figure[data-avatar])", {
 			margin_left: "-0.35rem",
@@ -1697,6 +1706,8 @@ function native() {
 		css.rule(
 			[
 				"menu[popover]:popover-open :is(a, button, [role=menuitem]).compact",
+				"menu.compact[popover]:popover-open :is(a, button, [role=menuitem])",
+				"[popover]:popover-open menu :is(a, button, [role=menuitem]).compact",
 				"[popover]:popover-open menu.compact :is(a, button, [role=menuitem])",
 			],
 			{

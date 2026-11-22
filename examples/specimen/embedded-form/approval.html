@@ -1,0 +1,62 @@
+            <section id="embedded-form-approval" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Approval</h2>
+              <p class="m-0 dim w-content">A permission request inline in a thread: what will happen, its scope, and three graded answers. The decision is a radio set, so a single primary action confirms it.</p>
+              <div class="grid col-2 g-6 items-start">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Permission request</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-warning" icon="lucide:terminal" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Run a command?</strong>
+                      <span class="pill warning">Writes files</span>
+                    </div>
+                    <pre class="m-0 pw-3 ph-2 rounded" style="background-color: var(--text-code-background)"><code>make deploy ENV=staging</code></pre>
+                    <fieldset class="stack g-1 m-0 p-0 nobd">
+                      <legend class="skip">Decision</legend>
+                      <label class="choice"><input type="radio" name="approval" checked /><span class="fill">Allow once</span><kbd>1</kbd></label>
+                      <label class="choice"><input type="radio" name="approval" /><span class="fill">Always allow <code>make deploy</code> here</span><kbd>2</kbd></label>
+                      <label class="choice danger"><input type="radio" name="approval" /><input class="blank fill p-0" type="text" placeholder="Deny, and say what to do instead…" aria-label="Deny with instructions" onfocus="this.previousElementSibling.checked = true" /><kbd>3</kbd></label>
+                    </fieldset>
+                    <div class="row g-2">
+                      <small class="fill tx-muted"><kbd>↵</kbd> confirm</small>
+                      <button class="primary compact">Confirm</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Destructive confirmation</h3>
+                  <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-danger" icon="lucide:trash-2" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Delete 14 draft pages?</strong>
+                    </div>
+                    <p class="m-0 tx-muted">They move to the trash for 30 days. Published pages are not affected.</p>
+                    <label class="field"><span>Type <code>delete</code> to confirm</span><input class="compact" type="text" autocomplete="off" /></label>
+                    <div class="row end g-2">
+                      <button type="button" class="ghost compact">Cancel</button>
+                      <button class="danger compact">Delete pages</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Answered</h3>
+                  <p class="m-0 dim small w-content">Once decided, the request collapses to a record of what was chosen.</p>
+                  <div class="card stack g-1 small">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Ran <code>make deploy ENV=staging</code></strong>
+                      <span class="pill success">Allowed once</span>
+                    </div>
+                    <small class="tx-muted">Approved by you · 2:16 pm</small>
+                  </div>
+                  <div class="card stack g-1 small">
+                    <div class="row g-2">
+                      <iconify-icon class="tx-danger" icon="lucide:x" width="16" height="16" aria-hidden="true"></iconify-icon>
+                      <strong class="fill">Kept 14 draft pages</strong>
+                      <span class="pill danger">Denied</span>
+                    </div>
+                    <small class="tx-muted">“Archive them instead.” · 2:18 pm</small>
+                  </div>
+                </div>
+              </div>
+            </section>

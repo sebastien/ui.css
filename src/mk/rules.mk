@@ -31,7 +31,8 @@ dist/ui.embed.min.css: $(SOURCES_UICSS)
 	$(call rule_post_cmd)
 
 # Standalone specimen page served from dist, linked to the sibling minified stylesheet.
-$(PATH_DIST)/specimen.html: examples/specimen.shtml examples/specimen/specimen.js $(wildcard examples/specimen/*.html)
+# The stylesheet is order-only: the page doesn't embed it, but must never sit beside a stale one.
+$(PATH_DIST)/specimen.html: examples/specimen.shtml examples/specimen/specimen.js $(wildcard examples/specimen/*.html examples/specimen/*/*.html) | $(PATH_DIST)/ui.min.css
 	@mkdir -p "$(dir $@)"
 	@set -e; trap 'rm -f "$@.tmp"' EXIT; \
 		perl -0777 -pe 's{<!--\#include\s+file="(specimen/[^"]+)"\s*-->}{do { open my $$fh, "<", "examples/$$1" or die "Cannot include examples/$$1: $$!"; local $$/; <$$fh> // "" }}ge; s{<script\s+src="specimen/specimen\.js"\s*></script>}{do { open my $$fh, "<", "examples/specimen/specimen.js" or die "Cannot read specimen script: $$!"; local $$/; "<script>\n" . (<$$fh> // "") . "\n</script>" }}ge; s{\.\./dist/ui\.css}{./ui.min.css}g' "$<" > "$@.tmp"; \

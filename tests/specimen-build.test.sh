@@ -13,6 +13,8 @@ cat > examples/specimen.shtml <<'EOF'
 EOF
 printf '<section>Fragment</section>\n' > examples/specimen/section.html
 printf 'console.log("specimen")\n' > examples/specimen/specimen.js
+mkdir -p dist
+printf '/* stylesheet */\n' > dist/ui.min.css
 
 make -f "$root/src/mk/rules.mk" PATH_DIST=dist dist/specimen.html
 grep -Fq '<link href="./ui.min.css">' dist/specimen.html
@@ -32,8 +34,9 @@ for source in examples/specimen/section.html examples/specimen/specimen.js; do
 done
 
 printf '<!--#include file="specimen/missing.html" -->\n' > examples/specimen.shtml
-if make -B -f "$root/src/mk/rules.mk" PATH_DIST=dist dist/specimen.html; then
+if make -W examples/specimen.shtml -f "$root/src/mk/rules.mk" PATH_DIST=dist dist/specimen.html 2> build.err; then
 	echo "Missing include unexpectedly succeeded" >&2
 	exit 1
 fi
+grep -Fq 'Cannot include examples/specimen/missing.html' build.err
 grep -Fq '<section>Fragment</section>' dist/specimen.html

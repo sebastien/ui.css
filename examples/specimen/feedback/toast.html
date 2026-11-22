@@ -1,0 +1,32 @@
+            <section id="feedback-toast" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Toast</h2>
+              <p class="m-0 dim w-content"><code>output.toast[role=status]</code>: title, message, and an action button, stacked in a fixed <code>.toasts</code> region. Placement, dismissal and queueing are application-owned.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="row wrap g-4 items-start">
+                    <div class="stack g-1"><span class="small b">Message</span><output class="toast" role="status"><span>Link copied to clipboard.</span></output></div>
+                    <div class="stack g-1"><span class="small b">Title and message</span><output class="toast" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span></output></div>
+                    <div class="stack g-1"><span class="small b">With action</span><output class="toast" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+                    <div class="stack g-1"><span class="small b">Primary action</span><output class="toast" role="status"><strong>Message archived</strong><span>It moved to the archive folder.</span><button class="primary compact">Undo</button></output></div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content">Compact by default (0.875em); the shared <code>small</code> and <code>large</code> text sizes scale the whole toast.</p>
+                  <div class="row wrap g-4 items-start">
+                    <div class="stack g-1"><span class="small b">Large</span><output class="toast large" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+                    <div class="stack g-1"><span class="small b">Default</span><output class="toast" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+                    <div class="stack g-1"><span class="small b">Small</span><output class="toast small" role="status"><strong>Changes saved</strong><span>Your document is up to date.</span><button class="outline compact">Okay</button></output></div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <p class="m-0 dim small w-content">A <code>.toasts</code> stack, shown in flow here (it is <code>position: fixed</code> at the top right by default).</p>
+                  <div class="toasts" style="position: static">
+                    <output class="toast" role="status"><strong>Upload complete</strong><span>3 files added to Reports.</span></output>
+                    <output class="toast" role="status"><strong>Invite sent</strong><span>sam@example.com will get an email.</span><button class="outline compact">Undo</button></output>
+                  </div>
+                </div>
+              </div>
+            </section>

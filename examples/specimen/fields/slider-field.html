@@ -1,0 +1,64 @@
+            <section id="fields-slider-field" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Slider Field</h2>
+              <p class="m-0 dim w-content">A <code>.range</code> beside a value field, a range inside a composite <code>.input</code> as an inline slider, and <code>.input.progress</code>: the range covers the field and fills it up to the value, so a click anywhere selects a value, a drag scrubs it and the arrow keys step it. The bar is pure CSS; the value text is application-owned (a few lines of script here).</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid-items g-6" style="--item-min: 15rem">
+                    <div class="stack g-2">
+                      <span class="small b">Slider and value</span>
+                      <div class="small stack g-2 w-2bl">
+                        <div class="row g-2" data-sync>
+                          <input class="range small tinted fill" type="range" min="0" max="100" value="80" aria-label="Opacity" style="--range-progress: 80%" />
+                          <label class="input compact" style="width: 5em"><input type="number" value="80" min="0" max="100" aria-label="Opacity percent" /><span class="trailing">%</span></label>
+                        </div>
+                        <div class="row g-2" data-sync>
+                          <input class="range small tinted fill" type="range" min="0" max="40" value="12" aria-label="Blur" style="--range-progress: 30%" />
+                          <label class="input compact" style="width: 5em"><input type="number" value="12" min="0" max="40" aria-label="Blur radius" /><span class="trailing">px</span></label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Inline slider</span>
+                      <div class="small stack g-2 w-2bl">
+                        <label class="input compact"><span class="leading">Blur</span><input type="range" min="0" max="40" value="12" aria-label="Blur" /><span class="trailing" data-unit="">12</span></label>
+                        <label class="input compact"><span class="leading">Spread</span><input type="range" min="0" max="40" value="4" aria-label="Spread" /><span class="trailing" data-unit="">4</span></label>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Progress field</span>
+                      <div class="small stack g-2 w-2bl">
+                        <label class="input compact progress"><span class="leading">Opacity</span><input type="range" min="0" max="100" value="80" aria-label="Opacity" aria-valuetext="80%" /><span class="trailing" data-unit="%">80%</span></label>
+                        <label class="input compact progress"><span class="leading"><iconify-icon icon="lucide:blend" width="1.25em" height="1.25em"></iconify-icon></span><input type="range" min="0" max="100" value="35" aria-label="Roughness" aria-valuetext="35%" /><span class="trailing" data-unit="%">35%</span></label>
+                        <label class="input compact progress"><span class="leading">Metalness</span><input type="range" min="0" max="100" value="0" aria-label="Metalness" aria-valuetext="0%" /><span class="trailing" data-unit="%">0%</span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <p class="m-0 dim small w-content">A semantic class on the field sets <code>--control-checked</code>, which colors the fill and the value edge.</p>
+                  <div class="small grid col-2 g-2 w-content">
+                    <label class="input compact progress primary"><span class="leading">Primary</span><input type="range" min="0" max="100" value="60" aria-label="Primary value" aria-valuetext="60%" /><span class="trailing" data-unit="%">60%</span></label>
+                    <label class="input compact progress success"><span class="leading">Success</span><input type="range" min="0" max="100" value="75" aria-label="Success value" aria-valuetext="75%" /><span class="trailing" data-unit="%">75%</span></label>
+                    <label class="input compact progress warning"><span class="leading">Warning</span><input type="range" min="0" max="100" value="45" aria-label="Warning value" aria-valuetext="45%" /><span class="trailing" data-unit="%">45%</span></label>
+                    <label class="input compact progress danger"><span class="leading">Danger</span><input type="range" min="0" max="100" value="20" aria-label="Danger value" aria-valuetext="20%" /><span class="trailing" data-unit="%">20%</span></label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="stack g-2 w-2bl">
+                    <label class="input progress"><span class="leading">Regular</span><input type="range" min="0" max="100" value="50" aria-label="Regular value" aria-valuetext="50%" /><span class="trailing" data-unit="%">50%</span></label>
+                    <label class="input compact progress"><span class="leading">Compact</span><input type="range" min="0" max="100" value="50" aria-label="Compact value" aria-valuetext="50%" /><span class="trailing" data-unit="%">50%</span></label>
+                    <label class="small input compact progress"><span class="leading">Small compact</span><input type="range" min="0" max="100" value="50" aria-label="Small compact value" aria-valuetext="50%" /><span class="trailing" data-unit="%">50%</span></label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="small stack g-2 w-2bl">
+                    <label class="input compact progress"><span class="leading">Locked</span><input type="range" min="0" max="100" value="50" aria-label="Locked value" aria-valuetext="50%" disabled /><span class="trailing">50%</span></label>
+                  </div>
+                  <p class="m-0 dim small w-content">A disabled range dims the whole field and stops scrubbing.</p>
+                </div>
+              </div>
+            </section>

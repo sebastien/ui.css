@@ -1,0 +1,56 @@
+            <section id="controls-slider" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Slider</h2>
+              <p class="m-0 dim w-content">Native <code>input[type=range].range</code>: semantic colors; <code>tinted</code> fills the progress up to <code>--range-progress</code>; sizes <code>small</code>, <code>smaller</code>; forced <code>focus</code>, <code>hover</code>, <code>active</code> states and <code>disabled</code>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <label class="stack g-1"><span class="small b">Default</span><input class="range fit-w" type="range" min="0" max="100" value="60" /></label>
+                  <label class="stack g-1"><span class="small b">Tinted progress</span><input class="range tinted fit-w" type="range" min="0" max="100" value="45" style="--range-progress: 45%" /></label>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="grid col-2 g-4">
+                    <div class="stack g-2">
+                      <span class="small dim">default</span>
+                      <label class="stack g-1"><span class="small b">Primary</span><input class="range primary fit-w" type="range" min="0" max="100" value="25" /></label>
+                      <label class="stack g-1"><span class="small b">Secondary</span><input class="range secondary fit-w" type="range" min="0" max="100" value="45" /></label>
+                      <label class="stack g-1"><span class="small b">Success</span><input class="range success fit-w" type="range" min="0" max="100" value="70" /></label>
+                      <label class="stack g-1"><span class="small b">Warning</span><input class="range warning fit-w" type="range" min="0" max="100" value="80" /></label>
+                      <label class="stack g-1"><span class="small b">Danger</span><input class="range danger fit-w" type="range" min="0" max="100" value="90" /></label>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small dim">.tinted</span>
+                      <label class="stack g-1"><span class="small b">Primary</span><input class="range primary tinted fit-w" type="range" min="0" max="100" value="35" style="--range-progress: 35%" /></label>
+                      <label class="stack g-1"><span class="small b">Tertiary</span><input class="range tertiary tinted fit-w" type="range" min="0" max="100" value="50" style="--range-progress: 50%" /></label>
+                      <label class="stack g-1"><span class="small b">Success</span><input class="range success tinted fit-w" type="range" min="0" max="100" value="65" style="--range-progress: 65%" /></label>
+                      <label class="stack g-1"><span class="small b">Warning</span><input class="range warning tinted fit-w" type="range" min="0" max="100" value="75" style="--range-progress: 75%" /></label>
+                      <label class="stack g-1"><span class="small b">Danger</span><input class="range danger tinted fit-w" type="range" min="0" max="100" value="80" style="--range-progress: 80%" /></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <label class="stack g-1"><span class="small b">Regular</span><input class="range fit-w" type="range" min="0" max="100" value="50" /></label>
+                  <label class="stack g-1"><span class="small b">Small</span><input class="range small fit-w" type="range" min="0" max="100" value="40" /></label>
+                  <label class="stack g-1"><span class="small b">Smaller</span><input class="range smaller fit-w" type="range" min="0" max="100" value="60" /></label>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="grid col-2 g-4">
+                    <label class="stack g-1"><span class="small b">Hover</span><input class="range primary hover fit-w" type="range" min="0" max="100" value="40" /></label>
+                    <label class="stack g-1"><span class="small b">Focus</span><input class="range primary focus fit-w" type="range" min="0" max="100" value="50" /></label>
+                    <label class="stack g-1"><span class="small b">Active</span><input class="range primary active fit-w" type="range" min="0" max="100" value="60" /></label>
+                    <label class="stack g-1"><span class="small b">Neutral disabled</span><input class="range fit-w" type="range" min="0" max="100" value="35" disabled /></label>
+                    <label class="stack g-1"><span class="small b">Primary disabled</span><input class="range primary fit-w" type="range" min="0" max="100" value="65" disabled /></label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="card stack g-3 w-2bl">
+                    <strong>Playback</strong>
+                    <label class="row middle g-3"><span class="small w-content">Volume</span><input class="range primary tinted small fill" type="range" min="0" max="100" value="70" style="--range-progress: 70%" /><small class="tx-muted">70%</small></label>
+                    <label class="row middle g-3"><span class="small w-content">Balance</span><input class="range small fill" type="range" min="-50" max="50" value="0" /><small class="tx-muted">C</small></label>
+                  </div>
+                </div>
+              </div>
+            </section>

@@ -69,6 +69,8 @@ The `controls.js` module provides comprehensive styling for interactive elements
   `[aria-invalid="true"]` use their state border token for both border and focus
   outline (`--field-success-border`, `--field-warning-border`, `--field-error-border`).
   Error ARIA state takes precedence over success/warning; applications own validation.
+  A composite `.input` takes the error border when a control directly inside it
+  carries `[aria-invalid="true"]`, so the attribute stays on the real input.
   Without a state token, the standard focus-outline recipe remains in effect.
 - `.selected`, `:checked`, `.checked`: Persistently selected state.
 - `:disabled`, `.disabled`: Visual dimming and `pointer-events: none`. On `.selector`, either mark the hidden `input` with `disabled` or add `.disabled` to a `label` (or to the whole `.selector`) to disable individual items; on `.tabs`, add `disabled` / `.disabled` to a `.tab`. A composite `.input` whose field control is `disabled` dims like a plain disabled field; a disabled sibling button inside it does not.

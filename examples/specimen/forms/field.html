@@ -1,0 +1,24 @@
+            <section id="forms-field" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Field</h2>
+              <p class="m-0 dim w-content">One labelled value: <code>label.field</code> around a label, a control and an optional <code>small.hint</code>; <code>aria-invalid</code> turns the hint into an error message.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-4">
+                    <label class="field">Name<input class="fit-w" placeholder="Enter your name" /></label>
+                    <label class="field">Legal name<input class="fit-w" placeholder="Enter your legal full name" /><small class="hint">This field is required</small></label>
+                    <label class="stack g-1"><span class="b">Stacked label</span><input class="input fit-w" type="text" value="Jane Doe" /></label>
+                    <label class="field">Message<textarea class="fit-w" rows="2" placeholder="Your message..."></textarea></label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="grid col-2 g-4">
+                    <label class="field">Disabled<input class="fit-w" disabled placeholder="Disabled" /><small class="hint">This is a hint</small></label>
+                    <label class="field">Read only<input class="fit-w" readonly value="ACC-20931" /><small class="hint">Assigned automatically</small></label>
+                    <label class="field">Email<input class="fit-w" type="email" value="not-an-email" aria-invalid="true" /><small class="hint">Enter a valid email address</small></label>
+                    <label class="field">Enter secret value<input class="fit-w" value="abcdefg" aria-invalid="true" /><small class="hint">The value is incorrect</small></label>
+                  </div>
+                </div>
+              </div>
+            </section>

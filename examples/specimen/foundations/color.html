@@ -1,0 +1,84 @@
+            <section id="foundations-color" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Color</h2>
+              <p class="m-0 dim w-content">Composable color recipes: <code>.bg</code>, <code>.tx</code> and <code>.bd</code> apply a color picked with <code>.{prop}-{color}</code>, faded with <code>.{prop}-{0-9}o</code> and blended toward a tint with <code>.{prop}-to-{color}</code> plus <code>.{prop}-{0-9}b</code>; <code>.light</code>/<code>.dark</code> re-derive everything for a subtree.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Semantic palette</h3>
+                  <div class="grid col-3 g-3">
+                    <div class="bg-paper bg stack g-2 p-4 rounded small"><strong>Base semantic</strong><code>no class</code></div>
+                    <div class="bg-neutral bg stack g-2 p-4 rounded small"><strong>Neutral</strong><code>.neutral</code></div>
+                    <div class="bg-accent bg stack g-2 p-4 rounded small"><strong>Accent</strong><code>.accent</code></div>
+                    <div class="bg-primary bg stack g-2 p-4 rounded small"><strong>Primary</strong><code>.primary</code></div>
+                    <div class="bg-secondary bg stack g-2 p-4 rounded small"><strong>Secondary</strong><code>.secondary</code></div>
+                    <div class="bg-tertiary bg stack g-2 p-4 rounded small"><strong>Tertiary</strong><code>.tertiary</code></div>
+                    <div class="bg-success bg stack g-2 p-4 rounded small"><strong>Success</strong><code>.success</code></div>
+                    <div class="bg-info bg stack g-2 p-4 rounded small"><strong>Info</strong><code>.info</code></div>
+                    <div class="bg-warning bg stack g-2 p-4 rounded small"><strong>Warning</strong><code>.warning</code></div>
+                    <div class="bg-danger bg stack g-2 p-4 rounded small"><strong>Danger</strong><code>.danger</code></div>
+                    <div class="bg-error bg stack g-2 p-4 rounded small"><strong>Error</strong><code>.error</code></div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Text colors</h3>
+                  <div class="row wrap g-4">
+                    <span class="tx tx-primary">Primary</span>
+                    <span class="tx tx-secondary">Secondary</span>
+                    <span class="tx tx-tertiary">Tertiary</span>
+                    <span class="tx tx-success">Success</span>
+                    <span class="tx tx-info">Info</span>
+                    <span class="tx tx-warning">Warning</span>
+                    <span class="tx tx-danger">Danger</span>
+                  </div>
+                  <div class="row wrap g-4">
+                    <span class="tx-def">Default <code>.tx-def</code></span>
+                    <span class="tx-muted">Muted <code>.tx-muted</code></span>
+                    <span class="tx-subtle">Subtle <code>.tx-subtle</code></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Borders</h3>
+                  <div class="row wrap g-2 small">
+                    <span class="p-2 bd rounded">Default</span>
+                    <span class="p-2 bd bd-neutral rounded">Neutral</span>
+                    <span class="p-2 bd bd-primary rounded">Primary</span>
+                    <span class="p-2 bd bd-success rounded">Success</span>
+                    <span class="p-2 bd bd-warning rounded">Warning</span>
+                    <span class="p-2 bd bd-danger rounded">Danger</span>
+                    <span class="p-2 bd bd-primary bd-to-white bd-5b rounded">Blended <code>.bd-5b</code></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Opacity</h3>
+                  <p class="m-0 dim small w-content"><code>.bg-{0-9}o</code> fades the background toward transparent; <code>.bg-dim</code>, <code>.bg-dimmer</code> and <code>.bg-dimmest</code> are named steps.</p>
+                  <div class="row wrap g-2 small">
+                    <span class="p-2 rounded bg bg-primary bg-1o">.bg-1o</span>
+                    <span class="p-2 rounded bg bg-primary bg-3o">.bg-3o</span>
+                    <span class="p-2 rounded bg bg-primary bg-5o">.bg-5o</span>
+                    <span class="p-2 rounded bg bg-primary bg-7o">.bg-7o</span>
+                    <span class="p-2 rounded bg bg-primary bg-9o">.bg-9o</span>
+                    <span class="p-2 rounded bg bg-primary bg-dim">.bg-dim</span>
+                    <span class="p-2 rounded bg bg-primary bg-dimmer">.bg-dimmer</span>
+                    <span class="p-2 rounded bg bg-primary bg-dimmest">.bg-dimmest</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Blending</h3>
+                  <p class="m-0 dim small w-content"><code>.bg-to-paper</code> sets the tint and <code>.bg-{0-9}b</code> how much base color is kept; <code>.bg.tx</code> keeps the text readable.</p>
+                  <div class="row wrap g-2 small">
+                    <span class="p-2 rounded bg bg-primary bg-to-paper bg-1b tx">.bg-1b</span>
+                    <span class="p-2 rounded bg bg-primary bg-to-paper bg-3b tx">.bg-3b</span>
+                    <span class="p-2 rounded bg bg-primary bg-to-paper bg-5b tx">.bg-5b</span>
+                    <span class="p-2 rounded bg bg-primary bg-to-paper bg-7b tx">.bg-7b</span>
+                    <span class="p-2 rounded bg bg-primary bg-to-paper bg-9b tx">.bg-9b</span>
+                    <span class="p-2 rounded bg bg-primary bg-to-ink bg-5b tx">.bg-to-ink .bg-5b</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Mode containers</h3>
+                  <div class="grid col-2 g-3">
+                    <div class="light stack g-2 p-4 rounded bd small"><strong><code>.light</code></strong><span class="tx-muted">Muted text on the light surface.</span><div class="row wrap g-2"><span class="pill primary">Primary</span><span class="pill success">Success</span><span class="pill danger">Danger</span></div></div>
+                    <div class="dark stack g-2 p-4 rounded bd small"><strong><code>.dark</code></strong><span class="tx-muted">Muted text on the dark surface.</span><div class="row wrap g-2"><span class="pill primary">Primary</span><span class="pill success">Success</span><span class="pill danger">Danger</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>

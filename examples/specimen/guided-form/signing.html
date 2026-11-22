@@ -1,0 +1,53 @@
+            <section id="guided-form-signing" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Signing</h2>
+              <p class="m-0 dim w-content">Everyone signs in turn on a pad (Draw or Type, a <code>.selector.toggle</code>): signed rows are marked with a <code>.pill</code>, the selected row signs next, and someone signing on their own device waits in an <code>.item</code> row.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sign in turn</h3>
+                  <form class="card stack g-5 p-6" data-sign onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="19" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">19 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h4 class="h2">Sign your loan agreement</h4>
+                      <p class="tx-muted">Everyone signs in turn. Draw with a finger, mouse or trackpad, or type your name.</p>
+                    </hgroup>
+                    <div class="grid col-5 g-6 items-start">
+                      <div class="span-3 stack g-3">
+                        <div class="row g-2">
+                          <span class="fill"><strong data-signer-name>Alex Taylor</strong>, sign in the box</span>
+                          <div class="selector toggle small" role="group" aria-label="How to sign" data-pad-part>
+                            <button type="button" aria-pressed="true" data-mode="draw">Draw</button>
+                            <button type="button" aria-pressed="false" data-mode="type">Type</button>
+                          </div>
+                        </div>
+                        <div class="rel bd rounder overflow-hidden" style="height: 11rem; background-color: var(--color-raised)" data-pad>
+                          <canvas class="abs cover" style="width: 100%; height: 100%; touch-action: none; cursor: crosshair" role="img" aria-label="Signature drawing area"></canvas>
+                          <span class="abs row g-2 tx-subtle noev" style="left: 1.25rem; right: 1.25rem; bottom: 2.25rem; border-bottom: 1px dashed currentColor" aria-hidden="true">×</span>
+                          <span class="abs cover centered tx-subtle noev" data-pad-hint>Sign here</span>
+                          <input class="blank abs t-center" type="text" hidden placeholder="Type your full name" aria-label="Type your full name" autocomplete="name" style="left: 1.25rem; right: 1.25rem; bottom: 2.5rem; font-size: 2rem; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                        </div>
+                        <div class="row g-2" data-pad-part>
+                          <small class="fill tx-muted">Signing here has the same effect as signing on paper.</small>
+                          <button type="button" class="ghost compact" data-pad-clear>Clear</button>
+                        </div>
+                        <button class="primary large" disabled data-sign-submit>Sign as Alex Taylor</button>
+                      </div>
+                      <div class="span-2 stack g-5">
+                        <fieldset class="stack g-2 m-0 p-0 nobd">
+                          <legend class="pb-3"><strong>Who's signing?</strong></legend>
+                          <label class="choice expanded" data-signed><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack"><span>Sam Taylor</span><small class="tx-muted">Signed today, 2:16 pm</small></span><span class="pill success">Signed</span><input type="radio" name="gq-signer" value="Sam Taylor" data-signer /></label>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack"><span>Alex Taylor</span><small class="tx-muted">Co-applicant · on this device</small></span><input type="radio" name="gq-signer" value="Alex Taylor" checked data-signer /></label>
+                        </fieldset>
+                        <div class="stack g-2">
+                          <small class="tx-subtle caps">On their own device</small>
+                          <div class="item expanded"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack"><span>Jordan Lee</span><small class="tx-muted">Guarantor</small></span><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>

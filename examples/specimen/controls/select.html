@@ -1,0 +1,106 @@
+            <section id="controls-select" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Select</h2>
+              <p class="m-0 dim w-content">Native <code>select</code> styled as a field: <code>outline</code>, <code>ghost</code>, <code>blank</code>; <code>multiple</code>/<code>vertical</code> listboxes; semantic colors with <code>colored</code> / <code>tinted</code>; field sizes and states.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-4 g-4 items-end">
+                    <label class="stack g-1">
+                      <span class="small b">Default</span>
+                      <select class="regular fit-w" aria-label="Default select">
+                        <option>List</option>
+                        <option>Board</option>
+                        <option>Calendar</option>
+                      </select>
+                    </label>
+                    <label class="stack g-1">
+                      <span class="small b">Outline</span>
+                      <select class="regular outline fit-w" aria-label="Outline select">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                      </select>
+                    </label>
+                    <label class="stack g-1">
+                      <span class="small b">Ghost</span>
+                      <select class="regular ghost fit-w" aria-label="Ghost select"><option>Newest first</option><option>Oldest first</option></select>
+                    </label>
+                    <label class="stack g-1">
+                      <span class="small b">Blank</span>
+                      <select class="regular blank fit-w" aria-label="Blank select"><option>All projects</option><option>Archived</option></select>
+                    </label>
+                  </div>
+                  <div class="grid col-2 g-4">
+                    <label class="stack g-1">
+                      <span class="small b">Multiple</span>
+                      <select class="regular fit-w" aria-label="Multiple select" multiple size="4">
+                        <option selected>Reader</option>
+                        <option>Writer</option>
+                        <option selected>Editor</option>
+                        <option>Admin</option>
+                      </select>
+                    </label>
+                    <label class="stack g-1">
+                      <span class="small b">Vertical</span>
+                      <select class="regular vertical fit-w" aria-label="Vertical select" size="4">
+                        <option>Backlog</option>
+                        <option selected>In progress</option>
+                        <option>Review</option>
+                        <option>Done</option>
+                      </select>
+                    </label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="grid col-4 g-3 items-center">
+                    <span></span><span class="small dim">default</span><span class="small dim">.colored</span><span class="small dim">.tinted</span>
+                    <span class="small b">Primary</span>
+                    <select class="regular primary fit-w" aria-label="Primary select"><option>Draft</option></select>
+                    <select class="regular primary colored fit-w" aria-label="Primary colored select"><option>Draft</option></select>
+                    <select class="regular primary tinted fit-w" aria-label="Primary tinted select"><option>Draft</option></select>
+                    <span class="small b">Success</span>
+                    <select class="regular success fit-w" aria-label="Success select"><option>Approved</option></select>
+                    <select class="regular success colored fit-w" aria-label="Success colored select"><option>Approved</option></select>
+                    <select class="regular success tinted fit-w" aria-label="Success tinted select"><option>Approved</option></select>
+                    <span class="small b">Warning</span>
+                    <select class="regular warning fit-w" aria-label="Warning select"><option>Pending</option></select>
+                    <select class="regular warning colored fit-w" aria-label="Warning colored select"><option>Pending</option></select>
+                    <select class="regular warning tinted fit-w" aria-label="Warning tinted select"><option>Pending</option></select>
+                    <span class="small b">Danger</span>
+                    <select class="regular danger fit-w" aria-label="Danger select"><option>Blocked</option></select>
+                    <select class="regular danger colored fit-w" aria-label="Danger colored select"><option>Blocked</option></select>
+                    <select class="regular danger tinted fit-w" aria-label="Danger tinted select"><option>Blocked</option></select>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="row wrap middle g-3">
+                    <select class="large" aria-label="Large select"><option>Large</option></select>
+                    <select class="regular" aria-label="Regular select"><option>Regular</option></select>
+                    <select class="small" aria-label="Small select"><option>Small</option></select>
+                    <select class="smaller" aria-label="Smaller select"><option>Smaller</option></select>
+                    <select class="compact" aria-label="Compact select"><option>Compact</option></select>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="row wrap g-3">
+                    <select class="regular" aria-label="Normal select"><option>Normal</option></select>
+                    <select class="regular focus" aria-label="Focus select"><option>Focus</option></select>
+                    <select class="regular hover" aria-label="Hover select"><option>Hover</option></select>
+                    <select class="regular active" aria-label="Active select"><option>Active</option></select>
+                    <select class="regular" aria-label="Disabled select" disabled><option>Unavailable</option></select>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="card row wrap middle g-2 w-3bl">
+                    <span class="small b fill">Share with</span>
+                    <select class="regular" aria-label="Team"><option>Design team</option><option>Engineering</option></select>
+                    <select class="regular outline" aria-label="Permission"><option>Can view</option><option selected>Can edit</option></select>
+                    <button class="primary">Share</button>
+                  </div>
+                </div>
+              </div>
+            </section>

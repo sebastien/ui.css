@@ -1,0 +1,70 @@
+            <section id="fields-tag-input" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Tag Input</h2>
+              <p class="m-0 dim w-content">Chip list (<code>.tags</code> + <code>.tag</code> with remove buttons) around a bare input, on the field row height (<code>.compact</code> for the compact row); a sibling <code>menu.popover</code> or a native <code>datalist</code> for suggestions.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="tags" data-tags><span class="tag">apple<button aria-label="Remove apple">×</button></span><span class="tag">mango<button aria-label="Remove mango">×</button></span><input aria-label="Add tags" placeholder="Add tags, press Enter" /></div>
+                  <p class="m-0 dim small">Type and press Enter to add; Backspace on an empty field removes the last tag.</p>
+                  <div class="stack g-2">
+                    <span class="small b">Autocomplete</span>
+                    <p class="m-0 dim small w-content">A custom suggestion popover: the look is CSS (<code>.tags</code> + a sibling <code>menu.popover[popover=manual]</code> with <code>role="option"</code> items); filtering and arrow-key selection are a few lines of script in this page.</p>
+                    <div class="tags" data-autocomplete role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="specimen-suggest">
+                      <span class="tag primary">apple<button aria-label="Remove apple">×</button></span>
+                      <input aria-label="Add a fruit" aria-autocomplete="list" aria-controls="specimen-suggest" placeholder="Type a fruit…" autocomplete="off" />
+                    </div>
+                    <menu id="specimen-suggest" class="popover" popover="manual" role="listbox" data-options="Apple,Apricot,Banana,Blueberry,Cherry,Grape,Mango,Melon,Orange,Peach,Pear,Pineapple"></menu>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Native datalist</span>
+                    <p class="m-0 dim small">The browser's own suggestions on a plain input (not styleable).</p>
+                    <input class="fit-w" list="specimen-fruits" aria-label="Type a fruit name" placeholder="Type a fruit name" />
+                    <datalist id="specimen-fruits"><option>Apple</option><option>Apricot</option><option>Banana</option><option>Cherry</option><option>Mango</option><option>Melon</option></datalist>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="tags">
+                    <span class="tag primary">design<button aria-label="Remove design">×</button></span>
+                    <span class="tag success">shipped<button aria-label="Remove shipped">×</button></span>
+                    <span class="tag warning">review<button aria-label="Remove review">×</button></span>
+                    <span class="tag danger">blocked<button aria-label="Remove blocked">×</button></span>
+                    <span class="tag">neutral<button aria-label="Remove neutral">×</button></span>
+                    <input aria-label="Add tags" placeholder="Add…" />
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="grid col-2 g-4 items-center">
+                    <div class="tags"><span class="tag">regular<button aria-label="Remove regular">×</button></span><input aria-label="Add tags" placeholder="Add…" /></div>
+                    <div class="tags compact"><span class="tag">compact<button aria-label="Remove compact">×</button></span><input aria-label="Add tags" placeholder="Add…" /></div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="tags"><input aria-label="Add tags" placeholder="Empty: add tags …" /></div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <p class="m-0 dim w-content">A Webflow-style class selector: class chips on <code>.tags.compact</code> with the primary class tinted, a compact state select beside the label, and the same suggestion popover.</p>
+                  <div class="grid-items g-6" style="--item-min: 15rem">
+                    <div class="small stack g-2 w-2bl">
+                      <div class="row g-2">
+                        <small class="tx-muted fill">Selector</small>
+                        <select class="compact" aria-label="State" style="width: auto"><option>None</option><option selected>Hover</option><option>Pressed</option><option>Focused</option></select>
+                      </div>
+                      <div class="tags compact"><span class="tag primary">card<button aria-label="Remove card">×</button></span><span class="tag">featured<button aria-label="Remove featured">×</button></span><input aria-label="Add a class" placeholder="Add class" /></div>
+                      <small class="tx-muted">Styles 3 elements on this page.</small>
+                    </div>
+                    <div class="small stack g-2 w-2bl">
+                      <div class="tags compact" data-autocomplete role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="class-suggest">
+                        <span class="tag primary">button<button aria-label="Remove button">×</button></span>
+                        <input aria-label="Add a class" aria-autocomplete="list" aria-controls="class-suggest" placeholder="Add class" autocomplete="off" />
+                      </div>
+                      <menu id="class-suggest" class="popover" popover="manual" role="listbox" data-options="button--primary,button--ghost,button--small,card,heading,section,stack"></menu>
+                      <small class="tx-muted">Type to filter; arrows move, Enter adds.</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

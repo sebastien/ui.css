@@ -1,0 +1,65 @@
+            <section id="inspector-text-properties" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Text Properties</h2>
+              <p class="m-0 dim w-content">A type block from compact selects, icon-prefixed number fields and stretched <code>.selector.toggle.compact</code> groups. Icon-only options take <code>.icon</code> and stay square; in a <code>.stretch</code> toggle every option shares the width. Named styles are <code>.choice</code> rows in <code>.items</code>.</p>
+              <div class="grid-items g-5" style="--item-min: 15rem">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Type block</h3>
+                  <div class="small stack g-2 w-2bl">
+                    <select class="compact" aria-label="Font family"><option>Inter</option><option>IBM Plex Sans</option><option>Source Serif 4</option><option>JetBrains Mono</option></select>
+                    <div class="grid col-2 g-2">
+                      <select class="compact" aria-label="Font weight"><option>Regular</option><option selected>Medium</option><option>Semibold</option><option>Bold</option></select>
+                      <label class="input compact"><span class="leading"><iconify-icon icon="lucide:type" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="14" min="1" aria-label="Font size" /><span class="trailing">px</span></label>
+                      <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-up-down" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="1.5" min="0" step="0.1" aria-label="Line height" /></label>
+                      <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-left-right" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="0" step="0.5" aria-label="Letter spacing" /><span class="trailing">%</span></label>
+                    </div>
+                    <div class="selector toggle compact stretch" role="group" aria-label="Text align">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Align left"><iconify-icon icon="lucide:align-left" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align center"><iconify-icon icon="lucide:align-center" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align right"><iconify-icon icon="lucide:align-right" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Justify"><iconify-icon icon="lucide:align-justify" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                    <div class="grid col-2 g-2">
+                      <div class="selector toggle compact stretch" role="group" aria-label="Decoration">
+                        <button class="icon" type="button" aria-pressed="true" aria-label="No decoration"><iconify-icon icon="lucide:remove-formatting" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="icon" type="button" aria-pressed="false" aria-label="Underline"><iconify-icon icon="lucide:underline" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="icon" type="button" aria-pressed="false" aria-label="Strikethrough"><iconify-icon icon="lucide:strikethrough" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </div>
+                      <div class="selector toggle compact stretch" role="group" aria-label="Letter case">
+                        <button class="icon" type="button" aria-pressed="true" aria-label="As typed"><iconify-icon icon="lucide:case-sensitive" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="icon" type="button" aria-pressed="false" aria-label="Uppercase"><iconify-icon icon="lucide:case-upper" width="1.25em" height="1.25em"></iconify-icon></button>
+                        <button class="icon" type="button" aria-pressed="false" aria-label="Lowercase"><iconify-icon icon="lucide:case-lower" width="1.25em" height="1.25em"></iconify-icon></button>
+                      </div>
+                    </div>
+                    <span class="input compact"><input type="color" value="#0f172a" aria-label="Text color" /><input value="0F172A" spellcheck="false" aria-label="Text hex" /><input class="t-right" type="number" value="100" min="0" max="100" aria-label="Text opacity" style="flex: none; width: 3ch" /><span class="trailing">%</span></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Mixed selection</h3>
+                  <p class="m-0 dim small w-content">Several layers with different values: shared values stay, the rest show a placeholder and no toggle is pressed.</p>
+                  <div class="small stack g-2 w-2bl">
+                    <select class="compact" aria-label="Font family"><option selected>Mixed</option><option>Inter</option><option>IBM Plex Sans</option><option>Source Serif 4</option></select>
+                    <div class="grid col-2 g-2">
+                      <select class="compact" aria-label="Font weight"><option>Regular</option><option selected>Medium</option><option>Semibold</option><option>Bold</option></select>
+                      <label class="input compact"><span class="leading"><iconify-icon icon="lucide:type" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" placeholder="Mixed" min="1" aria-label="Font size" /><span class="trailing">px</span></label>
+                    </div>
+                    <div class="selector toggle compact stretch" role="group" aria-label="Text align">
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align left"><iconify-icon icon="lucide:align-left" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align center"><iconify-icon icon="lucide:align-center" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align right"><iconify-icon icon="lucide:align-right" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Justify"><iconify-icon icon="lucide:align-justify" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                    <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-left-right" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="0" disabled aria-label="Letter spacing" /><span class="trailing">%</span></label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Text styles</h3>
+                  <fieldset class="items small m-0 p-0 nobd w-2bl" aria-label="Text style">
+                    <label class="choice"><input type="radio" name="tp-style" /><span class="fill h4">Heading</span><small class="tx-muted nowrap">24 / Semibold</small></label>
+                    <label class="choice"><input type="radio" name="tp-style" /><span class="fill h6">Subheading</span><small class="tx-muted nowrap">16 / Semibold</small></label>
+                    <label class="choice"><input type="radio" name="tp-style" checked /><span class="fill">Body</span><small class="tx-muted nowrap">14 / Medium</small></label>
+                    <label class="choice"><input type="radio" name="tp-style" /><span class="fill smaller tx-muted">Caption</span><small class="tx-muted nowrap">12 / Regular</small></label>
+                    <label class="choice"><input type="radio" name="tp-style" /><span class="fill mono">Code</span><small class="tx-muted nowrap">13 / Mono</small></label>
+                  </fieldset>
+                </div>
+              </div>
+            </section>

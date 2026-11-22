@@ -62,43 +62,60 @@
           <div class="cover overflow stack">
             <div class="stack g-1">
               <strong class="upper small dim">Foundations</strong>
-              <a href="#typography-demo">Typography</a><a href="#color-tokens-demo">Color Tokens</a><a href="#layout-demo">Layout and Utilities</a>
+              <a href="#foundations-typography">Typography</a><a href="#foundations-color">Color</a><a href="#foundations-layout">Layout</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Form Controls</strong>
-              <a href="#buttons-demo">Buttons</a><a href="#button-group-demo">Button Groups</a><a href="#text-inputs-demo">Text Inputs and Fields</a><a href="#select-demo">Select</a><a href="#selector-demo">Selector</a><a href="#checkbox-demo">Checkboxes</a><a href="#radio-demo">Radios</a><a href="#switch-demo">Switches</a><a href="#range-demo">Range Inputs</a><a href="#file-demo">File Input</a><a href="#taginput-demo">Tag Input</a>
+              <strong class="upper small dim">Controls</strong>
+              <a href="#controls-button">Button</a><a href="#controls-button-group">Button Group</a><a href="#controls-selector">Selector</a><a href="#controls-checkbox">Checkbox</a><a href="#controls-radio">Radio</a><a href="#controls-switch">Switch</a><a href="#controls-slider">Slider</a><a href="#controls-select">Select</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Forms</strong>
-              <a href="#guided-questions-demo">Guided Questions</a><a href="#documents-signing-demo">Documents and Signing</a><a href="#item-lists-demo">Item Lists</a>
+              <strong class="upper small dim">Fields</strong>
+              <a href="#fields-text-input">Text Input</a><a href="#fields-number-input">Number Input</a><a href="#fields-formatted-input">Formatted Input</a><a href="#fields-color-input">Color Input</a><a href="#fields-file-input">File Input</a><a href="#fields-tag-input">Tag Input</a><a href="#fields-slider-field">Slider Field</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Embedded Forms</strong>
-              <a href="#choice-question-demo">Choice Question</a><a href="#approval-demo">Approval</a><a href="#document-request-demo">Document Request</a><a href="#document-review-demo">Document Review</a><a href="#signature-demo">Signature</a><a href="#item-list-demo">Item List</a><a href="#composer-demo">Chat Composer</a>
+              <strong class="upper small dim">Display</strong>
+              <a href="#display-badge-pill">Badge &amp; Pill</a><a href="#display-avatar">Avatar</a><a href="#display-attachment">Attachment</a><a href="#display-meter">Meter</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Collections</strong>
-              <a href="#lists-demo">Lists</a><a href="#tables-demo">Tables</a>
+              <strong class="upper small dim">Feedback</strong>
+              <a href="#feedback-alert">Alert</a><a href="#feedback-toast">Toast</a><a href="#feedback-status">Status</a><a href="#feedback-progress">Progress</a><a href="#feedback-spinner">Spinner</a><a href="#feedback-skeleton">Skeleton</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Inspector</strong>
-              <a href="#property-panel-demo">Property Panel</a><a href="#numeric-fields-demo">Numeric Fields</a><a href="#sliders-demo">Sliders</a><a href="#paint-demo">Color and Paint</a><a href="#text-properties-demo">Text Properties</a><a href="#layout-editors-demo">Layout Editors</a><a href="#class-selector-demo">Class Selector</a><a href="#property-grid-demo">Property Grid</a>
+              <strong class="upper small dim">Containers</strong>
+              <a href="#containers-card">Card</a><a href="#containers-divider">Divider</a><a href="#containers-accordion">Accordion</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Overlays</strong>
+              <a href="#overlays-dialog">Dialog</a><a href="#overlays-popover">Popover</a><a href="#overlays-menu">Menu</a><a href="#overlays-tooltip">Tooltip</a>
             </div>
             <div class="stack g-1">
               <strong class="upper small dim">Navigation</strong>
-              <a href="#tabs-demo">Tabs</a><a href="#breadcrumb-demo">Breadcrumb</a><a href="#pagination-demo">Pagination</a><a href="#dropdown-menu-demo">Dropdown Menu</a>
+              <a href="#navigation-tabs">Tabs</a><a href="#navigation-breadcrumb">Breadcrumb</a><a href="#navigation-pagination">Pagination</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Overlays and Disclosure</strong>
-              <a href="#dialog-demo">Dialog</a><a href="#popover-demo">Popover</a><a href="#tooltip-demo">Tooltip</a><a href="#accordion-demo">Accordion</a>
+              <strong class="upper small dim">Forms</strong>
+              <a href="#forms-field">Field</a><a href="#forms-field-set">Field Set</a><a href="#forms-form">Form</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Feedback and Loading</strong>
-              <a href="#alert-demo">Alert</a><a href="#toast-demo">Toast</a><a href="#meter-progress-demo">Meter and Progress</a><a href="#spinner-demo">Spinner</a><a href="#skeleton-demo">Skeleton</a><a href="#status-demo">Status</a>
+              <strong class="upper small dim">Collections</strong>
+              <a href="#collections-list">List</a><a href="#collections-table">Table</a><a href="#collections-property-grid">Property Grid</a>
+            </div>
+            <strong class="upper small dim pt-2 bd-t">Patterns</strong>
+            <div class="stack g-1">
+              <strong class="upper small dim">Guided Form</strong>
+              <a href="#guided-form-question">Question</a><a href="#guided-form-choice">Choice</a><a href="#guided-form-item-list">Item List</a><a href="#guided-form-document-request">Document Request</a><a href="#guided-form-document-review">Document Review</a><a href="#guided-form-signing">Signing</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Data Display</strong>
-              <a href="#cards-demo">Cards</a><a href="#badges-pills-demo">Badges and Pills</a><a href="#avatar-demo">Avatar</a><a href="#attachments-demo">Attachments</a><a href="#divider-demo">Dividers</a>
+              <strong class="upper small dim">Embedded Form</strong>
+              <a href="#embedded-form-choice">Choice</a><a href="#embedded-form-approval">Approval</a><a href="#embedded-form-item-list">Item List</a><a href="#embedded-form-document-request">Document Request</a><a href="#embedded-form-document-review">Document Review</a><a href="#embedded-form-signing">Signing</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Chat</strong>
+              <a href="#chat-composer">Composer</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Inspector</strong>
+              <a href="#inspector-property-panel">Property Panel</a><a href="#inspector-paint">Paint</a><a href="#inspector-text-properties">Text Properties</a><a href="#inspector-layout-editors">Layout Editors</a>
             </div>
           </div>
         </nav>
@@ -107,62 +124,70 @@
             <header class="stack g-3 p-8">
               <div class="w-content">
                 <h1 class="h1 m-0">UI.css Specimen</h1>
-                <p class="t limit-text m-0 w-content">A broad specimen page aligned with the pure CSS benchmark layout and coverage.</p>
+                <p class="t limit-text m-0 w-content">From foundations to patterns: controls, fields and display atoms first, then containers, overlays and navigation, then forms and collections built from them, and finally whole patterns. Every component section walks the same axes: variants, colors, sizes, states, in context.</p>
               </div>
             </header>
-            <!--#include file="specimen/typography.html" -->
-            <!--#include file="specimen/color-tokens.html" -->
-            <!--#include file="specimen/layout.html" -->
-            <!--#include file="specimen/buttons.html" -->
-            <!--#include file="specimen/button-group.html" -->
-            <!--#include file="specimen/text-inputs.html" -->
-            <!--#include file="specimen/select.html" -->
-            <!--#include file="specimen/selector.html" -->
-            <!--#include file="specimen/checkbox.html" -->
-            <!--#include file="specimen/radio.html" -->
-            <!--#include file="specimen/switch.html" -->
-            <!--#include file="specimen/range.html" -->
-            <!--#include file="specimen/file.html" -->
-            <!--#include file="specimen/tag-input.html" -->
-            <!--#include file="specimen/guided-questions.html" -->
-            <!--#include file="specimen/documents-signing.html" -->
-            <!--#include file="specimen/item-lists.html" -->
-            <!--#include file="specimen/choice-question.html" -->
-            <!--#include file="specimen/approval.html" -->
-            <!--#include file="specimen/document-request.html" -->
-            <!--#include file="specimen/document-review.html" -->
-            <!--#include file="specimen/signature.html" -->
-            <!--#include file="specimen/item-list.html" -->
-            <!--#include file="specimen/composer.html" -->
-            <!--#include file="specimen/lists.html" -->
-            <!--#include file="specimen/tables.html" -->
-            <!--#include file="specimen/property-panel.html" -->
-            <!--#include file="specimen/numeric-fields.html" -->
-            <!--#include file="specimen/sliders.html" -->
-            <!--#include file="specimen/paint.html" -->
-            <!--#include file="specimen/text-properties.html" -->
-            <!--#include file="specimen/layout-editors.html" -->
-            <!--#include file="specimen/class-selector.html" -->
-            <!--#include file="specimen/property-grid.html" -->
-            <!--#include file="specimen/tabs.html" -->
-            <!--#include file="specimen/breadcrumb.html" -->
-            <!--#include file="specimen/pagination.html" -->
-            <!--#include file="specimen/dropdown-menu.html" -->
-            <!--#include file="specimen/dialog.html" -->
-            <!--#include file="specimen/popover.html" -->
-            <!--#include file="specimen/tooltip.html" -->
-            <!--#include file="specimen/accordion.html" -->
-            <!--#include file="specimen/alert.html" -->
-            <!--#include file="specimen/toast.html" -->
-            <!--#include file="specimen/meter-progress.html" -->
-            <!--#include file="specimen/spinner.html" -->
-            <!--#include file="specimen/skeleton.html" -->
-            <!--#include file="specimen/status.html" -->
-            <!--#include file="specimen/cards.html" -->
-            <!--#include file="specimen/badges-pills.html" -->
-            <!--#include file="specimen/avatar.html" -->
-            <!--#include file="specimen/attachments.html" -->
-            <!--#include file="specimen/divider.html" -->
+            <!--#include file="specimen/foundations/typography.html" -->
+            <!--#include file="specimen/foundations/color.html" -->
+            <!--#include file="specimen/foundations/layout.html" -->
+            <!--#include file="specimen/controls/button.html" -->
+            <!--#include file="specimen/controls/button-group.html" -->
+            <!--#include file="specimen/controls/selector.html" -->
+            <!--#include file="specimen/controls/checkbox.html" -->
+            <!--#include file="specimen/controls/radio.html" -->
+            <!--#include file="specimen/controls/switch.html" -->
+            <!--#include file="specimen/controls/slider.html" -->
+            <!--#include file="specimen/controls/select.html" -->
+            <!--#include file="specimen/fields/text-input.html" -->
+            <!--#include file="specimen/fields/number-input.html" -->
+            <!--#include file="specimen/fields/formatted-input.html" -->
+            <!--#include file="specimen/fields/color-input.html" -->
+            <!--#include file="specimen/fields/file-input.html" -->
+            <!--#include file="specimen/fields/tag-input.html" -->
+            <!--#include file="specimen/fields/slider-field.html" -->
+            <!--#include file="specimen/display/badge-pill.html" -->
+            <!--#include file="specimen/display/avatar.html" -->
+            <!--#include file="specimen/display/attachment.html" -->
+            <!--#include file="specimen/display/meter.html" -->
+            <!--#include file="specimen/feedback/alert.html" -->
+            <!--#include file="specimen/feedback/toast.html" -->
+            <!--#include file="specimen/feedback/status.html" -->
+            <!--#include file="specimen/feedback/progress.html" -->
+            <!--#include file="specimen/feedback/spinner.html" -->
+            <!--#include file="specimen/feedback/skeleton.html" -->
+            <!--#include file="specimen/containers/card.html" -->
+            <!--#include file="specimen/containers/divider.html" -->
+            <!--#include file="specimen/containers/accordion.html" -->
+            <!--#include file="specimen/overlays/dialog.html" -->
+            <!--#include file="specimen/overlays/popover.html" -->
+            <!--#include file="specimen/overlays/menu.html" -->
+            <!--#include file="specimen/overlays/tooltip.html" -->
+            <!--#include file="specimen/navigation/tabs.html" -->
+            <!--#include file="specimen/navigation/breadcrumb.html" -->
+            <!--#include file="specimen/navigation/pagination.html" -->
+            <!--#include file="specimen/forms/field.html" -->
+            <!--#include file="specimen/forms/field-set.html" -->
+            <!--#include file="specimen/forms/form.html" -->
+            <!--#include file="specimen/collections/list.html" -->
+            <!--#include file="specimen/collections/table.html" -->
+            <!--#include file="specimen/collections/property-grid.html" -->
+            <!--#include file="specimen/guided-form/question.html" -->
+            <!--#include file="specimen/guided-form/choice.html" -->
+            <!--#include file="specimen/guided-form/item-list.html" -->
+            <!--#include file="specimen/guided-form/document-request.html" -->
+            <!--#include file="specimen/guided-form/document-review.html" -->
+            <!--#include file="specimen/guided-form/signing.html" -->
+            <!--#include file="specimen/embedded-form/choice.html" -->
+            <!--#include file="specimen/embedded-form/approval.html" -->
+            <!--#include file="specimen/embedded-form/item-list.html" -->
+            <!--#include file="specimen/embedded-form/document-request.html" -->
+            <!--#include file="specimen/embedded-form/document-review.html" -->
+            <!--#include file="specimen/embedded-form/signing.html" -->
+            <!--#include file="specimen/chat/composer.html" -->
+            <!--#include file="specimen/inspector/property-panel.html" -->
+            <!--#include file="specimen/inspector/paint.html" -->
+            <!--#include file="specimen/inspector/text-properties.html" -->
+            <!--#include file="specimen/inspector/layout-editors.html" -->
           </div>
         </div>
       </div>

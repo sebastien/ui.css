@@ -1,0 +1,77 @@
+            <section id="inspector-layout-editors" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Layout Editors</h2>
+              <p class="m-0 dim w-content">Icon toggle groups for direction and distribution, a 3×3 alignment picker made of native radios (the arrow keys move the choice, no script), per-side padding fields, and a Webflow-style spacing box that nests padding inside margin.</p>
+              <div class="grid-items g-6" style="--item-min: 15rem">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Direction and distribution</h3>
+                  <div class="small stack g-2 w-2bl">
+                    <div class="selector toggle compact stretch" role="group" aria-label="Direction">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Horizontal"><iconify-icon icon="lucide:arrow-right" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Vertical"><iconify-icon icon="lucide:arrow-down" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Wrap"><iconify-icon icon="lucide:wrap-text" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                    <div class="selector toggle compact stretch" role="group" aria-label="Justify content">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Pack start"><iconify-icon icon="lucide:align-horizontal-justify-start" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Pack center"><iconify-icon icon="lucide:align-horizontal-justify-center" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Pack end"><iconify-icon icon="lucide:align-horizontal-justify-end" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Space between"><iconify-icon icon="lucide:align-horizontal-space-between" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                    <div class="selector toggle compact stretch" role="group" aria-label="Align items">
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align start"><iconify-icon icon="lucide:align-start-horizontal" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Align center"><iconify-icon icon="lucide:align-center-horizontal" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align end"><iconify-icon icon="lucide:align-end-horizontal" width="1.25em" height="1.25em"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Stretch"><iconify-icon icon="lucide:stretch-vertical" width="1.25em" height="1.25em"></iconify-icon></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Alignment picker</h3>
+                  <div class="small row top g-2 w-2bl">
+                    <div class="grid col-3 p-1 rounded bd items-middle r-1_1 noshrink" role="radiogroup" aria-label="Align children" style="width: 4.5em; justify-items: center">
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Top left" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Top center" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Top right" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Middle left" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Center" checked />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Middle right" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Bottom left" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Bottom center" />
+                      <input class="radio smaller" type="radio" name="layout-align" aria-label="Bottom right" />
+                    </div>
+                    <div class="stack g-2 fill">
+                      <label class="input compact"><span class="leading"><iconify-icon icon="lucide:move-horizontal" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="16" min="0" aria-label="Column gap" /></label>
+                      <label class="input compact"><span class="leading"><iconify-icon icon="lucide:move-vertical" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="12" min="0" aria-label="Row gap" /></label>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Per-side padding</h3>
+                  <div class="small grid col-2 g-2 w-2bl">
+                    <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-left-to-line" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="24" min="0" aria-label="Padding left" /></label>
+                    <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-right-to-line" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="24" min="0" aria-label="Padding right" /></label>
+                    <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-up-to-line" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="16" min="0" aria-label="Padding top" /></label>
+                    <label class="input compact"><span class="leading"><iconify-icon icon="lucide:arrow-down-to-line" width="1.25em" height="1.25em"></iconify-icon></span><input type="number" value="16" min="0" aria-label="Padding bottom" /></label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Spacing box</h3>
+                  <div class="small w-2bl">
+                    <div class="rel grid g-1 p-1 rounded bg bg-neutral bg-1o items-middle" role="group" aria-label="Margin" style="grid-template-columns: auto minmax(0, 1fr) auto; justify-items: center">
+                      <span class="abs to-tl p-1 tx-muted caps smaller">Margin</span>
+                      <span></span><input class="ghost tight nospin t-center" type="number" value="32" aria-label="Margin top" style="width: 2.5em" /><span></span>
+                      <input class="ghost tight nospin t-center" type="number" value="0" aria-label="Margin left" style="width: 2.5em" />
+                      <div class="rel grid g-1 p-1 rounded bd fit-w items-middle" role="group" aria-label="Padding" style="grid-template-columns: auto minmax(0, 1fr) auto; justify-items: center">
+                        <span class="abs to-tl p-1 tx-muted caps smaller">Padding</span>
+                        <span></span><input class="ghost tight nospin t-center" type="number" value="20" aria-label="Padding top" style="width: 2.5em" /><span></span>
+                        <input class="ghost tight nospin t-center focus" type="number" value="24" aria-label="Padding left" style="width: 2.5em" />
+                        <span class="bd dashed rounded fit-w" style="height: 1.5em" aria-hidden="true"></span>
+                        <input class="ghost tight nospin t-center" type="number" value="24" aria-label="Padding right" style="width: 2.5em" />
+                        <span></span><input class="ghost tight nospin t-center" type="number" value="20" aria-label="Padding bottom" style="width: 2.5em" /><span></span>
+                      </div>
+                      <input class="ghost tight nospin t-center" type="number" value="0" aria-label="Margin right" style="width: 2.5em" />
+                      <span></span><input class="ghost tight nospin t-center" type="number" value="32" aria-label="Margin bottom" style="width: 2.5em" /><span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

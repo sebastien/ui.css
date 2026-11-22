@@ -1,0 +1,58 @@
+            <section id="containers-divider" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Divider</h2>
+              <p class="m-0 dim w-content">The <code>.divider</code> and <code>.handle</code> are visual primitives (<code>role="separator"</code>, <code>.horizontal</code> for rows); resizing behavior is application-owned.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-4">
+                    <div class="stack g-1">
+                      <span class="small b">Vertical, with handle</span>
+                      <div class="row stretch g-0 h-5bl bd rounder nooverflow">
+                        <div class="panel fill stack middle p-4 squared nobd">One</div>
+                        <div class="divider" role="separator" aria-orientation="vertical" aria-label="Resize panels">
+                          <div class="handle"></div>
+                        </div>
+                        <div class="panel fill stack middle p-4 squared nobd">Two</div>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Horizontal, with handle</span>
+                      <div class="stack g-0 h-5bl bd rounder nooverflow">
+                        <div class="panel fill stack middle p-4 squared nobd">Three</div>
+                        <div class="divider horizontal" role="separator" aria-orientation="horizontal" aria-label="Resize panels">
+                          <div class="handle"></div>
+                        </div>
+                        <div class="panel fill stack middle p-4 squared nobd">Four</div>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Vertical, hairline only</span>
+                      <div class="row stretch g-0 h-5bl bd rounder nooverflow">
+                        <div class="panel fill stack middle p-4 squared nobd">Five</div>
+                        <div class="divider" role="separator" aria-orientation="vertical" aria-label="Resize panels"></div>
+                        <div class="panel fill stack middle p-4 squared nobd">Six</div>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Horizontal via <code>aria-orientation</code>, hairline only</span>
+                      <div class="stack g-0 h-5bl bd rounder nooverflow">
+                        <div class="panel fill stack middle p-4 squared nobd">Seven</div>
+                        <div class="divider" role="separator" aria-orientation="horizontal" aria-label="Resize panels"></div>
+                        <div class="panel fill stack middle p-4 squared nobd">Eight</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <p class="m-0 dim small w-content">A focusable separator (<code>tabindex="0"</code> with <code>aria-valuenow</code>) shows the focus ring on keyboard focus; tab into it to see it.</p>
+                  <div class="row stretch g-0 h-5bl bd rounder nooverflow">
+                    <div class="panel fill stack middle p-4 squared nobd">Sidebar</div>
+                    <div class="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-valuenow="50" aria-valuemin="20" aria-valuemax="80" aria-label="Resize sidebar">
+                      <div class="handle"></div>
+                    </div>
+                    <div class="panel fill stack middle p-4 squared nobd">Content</div>
+                  </div>
+                </div>
+              </div>
+            </section>

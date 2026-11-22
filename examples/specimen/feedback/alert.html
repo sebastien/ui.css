@@ -1,0 +1,52 @@
+            <section id="feedback-alert" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Alert</h2>
+              <p class="m-0 dim w-content"><code>.alert[role=alert]</code>: a faint semantic wash, or the <code>ghost</code> (<code>outline</code>) edge-only style, combinable with a color (<code>ghost danger</code>). A leading <code>strong</code> is the title, a leading <code>svg</code> / <code>iconify-icon</code> the icon.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="stack g-2">
+                    <div role="alert" class="alert">A plain message with no title.</div>
+                    <div role="alert" class="alert"><strong>Info</strong> This is a default alert message.</div>
+                    <div role="alert" class="alert"><iconify-icon icon="lucide:info" width="1.25em" height="1.25em"></iconify-icon><strong>With icon</strong> A leading icon sits on the text baseline.</div>
+                    <div role="alert" class="alert ghost"><strong>Ghost</strong> An outline-only alert.</div>
+                    <div role="alert" class="alert outline"><strong>Outline</strong> The same edge-only style under its other name.</div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="grid col-2 g-2">
+                    <span class="small dim">default</span><span class="small dim">.ghost</span>
+                    <div role="alert" class="alert info"><iconify-icon icon="lucide:info" width="1.25em" height="1.25em"></iconify-icon><strong>Info</strong> New version available.</div>
+                    <div role="alert" class="alert ghost info"><iconify-icon icon="lucide:info" width="1.25em" height="1.25em"></iconify-icon><strong>Info</strong> New version available.</div>
+                    <div role="alert" class="alert success"><iconify-icon icon="lucide:circle-check" width="1.25em" height="1.25em"></iconify-icon><strong>Success!</strong> Your changes have been saved.</div>
+                    <div role="alert" class="alert ghost success"><iconify-icon icon="lucide:circle-check" width="1.25em" height="1.25em"></iconify-icon><strong>Success!</strong> Your changes have been saved.</div>
+                    <div role="alert" class="alert warning"><iconify-icon icon="lucide:triangle-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Warning!</strong> Please review before continuing.</div>
+                    <div role="alert" class="alert ghost warning"><iconify-icon icon="lucide:triangle-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Warning!</strong> Please review before continuing.</div>
+                    <div role="alert" class="alert danger"><iconify-icon icon="lucide:circle-x" width="1.25em" height="1.25em"></iconify-icon><strong>Error!</strong> Something went wrong.</div>
+                    <div role="alert" class="alert ghost danger"><iconify-icon icon="lucide:circle-x" width="1.25em" height="1.25em"></iconify-icon><strong>Ghost error</strong> An outline-only error.</div>
+                    <div role="alert" class="alert error"><iconify-icon icon="lucide:octagon-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Failed</strong> The upload could not complete.</div>
+                    <div role="alert" class="alert ghost error"><iconify-icon icon="lucide:octagon-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Failed</strong> The upload could not complete.</div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content">Padding and radius are em-based, so the shared <code>small</code> / <code>large</code> text sizes scale the whole alert.</p>
+                  <div class="stack g-2">
+                    <div role="alert" class="alert warning large"><iconify-icon icon="lucide:triangle-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Large</strong> Please review before continuing.</div>
+                    <div role="alert" class="alert warning"><iconify-icon icon="lucide:triangle-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Regular</strong> Please review before continuing.</div>
+                    <div role="alert" class="alert warning small"><iconify-icon icon="lucide:triangle-alert" width="1.25em" height="1.25em"></iconify-icon><strong>Small</strong> Please review before continuing.</div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <article class="card stack g-3 w-2bl">
+                    <h4 class="h5 m-0">Payment details</h4>
+                    <div role="alert" class="alert danger"><iconify-icon icon="lucide:circle-x" width="1.25em" height="1.25em"></iconify-icon><strong>Card declined.</strong> Try another card or contact your bank.</div>
+                    <label class="field">Card number
+                      <input class="input fit-w" type="text" inputmode="numeric" value="4242 4242 4242 4242" aria-invalid="true" />
+                    </label>
+                    <footer class="row end g-2"><button class="outline">Cancel</button><button class="primary">Retry</button></footer>
+                  </article>
+                </div>
+              </div>
+            </section>

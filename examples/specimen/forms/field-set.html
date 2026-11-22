@@ -1,0 +1,35 @@
+            <section id="forms-field-set" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Field Set</h2>
+              <p class="m-0 dim w-content">Related fields under one <code>fieldset</code> and <code>legend</code>; <code>fieldset.group</code> joins its inputs, selects and buttons into one input group; <code>aria-invalid</code> on the set marks the whole group.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <fieldset class="stack g-3">
+                    <legend class="b">Name</legend>
+                    <div class="grid col-2 g-2">
+                      <label class="stack g-1"><span>First Name</span><input class="input fit-w" type="text" /></label>
+                      <label class="stack g-1"><span>Last Name</span><input class="input fit-w" type="text" /></label>
+                    </div>
+                  </fieldset>
+                  <div class="stack g-2">
+                    <span class="small b">Input group</span>
+                    <fieldset class="group"><strong>https://</strong><input aria-label="subdomain" placeholder="subdomain" /><select aria-label="domain"><option>.example.com</option><option>.example.net</option></select><button class="primary">Go</button></fieldset>
+                    <fieldset class="group"><input aria-label="Search" placeholder="Search" /><button class="primary">Go</button></fieldset>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <fieldset class="stack g-3 grid col-2" aria-invalid="true">
+                    <label class="field">Email<input class="fit-w" type="email" value="not-an-email" aria-invalid="true" /><small class="hint">Enter a valid email address</small></label>
+                    <label class="field">Confirm email<input class="fit-w" type="email" value="not-an-email" aria-invalid="true" /><small class="hint">Enter a valid email address</small></label>
+                  </fieldset>
+                  <fieldset class="stack g-3" disabled>
+                    <legend class="b">Disabled</legend>
+                    <div class="grid col-2 g-2">
+                      <label class="stack g-1"><span>First Name</span><input class="input fit-w" type="text" value="Sam" /></label>
+                      <label class="stack g-1"><span>Last Name</span><input class="input fit-w" type="text" value="Taylor" /></label>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </section>

@@ -1,0 +1,59 @@
+            <section id="overlays-dialog" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Dialog</h2>
+              <p class="m-0 dim w-content">Native <code>dialog</code> opened via <code>commandfor</code>/<code>command</code>: a surface with a backdrop, padded <code>header</code>, body, and an end-aligned action <code>footer</code>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="row wrap g-4">
+                    <div class="stack g-1">
+                      <span class="small b">Basic</span>
+                      <div>
+                        <button commandfor="specimen-dialog" command="show-modal">Open dialog</button>
+                        <dialog id="specimen-dialog">
+                          <form method="dialog" class="stack g-3">
+                            <header class="stack g-1">
+                              <h4 class="m-0">Dialog title</h4>
+                              <p class="hint dim m-0 w-content">This is a native dialog.</p>
+                            </header>
+                            <p class="hint m-0 w-content">Press Escape or choose an action to close.</p>
+                            <footer class="row end g-2"><button class="outline" value="cancel">Cancel</button><button class="primary" value="confirm">Confirm</button></footer>
+                          </form>
+                        </dialog>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">With form fields</span>
+                      <div>
+                        <button commandfor="specimen-dialog-form" command="show-modal">Open form dialog</button>
+                        <dialog id="specimen-dialog-form">
+                          <form method="dialog" class="stack g-3">
+                            <header class="stack g-1">
+                              <h4 class="m-0">Edit profile</h4>
+                              <p class="hint m-0 w-content">Update your account details below.</p>
+                            </header>
+                            <label class="field">Name<input class="fit-w" value="Jane Doe" /></label>
+                            <label class="field">Email<input class="fit-w" type="email" value="jane@example.com" /></label>
+                            <footer class="row end g-2"><button class="outline" value="cancel">Cancel</button><button class="primary" value="save">Save</button></footer>
+                          </form>
+                        </dialog>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Destructive confirmation</span>
+                      <div>
+                        <button class="danger outline" commandfor="specimen-dialog-confirm" command="show-modal">Delete project</button>
+                        <dialog id="specimen-dialog-confirm">
+                          <form method="dialog" class="stack g-3">
+                            <header class="stack g-1">
+                              <h4 class="m-0">Delete this project?</h4>
+                              <p class="hint m-0 w-content">Its files and history are removed for everyone. This cannot be undone.</p>
+                            </header>
+                            <footer class="row end g-2"><button class="outline" value="cancel">Keep project</button><button class="danger" value="delete">Delete</button></footer>
+                          </form>
+                        </dialog>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

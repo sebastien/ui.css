@@ -1,0 +1,87 @@
+            <section id="overlays-menu" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Menu</h2>
+              <p class="m-0 dim w-content">Triggered menus (<code>menu.popover[popover]</code> + <code>popovertarget</code>): item lists with icons, <code>kbd</code> hints, <code>hr</code> separators and <code>role="group"</code> sections; <code>danger</code>, <code>disabled</code> and checkable (<code>menuitemcheckbox</code>/<code>menuitemradio</code>) items; <code>.compact</code> rows.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="row wrap g-4">
+                    <div class="stack g-1">
+                      <span class="small b">Basic</span>
+                      <div>
+                        <button class="outline" popovertarget="specimen-dd-menu">Options <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover" popover id="specimen-dd-menu">
+                          <button role="menuitem"><iconify-icon icon="lucide:user" width="16" height="16"></iconify-icon> Profile</button>
+                          <button role="menuitem"><iconify-icon icon="lucide:help-circle" width="16" height="16"></iconify-icon> Help</button>
+                          <a role="menuitem" href="#overlays-menu"><iconify-icon icon="lucide:link" width="16" height="16"></iconify-icon> Link</a>
+                          <hr />
+                          <button role="menuitem"><iconify-icon icon="lucide:log-out" width="16" height="16"></iconify-icon> Logout</button>
+                          <button class="danger" role="menuitem"><iconify-icon icon="lucide:trash-2" width="16" height="16"></iconify-icon> Delete</button>
+                        </menu>
+                      </div>
+                    </div>
+                    <div class="stack g-1">
+                      <span class="small b">Grouped, with shortcuts</span>
+                      <div>
+                        <button type="button" class="outline" popovertarget="specimen-account-menu">My account <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                        <menu class="popover" popover id="specimen-account-menu" role="menu" aria-orientation="vertical">
+                          <div role="group">
+                            <span class="small dim">My Account</span>
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:user" width="16" height="16"></iconify-icon><span class="fill">Profile</span><kbd>Shift+Cmd+P</kbd></button>
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:credit-card" width="16" height="16"></iconify-icon><span class="fill">Billing</span><kbd>Cmd+B</kbd></button>
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:settings" width="16" height="16"></iconify-icon><span class="fill">Settings</span><kbd>Cmd+S</kbd></button>
+                          </div>
+                          <hr />
+                          <div role="group">
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:users" width="16" height="16"></iconify-icon> Team</button>
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:user-plus" width="16" height="16"></iconify-icon> Invite users</button>
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:plus" width="16" height="16"></iconify-icon><span class="fill">New team</span><kbd>Cmd+T</kbd></button>
+                          </div>
+                          <hr />
+                          <div role="group">
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:github" width="16" height="16"></iconify-icon> GitHub</button>
+                            <button type="button" role="menuitem"><iconify-icon icon="lucide:life-buoy" width="16" height="16"></iconify-icon> Support</button>
+                            <button type="button" role="menuitem" disabled><iconify-icon icon="lucide:code" width="16" height="16"></iconify-icon> API</button>
+                          </div>
+                          <hr />
+                          <button type="button" role="menuitem"><iconify-icon icon="lucide:log-out" width="16" height="16"></iconify-icon><span class="fill">Log out</span><kbd>Shift+Cmd+Q</kbd></button>
+                        </menu>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content"><code>.compact</code> on the <code>menu</code> tightens every row (or put it on a single item).</p>
+                  <div>
+                    <button type="button" class="outline small" popovertarget="specimen-menu-compact">Compact menu <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                    <menu class="popover compact" popover id="specimen-menu-compact" role="menu">
+                      <button type="button" role="menuitem">Rename</button>
+                      <button type="button" role="menuitem">Duplicate</button>
+                      <button type="button" role="menuitem">Move to…</button>
+                      <hr />
+                      <button type="button" class="danger" role="menuitem">Delete</button>
+                    </menu>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <p class="m-0 dim small w-content">Checkable items reserve a leading slot and show a check mark when <code>aria-checked="true"</code>; a <code>disabled</code> item dims.</p>
+                  <div>
+                    <button type="button" class="outline" popovertarget="specimen-menu-check">View <iconify-icon icon="lucide:chevron-down" width="16" height="16"></iconify-icon></button>
+                    <menu class="popover" popover id="specimen-menu-check" role="menu">
+                      <div role="group" aria-label="Panels">
+                        <button type="button" role="menuitemcheckbox" aria-checked="true">Sidebar</button>
+                        <button type="button" role="menuitemcheckbox" aria-checked="false">Status bar</button>
+                      </div>
+                      <hr />
+                      <div role="group" aria-label="Density">
+                        <button type="button" role="menuitemradio" aria-checked="false">Comfortable</button>
+                        <button type="button" role="menuitemradio" aria-checked="true">Compact</button>
+                      </div>
+                      <hr />
+                      <button type="button" role="menuitem" disabled>Reset layout</button>
+                    </menu>
+                  </div>
+                </div>
+              </div>
+            </section>

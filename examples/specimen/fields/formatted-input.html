@@ -1,0 +1,50 @@
+            <section id="fields-formatted-input" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Formatted Input</h2>
+              <p class="m-0 dim w-content">Typed values on a composite <code>.input</code>: the native <code>type</code>, <code>inputmode</code> and <code>autocomplete</code> pick the keyboard and autofill (<code>aria-invalid</code> on the input marks the whole composite), while <code>.leading</code> icons, a <code>.prefix</code>, a <code>.unit</code> segment or a <code>select.unit</code> carry the fixed part of the format.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid col-2 g-4">
+                    <label class="field">Email
+                      <span class="input"><span class="leading"><iconify-icon icon="lucide:mail" width="1.25em" height="1.25em"></iconify-icon></span><input type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" /></span>
+                    </label>
+                    <label class="field">Phone
+                      <span class="input"><select class="unit" aria-label="Country code"><option>+64</option><option>+61</option><option>+1</option><option>+44</option></select><input type="tel" inputmode="tel" autocomplete="tel-national" placeholder="21 123 4567" /></span>
+                    </label>
+                    <label class="field">Website
+                      <span class="input"><span class="prefix">https://</span><input type="url" inputmode="url" placeholder="domain" /><span class="unit">.com</span></span>
+                    </label>
+                    <label class="field">Amount
+                      <span class="input"><span class="prefix">$</span><input type="text" inputmode="decimal" placeholder="1,000.00" /><span class="suffix">NZD</span></span>
+                    </label>
+                    <label class="field">Rate
+                      <span class="input"><input class="t-right" type="text" inputmode="decimal" placeholder="25" /><span class="trailing">%</span></span>
+                    </label>
+                    <label class="field">Date of birth
+                      <input class="fit-w" type="date" autocomplete="bday" />
+                    </label>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="grid col-3 g-4 items-end">
+                    <span class="input large"><select class="unit" aria-label="Country code"><option>+64</option></select><input type="tel" inputmode="tel" placeholder="21 123 4567" aria-label="Phone, large" /></span>
+                    <span class="input"><select class="unit" aria-label="Country code"><option>+64</option></select><input type="tel" inputmode="tel" placeholder="21 123 4567" aria-label="Phone" /></span>
+                    <span class="input compact"><select class="unit" aria-label="Country code"><option>+64</option></select><input type="tel" inputmode="tel" placeholder="21 123 4567" aria-label="Phone, compact" /></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="grid col-2 g-4">
+                    <label class="field">Email
+                      <span class="input"><span class="leading"><iconify-icon icon="lucide:mail" width="1.25em" height="1.25em"></iconify-icon></span><input type="email" value="sam@example" aria-invalid="true" /></span>
+                      <small class="hint">Enter a full email address, like sam@example.com</small>
+                    </label>
+                    <label class="field">Phone
+                      <span class="input"><select class="unit" aria-label="Country code" disabled><option>+64</option></select><input type="tel" value="21 123 4567" disabled /></span>
+                      <small class="hint">Verified numbers can't be changed here.</small>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </section>

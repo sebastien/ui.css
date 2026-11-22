@@ -1,0 +1,51 @@
+            <section id="feedback-spinner" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Spinner</h2>
+              <p class="m-0 dim w-content"><code>.spinner</code>: a 1em ring in <code>currentColor</code>, so text color and size classes restyle it; and the <code>.card.loading</code> overlay (<code>aria-busy</code>). Place a spinner in a flex row or button so its size applies.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="row g-4 items-center">
+                    <span class="spinner" aria-label="Loading"></span>
+                    <button disabled>Loading</button>
+                    <button class="primary" disabled><span class="spinner" aria-hidden="true"></span>Saving</button>
+                  </div>
+                  <span class="small b">Overlay</span>
+                  <article class="card loading" aria-busy="true">
+                    <header class="stack g-1">
+                      <h4 class="h4 m-0">Card Title</h4>
+                      <p class="m-0 w-content">Card description goes here.</p>
+                    </header>
+                    <p>This is the card content. It can contain any HTML.</p>
+                    <footer class="row end g-2"><button class="outline">Cancel</button><button class="primary">Save</button></footer>
+                  </article>
+                  <p class="m-0 dim small w-content"><code>[aria-busy=true].loading</code> centers a primary spinner over the element and blocks pointer input.</p>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <div class="row g-4 items-center">
+                    <span class="spinner" aria-label="Loading"></span>
+                    <span class="spinner tx-primary" aria-label="Loading"></span>
+                    <span class="spinner tx-success" aria-label="Loading"></span>
+                    <span class="spinner tx-danger" aria-label="Loading"></span>
+                    <span class="spinner tx-muted" aria-label="Loading"></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <div class="row g-4 items-center">
+                    <span class="spinner larger" aria-label="Loading"></span>
+                    <span class="spinner large" aria-label="Loading"></span>
+                    <span class="spinner" aria-label="Loading"></span>
+                    <span class="spinner small" aria-label="Loading"></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">In context</h3>
+                  <div class="card row g-3 items-center w-2bl">
+                    <span class="spinner tx-primary" aria-hidden="true"></span>
+                    <span class="fill">Syncing 12 files…</span>
+                    <button class="ghost compact">Cancel</button>
+                  </div>
+                </div>
+              </div>
+            </section>

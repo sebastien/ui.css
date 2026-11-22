@@ -1,0 +1,152 @@
+            <section id="navigation-tabs" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Tabs</h2>
+              <p class="m-0 dim w-content"><code>.tabs</code> + <code>.tab</code> (<code>aria-selected</code>): default underline (alias <code>outline</code>, with <code>top</code>, <code>vertical</code>, <code>left</code>), <code>boxed</code>, <code>group</code>, and <code>bar</code> presentations; <code>wrap</code>, <code>squared</code>, <code>nobd</code>, <code>bg-0o</code>; semantic colors; <code>compact</code>/<code>.small</code> sizing.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="stack g-2">
+                    <span class="small b">Underline (default)</span>
+                    <div class="tabs">
+                      <button class="tab active" role="tab" aria-selected="true">Edit file</button>
+                      <button class="tab" role="tab" aria-selected="false">Preview changes</button>
+                      <button class="tab" role="tab" aria-selected="false">Preview rules</button>
+                    </div>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Outline edges</span>
+                    <div class="row wrap g-4">
+                      <div class="stack g-1"><span class="small dim">Bottom edge (default)</span><div class="tabs outline">
+                        <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                        <button class="tab" role="tab" aria-selected="false">Activity</button>
+                        <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      </div></div>
+                      <div class="stack g-1"><span class="small dim">Top edge (.top)</span><div class="tabs outline top">
+                        <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                        <button class="tab" role="tab" aria-selected="false">Activity</button>
+                        <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      </div></div>
+                      <div class="stack g-1"><span class="small dim">Vertical (.vertical)</span><div class="tabs outline vertical w-1bl">
+                        <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                        <button class="tab" role="tab" aria-selected="false">Activity</button>
+                        <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      </div></div>
+                      <div class="stack g-1"><span class="small dim">Vertical, edge left (.vertical.left)</span><div class="tabs outline vertical left w-1bl">
+                        <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                        <button class="tab" role="tab" aria-selected="false">Activity</button>
+                        <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      </div></div>
+                    </div>
+                  </div>
+                  <div class="row wrap g-4 items-end">
+                    <div class="stack g-2">
+                      <span class="small b">Boxed</span>
+                      <div class="tabs boxed">
+                        <button class="tab active" role="tab" aria-selected="true">Edit file</button>
+                        <button class="tab" role="tab" aria-selected="false">Preview changes</button>
+                        <button class="tab" role="tab" aria-selected="false">Preview rules</button>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Group</span>
+                      <div class="tabs group">
+                        <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                        <button class="tab" role="tab" aria-selected="false">Activity</button>
+                        <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      </div>
+                    </div>
+                    <div class="stack g-2">
+                      <span class="small b">Bar</span>
+                      <div class="tabs bar">
+                        <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                        <button class="tab" role="tab" aria-selected="false">Activity</button>
+                        <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Wrap</span>
+                    <div class="tabs wrap" style="max-width: 20rem">
+                      <button class="tab active" role="tab" aria-selected="true">Overview</button>
+                      <button class="tab" role="tab" aria-selected="false">Activity</button>
+                      <button class="tab" role="tab" aria-selected="false">Settings</button>
+                      <button class="tab" role="tab" aria-selected="false">Billing</button>
+                      <button class="tab" role="tab" aria-selected="false">Members</button>
+                    </div>
+                  </div>
+                  <div class="stack g-2">
+                    <span class="small b">Corners and surface</span>
+                    <p class="m-0 dim small w-content"><code>.squared</code> squares the corners, <code>.nobd</code> makes the border transparent, and <code>.bg-0o</code> makes the background transparent.</p>
+                    <div class="grid col-5 g-3 items-center">
+                      <span></span><span class="small dim">default</span><span class="small dim">.squared</span><span class="small dim">.nobd / .bg-0o</span><span class="small dim">combined</span>
+                      <span class="small b">Bar</span>
+                      <div class="tabs bar primary"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <div class="tabs bar primary squared"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <div class="tabs bar primary nobd"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <div class="tabs bar primary squared nobd bg-0o"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <span class="small b">Group</span>
+                      <div class="tabs group"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <div class="tabs group squared"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <div class="tabs group bg-0o"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                      <div class="tabs group squared bg-0o"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <p class="m-0 dim small w-content">A semantic color on the tab bar or an individual tab drives the bar's active fill, the group's active tab, and the underline strip's active text and indicator.</p>
+                  <div class="grid col-2 g-3 items-center">
+                    <span class="small b">Underline</span>
+                    <div class="tabs primary"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false">Settings</button></div>
+                    <span class="small b">Outline, top</span>
+                    <div class="tabs outline primary top"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false">Settings</button></div>
+                    <span class="small b">Boxed</span>
+                    <div class="row"><div class="tabs boxed primary"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false">Settings</button></div></div>
+                    <span class="small b">Group (per tab)</span>
+                    <div class="row wrap g-3">
+                      <div class="tabs group"><button class="tab success active" role="tab" aria-selected="true">Overview</button><button class="tab success" role="tab" aria-selected="false">Activity</button><button class="tab success" role="tab" aria-selected="false">Settings</button></div>
+                      <div class="tabs group"><button class="tab danger active" role="tab" aria-selected="true">Overview</button><button class="tab danger" role="tab" aria-selected="false">Activity</button><button class="tab danger" role="tab" aria-selected="false">Settings</button></div>
+                    </div>
+                    <span class="small b">Bar</span>
+                    <div class="row wrap g-3">
+                      <div class="tabs bar primary"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false">Settings</button></div>
+                      <div class="tabs bar success"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false">Settings</button></div>
+                      <div class="tabs bar danger"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false">Settings</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 dim small w-content"><code>.compact</code> tightens the tab padding (the group container also tightens its fill), and the shared <code>.small</code> text size scales tabs down since padding is em-based. <code>.compact</code> also applies to a single tab.</p>
+                  <div class="grid col-3 g-3 items-center">
+                    <span></span><span class="small dim">.compact</span><span class="small dim">.small</span>
+                    <span class="small b">Underline</span>
+                    <div class="tabs compact"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                    <div class="tabs small"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                    <span class="small b">Outline</span>
+                    <div class="tabs outline compact"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                    <div class="tabs outline small"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div>
+                    <span class="small b">Group</span>
+                    <div class="row"><div class="tabs group compact"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div></div>
+                    <div class="row"><div class="tabs group small"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div></div>
+                    <span class="small b">Bar</span>
+                    <div class="row"><div class="tabs bar compact"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div></div>
+                    <div class="row"><div class="tabs bar small"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button></div></div>
+                    <span class="small b">Single tab</span>
+                    <div class="tabs"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab compact" role="tab" aria-selected="false">Compact tab</button></div>
+                    <span></span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <p class="m-0 dim small w-content">Selected (<code>.active</code> + <code>aria-selected="true"</code>), forced keyboard focus (<code>.focus</code>), and <code>disabled</code>.</p>
+                  <div class="grid col-2 g-3 items-center">
+                    <span class="small b">Underline</span>
+                    <div class="tabs"><button class="tab active" role="tab" aria-selected="true">Selected</button><button class="tab focus" role="tab" aria-selected="false">Focus</button><button class="tab" role="tab" aria-selected="false" disabled>Disabled</button></div>
+                    <span class="small b">Group</span>
+                    <div class="row"><div class="tabs group"><button class="tab active" role="tab" aria-selected="true">Selected</button><button class="tab focus" role="tab" aria-selected="false">Focus</button><button class="tab" role="tab" aria-selected="false" disabled>Disabled</button></div></div>
+                    <span class="small b">Bar</span>
+                    <div class="row"><div class="tabs bar"><button class="tab active" role="tab" aria-selected="true">Overview</button><button class="tab" role="tab" aria-selected="false">Activity</button><button class="tab" role="tab" aria-selected="false" disabled>Settings</button></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
