@@ -262,9 +262,10 @@
         }
         const reveal = input.closest?.("[data-reveal]")
         if (reveal) document.getElementById(reveal.dataset.reveal).hidden = reveal.querySelector(":checked")?.value !== "yes"
-        if (input.matches?.("[data-enables]")) document.getElementById(input.getAttribute("aria-controls")).disabled = !input.checked
+        if (input.matches?.("[data-enables]")) document.getElementById(input.getAttribute("aria-controls")).disabled = input.type === "checkbox" ? !input.checked : !input.value.trim()
       })
       document.addEventListener("input", (event) => {
+        if (event.target.matches?.("input[type=text][data-enables]")) document.getElementById(event.target.getAttribute("aria-controls")).disabled = !event.target.value.trim()
         const form = event.target.closest?.("form[data-estimate]")
         if (form) estimate(form)
       })
@@ -274,6 +275,306 @@
         form.querySelectorAll("input[type=checkbox]").forEach((box) => (box.checked = false))
         form.order = []
         rank(form)
+      })
+
+      // Documents and signing: buttons open their hidden file input, picked
+      // files become numbered pages, the agreement unlocks its confirmations
+      // once read to the end, and the pad signs for the selected person.
+      // Demo wiring only.
+      const pageSize = (bytes) => (bytes >= 1e6 ? (bytes / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1e3)) + " KB")
+      const numberPages = (list) => list.querySelectorAll(".attachment").forEach((page, index) => {
+        page.querySelector(".title").textContent = "Page " + (index + 1)
+        page.querySelector(".action").setAttribute("aria-label", "Remove page " + (index + 1))
+      })
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("[data-page-list]").forEach((list) => (list.template = list.querySelector(".attachment").cloneNode(true)))
+        document.querySelectorAll("[data-pad]").forEach((pad) => {
+          const canvas = pad.querySelector("canvas")
+          const context = canvas.getContext("2d")
+          const input = pad.querySelector("input")
+          const form = pad.closest("form")
+          const point = (event) => {
+            const box = canvas.getBoundingClientRect()
+            return [event.clientX - box.left, event.clientY - box.top]
+          }
+          const fit = () => {
+            const box = canvas.getBoundingClientRect()
+            canvas.width = box.width * devicePixelRatio
+            canvas.height = box.height * devicePixelRatio
+            context.scale(devicePixelRatio, devicePixelRatio)
+            context.lineWidth = 2.25
+            context.lineCap = context.lineJoin = "round"
+          }
+          let drawing = false
+          pad.inked = false
+          pad.typing = () => !input.hidden
+          pad.done = () => (pad.typing() ? Boolean(input.value.trim()) : pad.inked)
+          pad.update = () => {
+            pad.querySelector("[data-pad-hint]").hidden = pad.typing() || pad.inked
+            const submit = form.querySelector("[data-sign-submit]")
+            if (submit) submit.disabled = !pad.done()
+          }
+          pad.clear = () => {
+            context.clearRect(0, 0, canvas.width, canvas.height)
+            pad.inked = false
+            input.value = ""
+            pad.update()
+          }
+          canvas.addEventListener("pointerdown", (event) => {
+            if (!canvas.width) fit()
+            drawing = true
+            canvas.setPointerCapture(event.pointerId)
+            context.strokeStyle = getComputedStyle(pad).color
+            context.beginPath()
+            context.moveTo(...point(event))
+          })
+          canvas.addEventListener("pointermove", (event) => {
+            if (!drawing) return
+            context.lineTo(...point(event))
+            context.stroke()
+            if (!pad.inked) {
+              pad.inked = true
+              pad.update()
+            }
+          })
+          canvas.addEventListener("pointerup", () => (drawing = false))
+          input.addEventListener("input", pad.update)
+          fit()
+        })
+      })
+      document.addEventListener("click", (event) => {
+        const pick = event.target.closest?.("[data-pick]")
+        if (pick) document.getElementById(pick.getAttribute("aria-controls")).click()
+        const remove = event.target.closest?.("[data-page-list] .action")
+        if (remove) {
+          const list = remove.closest("[data-page-list]")
+          remove.closest(".attachment").remove()
+          numberPages(list)
+        }
+        const remind = event.target.closest?.("[data-remind]")
+        if (remind) {
+          remind.textContent = "Sent"
+          remind.disabled = true
+        }
+        const mode = event.target.closest?.("form[data-sign] [data-mode]")
+        if (mode) {
+          const pad = mode.closest("form").querySelector("[data-pad]")
+          const typing = mode.dataset.mode === "type"
+          pad.querySelector("canvas").hidden = typing
+          pad.querySelector("input").hidden = !typing
+          if (typing) pad.querySelector("input").focus()
+          pad.update()
+        }
+        const clear = event.target.closest?.("[data-pad-clear]")
+        if (clear) clear.closest("form").querySelector("[data-pad]").clear()
+        const sign = event.target.closest?.("[data-sign-submit]")
+        if (sign) {
+          const form = sign.closest("form")
+          const signer = form.querySelector("[data-signer]:checked")
+          if (!signer) return
+          const row = signer.closest("label")
+          row.toggleAttribute("data-signed", true)
+          row.querySelector("small").textContent = "Signed just now"
+          // The status pill sits before a trailing control, or ends a row led by its control.
+          const pill = '<span class="pill success">Signed</span>'
+          if (!row.querySelector(".pill")) {
+            if (signer.nextElementSibling) row.insertAdjacentHTML("beforeend", pill)
+            else signer.insertAdjacentHTML("beforebegin", pill)
+          }
+          const next = form.querySelector("label.choice:not([data-signed]) [data-signer]")
+          if (next) {
+            next.checked = true
+            next.dispatchEvent(new Event("change", { bubbles: true }))
+          } else {
+            signer.checked = false
+            form.querySelector("[data-pad]").clear()
+            form.querySelectorAll("[data-pad], [data-pad-part]").forEach((part) => (part.hidden = true))
+            form.querySelector("[data-signer-name]").parentElement.textContent = "Everyone on this device has signed."
+            sign.textContent = "Finish"
+            sign.disabled = false
+            sign.removeAttribute("data-sign-submit")
+          }
+        }
+      })
+      document.addEventListener("change", (event) => {
+        const input = event.target
+        if (input.matches?.("[data-pages-input]")) {
+          const list = document.getElementById(input.dataset.pagesInput)
+          for (const file of input.files) {
+            const page = list.template.cloneNode(true)
+            const description = page.querySelector(".description")
+            const kind = (file.name.split(".").pop() || "file").toUpperCase()
+            page.dataset.state = "uploading"
+            description.textContent = "Uploading…"
+            if (file.type.startsWith("image/")) page.querySelector("img").src = URL.createObjectURL(file)
+            list.append(page)
+            setTimeout(() => {
+              delete page.dataset.state
+              description.textContent = `${kind} · ${pageSize(file.size)}`
+            }, 1200)
+          }
+          numberPages(list)
+          input.value = ""
+        }
+        const ack = input.closest?.("[data-ack]")
+        if (ack) ack.closest("form").querySelector("[data-continue]").disabled = ![...ack.querySelectorAll("input")].every((box) => box.checked)
+        if (input.matches?.("[data-signer]")) {
+          const form = input.closest("form")
+          const name = input.value
+          const again = input.closest("label").hasAttribute("data-signed")
+          form.querySelector("[data-signer-name]").textContent = name
+          form.querySelector("[data-sign-submit]").textContent = (again ? "Sign again as " : "Sign as ") + name
+          form.querySelector("[data-pad]").clear()
+        }
+      })
+      // Reading to the end of the agreement unlocks the confirmations.
+      document.addEventListener("scroll", (event) => {
+        const agreement = event.target
+        if (!agreement.matches?.("[data-read]") || agreement.scrollTop + agreement.clientHeight < agreement.scrollHeight - 8) return
+        const form = agreement.closest("form")
+        const ack = form.querySelector("[data-ack]")
+        if (!ack.disabled) return
+        ack.disabled = false
+        const status = form.querySelector("[data-read-status]")
+        status.querySelector("iconify-icon").setAttribute("icon", "lucide:check")
+        status.querySelector("iconify-icon").classList.add("tx-success")
+        status.querySelector("span").textContent = "You've reached the end. Each person can now confirm."
+      }, true)
+
+      // Item lists: a row renders its values through [data-bind] / [data-if]
+      // / [data-unless] slots. Edit and Add open the form's editor template in
+      // place, Save renders the row back, Remove leaves an Undo row, and the
+      // summary, totals check, empty state and next action follow the list.
+      // Demo wiring only.
+      const amount = (value) => Number(String(value ?? "").replace(/[^\d.]/g, "")) || 0
+      const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0].toUpperCase()).join("")
+      const itemValues = (item) => {
+        if (item.matches("[data-undo-row]")) return null
+        if (item.matches("[data-editor-item]")) return item.row ? itemValues(item.row) : null
+        if (!item.values && item.dataset.values) item.values = JSON.parse(item.dataset.values)
+        return item.values ?? null
+      }
+      const renderItem = (form, values) => {
+        const row = form.querySelector("template[data-row]").content.firstElementChild.cloneNode(true)
+        row.values = values
+        row.querySelectorAll("[data-bind]").forEach((slot) => {
+          const value = slot.dataset.bind === "initials" ? initials(values.name ?? "") : (values[slot.dataset.bind] ?? "")
+          slot.textContent = slot.hasAttribute("data-money") ? amount(value).toLocaleString() : value
+        })
+        row.querySelectorAll("[data-if], [data-unless]").forEach((slot) => {
+          slot.hidden = Boolean((slot.dataset.if && !values[slot.dataset.if]) || (slot.dataset.unless && values[slot.dataset.unless]))
+        })
+        return row
+      }
+      const syncItems = (form) => {
+        const list = form.querySelector("[data-items]")
+        const editor = list.querySelector("[data-editor-item]")
+        const items = [...list.children].map(itemValues).filter(Boolean)
+        const total = (key) => items.reduce((sum, item) => sum + amount(item[key]), 0)
+        form.querySelectorAll("[data-add]").forEach((add) => (add.hidden = Boolean(editor)))
+        form.querySelector("[data-empty]")?.toggleAttribute("hidden", items.length > 0 || Boolean(editor))
+        form.querySelector("[data-summary]")?.toggleAttribute("hidden", items.length === 0)
+        form.querySelectorAll("[data-sum]").forEach((slot) => (slot.textContent = total(slot.dataset.sum).toLocaleString()))
+        form.querySelectorAll("[data-count]").forEach((slot) => (slot.textContent = items.length))
+        form.querySelectorAll("[data-check-total]").forEach((check) => {
+          const sum = total(check.dataset.checkTotal)
+          check.querySelector("[data-total]").textContent = sum
+          check.hidden = items.length === 0 || sum === Number(check.dataset.target)
+        })
+        const next = form.querySelector("[data-next]")
+        next.disabled = Boolean(editor)
+        if (next.dataset.emptyLabel) next.textContent = items.length ? next.dataset.label : next.dataset.emptyLabel
+        editor?.querySelectorAll("[data-show-if]").forEach((field) => (field.hidden = !editor.querySelector(`[name=${field.dataset.showIf}]`).checked))
+      }
+      const closeEditor = (editor) => {
+        if (editor.row) editor.replaceWith(editor.row)
+        else editor.remove()
+      }
+      const openEditor = (form, row, { focus = true } = {}) => {
+        const open = form.querySelector("[data-editor-item]")
+        if (open) closeEditor(open)
+        const editor = form.querySelector("template[data-editor]").content.firstElementChild.cloneNode(true)
+        const values = row ? itemValues(row) : {}
+        editor.row = row
+        editor.querySelector("[data-editor-title]").textContent = row ? editor.dataset.editTitle : editor.dataset.addTitle
+        editor.querySelector("[data-remove]").hidden = !row
+        editor.querySelectorAll("[name]").forEach((input) => {
+          if (!(input.name in values)) return
+          if (input.type === "checkbox") input.checked = Boolean(values[input.name])
+          else if (input.inputMode === "numeric" && values[input.name] !== "") input.value = amount(values[input.name]).toLocaleString()
+          else input.value = values[input.name]
+        })
+        if (row) row.replaceWith(editor)
+        else form.querySelector("[data-items]").append(editor)
+        syncItems(form)
+        if (focus) editor.querySelector("[name]").focus()
+      }
+      const saveEditor = (editor) => {
+        const form = editor.closest("form")
+        const inputs = [...editor.querySelectorAll("[name]")]
+        if (!inputs.every((input) => input.closest("[hidden]") || input.reportValidity())) return
+        const values = { ...(editor.row ? itemValues(editor.row) : {}) }
+        inputs.forEach((input) => {
+          const skipped = Boolean(input.closest("[hidden]"))
+          values[input.name] = input.type === "checkbox" ? input.checked && !skipped : skipped ? "" : input.value.trim()
+        })
+        const row = renderItem(form, values)
+        editor.replaceWith(row)
+        syncItems(form)
+        row.querySelector("[data-edit]").focus()
+      }
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll("form[data-crud]").forEach((form) => {
+          if (form.dataset.open === "add") openEditor(form, null, { focus: false })
+          syncItems(form)
+        })
+      })
+      document.addEventListener("click", (event) => {
+        const form = event.target.closest?.("form[data-crud]")
+        if (!form) return
+        const button = event.target.closest("button")
+        if (!button) return
+        const editor = button.closest("[data-editor-item]")
+        if (button.matches("[data-edit]")) openEditor(form, button.closest("li"))
+        else if (button.matches("[data-add]")) openEditor(form, null)
+        else if (button.matches("[data-save]")) saveEditor(editor)
+        else if (button.matches("[data-cancel]")) {
+          closeEditor(editor)
+          syncItems(form)
+        } else if (button.matches("[data-remove]")) {
+          const undo = document.createElement("li")
+          undo.className = `${editor.row.className} tx-muted`
+          undo.toggleAttribute("data-undo-row", true)
+          undo.row = editor.row
+          const label = Object.assign(document.createElement("span"), { className: "fill" })
+          label.append("Removed ", Object.assign(document.createElement("strong"), { textContent: editor.row.querySelector("[data-label]").textContent }))
+          const again = Object.assign(document.createElement("button"), { type: "button", className: "ghost compact", textContent: "Undo" })
+          again.toggleAttribute("data-undo", true)
+          undo.append(label, again)
+          editor.replaceWith(undo)
+          syncItems(form)
+          again.focus()
+        } else if (button.matches("[data-undo]")) {
+          const undo = button.closest("[data-undo-row]")
+          undo.replaceWith(undo.row)
+          syncItems(form)
+        }
+      })
+      document.addEventListener("change", (event) => {
+        const form = event.target.closest?.("form[data-crud]")
+        if (form && event.target.closest("[data-editor-item]")) syncItems(form)
+      })
+      document.addEventListener("keydown", (event) => {
+        const editor = event.target.closest?.("[data-editor-item]")
+        if (!editor) return
+        if (event.key === "Escape") {
+          const form = editor.closest("form")
+          closeEditor(editor)
+          syncItems(form)
+        } else if (event.key === "Enter" && event.target.matches("input:not([type=checkbox])")) {
+          event.preventDefault()
+          saveEditor(editor)
+        }
       })
 
       // Property grid: the pane describes the focused property, the search
@@ -354,8 +655,12 @@
               <a href="#buttons-demo">Buttons</a><a href="#button-group-demo">Button Groups</a><a href="#text-inputs-demo">Text Inputs and Fields</a><a href="#select-demo">Select</a><a href="#selector-demo">Selector</a><a href="#checkbox-demo">Checkboxes</a><a href="#radio-demo">Radios</a><a href="#switch-demo">Switches</a><a href="#range-demo">Range Inputs</a><a href="#file-demo">File Input</a><a href="#taginput-demo">Tag Input</a>
             </div>
             <div class="stack g-1">
-              <strong class="upper small dim">Form Patterns</strong>
-              <a href="#choice-question-demo">Choice Question</a><a href="#approval-demo">Approval</a><a href="#composer-demo">Chat Composer</a><a href="#guided-questions-demo">Guided Questions</a>
+              <strong class="upper small dim">Forms</strong>
+              <a href="#guided-questions-demo">Guided Questions</a><a href="#documents-signing-demo">Documents and Signing</a><a href="#item-lists-demo">Item Lists</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Embedded Forms</strong>
+              <a href="#choice-question-demo">Choice Question</a><a href="#approval-demo">Approval</a><a href="#document-request-demo">Document Request</a><a href="#document-review-demo">Document Review</a><a href="#signature-demo">Signature</a><a href="#item-list-demo">Item List</a><a href="#composer-demo">Chat Composer</a>
             </div>
             <div class="stack g-1">
               <strong class="upper small dim">Inspector</strong>
@@ -1765,6 +2070,518 @@ const result = "fast, consistent styling"</code></pre>
                 </div>
               </div>
             </section>
+            <section id="guided-questions-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Guided Questions</h2>
+              <p class="m-0 dim w-content">One question per screen for occasional, non-expert users: a large question, one line of help, and <code>.choice.expanded</code> rows as tap targets, led by a <code>.media</code> icon tile with the control at the end. A single choice moves on by itself; anything else confirms with one full-width action. Progress is a <code>progress</code> bar plus an <code>ol.timeline</code> of sections that becomes a stepper once one item is <code>aria-current="step"</code>: earlier steps show as done, later ones as upcoming.</p>
+              <div class="stack g-6">
+                <div class="card row stretch p-0 overflow-hidden">
+                  <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                    <strong>Personal loan</strong>
+                    <ol class="timeline small">
+                      <li>Eligibility</li>
+                      <li aria-current="step"><strong>Loan details</strong></li>
+                      <li class="tx-muted">About you</li>
+                      <li class="tx-muted">Work</li>
+                      <li class="tx-muted">Income and expenses</li>
+                      <li class="tx-muted">Documents</li>
+                      <li class="tx-muted">Review and sign</li>
+                    </ol>
+                  </nav>
+                  <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="3" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">3 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-purpose" class="h1">What's the loan for?</h3>
+                      <p class="tx-muted">Pick the closest match. You can change it later.</p>
+                    </hgroup>
+                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-purpose">
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:car" width="20" height="20"></iconify-icon></span><span class="fill">A car</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:hammer" width="20" height="20"></iconify-icon></span><span class="fill">Home renovation</span><input type="radio" name="gq-purpose" checked /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:layers" width="20" height="20"></iconify-icon></span><span class="fill">Combining debts</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:plane" width="20" height="20"></iconify-icon></span><span class="fill">Travel</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:heart" width="20" height="20"></iconify-icon></span><span class="fill">Wedding</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:graduation-cap" width="20" height="20"></iconify-icon></span><span class="fill">Study</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:stethoscope" width="20" height="20"></iconify-icon></span><span class="fill">Medical</span><input type="radio" name="gq-purpose" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:ellipsis" width="20" height="20"></iconify-icon></span><span class="fill">Something else</span><input type="radio" name="gq-purpose" /></label>
+                    </fieldset>
+                    <small class="tx-muted">Choosing an answer takes you to the next question.</small>
+                  </form>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <form class="card stack g-5 p-6" data-ranked onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="4" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">4 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-priorities" class="h2">What matters most to you?</h3>
+                      <p class="row g-2 tx-muted"><span class="fill">Pick in order of importance. You don't have to pick them all.</span><button type="button" class="ghost compact" data-clear>Clear</button></p>
+                    </hgroup>
+                    <fieldset class="stack g-2 m-0 p-0 nobd" aria-labelledby="gq-priorities">
+                      <label class="choice expanded"><span class="fill">Low repayments</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                      <label class="choice expanded"><span class="fill">The best rate</span><span class="count primary">1</span><input type="checkbox" checked /></label>
+                      <label class="choice expanded"><span class="fill">A fast decision</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                      <label class="choice expanded"><span class="fill">Paying it off early</span><span class="count primary" hidden></span><input type="checkbox" /></label>
+                    </fieldset>
+                    <button class="primary large">Continue</button>
+                  </form>
+                  <form class="card stack g-5 p-6" data-estimate onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="5" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">5 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-amount" class="h2">How much would you like to borrow?</h3>
+                      <p class="tx-muted">An estimate is fine. Lenders confirm the final amount.</p>
+                    </hgroup>
+                    <div class="stack g-3" data-sync>
+                      <span class="input large">
+                        <span class="prefix">$</span>
+                        <input type="number" name="amount" min="1000" max="80000" step="500" value="15000" aria-labelledby="gq-amount" />
+                      </span>
+                      <input class="range primary tinted fit-w" type="range" min="1000" max="80000" step="500" value="15000" aria-label="Amount" />
+                      <div class="row justify-between"><small class="tx-muted">$1,000</small><small class="tx-muted">$80,000</small></div>
+                    </div>
+                    <div class="stack g-2">
+                      <span id="gq-term">Over how long?</span>
+                      <div class="selector stretch primary tinted" role="radiogroup" aria-labelledby="gq-term">
+                        <input id="gq-term-1" type="radio" name="gq-term" value="1" /><label for="gq-term-1">1 year</label>
+                        <input id="gq-term-2" type="radio" name="gq-term" value="2" /><label for="gq-term-2">2 years</label>
+                        <input id="gq-term-3" type="radio" name="gq-term" value="3" checked /><label for="gq-term-3">3 years</label>
+                        <input id="gq-term-5" type="radio" name="gq-term" value="5" /><label for="gq-term-5">5 years</label>
+                      </div>
+                    </div>
+                    <p class="well row g-2 m-0 pw-4 ph-3">
+                      <span class="fill tx-muted">Estimated repayment</span><strong><output>$121</output> a week</strong>
+                    </p>
+                    <button class="primary large">Continue</button>
+                  </form>
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="9" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">9 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-home" class="h2">Do you own your home?</h3>
+                      <p class="tx-muted">Including with a mortgage.</p>
+                    </hgroup>
+                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-home" data-reveal="gq-home-value">
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span><span class="fill">Yes</span><input type="radio" name="gq-home" value="yes" checked /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:key-round" width="20" height="20"></iconify-icon></span><span class="fill">No, I rent</span><input type="radio" name="gq-home" value="no" /></label>
+                    </fieldset>
+                    <label id="gq-home-value" class="field">
+                      <span>Roughly what is it worth?</span>
+                      <span class="input large"><span class="prefix">$</span><input type="text" inputmode="numeric" placeholder="650,000" /></span>
+                      <small class="hint">Your best guess. We don't check this.</small>
+                    </label>
+                    <button class="primary large">Continue</button>
+                  </form>
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="14" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">14 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Where can we send your matches?</h3>
+                      <p class="tx-muted">We'll text you a code to confirm it's you.</p>
+                    </hgroup>
+                    <div class="stack g-3">
+                      <label class="field"><span>Full name</span><input class="large" type="text" autocomplete="name" /></label>
+                      <label class="field"><span>Mobile number</span><input class="large" type="tel" autocomplete="tel" placeholder="021 123 4567" /></label>
+                      <label class="field"><span>Email</span><input class="large" type="email" autocomplete="email" placeholder="you@example.com" /></label>
+                    </div>
+                    <label class="row top g-3"><input type="checkbox" aria-controls="gq-send" data-enables /><small class="tx-muted">I agree to the <a href="#guided-questions-demo">terms</a> and to being contacted about my application.</small></label>
+                    <button id="gq-send" class="primary large" disabled>Send me the code</button>
+                    <small class="row g-2 tx-muted"><iconify-icon icon="lucide:lock" width="14" height="14" aria-hidden="true"></iconify-icon>No impact on your credit score.</small>
+                  </form>
+                </div>
+              </div>
+            </section>
+            <section id="documents-signing-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Documents and Signing</h2>
+              <p class="m-0 dim w-content">The same guided steps for paperwork: pick a document, upload it (a photo or a file), add more pages, read an agreement, and sign it. Several people can read and sign: those on this device are <code>.choice</code> rows led by an <code>.avatar</code>, with their control at the end; people acting on their own device are static <code>.choice</code> rows (no control) with a status <code>.pill</code> and a reminder.</p>
+              <div class="stack g-6">
+                <div class="card row stretch p-0 overflow-hidden">
+                  <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                    <strong>Personal loan</strong>
+                    <ol class="timeline small">
+                      <li>Eligibility</li>
+                      <li>Loan details</li>
+                      <li>About you</li>
+                      <li>Work</li>
+                      <li>Income and expenses</li>
+                      <li aria-current="step"><strong>Documents</strong></li>
+                      <li class="tx-muted">Review and sign</li>
+                    </ol>
+                  </nav>
+                  <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="15" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">15 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-doc" class="h1">Which document would you like to upload?</h3>
+                      <p class="tx-muted">We have your proof of identity. We still need proof of income.</p>
+                    </hgroup>
+                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-doc">
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:id-card" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Driver licence</span><small class="tx-muted">Front and back</small></span><span class="pill success">Uploaded</span><input type="radio" name="gq-doc" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:book-user" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Passport</span><small class="tx-muted">The photo page</small></span><input type="radio" name="gq-doc" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:landmark" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Bank statement</span><small class="tx-muted">Last 3 months, every page</small></span><input type="radio" name="gq-doc" checked /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:receipt-text" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Payslips</span><small class="tx-muted">Your two most recent</small></span><input type="radio" name="gq-doc" /></label>
+                    </fieldset>
+                    <small class="tx-muted">Choosing a document takes you to the upload.</small>
+                  </form>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="16" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">16 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Upload your bank statement</h3>
+                      <p class="tx-muted">A PDF from your bank's website, or a clear photo of each page.</p>
+                    </hgroup>
+                    <div class="stack g-4 centered t-center p-6 bd dashed rounder">
+                      <iconify-icon class="tx-muted" icon="lucide:file-up" width="28" height="28" aria-hidden="true"></iconify-icon>
+                      <div class="stack g-1">
+                        <strong>Drop your statement here</strong>
+                        <small class="tx-muted">PDF, JPG or PNG, up to 10 MB</small>
+                      </div>
+                      <div class="row wrap g-2 centered">
+                        <button type="button" class="outline" data-pick aria-controls="gq-photo"><iconify-icon icon="lucide:camera" width="16" height="16" aria-hidden="true"></iconify-icon>Take a photo</button>
+                        <button type="button" class="primary" data-pick aria-controls="gq-file"><iconify-icon icon="lucide:upload" width="16" height="16" aria-hidden="true"></iconify-icon>Choose a file</button>
+                      </div>
+                      <input id="gq-photo" type="file" accept="image/*" capture="environment" hidden data-pages-input="gq-pages" />
+                      <input id="gq-file" type="file" accept="application/pdf,image/*" hidden data-pages-input="gq-pages" />
+                    </div>
+                    <ul class="stack g-2 small tx-muted">
+                      <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>All four corners in view</li>
+                      <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>No glare or shadows</li>
+                      <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>Your name and the dates are readable</li>
+                    </ul>
+                  </form>
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="17" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">17 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Does it have more pages?</h3>
+                      <p class="tx-muted">Add every page, in order. Statements are often 3 or 4 pages long.</p>
+                    </hgroup>
+                    <div id="gq-pages" class="row wrap g-3" data-page-list aria-label="Uploaded pages">
+                      <div class="attachment vertical small">
+                        <div class="media" style="aspect-ratio: 3 / 4"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='22' height='5' rx='1'/%3E%3Crect x='7' y='22' width='46' height='2' rx='1'/%3E%3Crect x='7' y='28' width='40' height='2' rx='1'/%3E%3Crect x='7' y='34' width='46' height='2' rx='1'/%3E%3Crect x='7' y='44' width='46' height='2' rx='1'/%3E%3Crect x='7' y='50' width='34' height='2' rx='1'/%3E%3Crect x='7' y='60' width='46' height='2' rx='1'/%3E%3Crect x='7' y='66' width='28' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                        <div class="content"><span class="title">Page 1</span><span class="description">JPG · 1.2 MB</span></div>
+                        <div class="actions"><button type="button" class="action" aria-label="Remove page 1">×</button></div>
+                      </div>
+                      <div class="attachment vertical small" data-state="uploading">
+                        <div class="media" style="aspect-ratio: 3 / 4"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='46' height='2' rx='1'/%3E%3Crect x='7' y='15' width='40' height='2' rx='1'/%3E%3Crect x='7' y='25' width='46' height='2' rx='1'/%3E%3Crect x='7' y='31' width='46' height='2' rx='1'/%3E%3Crect x='7' y='37' width='30' height='2' rx='1'/%3E%3Crect x='7' y='47' width='46' height='2' rx='1'/%3E%3Crect x='7' y='53' width='38' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                        <div class="content"><span class="title">Page 2</span><span class="description">Uploading · 60%</span></div>
+                        <div class="actions"><button type="button" class="action" aria-label="Remove page 2">×</button></div>
+                      </div>
+                    </div>
+                    <div class="stack g-3">
+                      <button type="button" class="outline large" data-pick aria-controls="gq-page"><iconify-icon icon="lucide:plus" width="18" height="18" aria-hidden="true"></iconify-icon>Add another page</button>
+                      <input id="gq-page" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="gq-pages" />
+                      <button class="primary large">That's every page</button>
+                    </div>
+                  </form>
+                  <form class="card stack g-5 p-6 span-2" data-review onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="18" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">18 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Read your loan agreement</h3>
+                      <p class="tx-muted">Take your time. Everyone on the loan confirms they've read it before signing.</p>
+                    </hgroup>
+                    <div class="grid col-5 g-6 items-start">
+                      <div class="span-3 stack g-2">
+                        <div class="stack bd rounder overflow-hidden">
+                          <div class="row g-2 pw-3 ph-2 bd-b">
+                            <iconify-icon class="tx-muted" icon="lucide:file-text" width="18" height="18" aria-hidden="true"></iconify-icon>
+                            <strong class="fill">Loan agreement</strong>
+                            <small class="tx-muted">3 pages · PDF</small>
+                            <a class="button ghost icon compact" href="#documents-signing-demo" aria-label="Download the loan agreement"><iconify-icon icon="lucide:download" width="16" height="16"></iconify-icon></a>
+                          </div>
+                          <div class="well rd-0 overflow-y stack g-4 p-4" style="height: 22rem" tabindex="0" aria-label="Loan agreement, 3 pages" data-read>
+                            <article class="card stack g-3 small">
+                              <h4>Loan agreement</h4>
+                              <p>Between <strong>Kōwhai Finance Ltd</strong> (the lender) and <strong>Sam Taylor</strong> and <strong>Alex Taylor</strong> (the borrowers), guaranteed by <strong>Jordan Lee</strong>.</p>
+                              <h5>1. The loan</h5>
+                              <p>The lender agrees to lend you $15,000 for a home renovation. The money is paid into your nominated account within two working days of everyone signing.</p>
+                              <h5>2. Interest</h5>
+                              <p>The interest rate is 11.95% a year, fixed for the whole term. Interest is calculated daily on the unpaid balance and charged on each repayment date.</p>
+                              <small class="t-center tx-subtle">Page 1 of 3</small>
+                            </article>
+                            <article class="card stack g-3 small">
+                              <h5>3. Repayments</h5>
+                              <p>You repay $121 every week for 3 years, starting one week after the money is paid. The total you repay is $18,876, including $3,876 of interest and fees.</p>
+                              <h5>4. Paying early</h5>
+                              <p>You can repay part or all of the loan at any time. An early repayment fee of up to $150 may apply to cover the lender's reasonable costs.</p>
+                              <h5>5. Missed payments</h5>
+                              <p>If a payment is missed we will contact you first. A default fee of $25 applies to each missed payment, and the guarantor may be asked to pay.</p>
+                              <small class="t-center tx-subtle">Page 2 of 3</small>
+                            </article>
+                            <article class="card stack g-3 small">
+                              <h5>6. Your right to cancel</h5>
+                              <p>You can cancel this agreement within 5 working days of receiving it, by telling us in writing. You only pay back the money you received and any reasonable costs.</p>
+                              <h5>7. Hardship</h5>
+                              <p>If you can't keep up with repayments because of illness, injury, job loss or another reasonable cause, you can apply to change the terms.</p>
+                              <small class="t-center tx-subtle">End of the agreement · Page 3 of 3</small>
+                            </article>
+                          </div>
+                        </div>
+                        <small class="row g-2 tx-muted" data-read-status><iconify-icon icon="lucide:arrow-down" width="14" height="14" aria-hidden="true"></iconify-icon><span>Scroll to the end of the agreement to confirm.</span></small>
+                      </div>
+                      <div class="span-2 stack g-5">
+                        <fieldset class="stack g-2 m-0 p-0 nobd" disabled data-ack>
+                          <legend class="pb-3"><strong>Read and understood by</strong></legend>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack"><span>Sam Taylor</span><small class="tx-muted">You · applicant</small></span><input type="checkbox" aria-label="Sam Taylor has read and understood the agreement" /></label>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack"><span>Alex Taylor</span><small class="tx-muted">Co-applicant · on this device</small></span><input type="checkbox" aria-label="Alex Taylor has read and understood the agreement" /></label>
+                        </fieldset>
+                        <div class="stack g-2">
+                          <small class="tx-subtle caps">On their own device</small>
+                          <div class="choice expanded"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack"><span>Jordan Lee</span><small class="tx-muted">Guarantor</small></span><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                        </div>
+                        <button class="primary large" disabled data-continue>Continue to signing</button>
+                      </div>
+                    </div>
+                  </form>
+                  <form class="card stack g-5 p-6 span-2" data-sign onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="19" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">19 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Sign your loan agreement</h3>
+                      <p class="tx-muted">Everyone signs in turn. Draw with a finger, mouse or trackpad, or type your name.</p>
+                    </hgroup>
+                    <div class="grid col-5 g-6 items-start">
+                      <div class="span-3 stack g-3">
+                        <div class="row g-2">
+                          <span class="fill"><strong data-signer-name>Alex Taylor</strong>, sign in the box</span>
+                          <div class="selector toggle small" role="group" aria-label="How to sign" data-pad-part>
+                            <button type="button" aria-pressed="true" data-mode="draw">Draw</button>
+                            <button type="button" aria-pressed="false" data-mode="type">Type</button>
+                          </div>
+                        </div>
+                        <div class="rel bd rounder overflow-hidden" style="height: 11rem; background-color: var(--color-raised)" data-pad>
+                          <canvas class="abs cover" style="width: 100%; height: 100%; touch-action: none; cursor: crosshair" role="img" aria-label="Signature drawing area"></canvas>
+                          <span class="abs row g-2 tx-subtle noev" style="left: 1.25rem; right: 1.25rem; bottom: 2.25rem; border-bottom: 1px dashed currentColor" aria-hidden="true">×</span>
+                          <span class="abs cover centered tx-subtle noev" data-pad-hint>Sign here</span>
+                          <input class="blank abs t-center" type="text" hidden placeholder="Type your full name" aria-label="Type your full name" autocomplete="name" style="left: 1.25rem; right: 1.25rem; bottom: 2.5rem; font-size: 2rem; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                        </div>
+                        <div class="row g-2" data-pad-part>
+                          <small class="fill tx-muted">Signing here has the same effect as signing on paper.</small>
+                          <button type="button" class="ghost compact" data-pad-clear>Clear</button>
+                        </div>
+                        <button class="primary large" disabled data-sign-submit>Sign as Alex Taylor</button>
+                      </div>
+                      <div class="span-2 stack g-5">
+                        <fieldset class="stack g-2 m-0 p-0 nobd">
+                          <legend class="pb-3"><strong>Who's signing?</strong></legend>
+                          <label class="choice expanded" data-signed><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack"><span>Sam Taylor</span><small class="tx-muted">Signed today, 2:16 pm</small></span><span class="pill success">Signed</span><input type="radio" name="gq-signer" value="Sam Taylor" data-signer /></label>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack"><span>Alex Taylor</span><small class="tx-muted">Co-applicant · on this device</small></span><input type="radio" name="gq-signer" value="Alex Taylor" checked data-signer /></label>
+                        </fieldset>
+                        <div class="stack g-2">
+                          <small class="tx-subtle caps">On their own device</small>
+                          <div class="choice expanded"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack"><span>Jordan Lee</span><small class="tx-muted">Guarantor</small></span><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
+            <section id="item-lists-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Item Lists</h2>
+              <p class="m-0 dim w-content">Adding, editing and removing a list of things in a guided step: properties owned, debts, or the people in a company. Items are static <code>.choice.expanded</code> rows with a single Edit action; Edit and Add open an editor in place, in a <code>.well</code>, with Remove, Cancel and Save, so people keep their context. A removed item leaves an Undo row rather than asking for confirmation. A summary totals the list, a check flags totals that don't add up, and an empty list says what to add or offers a way out.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-5 p-6" data-crud onsubmit="event.preventDefault()">
+                  <div class="row g-3">
+                    <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                    <progress class="fill primary" value="11" max="19" aria-label="Application progress"></progress>
+                    <small class="tx-muted nowrap">11 of 19</small>
+                  </div>
+                  <hgroup class="stack g-2">
+                    <h3 class="h2">Which properties do you own?</h3>
+                    <p class="tx-muted">Your home, rentals and land, on your own or with someone else.</p>
+                  </hgroup>
+                  <ul class="stack g-2" data-items aria-label="Your properties">
+                    <li class="choice expanded" data-values='{"address": "12 Kōwhai Street, Wellington", "type": "Home", "value": "650000", "owing": "320000"}'>
+                      <span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span>
+                      <span class="fill stack min-w-0"><span class="ellipsis" data-bind="address" data-label>12 Kōwhai Street, Wellington</span><small class="tx-muted"><span data-bind="type">Home</span> · $<span data-bind="value" data-money>650,000</span> · $<span data-bind="owing" data-money>320,000</span> owing</small></span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                    <li class="choice expanded" data-values='{"address": "8 Tui Lane, Petone", "type": "Rental", "value": "480000", "owing": "250000"}'>
+                      <span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span>
+                      <span class="fill stack min-w-0"><span class="ellipsis" data-bind="address" data-label>8 Tui Lane, Petone</span><small class="tx-muted"><span data-bind="type">Rental</span> · $<span data-bind="value" data-money>480,000</span> · $<span data-bind="owing" data-money>250,000</span> owing</small></span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                  </ul>
+                  <button type="button" class="outline large" data-add><iconify-icon icon="lucide:plus" width="18" height="18" aria-hidden="true"></iconify-icon>Add a property</button>
+                  <dl class="well row g-6 m-0 pw-4 ph-3" data-summary>
+                    <div class="stack"><dt class="tx-muted">Worth</dt><dd class="m-0 b">$<span data-sum="value">1,130,000</span></dd></div>
+                    <div class="stack"><dt class="tx-muted">Owing</dt><dd class="m-0 b">$<span data-sum="owing">570,000</span></dd></div>
+                  </dl>
+                  <button class="primary large" data-next>Continue</button>
+                  <template data-row>
+                    <li class="choice expanded">
+                      <span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span>
+                      <span class="fill stack min-w-0"><span class="ellipsis" data-bind="address" data-label></span><small class="tx-muted"><span data-bind="type"></span> · $<span data-bind="value" data-money></span> · $<span data-bind="owing" data-money></span> owing</small></span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                  </template>
+                  <template data-editor>
+                    <li class="well stack g-4 p-4" data-editor-item data-add-title="Add a property" data-edit-title="Edit property">
+                      <strong data-editor-title>Edit property</strong>
+                      <label class="field"><span>Address</span><input name="address" type="text" autocomplete="street-address" required /></label>
+                      <label class="field"><span>What kind of property?</span><select name="type"><option>Home</option><option>Rental</option><option>Land</option><option>Holiday home</option></select></label>
+                      <div class="grid col-2 g-3">
+                        <label class="field"><span>Worth about</span><span class="input"><span class="prefix">$</span><input name="value" type="text" inputmode="numeric" required /></span></label>
+                        <label class="field"><span>Still owing</span><span class="input"><span class="prefix">$</span><input name="owing" type="text" inputmode="numeric" placeholder="0" /></span></label>
+                      </div>
+                      <div class="row g-2">
+                        <button type="button" class="ghost danger compact" data-remove>Remove</button>
+                        <span class="fill"></span>
+                        <button type="button" class="ghost compact" data-cancel>Cancel</button>
+                        <button type="button" class="primary compact" data-save>Save property</button>
+                      </div>
+                    </li>
+                  </template>
+                </form>
+                <form class="card stack g-5 p-6" data-crud onsubmit="event.preventDefault()">
+                  <div class="row g-3">
+                    <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                    <progress class="fill primary" value="12" max="19" aria-label="Application progress"></progress>
+                    <small class="tx-muted nowrap">12 of 19</small>
+                  </div>
+                  <hgroup class="stack g-2">
+                    <h3 class="h2">Do you have any other loans or debts?</h3>
+                    <p class="tx-muted">Credit cards, car loans, buy now pay later, student loans.</p>
+                  </hgroup>
+                  <ul class="stack g-2" data-items aria-label="Your debts"></ul>
+                  <div class="stack g-3 centered t-center p-6 bd dashed rounder" data-empty>
+                    <iconify-icon class="tx-muted" icon="lucide:credit-card" width="28" height="28" aria-hidden="true"></iconify-icon>
+                    <div class="stack g-1">
+                      <strong>No debts added yet</strong>
+                      <small class="tx-muted">Add each one separately, so lenders see the whole picture.</small>
+                    </div>
+                  </div>
+                  <button type="button" class="outline large" data-add><iconify-icon icon="lucide:plus" width="18" height="18" aria-hidden="true"></iconify-icon>Add a debt</button>
+                  <dl class="well row g-6 m-0 pw-4 ph-3" data-summary>
+                    <div class="stack"><dt class="tx-muted">Owing</dt><dd class="m-0 b">$<span data-sum="owing">0</span></dd></div>
+                    <div class="stack"><dt class="tx-muted">Repayments</dt><dd class="m-0 b">$<span data-sum="repayment">0</span> a month</dd></div>
+                  </dl>
+                  <button class="primary large" data-next data-label="Continue" data-empty-label="I don't have any other debts">I don't have any other debts</button>
+                  <template data-row>
+                    <li class="choice expanded">
+                      <span class="media"><iconify-icon icon="lucide:credit-card" width="20" height="20"></iconify-icon></span>
+                      <span class="fill stack min-w-0"><span class="ellipsis"><span data-bind="kind" data-label></span> · <span data-bind="lender"></span></span><small class="tx-muted">$<span data-bind="owing" data-money></span> owing · $<span data-bind="repayment" data-money></span> a month</small></span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                  </template>
+                  <template data-editor>
+                    <li class="well stack g-4 p-4" data-editor-item data-add-title="Add a debt" data-edit-title="Edit debt">
+                      <strong data-editor-title>Add a debt</strong>
+                      <div class="grid col-2 g-3">
+                        <label class="field"><span>Type</span><select name="kind"><option>Credit card</option><option>Car loan</option><option>Personal loan</option><option>Buy now pay later</option><option>Student loan</option><option>Other</option></select></label>
+                        <label class="field"><span>Lender</span><input name="lender" type="text" placeholder="Bank or store" required /></label>
+                        <label class="field"><span>Still owing</span><span class="input"><span class="prefix">$</span><input name="owing" type="text" inputmode="numeric" required /></span></label>
+                        <label class="field"><span>Repayments</span><span class="input"><span class="prefix">$</span><input name="repayment" type="text" inputmode="numeric" required /><span class="suffix">a month</span></span></label>
+                      </div>
+                      <div class="row g-2">
+                        <button type="button" class="ghost danger compact" data-remove>Remove</button>
+                        <span class="fill"></span>
+                        <button type="button" class="ghost compact" data-cancel>Cancel</button>
+                        <button type="button" class="primary compact" data-save>Save debt</button>
+                      </div>
+                    </li>
+                  </template>
+                </form>
+                <form class="card stack g-5 p-6 span-2" data-crud data-open="add" onsubmit="event.preventDefault()">
+                  <div class="row g-3">
+                    <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                    <progress class="fill primary" value="6" max="16" aria-label="Application progress"></progress>
+                    <small class="tx-muted nowrap">6 of 16</small>
+                  </div>
+                  <hgroup class="stack g-2">
+                    <h3 class="h2">Who runs and owns Tui Builders Ltd?</h3>
+                    <p class="tx-muted">Add every director, and everyone who owns part of the company. We'll email each of them a link to verify their ID.</p>
+                  </hgroup>
+                  <ul class="stack g-2" data-items aria-label="Directors and shareholders">
+                    <li class="choice expanded" data-values='{"name": "Sam Taylor", "email": "sam@tuibuilders.co.nz", "director": true, "shareholder": true, "share": "60", "invite": true, "verified": true}'>
+                      <figure class="avatar small"><abbr title="Sam Taylor" data-bind="initials">ST</abbr></figure>
+                      <span class="fill stack min-w-0"><span data-bind="name" data-label>Sam Taylor</span><small class="tx-muted ellipsis" data-bind="email">sam@tuibuilders.co.nz</small></span>
+                      <span class="pill" data-if="director">Director</span>
+                      <span class="pill" data-if="shareholder"><span>Owns <span data-bind="share">60</span>%</span></span>
+                      <span class="pill success" data-if="verified">ID verified</span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                    <li class="choice expanded" data-values='{"name": "Alex Taylor", "email": "alex@tuibuilders.co.nz", "director": false, "shareholder": true, "share": "25", "invite": true}'>
+                      <figure class="avatar small"><abbr title="Alex Taylor" data-bind="initials">AT</abbr></figure>
+                      <span class="fill stack min-w-0"><span data-bind="name" data-label>Alex Taylor</span><small class="tx-muted ellipsis" data-bind="email">alex@tuibuilders.co.nz</small></span>
+                      <span class="pill" data-if="shareholder"><span>Owns <span data-bind="share">25</span>%</span></span>
+                      <span class="pill" data-if="invite">Link sent</span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                  </ul>
+                  <div role="alert" class="alert warning" data-check-total="share" data-target="100"><strong>Ownership adds up to <span data-total>85</span>%.</strong> Add everyone who owns part of the company, or check the numbers.</div>
+                  <button type="button" class="outline large" data-add><iconify-icon icon="lucide:user-plus" width="18" height="18" aria-hidden="true"></iconify-icon>Add a person</button>
+                  <button class="primary large" data-next>Continue</button>
+                  <template data-row>
+                    <li class="choice expanded">
+                      <figure class="avatar small"><abbr data-bind="initials"></abbr></figure>
+                      <span class="fill stack min-w-0"><span data-bind="name" data-label></span><small class="tx-muted ellipsis" data-bind="email"></small></span>
+                      <span class="pill" data-if="director">Director</span>
+                      <span class="pill" data-if="shareholder"><span>Owns <span data-bind="share"></span>%</span></span>
+                      <span class="pill success" data-if="verified">ID verified</span>
+                      <span class="pill" data-if="invite" data-unless="verified">Link sent</span>
+                      <button type="button" class="ghost compact" data-edit>Edit</button>
+                    </li>
+                  </template>
+                  <template data-editor>
+                    <li class="well stack g-4 p-4" data-editor-item data-add-title="Add a person" data-edit-title="Edit person">
+                      <strong data-editor-title>Add a person</strong>
+                      <div class="grid col-2 g-3">
+                        <label class="field"><span>Full name</span><input name="name" type="text" autocomplete="off" required /></label>
+                        <label class="field"><span>Email</span><input name="email" type="email" autocomplete="off" required /></label>
+                      </div>
+                      <fieldset class="stack g-2 m-0 p-0 nobd">
+                        <legend class="pb-2">What's their role?</legend>
+                        <div class="grid col-2 g-2">
+                          <label class="choice"><input type="checkbox" name="director" /><span class="fill">Director</span></label>
+                          <label class="choice"><input type="checkbox" name="shareholder" /><span class="fill">Shareholder</span></label>
+                        </div>
+                      </fieldset>
+                      <label class="field" data-show-if="shareholder"><span>How much do they own?</span><span class="input" style="max-width: 10rem"><input name="share" type="text" inputmode="numeric" required /><span class="suffix">%</span></span></label>
+                      <label class="row g-3"><input type="checkbox" role="switch" name="invite" checked /> Email them a link to verify their ID</label>
+                      <div class="row g-2">
+                        <button type="button" class="ghost danger compact" data-remove>Remove</button>
+                        <span class="fill"></span>
+                        <button type="button" class="ghost compact" data-cancel>Cancel</button>
+                        <button type="button" class="primary compact" data-save>Save person</button>
+                      </div>
+                    </li>
+                  </template>
+                </form>
+              </div>
+            </section>
             <section id="choice-question-demo" class="FormPatterns stack g-4 p-8">
               <h2 class="h3 m-0">Choice Question</h2>
               <p class="m-0 dim w-content">A compact question card for a chat stream or side panel: a <code>fieldset</code> of <code>label.choice</code> rows around a native radio or checkbox, a <code>.blank</code> input as a free-text "other" row, and a footer with <code>kbd</code> hints. A checked row takes its control's accent; semantic classes (<code>.choice.danger</code>) recolor the row and its input together; a disabled input dims its row.</p>
@@ -1861,18 +2678,257 @@ const result = "fast, consistent styling"</code></pre>
                 </form>
               </div>
             </section>
+            <section id="document-request-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Document Request</h2>
+              <p class="m-0 dim w-content">Asking for a document mid-conversation: the acceptable documents as <code>.choice</code> rows, then Photo or Attach. Attached pages are <code>.attachment.smaller</code> chips, as in the composer, with Add page and a single Send.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:file-up" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Proof of income</strong>
+                    <span class="pill warning">Needed</span>
+                  </div>
+                  <fieldset class="stack g-1 m-0 p-0 nobd">
+                    <legend class="pb-2 tx-muted">Which document can you share?</legend>
+                    <label class="choice"><input type="radio" name="em-doc" checked /><span class="fill">Bank statement</span><small class="tx-muted">last 3 months</small><kbd>1</kbd></label>
+                    <label class="choice"><input type="radio" name="em-doc" /><span class="fill">Payslips</span><small class="tx-muted">two most recent</small><kbd>2</kbd></label>
+                    <label class="choice"><input type="radio" name="em-doc" /><span class="fill">Tax summary</span><small class="tx-muted">last tax year</small><kbd>3</kbd></label>
+                  </fieldset>
+                  <div class="row g-2">
+                    <small class="fill tx-muted">PDF, JPG or PNG · up to 10 MB</small>
+                    <button type="button" class="ghost compact" data-pick aria-controls="em-photo"><iconify-icon icon="lucide:camera" width="14" height="14" aria-hidden="true"></iconify-icon>Photo</button>
+                    <button type="button" class="primary compact" data-pick aria-controls="em-file"><iconify-icon icon="lucide:paperclip" width="14" height="14" aria-hidden="true"></iconify-icon>Attach</button>
+                  </div>
+                  <input id="em-photo" type="file" accept="image/*" capture="environment" hidden data-pages-input="em-pages" />
+                  <input id="em-file" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="em-pages" />
+                </form>
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:landmark" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Bank statement</strong>
+                    <button type="button" class="ghost icon compact" aria-label="Dismiss"><iconify-icon icon="lucide:x" width="14" height="14"></iconify-icon></button>
+                  </div>
+                  <p class="m-0 tx-muted">Is that every page? Statements are often 3 or 4 pages long.</p>
+                  <div id="em-pages" class="row wrap g-2" data-page-list aria-label="Attached pages">
+                    <div class="attachment small">
+                      <div class="media"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='22' height='5' rx='1'/%3E%3Crect x='7' y='22' width='46' height='2' rx='1'/%3E%3Crect x='7' y='28' width='40' height='2' rx='1'/%3E%3Crect x='7' y='34' width='46' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                      <div class="content"><span class="title">Page 1</span><span class="description">JPG · 1.2 MB</span></div>
+                      <div class="actions"><button type="button" class="action" aria-label="Remove page 1">×</button></div>
+                    </div>
+                    <div class="attachment small" data-state="uploading">
+                      <div class="media"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='46' height='2' rx='1'/%3E%3Crect x='7' y='15' width='40' height='2' rx='1'/%3E%3Crect x='7' y='25' width='46' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                      <div class="content"><span class="title">Page 2</span><span class="description">Uploading · 60%</span></div>
+                      <div class="actions"><button type="button" class="action" aria-label="Remove page 2">×</button></div>
+                    </div>
+                  </div>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> send</small>
+                    <button type="button" class="ghost compact" data-pick aria-controls="em-page"><iconify-icon icon="lucide:plus" width="14" height="14" aria-hidden="true"></iconify-icon>Add page</button>
+                    <button class="primary compact">Send</button>
+                  </div>
+                  <input id="em-page" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="em-pages" />
+                </form>
+              </div>
+            </section>
+            <section id="document-review-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Document Review</h2>
+              <p class="m-0 dim w-content">Acknowledgements in a thread. One person agrees to a short statement through a <code>.choice</code> row. For an agreement, the key terms come first and the full text sits in a <code>details.accordion</code>: once it's read to the end, each person on this device confirms in their own row; someone confirming elsewhere is a static <code>.choice</code> row with a status and a reminder.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:shield-check" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Privacy statement</strong>
+                    <small class="tx-muted">2 min read</small>
+                  </div>
+                  <p class="m-0 tx-muted">How we collect, use and share your information, and how to ask for a copy or a correction.</p>
+                  <a class="row g-1 fit-content" href="#document-review-demo">Read the privacy statement<iconify-icon icon="lucide:arrow-up-right" width="14" height="14" aria-hidden="true"></iconify-icon></a>
+                  <fieldset class="stack m-0 p-0 nobd" data-ack aria-label="Acknowledgement">
+                    <label class="choice"><input type="checkbox" /><span class="fill">I've read and agree to the privacy statement</span></label>
+                  </fieldset>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> continue</small>
+                    <button class="primary compact" disabled data-continue>Continue</button>
+                  </div>
+                </form>
+                <form class="card stack g-3 small" data-review onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:file-text" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Loan agreement</strong>
+                    <small class="tx-muted">3 pages</small>
+                  </div>
+                  <dl class="well grid col-4 g-2 m-0 pw-3 ph-2">
+                    <div class="stack"><dt class="tx-muted">Amount</dt><dd class="m-0 b">$15,000</dd></div>
+                    <div class="stack"><dt class="tx-muted">Rate</dt><dd class="m-0 b">11.95% fixed</dd></div>
+                    <div class="stack"><dt class="tx-muted">Repayments</dt><dd class="m-0 b">$121 a week</dd></div>
+                    <div class="stack"><dt class="tx-muted">Term</dt><dd class="m-0 b">3 years</dd></div>
+                  </dl>
+                  <details class="accordion">
+                    <summary>Read the agreement</summary>
+                    <div class="well overflow-y stack g-3 p-3" style="height: 12rem" tabindex="0" aria-label="Loan agreement, 3 pages" data-read>
+                      <article class="card stack g-2"><strong>1. The loan</strong><p>You borrow $15,000 for a home renovation, paid into your account within two working days of everyone signing.</p><strong>2. Interest</strong><p>11.95% a year, fixed for the whole term, calculated daily on the unpaid balance.</p></article>
+                      <article class="card stack g-2"><strong>3. Repayments</strong><p>$121 every week for 3 years. You repay $18,876 in total, including $3,876 of interest and fees.</p><strong>4. Paying early</strong><p>Repay any amount at any time. An early repayment fee of up to $150 may apply.</p></article>
+                      <article class="card stack g-2"><strong>5. Your right to cancel</strong><p>Cancel in writing within 5 working days. You only pay back what you received and reasonable costs.</p><small class="t-center tx-subtle">End of the agreement</small></article>
+                    </div>
+                  </details>
+                  <small class="row g-2 tx-muted" data-read-status><iconify-icon icon="lucide:arrow-down" width="14" height="14" aria-hidden="true"></iconify-icon><span>Read to the end to confirm.</span></small>
+                  <div class="stack g-1">
+                    <fieldset class="stack g-1 m-0 p-0 nobd" disabled data-ack aria-label="Read and understood by">
+                      <label class="choice"><input type="checkbox" /><span class="fill">Sam Taylor</span><small class="tx-muted">you</small></label>
+                      <label class="choice"><input type="checkbox" /><span class="fill">Alex Taylor</span><small class="tx-muted">co-applicant</small></label>
+                    </fieldset>
+                    <div class="choice"><iconify-icon class="tx-muted" icon="lucide:clock" width="15" height="15" aria-hidden="true"></iconify-icon><span class="fill">Jordan Lee</span><small class="tx-muted">guarantor</small><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                  </div>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> confirm</small>
+                    <button class="primary compact" disabled data-continue>Confirm</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <section id="signature-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Signature</h2>
+              <p class="m-0 dim w-content">Signing in a thread. One signer types their name. Several people take turns on a compact pad (Draw or Type): signed rows are marked, the selected row signs next, and someone signing on their own device waits in a static row.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:pen-line" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Direct debit authority</strong>
+                    <small class="tx-muted">1 signature</small>
+                  </div>
+                  <p class="m-0 tx-muted">Lets Kōwhai Finance take $121 each week from your account ending 4821.</p>
+                  <label class="field">
+                    <span>Type your full name to sign</span>
+                    <input class="fit-w" type="text" autocomplete="name" placeholder="Sam Taylor" aria-controls="em-sign-typed" data-enables style="font-size: 1.5em; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                  </label>
+                  <div class="row g-2">
+                    <small class="fill tx-muted">Same effect as signing on paper.</small>
+                    <button id="em-sign-typed" class="primary compact" disabled>Sign</button>
+                  </div>
+                </form>
+                <form class="card stack g-3 small" data-sign onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:signature" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Loan agreement</strong>
+                    <small class="tx-muted">3 signatures</small>
+                  </div>
+                  <div class="stack g-1">
+                    <fieldset class="stack g-1 m-0 p-0 nobd" aria-label="Who's signing?">
+                      <label class="choice" data-signed><input type="radio" name="em-signer" value="Sam Taylor" data-signer /><span class="fill">Sam Taylor</span><small class="tx-muted">you</small><span class="pill success">Signed</span></label>
+                      <label class="choice"><input type="radio" name="em-signer" value="Alex Taylor" checked data-signer /><span class="fill">Alex Taylor</span><small class="tx-muted">co-applicant</small></label>
+                    </fieldset>
+                    <div class="choice"><iconify-icon class="tx-muted" icon="lucide:clock" width="15" height="15" aria-hidden="true"></iconify-icon><span class="fill">Jordan Lee</span><small class="tx-muted">guarantor</small><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                  </div>
+                  <div class="row g-2">
+                    <span class="fill"><strong data-signer-name>Alex Taylor</strong>, sign below</span>
+                    <div class="selector toggle" role="group" aria-label="How to sign" data-pad-part>
+                      <button type="button" aria-pressed="true" data-mode="draw">Draw</button>
+                      <button type="button" aria-pressed="false" data-mode="type">Type</button>
+                    </div>
+                  </div>
+                  <div class="rel bd rounded overflow-hidden" style="height: 6.5rem; background-color: var(--color-raised)" data-pad>
+                    <canvas class="abs cover" style="width: 100%; height: 100%; touch-action: none; cursor: crosshair" role="img" aria-label="Signature drawing area"></canvas>
+                    <span class="abs row g-2 tx-subtle noev" style="left: 0.875rem; right: 0.875rem; bottom: 1.375rem; border-bottom: 1px dashed currentColor" aria-hidden="true">×</span>
+                    <span class="abs cover centered tx-subtle noev" data-pad-hint>Sign here</span>
+                    <input class="blank abs t-center" type="text" hidden placeholder="Type your full name" aria-label="Type your full name" autocomplete="name" style="left: 0.875rem; right: 0.875rem; bottom: 1.5rem; font-size: 1.5rem; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                  </div>
+                  <div class="row end g-2">
+                    <small class="fill tx-muted" data-pad-part>Same effect as signing on paper.</small>
+                    <button type="button" class="ghost compact" data-pad-clear data-pad-part>Clear</button>
+                    <button class="primary compact" disabled data-sign-submit>Sign as Alex Taylor</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+            <section id="item-list-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Item List</h2>
+              <p class="m-0 dim w-content">The same add, edit and remove in a thread: dense static <code>.choice</code> rows with Edit, a compact editor in a <code>.well</code>, and an Add action under the list. When the assistant already knows the answer (a company register), it lists what it found and asks to confirm, correct or add.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" data-crud onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:house" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Properties you own</strong>
+                    <small class="tx-muted"><span data-count>2</span> listed</small>
+                  </div>
+                  <ul class="stack g-1" data-items aria-label="Your properties">
+                    <li class="choice" data-values='{"address": "12 Kōwhai Street, Wellington", "type": "Home", "value": "650000"}'><span class="fill ellipsis" data-bind="address" data-label>12 Kōwhai Street, Wellington</span><small class="tx-muted nowrap"><span data-bind="type">Home</span> · $<span data-bind="value" data-money>650,000</span></small><button type="button" class="ghost compact" data-edit>Edit</button></li>
+                    <li class="choice" data-values='{"address": "8 Tui Lane, Petone", "type": "Rental", "value": "480000"}'><span class="fill ellipsis" data-bind="address" data-label>8 Tui Lane, Petone</span><small class="tx-muted nowrap"><span data-bind="type">Rental</span> · $<span data-bind="value" data-money>480,000</span></small><button type="button" class="ghost compact" data-edit>Edit</button></li>
+                  </ul>
+                  <button type="button" class="ghost compact fit-content" data-add><iconify-icon icon="lucide:plus" width="14" height="14" aria-hidden="true"></iconify-icon>Add a property</button>
+                  <div class="row g-2">
+                    <small class="fill tx-muted" data-summary>Worth $<span data-sum="value">1,130,000</span> in total</small>
+                    <button class="primary compact" data-next>Confirm</button>
+                  </div>
+                  <template data-row>
+                    <li class="choice"><span class="fill ellipsis" data-bind="address" data-label></span><small class="tx-muted nowrap"><span data-bind="type"></span> · $<span data-bind="value" data-money></span></small><button type="button" class="ghost compact" data-edit>Edit</button></li>
+                  </template>
+                  <template data-editor>
+                    <li class="well stack g-3 p-3" data-editor-item data-add-title="Add a property" data-edit-title="Edit property">
+                      <strong data-editor-title>Edit property</strong>
+                      <div class="grid col-2 g-2">
+                        <label class="field span-2"><span>Address</span><input class="compact" name="address" type="text" autocomplete="street-address" required /></label>
+                        <label class="field"><span>Kind</span><select class="compact" name="type"><option>Home</option><option>Rental</option><option>Land</option><option>Holiday home</option></select></label>
+                        <label class="field"><span>Worth about</span><span class="input compact"><span class="prefix">$</span><input name="value" type="text" inputmode="numeric" required /></span></label>
+                      </div>
+                      <div class="row g-2">
+                        <button type="button" class="ghost danger compact" data-remove>Remove</button>
+                        <span class="fill"></span>
+                        <button type="button" class="ghost compact" data-cancel>Cancel</button>
+                        <button type="button" class="primary compact" data-save>Save</button>
+                      </div>
+                    </li>
+                  </template>
+                </form>
+                <form class="card stack g-3 small" data-crud onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:building-2" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Tui Builders Ltd</strong>
+                    <span class="pill">Companies Office</span>
+                  </div>
+                  <p class="m-0 tx-muted">I found these people on the companies register. Is this still right?</p>
+                  <ul class="stack g-1" data-items aria-label="Directors and shareholders">
+                    <li class="choice" data-values='{"name": "Sam Taylor", "role": "Director", "share": "60"}'><span class="fill" data-bind="name" data-label>Sam Taylor</span><small class="tx-muted nowrap"><span data-bind="role">Director</span> · owns <span data-bind="share">60</span>%</small><button type="button" class="ghost compact" data-edit>Edit</button></li>
+                    <li class="choice" data-values='{"name": "Alex Taylor", "role": "Shareholder", "share": "25"}'><span class="fill" data-bind="name" data-label>Alex Taylor</span><small class="tx-muted nowrap"><span data-bind="role">Shareholder</span> · owns <span data-bind="share">25</span>%</small><button type="button" class="ghost compact" data-edit>Edit</button></li>
+                  </ul>
+                  <small class="row g-2" data-check-total="share" data-target="100"><iconify-icon class="tx-warning" icon="lucide:triangle-alert" width="14" height="14" aria-hidden="true"></iconify-icon><span>Ownership adds up to <span data-total>85</span>%, not 100%.</span></small>
+                  <button type="button" class="ghost compact fit-content" data-add><iconify-icon icon="lucide:user-plus" width="14" height="14" aria-hidden="true"></iconify-icon>Add a person</button>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> confirm</small>
+                    <button class="primary compact" data-next>That's right</button>
+                  </div>
+                  <template data-row>
+                    <li class="choice"><span class="fill" data-bind="name" data-label></span><small class="tx-muted nowrap"><span data-bind="role"></span> · owns <span data-bind="share"></span>%</small><button type="button" class="ghost compact" data-edit>Edit</button></li>
+                  </template>
+                  <template data-editor>
+                    <li class="well stack g-3 p-3" data-editor-item data-add-title="Add a person" data-edit-title="Edit person">
+                      <strong data-editor-title>Edit person</strong>
+                      <div class="grid col-3 g-2">
+                        <label class="field span-3"><span>Full name</span><input class="compact" name="name" type="text" autocomplete="off" required /></label>
+                        <label class="field span-2"><span>Role</span><select class="compact" name="role"><option>Director</option><option>Shareholder</option><option>Director and shareholder</option></select></label>
+                        <label class="field"><span>Owns</span><span class="input compact"><input name="share" type="text" inputmode="numeric" placeholder="0" /><span class="suffix">%</span></span></label>
+                      </div>
+                      <div class="row g-2">
+                        <button type="button" class="ghost danger compact" data-remove>Remove</button>
+                        <span class="fill"></span>
+                        <button type="button" class="ghost compact" data-cancel>Cancel</button>
+                        <button type="button" class="primary compact" data-save>Save</button>
+                      </div>
+                    </li>
+                  </template>
+                </form>
+              </div>
+            </section>
             <section id="composer-demo" class="FormPatterns stack g-4 p-8">
               <h2 class="h3 m-0">Chat Composer</h2>
               <p class="m-0 dim w-content">A message box that rings as one field: attachments on top, a <code>blank</code> textarea, and a toolbar of ghost icon actions, a context menu, and a single send action. A one-line variant fits threads and comments.</p>
               <div class="stack g-5">
                 <form class="composer card stack g-2 p-3 bd small" style="max-width: 40rem" onsubmit="event.preventDefault()">
                   <div class="row wrap g-2">
-                    <div class="attachment smaller">
+                    <div class="attachment small">
                       <div class="media"><iconify-icon icon="lucide:file-text" width="14" height="14"></iconify-icon></div>
                       <div class="content"><span class="title">brief.pdf</span><span class="description">PDF · 240 KB</span></div>
                       <div class="actions"><button type="button" class="action" aria-label="Remove brief.pdf">×</button></div>
                     </div>
-                    <div class="attachment smaller">
+                    <div class="attachment small">
                       <div class="media"><iconify-icon icon="lucide:image" width="14" height="14"></iconify-icon></div>
                       <div class="content"><span class="title">hero-v2.png</span><span class="description">PNG · 1.2 MB</span></div>
                       <div class="actions"><button type="button" class="action" aria-label="Remove hero-v2.png">×</button></div>
@@ -1897,138 +2953,6 @@ const result = "fast, consistent styling"</code></pre>
                   <input class="blank fill p-0" type="text" aria-label="Reply" placeholder="Reply in thread…" />
                   <button class="primary icon compact roundest" aria-label="Send reply"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
                 </form>
-              </div>
-            </section>
-            <section id="guided-questions-demo" class="FormPatterns stack g-4 p-8">
-              <h2 class="h3 m-0">Guided Questions</h2>
-              <p class="m-0 dim w-content">One question per screen for occasional, non-expert users: a large question, one line of help, and <code>.choice.expanded</code> rows as tap targets, led by a <code>.media</code> icon tile with the control at the end. A single choice moves on by itself; anything else confirms with one full-width action. Progress is a <code>progress</code> bar plus an <code>ol.timeline</code> of sections.</p>
-              <div class="stack g-6">
-                <div class="card row stretch p-0 overflow-hidden">
-                  <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
-                    <strong>Personal loan</strong>
-                    <ol class="timeline small" style="--timeline-gap: 0.875em; --timeline-indent: 1.5em; --timeline-rail-gap: 0em">
-                      <li class="primary" aria-current="step"><strong>Loan details</strong></li>
-                      <li class="tx-muted">About you</li>
-                      <li class="tx-muted">Work</li>
-                      <li class="tx-muted">Income and expenses</li>
-                      <li class="tx-muted">Documents</li>
-                    </ol>
-                  </nav>
-                  <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
-                    <div class="row g-3">
-                      <button type="button" class="ghost icon roundest" aria-label="Previous question" disabled><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
-                      <progress class="fill primary" value="1" max="12" aria-label="Application progress"></progress>
-                      <small class="tx-muted nowrap">1 of 12</small>
-                    </div>
-                    <hgroup class="stack g-2">
-                      <h3 id="gq-purpose" class="h1">What's the loan for?</h3>
-                      <p class="tx-muted">Pick the closest match. You can change it later.</p>
-                    </hgroup>
-                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-purpose">
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:car" width="20" height="20"></iconify-icon></span><span class="fill">A car</span><input type="radio" name="gq-purpose" /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:hammer" width="20" height="20"></iconify-icon></span><span class="fill">Home renovation</span><input type="radio" name="gq-purpose" checked /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:layers" width="20" height="20"></iconify-icon></span><span class="fill">Combining debts</span><input type="radio" name="gq-purpose" /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:plane" width="20" height="20"></iconify-icon></span><span class="fill">Travel</span><input type="radio" name="gq-purpose" /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:heart" width="20" height="20"></iconify-icon></span><span class="fill">Wedding</span><input type="radio" name="gq-purpose" /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:graduation-cap" width="20" height="20"></iconify-icon></span><span class="fill">Study</span><input type="radio" name="gq-purpose" /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:stethoscope" width="20" height="20"></iconify-icon></span><span class="fill">Medical</span><input type="radio" name="gq-purpose" /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:ellipsis" width="20" height="20"></iconify-icon></span><span class="fill">Something else</span><input type="radio" name="gq-purpose" /></label>
-                    </fieldset>
-                    <small class="tx-muted">Choosing an answer takes you to the next question.</small>
-                  </form>
-                </div>
-                <div class="grid col-2 g-6 items-start">
-                  <form class="card stack g-5 p-6" data-ranked onsubmit="event.preventDefault()">
-                    <div class="row g-3">
-                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
-                      <progress class="fill primary" value="2" max="12" aria-label="Application progress"></progress>
-                      <small class="tx-muted nowrap">2 of 12</small>
-                    </div>
-                    <hgroup class="stack g-2">
-                      <h3 id="gq-priorities" class="h2">What matters most to you?</h3>
-                      <p class="row g-2 tx-muted"><span class="fill">Pick in order of importance. You don't have to pick them all.</span><button type="button" class="ghost compact" data-clear>Clear</button></p>
-                    </hgroup>
-                    <fieldset class="stack g-2 m-0 p-0 nobd" aria-labelledby="gq-priorities">
-                      <label class="choice expanded"><span class="fill">Low repayments</span><span class="count primary" hidden></span><input type="checkbox" /></label>
-                      <label class="choice expanded"><span class="fill">The best rate</span><span class="count primary">1</span><input type="checkbox" checked /></label>
-                      <label class="choice expanded"><span class="fill">A fast decision</span><span class="count primary" hidden></span><input type="checkbox" /></label>
-                      <label class="choice expanded"><span class="fill">Paying it off early</span><span class="count primary" hidden></span><input type="checkbox" /></label>
-                    </fieldset>
-                    <button class="primary large">Continue</button>
-                  </form>
-                  <form class="card stack g-5 p-6" data-estimate onsubmit="event.preventDefault()">
-                    <div class="row g-3">
-                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
-                      <progress class="fill primary" value="3" max="12" aria-label="Application progress"></progress>
-                      <small class="tx-muted nowrap">3 of 12</small>
-                    </div>
-                    <hgroup class="stack g-2">
-                      <h3 id="gq-amount" class="h2">How much would you like to borrow?</h3>
-                      <p class="tx-muted">An estimate is fine. Lenders confirm the final amount.</p>
-                    </hgroup>
-                    <div class="stack g-3" data-sync>
-                      <span class="input large">
-                        <span class="prefix">$</span>
-                        <input type="number" name="amount" min="1000" max="80000" step="500" value="15000" aria-labelledby="gq-amount" />
-                      </span>
-                      <input class="range primary tinted fit-w" type="range" min="1000" max="80000" step="500" value="15000" aria-label="Amount" />
-                      <div class="row justify-between"><small class="tx-muted">$1,000</small><small class="tx-muted">$80,000</small></div>
-                    </div>
-                    <div class="stack g-2">
-                      <span id="gq-term">Over how long?</span>
-                      <div class="selector stretch primary tinted" role="radiogroup" aria-labelledby="gq-term">
-                        <input id="gq-term-1" type="radio" name="gq-term" value="1" /><label for="gq-term-1">1 year</label>
-                        <input id="gq-term-2" type="radio" name="gq-term" value="2" /><label for="gq-term-2">2 years</label>
-                        <input id="gq-term-3" type="radio" name="gq-term" value="3" checked /><label for="gq-term-3">3 years</label>
-                        <input id="gq-term-5" type="radio" name="gq-term" value="5" /><label for="gq-term-5">5 years</label>
-                      </div>
-                    </div>
-                    <p class="row g-2 m-0 pw-4 ph-3 rounded" style="background-color: var(--text-code-background)">
-                      <span class="fill tx-muted">Estimated repayment</span><strong><output>$121</output> a week</strong>
-                    </p>
-                    <button class="primary large">Continue</button>
-                  </form>
-                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
-                    <div class="row g-3">
-                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
-                      <progress class="fill primary" value="7" max="12" aria-label="Application progress"></progress>
-                      <small class="tx-muted nowrap">7 of 12</small>
-                    </div>
-                    <hgroup class="stack g-2">
-                      <h3 id="gq-home" class="h2">Do you own your home?</h3>
-                      <p class="tx-muted">Including with a mortgage.</p>
-                    </hgroup>
-                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-home" data-reveal="gq-home-value">
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:house" width="20" height="20"></iconify-icon></span><span class="fill">Yes</span><input type="radio" name="gq-home" value="yes" checked /></label>
-                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:key-round" width="20" height="20"></iconify-icon></span><span class="fill">No, I rent</span><input type="radio" name="gq-home" value="no" /></label>
-                    </fieldset>
-                    <label id="gq-home-value" class="field">
-                      <span>Roughly what is it worth?</span>
-                      <span class="input large"><span class="prefix">$</span><input type="text" inputmode="numeric" placeholder="650,000" /></span>
-                      <small class="hint">Your best guess. We don't check this.</small>
-                    </label>
-                    <button class="primary large">Continue</button>
-                  </form>
-                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
-                    <div class="row g-3">
-                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
-                      <progress class="fill primary" value="12" max="12" aria-label="Application progress"></progress>
-                      <small class="tx-muted nowrap">12 of 12</small>
-                    </div>
-                    <hgroup class="stack g-2">
-                      <h3 class="h2">Where can we send your matches?</h3>
-                      <p class="tx-muted">We'll text you a code to confirm it's you.</p>
-                    </hgroup>
-                    <div class="stack g-3">
-                      <label class="field"><span>Full name</span><input class="large" type="text" autocomplete="name" /></label>
-                      <label class="field"><span>Mobile number</span><input class="large" type="tel" autocomplete="tel" placeholder="021 123 4567" /></label>
-                      <label class="field"><span>Email</span><input class="large" type="email" autocomplete="email" placeholder="you@example.com" /></label>
-                    </div>
-                    <label class="row top g-3"><input type="checkbox" aria-controls="gq-send" data-enables /><small class="tx-muted">I agree to the <a href="#guided-questions-demo">terms</a> and to being contacted about my application.</small></label>
-                    <button id="gq-send" class="primary large" disabled>Send me the code</button>
-                    <small class="row g-2 tx-muted"><iconify-icon icon="lucide:lock" width="14" height="14" aria-hidden="true"></iconify-icon>No impact on your credit score.</small>
-                  </form>
-                </div>
               </div>
             </section>
             <section id="property-panel-demo" class="stack g-4 p-8">

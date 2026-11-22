@@ -184,7 +184,8 @@ Useful standalone recipes:
   contrast.
 - Hairline divider on one side: `class="bd-b"` (also `bd-t`, `bd-l`, `bd-r`)
 - Filled surface: `class="bg bg-primary bg-to-paper bg-2b tx"`
-- Muted surface: `class="bg bg-neutral bg-to-paper bg-2b bg-6o"`
+- Muted area inside a card or page (preview, figures, inline editor): `class="well p-4"`
+  (mode-aware; the `bg-to-paper` recipe stays light in dark mode)
 - Emphasis text: `class="tx tx-primary tx-to-ink tx-7b"`
 
 Never paint a page region with a fixed pole (`bg-paper`, `bg-ink`): it does

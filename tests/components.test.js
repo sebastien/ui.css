@@ -96,7 +96,10 @@ describe("CSS-first components", () => {
 		expect(output).toMatch(/progress, meter \{[^}]*overflow: clip;/);
 		expect(output).toMatch(/\.shimmer \{[^}]*overflow: clip;/);
 		expect(output).toMatch(/\.progress-indeterminate \{[^}]*overflow: clip;/);
-		expect(output).toMatch(/\.accordion > :not\(summary\) \{[^}]*overflow: clip;/);
+		// Only div panels clip their body; details clips at ::details-content,
+		// so a details.accordion child can scroll.
+		expect(output).toMatch(/\.accordion:not\(details\) > :not\(summary\) \{[^}]*overflow: clip;/);
+		expect(output).not.toMatch(/(^|[\s,])\.accordion > :not\(summary\) \{/m);
 	});
 
 	test("animates disclosure bodies with an instant fallback", () => {
@@ -172,15 +175,30 @@ describe("CSS-first components", () => {
 		expect(output).toContain(".choice {");
 		expect(output).toContain(".choice:has(:checked) {");
 		expect(output).toContain(".choice:has(:focus-visible) {");
-		expect(output).toContain(".choice:has(:disabled), .choice.disabled {");
+		expect(output).toContain(".choice:has(> input:disabled), .choice.disabled {");
 		expect(output).toMatch(/\.choice\.danger \{\s*--control-checked: var\(--color-danger\)/);
 		expect(output).toContain(".choice.expanded {");
 		expect(output).toContain(".choice:has(:checked) > .media {");
+		expect(output).toContain(".choice:has(> :is(.media, .avatar):first-child) {");
+		expect(output).toContain(".choice:has(input):hover {");
+		expect(output).toContain(".choice.expanded small {");
+		expect(output).toContain(".choice > button {");
 	});
 
 	test("timeline rails leave the same gap above and below, tunable to a connected path", () => {
 		expect(output).toContain("top: calc(var(--timeline-dot-top, 0.35em) + var(--timeline-dot-size, 0.625em) + var(--timeline-rail-gap, 0.375em));");
 		expect(output).toContain("bottom: calc(var(--timeline-rail-gap, 0.375em) - var(--timeline-dot-top, 0.35em));");
+	});
+
+	test("a timeline with a current step renders done, current, and upcoming steps", () => {
+		expect(output).toContain("&:has(> [aria-current=step]) {");
+		expect(output).toContain("& > :has(~ [aria-current=step])::before");
+		expect(output).toContain("& > [aria-current=step]::before");
+		expect(output).toContain("& > [aria-current=step] ~ *::before");
+	});
+
+	test("wells are a mode-aware wash of the surface text color", () => {
+		expect(output).toMatch(/\.well \{[^}]*background-color: color-mix\(in srgb, var\(--color-surface-text\) 6%, transparent\);/);
 	});
 
 	test("hidden wins over component display and native buttons center their label", () => {

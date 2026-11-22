@@ -668,6 +668,41 @@ function timeline(...rest) {
 			width: "1px",
 			background_color: bd,
 		}),
+		// Stepper: a timeline that marks its current item aria-current="step".
+		// Only the current step is marked: the items before it are done, the
+		// ones after it upcoming. Steps are a tight, connected path with
+		// 1em markers centred on the first line.
+		css.rule("&:has(> [aria-current=step])", {
+			__timeline_gap: "0.875em",
+			__timeline_indent: "1.625em",
+			__timeline_dot_size: "1em",
+			__timeline_dot_top: `calc((1lh - ${dot}) / 2)`,
+			__timeline_rail_gap: "0em",
+		}),
+		css.rule(["& > :has(~ [aria-current=step])", "& > [aria-current=step]"], {
+			__accent: vars.timeline.active.or(vars.color.primary),
+		}),
+		// Done: an accent disc with the check cut out (a mask, so the surface
+		// shows through and any accent or mode keeps the mark legible), and
+		// the travelled rail in the accent.
+		css.rule("& > :has(~ [aria-current=step])::before", {
+			mask: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cmask id='m'%3E%3Crect width='16' height='16' fill='white'/%3E%3Cpath d='M4.75 8.25l2.25 2.25 4.25-4.5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='8' cy='8' r='8' fill='white' mask='url(%23m)'/%3E%3C/svg%3E") center / 100% no-repeat`,
+		}),
+		css.rule("& > :has(~ [aria-current=step])::after", {
+			background_color: vars.accent,
+		}),
+		// Current: an accent ring around a centre dot.
+		css.rule("& > [aria-current=step]::before", {
+			background: `radial-gradient(circle, ${vars.accent} 0 28%, transparent 32%)`,
+			box_shadow: `inset 0 0 0 1.5px ${vars.accent}`,
+		}),
+		// Upcoming: a hollow ring on the surface.
+		css.rule("& > [aria-current=step] ~ *::before", {
+			background: vars.color.surface,
+			box_shadow: `inset 0 0 0 1.5px ${bd}`,
+		}),
+		// Semantic items come last so one step can still be recolored
+		// (li.danger for a section that needs attention).
 		...colors.semantic.map((color) =>
 			css.rule(`& > .${color}`, { __accent: vars.color[color] }),
 		),
@@ -1314,10 +1349,16 @@ function choice() {
 			padding: "0.5em 0.75em",
 			border: `${vars.border.width} solid ${bd}`,
 			border_radius: vars.radius,
-			cursor: "pointer",
 			transition: "background-color 120ms ease, border-color 120ms ease",
 		}),
-		css.rule(".choice:hover", {
+		// Only a row with a control is interactive. A row without one is a
+		// static status row with the same geometry (someone acting on their
+		// own device, listed beside the people answering here).
+		css.rule(".choice:has(input)", { cursor: "pointer" }),
+		// A trailing action (a reminder in a status row) overlaps the row's
+		// padding rather than growing it, so rows in a list keep one height.
+		css.rule(".choice > button", { margin_block: "-0.4em" }),
+		css.rule(".choice:has(input):hover", {
 			background_color: `color-mix(in srgb, ${vars.color.surface_text} 4%, transparent)`,
 		}),
 		css.rule(".choice:has(:checked)", {
@@ -1328,7 +1369,9 @@ function choice() {
 			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
 			outline_offset: "1px",
 		}),
-		css.rule([".choice:has(:disabled)", ".choice.disabled"], {
+		// Only the row's own control dims it (a disabled reminder button in a
+		// status row does not).
+		css.rule([".choice:has(> input:disabled)", ".choice.disabled"], {
 			opacity: vars.control.disabled.opacity.or("0.5"),
 			cursor: "default",
 			pointer_events: "none",
@@ -1340,6 +1383,10 @@ function choice() {
 			padding: "0.75em 1em",
 			border_radius: vars.radius.large,
 			font_weight: vars.font.weight.medium.or("500"),
+		}),
+		// Secondary lines (a description under the answer) stay regular.
+		css.rule(".choice.expanded small", {
+			font_weight: vars.font.weight.normal.or("400"),
 		}),
 		// Media: an icon tile that leads the row. Neutral at rest, it takes the
 		// accent with the row, so a grid of options stays quiet until chosen.
@@ -1362,12 +1409,24 @@ function choice() {
 			color: `color-mix(in srgb, ${accent}, ${vars.color.surface_text} 35%)`,
 			background_color: `color-mix(in srgb, ${accent} 14%, transparent)`,
 		}),
-		css.rule(".choice:has(> .media:first-child)", {
+		// A leading avatar (a person) sits like a media tile.
+		css.rule(".choice:has(> :is(.media, .avatar):first-child)", {
 			padding_block: "0.5em",
 			padding_left: "0.5em",
 		}),
 		...colors.semantic.map((color) => css.rule(`.choice.${color}`, { __control_checked: vars.color[color] })),
 	);
+}
+
+// Well: a recessed, muted area inside a card or the page (a document
+// preview, a summary of figures, an inline editor). A translucent wash of
+// the text color over whatever surface it sits on, so it follows the mode
+// and the card it is in; fields inside stay raised.
+function well() {
+	return css.rule(".well", {
+		border_radius: vars.radius.large,
+		background_color: `color-mix(in srgb, ${vars.color.surface_text} 6%, transparent)`,
+	});
 }
 
 function native() {
@@ -2165,6 +2224,7 @@ export default css.named({
 	avatar: avatar(),
 	attachment: attachment(),
 	choice: choice(),
+	well: well(),
 	native: native(),
 	props: props(),
 	meter: meter(),

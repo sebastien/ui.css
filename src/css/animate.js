@@ -483,7 +483,10 @@ export default named({
 			grid_template_rows: "auto 0fr",
 			transition: `grid-template-rows ${slow} ${softer}`,
 		}),
-		rule(".accordion > :not(summary)", {
+		// Div panels collapse through their grid row, so their body clips.
+		// details.accordion clips at ::details-content instead (behavior), which
+		// leaves its children free to scroll (an agreement preview).
+		rule(".accordion:not(details) > :not(summary)", {
 			min_height: "0",
 			overflow: "clip",
 		}),
