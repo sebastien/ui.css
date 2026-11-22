@@ -171,18 +171,38 @@ describe("CSS-first components", () => {
 		expect(output).toContain("@keyframes attachment-pulse");
 	});
 
+	test("items are neutral rows that choices share, joined in .items", () => {
+		expect(output).toContain(":is(.item, .choice) {");
+		expect(output).toContain(":is(.item, .choice).expanded {");
+		expect(output).toContain(":is(.item, .choice).expanded small {");
+		expect(output).toContain(":is(.item, .choice) > .media {");
+		expect(output).toContain(":is(.item, .choice):has(> :is(.media, .avatar):first-child) {");
+		expect(output).toContain(":is(.item, .choice) > button {");
+		expect(output).toContain("a.item:hover {");
+		expect(output).toContain(".items {");
+		// Joined rows draw hairlines between the visible rows only.
+		expect(output).toContain(".items > :is(.item, .choice):not(:nth-last-child(1 of :not([hidden]))) {");
+	});
+
 	test("styles choice rows from the checked control's accent", () => {
-		expect(output).toContain(".choice {");
+		expect(output).toContain(".choice:has(input) {");
+		expect(output).toContain(".choice:has(input):hover {");
 		expect(output).toContain(".choice:has(:checked) {");
 		expect(output).toContain(".choice:has(:focus-visible) {");
 		expect(output).toContain(".choice:has(> input:disabled), .choice.disabled {");
 		expect(output).toMatch(/\.choice\.danger \{\s*--control-checked: var\(--color-danger\)/);
-		expect(output).toContain(".choice.expanded {");
 		expect(output).toContain(".choice:has(:checked) > .media {");
-		expect(output).toContain(".choice:has(> :is(.media, .avatar):first-child) {");
-		expect(output).toContain(".choice:has(input):hover {");
-		expect(output).toContain(".choice.expanded small {");
-		expect(output).toContain(".choice > button {");
+	});
+
+	test("data tables: compact density, sortable headers, selected rows", () => {
+		expect(output).toMatch(/table\.compact \{\s*--text-table-padding-vertical: 0\.375em;/);
+		expect(output).toContain("thead th > button {");
+		expect(output).toContain("thead th[aria-sort=ascending] > button::after {");
+		expect(output).toContain("tbody tr:has(> td > input[type=checkbox]:checked) {");
+	});
+
+	test("toggle segments keep a gap between a label and its count or icon", () => {
+		expect(output).toMatch(/\.selector\.toggle > \* \{\s*--control-gap: 0\.375em;/);
 	});
 
 	test("timeline rails leave the same gap above and below, tunable to a connected path", () => {

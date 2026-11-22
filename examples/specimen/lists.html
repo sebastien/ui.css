@@ -1,0 +1,95 @@
+            <section id="lists-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Lists</h2>
+              <p class="m-0 dim w-content">A list of things in a container with search and filters: a search <code>.input</code> with a leading icon, a <code>.selector.toggle</code> of filters with counts, a sort <code>select</code>, then <code>.item</code> rows joined in <code>.items</code>. Regular lists lead with an avatar or <code>.media</code> tile; compact lists sit in <code>.small</code> text. Rows can be links (<code>a.item</code>) or choices (<code>.choice</code> in <code>.items</code>, a searchable picker). Filtering hides rows in place and an empty result offers to clear the search.</p>
+              <div class="stack g-6">
+                <section class="card stack g-4 p-6" data-collection aria-labelledby="people-title">
+                  <div class="row g-3">
+                    <hgroup class="fill stack g-1">
+                      <h3 id="people-title">People</h3>
+                      <p class="tx-muted">Everyone with access to Tui Builders Ltd.</p>
+                    </hgroup>
+                    <button type="button" class="primary"><iconify-icon icon="lucide:user-plus" width="16" height="16" aria-hidden="true"></iconify-icon>Invite</button>
+                  </div>
+                  <div class="row wrap g-2">
+                    <span class="input fill" style="min-width: 14rem; width: auto"><span class="leading"><iconify-icon icon="lucide:search" width="16" height="16" aria-hidden="true"></iconify-icon></span><input type="search" placeholder="Search by name or email" aria-label="Search people" data-search /></span>
+                    <div class="selector toggle" role="group" aria-label="Status" data-filter="status">
+                      <button type="button" aria-pressed="true" data-value="all">All <span class="tx-muted">8</span></button>
+                      <button type="button" aria-pressed="false" data-value="active">Active <span class="tx-muted">5</span></button>
+                      <button type="button" aria-pressed="false" data-value="invited">Invited <span class="tx-muted">2</span></button>
+                      <button type="button" aria-pressed="false" data-value="suspended">Suspended <span class="tx-muted">1</span></button>
+                    </div>
+                    <select style="width: auto" aria-label="Sort people" data-sort-rows>
+                      <option value="name">Name, A to Z</option>
+                      <option value="active" data-descending>Recently active</option>
+                    </select>
+                  </div>
+                  <ul class="items" data-rows aria-label="People">
+                    <li class="item" data-row data-status="active" data-name="Sam Taylor" data-active="2026-11-22"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack min-w-0"><span>Sam Taylor</span><small class="tx-muted ellipsis">sam@tuibuilders.co.nz · active today</small></span><span class="tx-muted" style="width: 6.5rem">Owner</span><span style="width: 6rem"><span class="pill success">Active</span></span><button type="button" class="ghost icon compact" aria-label="More for Sam Taylor"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="active" data-name="Alex Taylor" data-active="2026-11-21"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack min-w-0"><span>Alex Taylor</span><small class="tx-muted ellipsis">alex@tuibuilders.co.nz · active yesterday</small></span><span class="tx-muted" style="width: 6.5rem">Admin</span><span style="width: 6rem"><span class="pill success">Active</span></span><button type="button" class="ghost icon compact" aria-label="More for Alex Taylor"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="invited" data-name="Aroha Ngata" data-active=""><figure class="avatar small"><abbr title="Aroha Ngata">AN</abbr></figure><span class="fill stack min-w-0"><span>Aroha Ngata</span><small class="tx-muted ellipsis">aroha@ngata.nz · invited 2 days ago</small></span><span class="tx-muted" style="width: 6.5rem">Member</span><span style="width: 6rem"><span class="pill">Invited</span></span><button type="button" class="ghost icon compact" aria-label="More for Aroha Ngata"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="active" data-name="Lucas Brown" data-active="2026-11-20"><figure class="avatar small"><abbr title="Lucas Brown">LB</abbr></figure><span class="fill stack min-w-0"><span>Lucas Brown</span><small class="tx-muted ellipsis">lucas@tuibuilders.co.nz · active 2 days ago</small></span><span class="tx-muted" style="width: 6.5rem">Admin</span><span style="width: 6rem"><span class="pill success">Active</span></span><button type="button" class="ghost icon compact" aria-label="More for Lucas Brown"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="invited" data-name="Jordan Lee" data-active=""><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack min-w-0"><span>Jordan Lee</span><small class="tx-muted ellipsis">jordan@example.com · invited last week</small></span><span class="tx-muted" style="width: 6.5rem">Member</span><span style="width: 6rem"><span class="pill">Invited</span></span><button type="button" class="ghost icon compact" aria-label="More for Jordan Lee"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="active" data-name="Mere Walker" data-active="2026-11-15"><figure class="avatar small"><abbr title="Mere Walker">MW</abbr></figure><span class="fill stack min-w-0"><span>Mere Walker</span><small class="tx-muted ellipsis">mere@walkeraccounting.nz · active last week</small></span><span class="tx-muted" style="width: 6.5rem">Accountant</span><span style="width: 6rem"><span class="pill success">Active</span></span><button type="button" class="ghost icon compact" aria-label="More for Mere Walker"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="active" data-name="Priya Shah" data-active="2026-11-19"><figure class="avatar small"><abbr title="Priya Shah">PS</abbr></figure><span class="fill stack min-w-0"><span>Priya Shah</span><small class="tx-muted ellipsis">priya@tuibuilders.co.nz · active 3 days ago</small></span><span class="tx-muted" style="width: 6.5rem">Member</span><span style="width: 6rem"><span class="pill success">Active</span></span><button type="button" class="ghost icon compact" aria-label="More for Priya Shah"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                    <li class="item" data-row data-status="suspended" data-name="Tom Nguyen" data-active="2026-09-02"><figure class="avatar small"><abbr title="Tom Nguyen">TN</abbr></figure><span class="fill stack min-w-0"><span>Tom Nguyen</span><small class="tx-muted ellipsis">tom@tuibuilders.co.nz · active 2 months ago</small></span><span class="tx-muted" style="width: 6.5rem">Member</span><span style="width: 6rem"><span class="pill warning">Suspended</span></span><button type="button" class="ghost icon compact" aria-label="More for Tom Nguyen"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></li>
+                  </ul>
+                  <div class="stack g-3 centered t-center p-6 bd dashed rounder" data-no-results hidden>
+                    <iconify-icon class="tx-muted" icon="lucide:search-x" width="24" height="24" aria-hidden="true"></iconify-icon>
+                    <strong>No people match <span data-query></span></strong>
+                    <button type="button" class="ghost compact" data-clear-filters>Clear search and filters</button>
+                  </div>
+                  <small class="tx-muted">Showing <span data-shown>8</span> of <span data-total>8</span></small>
+                </section>
+                <div class="grid col-2 g-6 items-start">
+                  <section class="card stack g-3 small" data-collection aria-labelledby="documents-title">
+                    <div class="row g-2">
+                      <strong id="documents-title" class="fill">Documents</strong>
+                      <small class="tx-muted"><span data-shown>7</span> of <span data-total>7</span></small>
+                    </div>
+                    <span class="input compact"><span class="leading"><iconify-icon icon="lucide:search" width="14" height="14" aria-hidden="true"></iconify-icon></span><input type="search" placeholder="Search documents" aria-label="Search documents" data-search /></span>
+                    <div class="selector toggle compact stretch" role="group" aria-label="Kind" data-filter="kind">
+                      <button type="button" aria-pressed="true" data-value="all">All</button>
+                      <button type="button" aria-pressed="false" data-value="identity">Identity</button>
+                      <button type="button" aria-pressed="false" data-value="income">Income</button>
+                      <button type="button" aria-pressed="false" data-value="signed">Signed</button>
+                    </div>
+                    <div class="items" data-rows>
+                      <a class="item" href="#lists-demo" data-row data-kind="identity"><iconify-icon class="tx-muted" icon="lucide:id-card" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Driver licence</span><small class="tx-muted nowrap">12 Nov</small><span class="pill success">Checked</span></a>
+                      <a class="item" href="#lists-demo" data-row data-kind="identity"><iconify-icon class="tx-muted" icon="lucide:book-user" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Passport</span><small class="tx-muted nowrap">12 Nov</small><span class="pill success">Checked</span></a>
+                      <a class="item" href="#lists-demo" data-row data-kind="income"><iconify-icon class="tx-muted" icon="lucide:landmark" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Bank statement, October</span><small class="tx-muted nowrap">18 Nov</small><span class="pill success">Checked</span></a>
+                      <a class="item" href="#lists-demo" data-row data-kind="income"><iconify-icon class="tx-muted" icon="lucide:landmark" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Bank statement, September</span><small class="tx-muted nowrap">18 Nov</small><span class="pill warning">Review</span></a>
+                      <a class="item" href="#lists-demo" data-row data-kind="income"><iconify-icon class="tx-muted" icon="lucide:receipt-text" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Payslip, November</span><small class="tx-muted nowrap">20 Nov</small><span class="pill success">Checked</span></a>
+                      <a class="item" href="#lists-demo" data-row data-kind="signed"><iconify-icon class="tx-muted" icon="lucide:signature" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Loan agreement</span><small class="tx-muted nowrap">22 Nov</small><span class="pill">Signed</span></a>
+                      <a class="item" href="#lists-demo" data-row data-kind="signed"><iconify-icon class="tx-muted" icon="lucide:pen-line" width="16" height="16" aria-hidden="true"></iconify-icon><span class="fill ellipsis">Direct debit authority</span><small class="tx-muted nowrap">22 Nov</small><span class="pill">Signed</span></a>
+                    </div>
+                    <div class="stack g-2 centered t-center p-4 bd dashed rounder" data-no-results hidden>
+                      <span>No documents match <span data-query></span></span>
+                      <button type="button" class="ghost compact" data-clear-filters>Clear</button>
+                    </div>
+                  </section>
+                  <form class="card stack g-3 small" data-collection aria-labelledby="accounts-title" onsubmit="event.preventDefault()">
+                    <div class="row g-2">
+                      <strong id="accounts-title" class="fill">Which accounts can we see?</strong>
+                      <small class="tx-muted"><span data-shown>6</span> accounts</small>
+                    </div>
+                    <span class="input compact"><span class="leading"><iconify-icon icon="lucide:search" width="14" height="14" aria-hidden="true"></iconify-icon></span><input type="search" placeholder="Search accounts" aria-label="Search accounts" data-search /></span>
+                    <fieldset class="items min-w-0" data-rows aria-labelledby="accounts-title">
+                      <label class="choice" data-row><input type="checkbox" checked /><span class="fill ellipsis">Everyday</span><small class="tx-muted nowrap">ANZ ···4821</small><span class="nowrap">$2,340</span></label>
+                      <label class="choice" data-row><input type="checkbox" checked /><span class="fill ellipsis">Bills</span><small class="tx-muted nowrap">ANZ ···0937</small><span class="nowrap">$860</span></label>
+                      <label class="choice" data-row><input type="checkbox" /><span class="fill ellipsis">Online saver</span><small class="tx-muted nowrap">ANZ ···5512</small><span class="nowrap">$12,400</span></label>
+                      <label class="choice" data-row><input type="checkbox" /><span class="fill ellipsis">Credit card</span><small class="tx-muted nowrap">ANZ ···7730</small><span class="nowrap">−$1,210</span></label>
+                      <label class="choice" data-row><input type="checkbox" /><span class="fill ellipsis">Joint account</span><small class="tx-muted nowrap">Kiwibank ···2208</small><span class="nowrap">$4,105</span></label>
+                      <label class="choice" data-row><input type="checkbox" /><span class="fill ellipsis">KiwiSaver</span><small class="tx-muted nowrap">Simplicity ···9011</small><span class="nowrap">$38,900</span></label>
+                    </fieldset>
+                    <div class="stack g-2 centered t-center p-4 bd dashed rounder" data-no-results hidden>
+                      <span>No accounts match <span data-query></span></span>
+                      <button type="button" class="ghost compact" data-clear-filters>Clear</button>
+                    </div>
+                    <div class="row g-2">
+                      <small class="fill tx-muted"><span data-selected>2</span> selected</small>
+                      <button class="primary compact">Share accounts</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>

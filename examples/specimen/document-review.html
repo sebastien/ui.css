@@ -1,0 +1,55 @@
+            <section id="document-review-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Document Review</h2>
+              <p class="m-0 dim w-content">Acknowledgements in a thread. One person agrees to a short statement through a <code>.choice</code> row. For an agreement, the key terms come first and the full text sits in a <code>details.accordion</code>: once it's read to the end, each person on this device confirms in their own row; someone confirming elsewhere is an <code>.item</code> row with a status and a reminder.</p>
+              <div class="grid col-2 g-6 items-start">
+                <form class="card stack g-3 small" onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:shield-check" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Privacy statement</strong>
+                    <small class="tx-muted">2 min read</small>
+                  </div>
+                  <p class="m-0 tx-muted">How we collect, use and share your information, and how to ask for a copy or a correction.</p>
+                  <a class="row g-1 fit-content" href="#document-review-demo">Read the privacy statement<iconify-icon icon="lucide:arrow-up-right" width="14" height="14" aria-hidden="true"></iconify-icon></a>
+                  <fieldset class="stack m-0 p-0 nobd" data-ack aria-label="Acknowledgement">
+                    <label class="choice"><input type="checkbox" /><span class="fill">I've read and agree to the privacy statement</span></label>
+                  </fieldset>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> continue</small>
+                    <button class="primary compact" disabled data-continue>Continue</button>
+                  </div>
+                </form>
+                <form class="card stack g-3 small" data-review onsubmit="event.preventDefault()">
+                  <div class="row g-2">
+                    <iconify-icon class="tx-muted" icon="lucide:file-text" width="16" height="16" aria-hidden="true"></iconify-icon>
+                    <strong class="fill">Loan agreement</strong>
+                    <small class="tx-muted">3 pages</small>
+                  </div>
+                  <dl class="well grid col-4 g-2 m-0 pw-3 ph-2">
+                    <div class="stack"><dt class="tx-muted">Amount</dt><dd class="m-0 b">$15,000</dd></div>
+                    <div class="stack"><dt class="tx-muted">Rate</dt><dd class="m-0 b">11.95% fixed</dd></div>
+                    <div class="stack"><dt class="tx-muted">Repayments</dt><dd class="m-0 b">$121 a week</dd></div>
+                    <div class="stack"><dt class="tx-muted">Term</dt><dd class="m-0 b">3 years</dd></div>
+                  </dl>
+                  <details class="accordion">
+                    <summary>Read the agreement</summary>
+                    <div class="well overflow-y stack g-3 p-3" style="height: 12rem" tabindex="0" aria-label="Loan agreement, 3 pages" data-read>
+                      <article class="card stack g-2"><strong>1. The loan</strong><p>You borrow $15,000 for a home renovation, paid into your account within two working days of everyone signing.</p><strong>2. Interest</strong><p>11.95% a year, fixed for the whole term, calculated daily on the unpaid balance.</p></article>
+                      <article class="card stack g-2"><strong>3. Repayments</strong><p>$121 every week for 3 years. You repay $18,876 in total, including $3,876 of interest and fees.</p><strong>4. Paying early</strong><p>Repay any amount at any time. An early repayment fee of up to $150 may apply.</p></article>
+                      <article class="card stack g-2"><strong>5. Your right to cancel</strong><p>Cancel in writing within 5 working days. You only pay back what you received and reasonable costs.</p><small class="t-center tx-subtle">End of the agreement</small></article>
+                    </div>
+                  </details>
+                  <small class="row g-2 tx-muted" data-read-status><iconify-icon icon="lucide:arrow-down" width="14" height="14" aria-hidden="true"></iconify-icon><span>Read to the end to confirm.</span></small>
+                  <div class="stack g-1">
+                    <fieldset class="stack g-1 m-0 p-0 nobd" disabled data-ack aria-label="Read and understood by">
+                      <label class="choice"><input type="checkbox" /><span class="fill">Sam Taylor</span><small class="tx-muted">you</small></label>
+                      <label class="choice"><input type="checkbox" /><span class="fill">Alex Taylor</span><small class="tx-muted">co-applicant</small></label>
+                    </fieldset>
+                    <div class="item"><iconify-icon class="tx-muted" icon="lucide:clock" width="15" height="15" aria-hidden="true"></iconify-icon><span class="fill">Jordan Lee</span><small class="tx-muted">guarantor</small><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                  </div>
+                  <div class="row g-2">
+                    <small class="fill tx-muted"><kbd>↵</kbd> confirm</small>
+                    <button class="primary compact" disabled data-continue>Confirm</button>
+                  </div>
+                </form>
+              </div>
+            </section>

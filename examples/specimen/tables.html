@@ -1,0 +1,143 @@
+            <section id="tables-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Tables</h2>
+              <p class="m-0 dim w-content">The same container around a <code>table</code>: search, a status <code>.selector.toggle</code> and a filter popover with checkboxes. Sortable columns put a <code>button</code> in a <code>th</code> that carries <code>aria-sort</code>. A header checkbox selects the visible rows, which tint like a checked choice, and a bulk bar in a <code>.well</code> acts on them. <code>table.compact</code> tightens the cells for side panels and embedded views; an empty result keeps the toolbar and offers to clear the search.</p>
+              <div class="stack g-6">
+                <section class="card stack g-4 p-6" data-collection aria-labelledby="applications-title">
+                  <div class="row g-3">
+                    <hgroup class="fill stack g-1">
+                      <h3 id="applications-title">Applications</h3>
+                      <p class="tx-muted">Loan applications assigned to your team.</p>
+                    </hgroup>
+                    <button type="button" class="primary"><iconify-icon icon="lucide:plus" width="16" height="16" aria-hidden="true"></iconify-icon>New application</button>
+                  </div>
+                  <div class="row wrap g-2">
+                    <span class="input fill" style="min-width: 14rem; width: auto"><span class="leading"><iconify-icon icon="lucide:search" width="16" height="16" aria-hidden="true"></iconify-icon></span><input type="search" placeholder="Search applicants" aria-label="Search applications" data-search /></span>
+                    <div class="selector toggle" role="group" aria-label="Status" data-filter="status">
+                      <button type="button" aria-pressed="true" data-value="all">All <span class="tx-muted">8</span></button>
+                      <button type="button" aria-pressed="false" data-value="review">In review <span class="tx-muted">3</span></button>
+                      <button type="button" aria-pressed="false" data-value="approved">Approved <span class="tx-muted">3</span></button>
+                      <button type="button" aria-pressed="false" data-value="declined">Declined <span class="tx-muted">2</span></button>
+                    </div>
+                    <button type="button" class="outline" popovertarget="applications-type"><iconify-icon icon="lucide:list-filter" width="16" height="16" aria-hidden="true"></iconify-icon>Loan type<span class="count primary" data-filter-count="type" hidden></span></button>
+                    <div id="applications-type" class="popover stack g-1 p-2" popover data-filter="type" aria-label="Loan type">
+                      <label class="row g-2 pw-2 ph-1"><input type="checkbox" value="personal" />Personal</label>
+                      <label class="row g-2 pw-2 ph-1"><input type="checkbox" value="car" />Car</label>
+                      <label class="row g-2 pw-2 ph-1"><input type="checkbox" value="business" />Business</label>
+                      <label class="row g-2 pw-2 ph-1"><input type="checkbox" value="home" />Home</label>
+                    </div>
+                  </div>
+                  <div class="well row g-2 pw-3 ph-2" data-bulk hidden>
+                    <strong class="fill"><span data-selected>0</span> selected</strong>
+                    <button type="button" class="ghost compact"><iconify-icon icon="lucide:user-round-check" width="16" height="16" aria-hidden="true"></iconify-icon>Assign</button>
+                    <button type="button" class="ghost compact"><iconify-icon icon="lucide:download" width="16" height="16" aria-hidden="true"></iconify-icon>Export</button>
+                    <button type="button" class="ghost danger compact"><iconify-icon icon="lucide:archive" width="16" height="16" aria-hidden="true"></iconify-icon>Archive</button>
+                    <button type="button" class="ghost compact" data-clear-selection>Clear</button>
+                  </div>
+                  <div class="overflow-x" data-rows>
+                    <table>
+                      <thead>
+                        <tr>
+                          <th><input type="checkbox" aria-label="Select all shown applications" data-select-all /></th>
+                          <th aria-sort="none"><button type="button">Applicant</button></th>
+                          <th>Loan</th>
+                          <th class="t-right" aria-sort="none"><button type="button">Amount</button></th>
+                          <th>Status</th>
+                          <th aria-sort="descending"><button type="button">Updated</button></th>
+                          <th aria-label="Actions"></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-row data-status="review" data-type="personal"><td><input type="checkbox" aria-label="Select Sam Taylor" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure>Sam Taylor</span></td><td>Personal</td><td class="t-right" data-sort-value="15000">$15,000</td><td><span class="pill info">In review</span></td><td class="tx-muted" data-sort-value="2026-11-22T10:05">2 hours ago</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Sam Taylor"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="approved" data-type="car"><td><input type="checkbox" aria-label="Select Priya Shah" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Priya Shah">PS</abbr></figure>Priya Shah</span></td><td>Car</td><td class="t-right" data-sort-value="24500">$24,500</td><td><span class="pill success">Approved</span></td><td class="tx-muted" data-sort-value="2026-11-22T08:40">4 hours ago</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Priya Shah"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="review" data-type="business"><td><input type="checkbox" aria-label="Select Tui Builders Ltd" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Tui Builders Ltd">TB</abbr></figure>Tui Builders Ltd</span></td><td>Business</td><td class="t-right" data-sort-value="120000">$120,000</td><td><span class="pill info">In review</span></td><td class="tx-muted" data-sort-value="2026-11-21T16:20">Yesterday</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Tui Builders Ltd"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="approved" data-type="home"><td><input type="checkbox" aria-label="Select Mere Walker" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Mere Walker">MW</abbr></figure>Mere Walker</span></td><td>Home</td><td class="t-right" data-sort-value="450000">$450,000</td><td><span class="pill success">Approved</span></td><td class="tx-muted" data-sort-value="2026-11-20T11:00">2 days ago</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Mere Walker"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="declined" data-type="personal"><td><input type="checkbox" aria-label="Select Tom Nguyen" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Tom Nguyen">TN</abbr></figure>Tom Nguyen</span></td><td>Personal</td><td class="t-right" data-sort-value="8000">$8,000</td><td><span class="pill danger">Declined</span></td><td class="tx-muted" data-sort-value="2026-11-19T09:30">3 days ago</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Tom Nguyen"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="review" data-type="car"><td><input type="checkbox" aria-label="Select Aroha Ngata" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Aroha Ngata">AN</abbr></figure>Aroha Ngata</span></td><td>Car</td><td class="t-right" data-sort-value="18900">$18,900</td><td><span class="pill info">In review</span></td><td class="tx-muted" data-sort-value="2026-11-18T14:10">4 days ago</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Aroha Ngata"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="approved" data-type="business"><td><input type="checkbox" aria-label="Select Lucas Brown" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Lucas Brown">LB</abbr></figure>Lucas Brown</span></td><td>Business</td><td class="t-right" data-sort-value="65000">$65,000</td><td><span class="pill success">Approved</span></td><td class="tx-muted" data-sort-value="2026-11-15T10:00">Last week</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Lucas Brown"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                        <tr data-row data-status="declined" data-type="personal"><td><input type="checkbox" aria-label="Select Jordan Lee" /></td><td><span class="row g-2"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure>Jordan Lee</span></td><td>Personal</td><td class="t-right" data-sort-value="5000">$5,000</td><td><span class="pill danger">Declined</span></td><td class="tx-muted" data-sort-value="2026-11-12T16:45">10 days ago</td><td class="t-right"><button type="button" class="ghost icon compact" aria-label="More for Jordan Lee"><iconify-icon icon="lucide:ellipsis" width="16" height="16"></iconify-icon></button></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="stack g-3 centered t-center p-6 bd dashed rounder" data-no-results hidden>
+                    <iconify-icon class="tx-muted" icon="lucide:search-x" width="24" height="24" aria-hidden="true"></iconify-icon>
+                    <strong>No applications match <span data-query></span></strong>
+                    <button type="button" class="ghost compact" data-clear-filters>Clear search and filters</button>
+                  </div>
+                  <div class="row g-3">
+                    <small class="fill tx-muted">Showing <span data-shown>8</span> of <span data-total>8</span> on this page</small>
+                    <nav aria-label="Applications pages">
+                      <ol class="pagination">
+                        <li><a href="#tables-demo" aria-label="Previous page"><iconify-icon icon="lucide:chevron-left" width="16" height="16" aria-hidden="true"></iconify-icon></a></li>
+                        <li><a aria-current="page" href="#tables-demo">1</a></li>
+                        <li><a href="#tables-demo">2</a></li>
+                        <li><a href="#tables-demo">3</a></li>
+                        <li><a href="#tables-demo" aria-label="Next page"><iconify-icon icon="lucide:chevron-right" width="16" height="16" aria-hidden="true"></iconify-icon></a></li>
+                      </ol>
+                    </nav>
+                  </div>
+                </section>
+                <div class="grid col-2 g-6 items-start">
+                  <section class="card stack g-3 small" data-collection aria-labelledby="repayments-title">
+                    <div class="row g-2">
+                      <strong id="repayments-title" class="fill">Repayments</strong>
+                      <small class="tx-muted"><span data-shown>8</span> of <span data-total>8</span></small>
+                    </div>
+                    <div class="row g-2">
+                      <span class="input compact fill"><span class="leading"><iconify-icon icon="lucide:search" width="14" height="14" aria-hidden="true"></iconify-icon></span><input type="search" placeholder="Search" aria-label="Search repayments" data-search /></span>
+                      <div class="selector toggle compact" role="group" aria-label="Status" data-filter="status">
+                        <button type="button" aria-pressed="true" data-value="all">All</button>
+                        <button type="button" aria-pressed="false" data-value="paid">Paid</button>
+                        <button type="button" aria-pressed="false" data-value="due">Due</button>
+                        <button type="button" aria-pressed="false" data-value="missed">Missed</button>
+                      </div>
+                    </div>
+                    <div data-rows>
+                      <table class="compact">
+                        <thead>
+                          <tr><th aria-sort="ascending"><button type="button">Date</button></th><th class="t-right" aria-sort="none"><button type="button">Amount</button></th><th>Status</th><th class="t-right">Balance</th></tr>
+                        </thead>
+                        <tbody>
+                          <tr data-row data-status="paid"><td data-sort-value="2026-10-13">13 Oct</td><td class="t-right" data-sort-value="121">$121</td><td><span class="pill success">Paid</span></td><td class="t-right">$14,879</td></tr>
+                          <tr data-row data-status="paid"><td data-sort-value="2026-10-20">20 Oct</td><td class="t-right" data-sort-value="121">$121</td><td><span class="pill success">Paid</span></td><td class="t-right">$14,758</td></tr>
+                          <tr data-row data-status="missed"><td data-sort-value="2026-10-27">27 Oct</td><td class="t-right" data-sort-value="146">$146</td><td><span class="pill danger">Missed</span></td><td class="t-right">$14,783</td></tr>
+                          <tr data-row data-status="paid"><td data-sort-value="2026-11-03">3 Nov</td><td class="t-right" data-sort-value="267">$267</td><td><span class="pill success">Paid</span></td><td class="t-right">$14,516</td></tr>
+                          <tr data-row data-status="paid"><td data-sort-value="2026-11-10">10 Nov</td><td class="t-right" data-sort-value="121">$121</td><td><span class="pill success">Paid</span></td><td class="t-right">$14,395</td></tr>
+                          <tr data-row data-status="paid"><td data-sort-value="2026-11-17">17 Nov</td><td class="t-right" data-sort-value="121">$121</td><td><span class="pill success">Paid</span></td><td class="t-right">$14,274</td></tr>
+                          <tr data-row data-status="due"><td data-sort-value="2026-11-24">24 Nov</td><td class="t-right" data-sort-value="121">$121</td><td><span class="pill">Due</span></td><td class="t-right">$14,153</td></tr>
+                          <tr data-row data-status="due"><td data-sort-value="2026-12-01">1 Dec</td><td class="t-right" data-sort-value="121">$121</td><td><span class="pill">Due</span></td><td class="t-right">$14,032</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="stack g-2 centered t-center p-4 bd dashed rounder" data-no-results hidden>
+                      <span>No repayments match <span data-query></span></span>
+                      <button type="button" class="ghost compact" data-clear-filters>Clear</button>
+                    </div>
+                  </section>
+                  <section class="card stack g-3 small" data-collection aria-labelledby="transactions-title">
+                    <div class="row g-2">
+                      <strong id="transactions-title" class="fill">Transactions</strong>
+                      <small class="tx-muted"><span data-shown>5</span> of <span data-total>5</span></small>
+                    </div>
+                    <span class="input compact"><span class="leading"><iconify-icon icon="lucide:search" width="14" height="14" aria-hidden="true"></iconify-icon></span><input type="search" value="rent" placeholder="Search" aria-label="Search transactions" data-search /></span>
+                    <div data-rows>
+                      <table class="compact">
+                        <thead>
+                          <tr><th aria-sort="descending"><button type="button">Date</button></th><th>Description</th><th class="t-right" aria-sort="none"><button type="button">Amount</button></th></tr>
+                        </thead>
+                        <tbody>
+                          <tr data-row><td data-sort-value="2026-11-21">21 Nov</td><td>Countdown Ngaio · groceries</td><td class="t-right" data-sort-value="-86.40">−$86.40</td></tr>
+                          <tr data-row><td data-sort-value="2026-11-20">20 Nov</td><td>Salary · Tui Builders</td><td class="t-right" data-sort-value="2450">$2,450.00</td></tr>
+                          <tr data-row><td data-sort-value="2026-11-19">19 Nov</td><td>Z Energy · fuel</td><td class="t-right" data-sort-value="-72.10">−$72.10</td></tr>
+                          <tr data-row><td data-sort-value="2026-11-18">18 Nov</td><td>Mercury · power</td><td class="t-right" data-sort-value="-148.00">−$148.00</td></tr>
+                          <tr data-row><td data-sort-value="2026-11-15">15 Nov</td><td>Spark · phone</td><td class="t-right" data-sort-value="-65.00">−$65.00</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="stack g-2 centered t-center p-4 bd dashed rounder" data-no-results hidden>
+                      <span>No transactions match <span data-query></span></span>
+                      <button type="button" class="ghost compact" data-clear-filters>Clear search</button>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </section>

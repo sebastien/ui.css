@@ -1,0 +1,41 @@
+            <section id="taginput-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Tag Input</h2>
+              <p class="m-0 dim w-content">Chip list (<code>.tags</code> + <code>.tag</code> with remove buttons) around a bare input; <code>input[list]</code> + <code>datalist</code> for autocomplete.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Chips</p>
+                  <div class="tags" data-tags><span class="tag">apple<button aria-label="Remove apple">×</button></span><span class="tag">mango<button aria-label="Remove mango">×</button></span><input aria-label="Add tags" placeholder="Add tags, press Enter" /></div>
+                  <p class="m-0 dim small">Type and press Enter to add; Backspace on an empty field removes the last tag.</p>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Colors</p>
+                  <div class="tags">
+                    <span class="tag primary">design<button aria-label="Remove design">×</button></span>
+                    <span class="tag success">shipped<button aria-label="Remove shipped">×</button></span>
+                    <span class="tag warning">review<button aria-label="Remove review">×</button></span>
+                    <span class="tag danger">blocked<button aria-label="Remove blocked">×</button></span>
+                    <span class="tag">neutral<button aria-label="Remove neutral">×</button></span>
+                    <input aria-label="Add tags" placeholder="Add…" />
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Empty</p>
+                  <div class="tags"><input aria-label="Add tags" placeholder="Add tags …" /></div>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Autocomplete</p>
+                  <p class="m-0 dim small">A custom suggestion popover: the look is CSS (<code>.tags</code> + a sibling <code>menu.popover[popover=manual]</code> with <code>role="option"</code> items); filtering and arrow-key selection are a few lines of script in this page.</p>
+                  <div class="tags" data-autocomplete role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="specimen-suggest">
+                    <span class="tag primary">apple<button aria-label="Remove apple">×</button></span>
+                    <input aria-label="Add a fruit" aria-autocomplete="list" aria-controls="specimen-suggest" placeholder="Type a fruit…" autocomplete="off" />
+                  </div>
+                  <menu id="specimen-suggest" class="popover" popover="manual" role="listbox" data-options="Apple,Apricot,Banana,Blueberry,Cherry,Grape,Mango,Melon,Orange,Peach,Pear,Pineapple"></menu>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Native datalist</p>
+                  <p class="m-0 dim small">The browser's own suggestions on a plain input (not styleable).</p>
+                  <input class="fit-w" list="specimen-fruits" aria-label="Type a fruit name" placeholder="Type a fruit name" />
+                  <datalist id="specimen-fruits"><option>Apple</option><option>Apricot</option><option>Banana</option><option>Cherry</option><option>Mango</option><option>Melon</option></datalist>
+                </div>
+              </div>
+            </section>

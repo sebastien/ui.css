@@ -2239,6 +2239,9 @@ function selector() {
 			__control_gap: "0.125em",
 			__gap: "0.125em",
 		}),
+		// The track's tight --control-gap spaces the segments; inside a segment
+		// a label and its icon or count keep the button gap.
+		css.rule(".selector.toggle > *", { __control_gap: "0.375em" }),
 		css.rule(".selector.toggle.compact", {
 			padding: "1px",
 			height: vars.control.height.compact.or("2em"),

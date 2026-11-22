@@ -1333,15 +1333,17 @@ function attachment() {
 	);
 }
 
-// Choice: an option row, a `label` around a native radio or checkbox plus its
-// text. The row takes the checked control's accent (--control-checked, which
-// a semantic class re-points for the row and its input together), so a set
-// of rows reads as one answer. A `.blank` text input in a row makes an
-// "other" option.
-function choice() {
-	const accent = vars.control.checked;
+// Item: a neutral row for one thing in a list (a person, a property, a
+// file): a leading `.media` tile or `.avatar`, a label that fills, then
+// details, status pills and one action. Rows stand apart in a `stack`, or
+// join into one bordered list in `.items`. A link row (`a.item`) opens the
+// thing. `.choice` is an item with a form control, and shares this geometry.
+const rowWash = `color-mix(in srgb, ${vars.color.surface_text} 4%, transparent)`;
+const row = ":is(.item, .choice)";
+function item() {
+	const inner = `calc(${vars.radius.large} - ${vars.border.width})`;
 	return css.group(
-		css.rule(".choice", {
+		css.rule(row, {
 			display: "flex",
 			align_items: "center",
 			gap: "0.75em",
@@ -1351,47 +1353,29 @@ function choice() {
 			border_radius: vars.radius,
 			transition: "background-color 120ms ease, border-color 120ms ease",
 		}),
-		// Only a row with a control is interactive. A row without one is a
-		// static status row with the same geometry (someone acting on their
-		// own device, listed beside the people answering here).
-		css.rule(".choice:has(input)", { cursor: "pointer" }),
-		// A trailing action (a reminder in a status row) overlaps the row's
-		// padding rather than growing it, so rows in a list keep one height.
-		css.rule(".choice > button", { margin_block: "-0.4em" }),
-		css.rule(".choice:has(input):hover", {
-			background_color: `color-mix(in srgb, ${vars.color.surface_text} 4%, transparent)`,
-		}),
-		css.rule(".choice:has(:checked)", {
-			border_color: accent,
-			background_color: `color-mix(in srgb, ${accent} 7%, transparent)`,
-		}),
-		css.rule(".choice:has(:focus-visible)", {
+		// A trailing action overlaps the row's padding rather than growing it,
+		// so rows with and without an action keep one height.
+		css.rule(`${row} > button`, { margin_block: "-0.4em" }),
+		css.rule("a.item", { color: "inherit", text_decoration: "none", cursor: "pointer" }),
+		css.rule("a.item:hover", { background_color: rowWash }),
+		css.rule("a.item:focus-visible", {
 			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
 			outline_offset: "1px",
 		}),
-		// Only the row's own control dims it (a disabled reminder button in a
-		// status row does not).
-		css.rule([".choice:has(> input:disabled)", ".choice.disabled"], {
-			opacity: vars.control.disabled.opacity.or("0.5"),
-			cursor: "default",
-			pointer_events: "none",
-		}),
 		// Roomy rows for guided, one-question-per-screen flows (the pill and
 		// action `.expanded` vocabulary: more padding, same text size). The
-		// answer is the content, so the label steps up to medium weight.
-		css.rule(".choice.expanded", {
+		// row's subject is the content, so the label steps up to medium weight.
+		css.rule(`${row}.expanded`, {
 			padding: "0.75em 1em",
 			border_radius: vars.radius.large,
 			font_weight: vars.font.weight.medium.or("500"),
 		}),
-		// Secondary lines (a description under the answer) stay regular.
-		css.rule(".choice.expanded small", {
+		// Secondary lines (a description under the label) stay regular.
+		css.rule(`${row}.expanded small`, {
 			font_weight: vars.font.weight.normal.or("400"),
 		}),
-		// Media: an icon tile that leads the row. Neutral at rest, it takes the
-		// accent with the row, so a grid of options stays quiet until chosen.
-		// A leading tile insets the row evenly on its top, left and bottom.
-		css.rule(".choice > .media", {
+		// Media: an icon tile that leads the row, neutral at rest.
+		css.rule(`${row} > .media`, {
 			display: "inline-flex",
 			flex: "none",
 			align_items: "center",
@@ -1403,18 +1387,116 @@ function choice() {
 			background_color: `color-mix(in srgb, ${vars.color.surface_text} 6%, transparent)`,
 			transition: "background-color 120ms ease, color 120ms ease",
 		}),
+		// A leading tile or avatar (a person) insets the row evenly on its top,
+		// left and bottom.
+		css.rule(`${row}:has(> :is(.media, .avatar):first-child)`, {
+			padding_block: "0.5em",
+			padding_left: "0.5em",
+		}),
+		// Items: rows joined into one bordered list with hairlines between
+		// them, for dense collections. Edges follow the visible rows, so a
+		// filtered list ([hidden] rows) never doubles a line or loses a corner.
+		css.rule(".items", {
+			display: "flex",
+			flex_direction: "column",
+			margin: "0",
+			padding: "0",
+			border: `${vars.border.width} solid ${bd}`,
+			border_radius: vars.radius.large,
+		}),
+		css.rule(`.items > ${row}`, { border_width: "0", border_radius: "0" }),
+		css.rule(`.items > ${row}:not(:nth-last-child(1 of :not([hidden])))`, {
+			border_bottom_width: vars.border.width,
+		}),
+		css.rule(`.items > ${row}:nth-child(1 of :not([hidden]))`, {
+			border_top_left_radius: inner,
+			border_top_right_radius: inner,
+		}),
+		css.rule(`.items > ${row}:nth-last-child(1 of :not([hidden]))`, {
+			border_bottom_left_radius: inner,
+			border_bottom_right_radius: inner,
+		}),
+	);
+}
+
+// Choice: an item around a native radio or checkbox, an option row. The row
+// takes the checked control's accent (--control-checked, which a semantic
+// class re-points for the row and its input together), so a set of rows
+// reads as one answer. A `.blank` text input in a row makes an "other" option.
+function choice() {
+	const accent = vars.control.checked;
+	return css.group(
+		css.rule(".choice:has(input)", { cursor: "pointer" }),
+		css.rule(".choice:has(input):hover", { background_color: rowWash }),
+		css.rule(".choice:has(:checked)", {
+			border_color: accent,
+			background_color: `color-mix(in srgb, ${accent} 7%, transparent)`,
+		}),
+		// Joined rows keep neutral hairlines; the tint marks the checked one.
+		css.rule(".items > .choice:has(:checked)", { border_color: bd }),
+		css.rule(".choice:has(:focus-visible)", {
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
+			outline_offset: "1px",
+		}),
+		// Only the row's own control dims it (a disabled button does not).
+		css.rule([".choice:has(> input:disabled)", ".choice.disabled"], {
+			opacity: vars.control.disabled.opacity.or("0.5"),
+			cursor: "default",
+			pointer_events: "none",
+		}),
+		// The media tile takes the accent with the row, so a grid of options
+		// stays quiet until one is chosen.
 		css.rule(".choice:has(:checked) > .media", {
 			// Pulled toward the text pole in srgb (the pill recipe): keeps the
 			// hue and holds non-text contrast on the tinted tile in both modes.
 			color: `color-mix(in srgb, ${accent}, ${vars.color.surface_text} 35%)`,
 			background_color: `color-mix(in srgb, ${accent} 14%, transparent)`,
 		}),
-		// A leading avatar (a person) sits like a media tile.
-		css.rule(".choice:has(> :is(.media, .avatar):first-child)", {
-			padding_block: "0.5em",
-			padding_left: "0.5em",
-		}),
 		...colors.semantic.map((color) => css.rule(`.choice.${color}`, { __control_checked: vars.color[color] })),
+	);
+}
+
+// Data tables: `table.compact` for dense collections (through the table
+// padding tokens, so flush outer columns hold), sortable headers (a `button`
+// in a `th` that carries aria-sort), a narrow selection column, and selected
+// rows tinted like a checked choice.
+function datatable() {
+	const accent = vars.control.checked;
+	return css.group(
+		css.rule("table.compact", {
+			__text_table_padding_vertical: "0.375em",
+			__text_table_padding_horizontal: "0.5em",
+		}),
+		css.rule("thead th > button", {
+			display: "inline-flex",
+			align_items: "center",
+			gap: "0.25em",
+			height: "auto",
+			min_height: "0",
+			margin: "0",
+			padding: "0",
+			border: "0",
+			border_radius: "0",
+			background: "none",
+			box_shadow: "none",
+			font: "inherit",
+			color: "inherit",
+			cursor: "pointer",
+		}),
+		css.rule("thead th > button:hover", { color: vars.color.surface_text }),
+		css.rule("thead th > button:focus-visible", {
+			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
+			outline_offset: "2px",
+		}),
+		// Sort indicator: muted both-ways arrow until the column is sorted.
+		css.rule("thead th[aria-sort] > button::after", { content: '"\\2195"', opacity: "0.45" }),
+		css.rule("thead th[aria-sort=ascending] > button::after", { content: '"\\2191"', opacity: "1" }),
+		css.rule("thead th[aria-sort=descending] > button::after", { content: '"\\2193"', opacity: "1" }),
+		css.rule("thead th:is([aria-sort=ascending], [aria-sort=descending])", { color: vars.color.surface_text }),
+		css.rule(":is(th, td):has(> input[type=checkbox]:only-child)", { width: "1px" }),
+		css.rule("tbody tr:has(> td > input[type=checkbox]:checked)", {
+			background_color: `color-mix(in srgb, ${accent} 7%, transparent)`,
+		}),
 	);
 }
 
@@ -1520,7 +1602,7 @@ function native() {
 		}),
 		// Never paint closed popovers — author display must not override the UA hide.
 		css.rule("[popover]:not(:popover-open)", {
-			display: "none",
+			display: "none !important",
 		}),
 		css.rule("[popover]:popover-open", {
 			padding: "0.25em",
@@ -2223,8 +2305,10 @@ export default css.named({
 	alert: alert(),
 	avatar: avatar(),
 	attachment: attachment(),
+	item: item(),
 	choice: choice(),
 	well: well(),
+	datatable: datatable(),
 	native: native(),
 	props: props(),
 	meter: meter(),

@@ -1,0 +1,28 @@
+            <section id="class-selector-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Class Selector</h2>
+              <p class="m-0 dim w-content">A Webflow-style selector field: class chips on <code>.tags.compact</code>, which matches the compact row, with the primary class tinted and a compact state select beside the label. The suggestion variant reuses the tag-input popover from the Tag Input section.</p>
+              <div class="grid-items g-6" style="--item-min: 15rem">
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Selector and state</p>
+                  <div class="small stack g-2 w-2bl">
+                    <div class="row g-2">
+                      <small class="tx-muted fill">Selector</small>
+                      <select class="compact" aria-label="State" style="width: auto"><option>None</option><option selected>Hover</option><option>Pressed</option><option>Focused</option></select>
+                    </div>
+                    <div class="tags compact"><span class="tag primary">card<button aria-label="Remove card">×</button></span><span class="tag">featured<button aria-label="Remove featured">×</button></span><input aria-label="Add a class" placeholder="Add class" /></div>
+                    <small class="tx-muted">Styles 3 elements on this page.</small>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">With suggestions</p>
+                  <div class="small stack g-2 w-2bl">
+                    <div class="tags compact" data-autocomplete role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="class-suggest">
+                      <span class="tag primary">button<button aria-label="Remove button">×</button></span>
+                      <input aria-label="Add a class" aria-autocomplete="list" aria-controls="class-suggest" placeholder="Add class" autocomplete="off" />
+                    </div>
+                    <menu id="class-suggest" class="popover" popover="manual" role="listbox" data-options="button--primary,button--ghost,button--small,card,heading,section,stack"></menu>
+                    <small class="tx-muted">Type to filter; arrows move, Enter adds.</small>
+                  </div>
+                </div>
+              </div>
+            </section>

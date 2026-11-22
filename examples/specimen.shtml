@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI.css Specimen</title>
+    <link rel="stylesheet" href="../dist/ui.css" />
+    <style>
+      /* Specimen shell chrome: top bar and table of contents share one inset,
+         one type scale, and the library's own tokens. */
+      :root { --shell-inset: 1.25rem; }
+      .topbar { padding: 0.75rem calc(var(--shell-inset) + 0.6rem); gap: 0.5em; border-bottom: 1px solid var(--border-color, transparent); }
+      .topbar > strong { font-size: 1em; font-weight: 700; letter-spacing: -0.01em; }
+      .topbar > .dim, .topbar label span { font-size: 0.875rem; }
+      nav[aria-label="Table of contents"] > div.stack { padding: 1rem var(--shell-inset) 1.5rem; gap: 1.25rem; font-size: 0.875rem; line-height: 1.25; }
+      nav[aria-label="Table of contents"] > div > .stack { gap: 0.125rem; }
+      nav[aria-label="Table of contents"] strong {
+        font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap;
+        padding: 0 0.6rem; margin-bottom: 0.25rem;
+      }
+      nav[aria-label="Table of contents"] a {
+        padding: 0.375rem 0.6rem; border-radius: 0.25em;
+        color: color-mix(in srgb, var(--color-surface-text), var(--color-surface) 22%);
+        transition: background-color 120ms ease, color 120ms ease;
+      }
+      nav[aria-label="Table of contents"] a:hover {
+        background-color: color-mix(in srgb, var(--color-surface-text) 7%, transparent);
+        color: var(--color-surface-text);
+      }
+      nav[aria-label="Table of contents"] a[aria-current="true"] {
+        background-color: color-mix(in srgb, var(--color-surface-text) 10%, transparent);
+        color: var(--color-surface-text); font-weight: 600;
+      }
+      /* Form patterns: a composer rings as one field around its blank textarea. */
+      .FormPatterns .composer:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent); }
+      .FormPatterns .composer textarea { resize: none; }
+    </style>
+    <script src="specimen/specimen.js"></script>
+    <script src="https://code.iconify.design/iconify-icon/3.0.0/iconify-icon.min.js"></script>
+  </head>
+  <body class="m-0 bg-def tx-def">
+    <main class="stack lined cover ma g-4">
+      <div class="row middle g-1 bg-def z-10 rel topbar">
+        <strong class="b">UI.css</strong><span class="dim">Component and utility specimen</span>
+        <span class="fill"> </span>
+        <label class="row g-2" for="variant-select">
+          <span class="small">Variant</span>
+          <select id="variant-select" class="compact" style="width: auto" onchange="document.documentElement.classList.remove('ui-crisp', 'ui-soft', 'ui-editorial'); this.value && document.documentElement.classList.add(this.value)">
+            <option value="">Default</option>
+            <option value="ui-crisp">Crisp</option>
+            <option value="ui-soft">Soft</option>
+            <option value="ui-editorial">Editorial</option>
+          </select>
+        </label>
+        <label class="row middle g-2 ml-auto" for="theme-switch">
+          <span class="small">Dark mode</span>
+          <input id="theme-switch" class="outline rounded small" type="checkbox" role="switch" aria-checked="false" aria-label="Switch to dark mode" />
+        </label>
+      </div>
+      <div class="row stretch fill lined min-h-0 bg-def tx-def">
+        <nav class="rel stack w-2bl" aria-label="Table of contents">
+          <div class="cover overflow stack">
+            <div class="stack g-1">
+              <strong class="upper small dim">Foundations</strong>
+              <a href="#typography-demo">Typography</a><a href="#color-tokens-demo">Color Tokens</a><a href="#layout-demo">Layout and Utilities</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Form Controls</strong>
+              <a href="#buttons-demo">Buttons</a><a href="#button-group-demo">Button Groups</a><a href="#text-inputs-demo">Text Inputs and Fields</a><a href="#select-demo">Select</a><a href="#selector-demo">Selector</a><a href="#checkbox-demo">Checkboxes</a><a href="#radio-demo">Radios</a><a href="#switch-demo">Switches</a><a href="#range-demo">Range Inputs</a><a href="#file-demo">File Input</a><a href="#taginput-demo">Tag Input</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Forms</strong>
+              <a href="#guided-questions-demo">Guided Questions</a><a href="#documents-signing-demo">Documents and Signing</a><a href="#item-lists-demo">Item Lists</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Embedded Forms</strong>
+              <a href="#choice-question-demo">Choice Question</a><a href="#approval-demo">Approval</a><a href="#document-request-demo">Document Request</a><a href="#document-review-demo">Document Review</a><a href="#signature-demo">Signature</a><a href="#item-list-demo">Item List</a><a href="#composer-demo">Chat Composer</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Collections</strong>
+              <a href="#lists-demo">Lists</a><a href="#tables-demo">Tables</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Inspector</strong>
+              <a href="#property-panel-demo">Property Panel</a><a href="#numeric-fields-demo">Numeric Fields</a><a href="#sliders-demo">Sliders</a><a href="#paint-demo">Color and Paint</a><a href="#text-properties-demo">Text Properties</a><a href="#layout-editors-demo">Layout Editors</a><a href="#class-selector-demo">Class Selector</a><a href="#property-grid-demo">Property Grid</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Navigation</strong>
+              <a href="#tabs-demo">Tabs</a><a href="#breadcrumb-demo">Breadcrumb</a><a href="#pagination-demo">Pagination</a><a href="#dropdown-menu-demo">Dropdown Menu</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Overlays and Disclosure</strong>
+              <a href="#dialog-demo">Dialog</a><a href="#popover-demo">Popover</a><a href="#tooltip-demo">Tooltip</a><a href="#accordion-demo">Accordion</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Feedback and Loading</strong>
+              <a href="#alert-demo">Alert</a><a href="#toast-demo">Toast</a><a href="#meter-progress-demo">Meter and Progress</a><a href="#spinner-demo">Spinner</a><a href="#skeleton-demo">Skeleton</a><a href="#status-demo">Status</a>
+            </div>
+            <div class="stack g-1">
+              <strong class="upper small dim">Data Display</strong>
+              <a href="#cards-demo">Cards</a><a href="#badges-pills-demo">Badges and Pills</a><a href="#avatar-demo">Avatar</a><a href="#attachments-demo">Attachments</a><a href="#divider-demo">Dividers</a>
+            </div>
+          </div>
+        </nav>
+        <div class="rel fill min-w-0">
+          <div class="cover overflow stack lined">
+            <header class="stack g-3 p-8">
+              <div class="w-content">
+                <h1 class="h1 m-0">UI.css Specimen</h1>
+                <p class="t limit-text m-0 w-content">A broad specimen page aligned with the pure CSS benchmark layout and coverage.</p>
+              </div>
+            </header>
+            <!--#include file="specimen/typography.html" -->
+            <!--#include file="specimen/color-tokens.html" -->
+            <!--#include file="specimen/layout.html" -->
+            <!--#include file="specimen/buttons.html" -->
+            <!--#include file="specimen/button-group.html" -->
+            <!--#include file="specimen/text-inputs.html" -->
+            <!--#include file="specimen/select.html" -->
+            <!--#include file="specimen/selector.html" -->
+            <!--#include file="specimen/checkbox.html" -->
+            <!--#include file="specimen/radio.html" -->
+            <!--#include file="specimen/switch.html" -->
+            <!--#include file="specimen/range.html" -->
+            <!--#include file="specimen/file.html" -->
+            <!--#include file="specimen/tag-input.html" -->
+            <!--#include file="specimen/guided-questions.html" -->
+            <!--#include file="specimen/documents-signing.html" -->
+            <!--#include file="specimen/item-lists.html" -->
+            <!--#include file="specimen/choice-question.html" -->
+            <!--#include file="specimen/approval.html" -->
+            <!--#include file="specimen/document-request.html" -->
+            <!--#include file="specimen/document-review.html" -->
+            <!--#include file="specimen/signature.html" -->
+            <!--#include file="specimen/item-list.html" -->
+            <!--#include file="specimen/composer.html" -->
+            <!--#include file="specimen/lists.html" -->
+            <!--#include file="specimen/tables.html" -->
+            <!--#include file="specimen/property-panel.html" -->
+            <!--#include file="specimen/numeric-fields.html" -->
+            <!--#include file="specimen/sliders.html" -->
+            <!--#include file="specimen/paint.html" -->
+            <!--#include file="specimen/text-properties.html" -->
+            <!--#include file="specimen/layout-editors.html" -->
+            <!--#include file="specimen/class-selector.html" -->
+            <!--#include file="specimen/property-grid.html" -->
+            <!--#include file="specimen/tabs.html" -->
+            <!--#include file="specimen/breadcrumb.html" -->
+            <!--#include file="specimen/pagination.html" -->
+            <!--#include file="specimen/dropdown-menu.html" -->
+            <!--#include file="specimen/dialog.html" -->
+            <!--#include file="specimen/popover.html" -->
+            <!--#include file="specimen/tooltip.html" -->
+            <!--#include file="specimen/accordion.html" -->
+            <!--#include file="specimen/alert.html" -->
+            <!--#include file="specimen/toast.html" -->
+            <!--#include file="specimen/meter-progress.html" -->
+            <!--#include file="specimen/spinner.html" -->
+            <!--#include file="specimen/skeleton.html" -->
+            <!--#include file="specimen/status.html" -->
+            <!--#include file="specimen/cards.html" -->
+            <!--#include file="specimen/badges-pills.html" -->
+            <!--#include file="specimen/avatar.html" -->
+            <!--#include file="specimen/attachments.html" -->
+            <!--#include file="specimen/divider.html" -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

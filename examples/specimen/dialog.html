@@ -1,0 +1,39 @@
+            <section id="dialog-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Dialog</h2>
+              <p class="m-0 dim w-content">Native <code>dialog</code> opened via <code>commandfor</code>/<code>command</code>: plain and form variants with a header, hint text, and an action footer.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Basic</p>
+                  <div>
+                    <button commandfor="specimen-dialog" command="show-modal">Open dialog</button>
+                    <dialog id="specimen-dialog">
+                      <form method="dialog" class="stack g-3">
+                        <header class="stack g-1">
+                          <h3 class="m-0">Dialog title</h3>
+                          <p class="hint dim m-0 w-content">This is a native dialog.</p>
+                        </header>
+                        <p class="hint m-0 w-content">Press Escape or choose an action to close.</p>
+                        <footer class="row end g-2"><button class="outline" value="cancel">Cancel</button><button class="primary" value="confirm">Confirm</button></footer>
+                      </form>
+                    </dialog>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">With form fields</p>
+                  <div>
+                    <button commandfor="specimen-dialog-form" command="show-modal">Open form dialog</button>
+                    <dialog id="specimen-dialog-form">
+                      <form method="dialog" class="stack g-3">
+                        <header class="stack g-1">
+                          <h3 class="m-0">Edit profile</h3>
+                          <p class="hint m-0 w-content">Update your account details below.</p>
+                        </header>
+                        <label class="field">Name<input class="fit-w" value="Jane Doe" /></label>
+                        <label class="field">Email<input class="fit-w" type="email" value="jane@example.com" /></label>
+                        <footer class="row end g-2"><button class="outline" value="cancel">Cancel</button><button class="primary" value="save">Save</button></footer>
+                      </form>
+                    </dialog>
+                  </div>
+                </div>
+              </div>
+            </section>

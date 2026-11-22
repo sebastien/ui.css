@@ -140,7 +140,7 @@ Prefer these patterns:
   letters or icons and an `aria-label` on each input. Inside a field, ghost
   `.icon` buttons are −/+ steppers and a `select` is a unit menu;
   `.input.progress` around a range is a slider field (see the Inspector
-  sections of `examples/specimen.html`)
+  sections in `examples/specimen/`)
 - Data property grid (Visual Basic / Visual Studio style): `.props` with
   `details` categories; one `label` row (name `span`, native editor) per
   property, or a `div` row with an `aria-label` on a checkbox, color or
@@ -240,6 +240,13 @@ Common variants:
 - Feedback: `progress`, `meter`, `.skeleton.line`, `.skeleton.box`,
   `[aria-busy="true"].loading`
 - Overlays: native `dialog`, `[popover]`, `.popover`, and `.tooltip`
+- Item rows: `.item` for one thing in a list (leading `.media` or `.avatar`,
+  `.fill` label, details, status pill, one action); `a.item` opens it;
+  `.items` joins rows into one bordered list for collections
+- Collections: toolbar of search `.input` (with `.leading` icon),
+  `.selector.toggle` filters, filter `[popover]`, sort `select`; then `.items`
+  or a `table` (`table.compact` for dense views, `th[aria-sort] > button`
+  for sortable columns, a checkbox column with a bulk bar in a `.well`)
 - Choice rows: `label.choice` around a native radio/checkbox for question
   and approval option lists (`.choice.danger` for a destructive option);
   `.choice.expanded` with a leading `.media` icon tile for guided flows

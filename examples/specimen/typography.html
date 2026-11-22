@@ -1,0 +1,187 @@
+            <section id="typography-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Typography</h2>
+              <p class="m-0 dim w-content">Element styles under <code>.t</code> for headings, lists, quotes, and code, plus utilities for weight (<code>.ltr</code> to <code>.bst</code>), family (<code>.mono</code>, <code>.sans</code>, <code>.serif</code>, <code>.code</code>), size (<code>.t-smallest</code> to <code>.t-largest</code>), case, alignment, letter-spacing, and <code>.nowrap</code>/<code>.ellipsis</code>.</p>
+              <div class="stack g-6">
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Headings</h3>
+                  <article class="t w-content">
+                    <h1>Heading One</h1>
+                    <h2>Heading Two</h2>
+                    <h3>Heading Three</h3>
+                    <h4>Heading Four</h4>
+                    <h5>Heading Five</h5>
+                    <h6>Heading Six</h6>
+                  </article>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Inline Formats</h3>
+                  <article class="t w-content">
+                    <p>This paragraph shows <strong>strong text</strong>, <em>emphasis</em>, <u>underline</u>, <s>strikethrough</s>, and <code>inline code</code>.</p>
+                    <p>Links like <a href="#">this anchor</a> inherit color and underline on hover.</p>
+                    <p>Scientific notation: H<sub>2</sub>O and E=mc<sup>2</sup></p>
+                  </article>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Blockquote</h3>
+                  <article class="t w-content">
+                    <blockquote>Good interfaces are built from consistent tokens, thoughtful defaults, and clear interactions.</blockquote>
+                  </article>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Code Blocks</h3>
+                  <article class="t w-content">
+                    <pre><code>const intent = "utility-first, token-driven"
+const result = "fast, consistent styling"</code></pre>
+                  </article>
+                </div>
+                <div class="col-2 g-4">
+                  <div class="stack g-3">
+                    <h3 class="h4 m-0">Unordered List</h3>
+                    <article class="t w-content">
+                      <ul>
+                        <li>List item one</li>
+                        <li>List item two</li>
+                        <li>List item three</li>
+                      </ul>
+                    </article>
+                  </div>
+                  <div class="stack g-3">
+                    <h3 class="h4 m-0">Ordered List</h3>
+                    <article class="t w-content">
+                      <ol>
+                        <li>First step</li>
+                        <li>Second step</li>
+                        <li>Third step</li>
+                      </ol>
+                    </article>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Definition List</h3>
+                  <article class="t w-content">
+                    <dl>
+                      <dt>Token</dt>
+                      <dd>A design variable that drives consistent styling across components.</dd>
+                      <dt>Utility</dt>
+                      <dd>A single-purpose CSS class for rapid composition.</dd>
+                      <dt>Component</dt>
+                      <dd>A reusable UI element with its own token namespace.</dd>
+                    </dl>
+                  </article>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Font Weights</h3>
+                  <div class="row wrap g-3">
+                    <span class="ltr">Lighter (100)</span>
+                    <span class="lt">Light (200)</span>
+                    <span class="r">Regular (400)</span>
+                    <span class="sb">Medium (500)</span>
+                    <span class="b">Bold (600)</span>
+                    <span class="br">Bolder (700)</span>
+                    <span class="bst">Boldest (800)</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Font Families</h3>
+                  <div class="stack g-2">
+                    <span class="mono">Monospace font family</span>
+                    <span class="sans">Sans-serif font family</span>
+                    <span class="serif">Serif font family</span>
+                    <span class="code">Code font family</span>
+                    <span class="heading">Heading font family</span>
+                    <span class="display">Display font family</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Text Sizes</h3>
+                  <div class="stack g-2">
+                    <span class="t-smallest">Smallest text</span>
+                    <span class="t-smaller">Smaller text</span>
+                    <span class="t-small">Small text</span>
+                    <span>Medium text (default)</span>
+                    <span class="t-large">Large text</span>
+                    <span class="t-larger">Larger text</span>
+                    <span class="t-largest">Largest text</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Text Transforms</h3>
+                  <div class="row wrap g-3">
+                    <span class="upper">uppercase text</span>
+                    <span class="lower">LOWERCASE TEXT</span>
+                    <span class="cap">capitalize each word</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Text Alignment</h3>
+                  <div class="stack g-2">
+                    <p class="t-left m-0 w-content">Left aligned text</p>
+                    <p class="t-center m-0 w-content">Center aligned text</p>
+                    <p class="t-right m-0 w-content">Right aligned text</p>
+                    <p class="t-justify m-0 w-content">Justified text that spans multiple lines to demonstrate the justify alignment behavior across a wider container width.</p>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Letter Spacing</h3>
+                  <div class="row wrap g-3">
+                    <span class="tight">Tight spacing (-0.05ch)</span>
+                    <span class="tighter">Tighter spacing (-0.10ch)</span>
+                    <span class="tightest">Tightest spacing (-0.15ch)</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Text Decorations</h3>
+                  <div class="row wrap g-3">
+                    <span class="ul">Underlined text</span>
+                    <span class="ol">Overlined text</span>
+                    <span class="striked">Striked text</span>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Whitespace Utilities</h3>
+                  <div class="stack g-2">
+                    <code class="small">.nowrap</code>
+                    <p class="nowrap m-0 w-content" style="width: 200px; background: rgba(128,128,128,0.1); padding: 0.5em;">This is a long text that should not wrap to the next line even when it exceeds the container width.</p>
+                    <code class="small">.ellipsis</code>
+                    <p class="ellipsis m-0 w-content" style="width: 200px; background: rgba(128,128,128,0.1); padding: 0.5em;">This is a long text that should be truncated with an ellipsis when it exceeds the container width.</p>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Delimiters</h3>
+                  <div class="stack g-3">
+                    <div>
+                      <code class="small">.sep-path</code>
+                      <div class="sep-path row g-2 small m-0">
+                        <span>home</span>
+                        <span>user</span>
+                        <span>documents</span>
+                      </div>
+                    </div>
+                    <div>
+                      <code class="small">.sep-comma</code>
+                      <div class="sep-comma row g-2 small m-0">
+                        <span>apple</span>
+                        <span>banana</span>
+                        <span>cherry</span>
+                      </div>
+                    </div>
+                    <div>
+                      <code class="small">.sep-dash</code>
+                      <div class="sep-dash row g-2 small m-0">
+                        <span>design</span>
+                        <span>develop</span>
+                        <span>deploy</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">Decorations</h3>
+                  <div class="row wrap g-3">
+                    <span class="parens">parens content</span>
+                    <span class="brackets">brackets content</span>
+                    <span class="sqbrackets">sqbrackets content</span>
+                  </div>
+                </div>
+              </div>
+            </section>

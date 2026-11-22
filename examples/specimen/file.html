@@ -1,0 +1,22 @@
+            <section id="file-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">File Input</h2>
+              <p class="m-0 dim w-content">Native <code>input[type=file]</code> with joined-button styling: semantic colors retint the button only; <code>compact</code>, <code>disabled</code>; plus a dashed attachment picker.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h4 m-0">File input</h3>
+                  <p class="m-0 dim w-content">The selector button joins the field like a button group; add <code>.input.file</code> (or rely on <code>input[type=file]</code>) and semantic colors retint only the button.</p>
+                  <div class="row wrap g-3 items-center">
+                    <input type="file" class="input file" />
+                    <input type="file" class="primary" />
+                    <input type="file" class="danger" />
+                    <input type="file" class="compact" />
+                    <input type="file" disabled />
+                  </div>
+                </div>
+                <label class="card dashed stack g-3 centered p-6 t-center">
+                  <strong class="h4">Attachments</strong>
+                  <small class="hint" id="attachment-picker-hint">Click to choose one or more files</small>
+                  <input type="file" class="primary" multiple aria-describedby="attachment-picker-hint" />
+                </label>
+              </div>
+            </section>

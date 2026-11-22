@@ -1,0 +1,22 @@
+            <section id="popover-demo" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Popover</h2>
+              <p class="m-0 dim w-content">Free-form <code>article.card.popover[popover]</code>: here a confirm card whose actions close it via <code>popovertargetaction="hide"</code>.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <p class="b m-0 w-content">Popover card</p>
+                  <div>
+                    <button class="outline" popovertarget="specimen-dd-pop">Confirm</button>
+                    <article class="card popover" popover id="specimen-dd-pop">
+                      <header class="stack g-1">
+                        <h4 class="m-0">Are you sure?</h4>
+                        <p class="hint m-0 w-content">This action cannot be undone.</p>
+                      </header>
+                      <footer class="row end g-2">
+                        <button class="outline small" popovertarget="specimen-dd-pop" popovertargetaction="hide">Cancel</button>
+                        <button class="danger small" popovertarget="specimen-dd-pop" popovertargetaction="hide">Delete</button>
+                      </footer>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </section>

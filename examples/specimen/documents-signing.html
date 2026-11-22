@@ -1,0 +1,204 @@
+            <section id="documents-signing-demo" class="FormPatterns stack g-4 p-8">
+              <h2 class="h3 m-0">Documents and Signing</h2>
+              <p class="m-0 dim w-content">The same guided steps for paperwork: pick a document, upload it (a photo or a file), add more pages, read an agreement, and sign it. Several people can read and sign: those on this device are <code>.choice</code> rows led by an <code>.avatar</code>, with their control at the end; people acting on their own device are <code>.item</code> rows with a status <code>.pill</code> and a reminder.</p>
+              <div class="stack g-6">
+                <div class="card row stretch p-0 overflow-hidden">
+                  <nav class="stack g-3 p-6 bd-r noshrink" style="width: 14rem" aria-label="Application sections">
+                    <strong>Personal loan</strong>
+                    <ol class="timeline small">
+                      <li>Eligibility</li>
+                      <li>Loan details</li>
+                      <li>About you</li>
+                      <li>Work</li>
+                      <li>Income and expenses</li>
+                      <li aria-current="step"><strong>Documents</strong></li>
+                      <li class="tx-muted">Review and sign</li>
+                    </ol>
+                  </nav>
+                  <form class="fill stack g-6 pw-8 ph-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="15" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">15 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 id="gq-doc" class="h1">Which document would you like to upload?</h3>
+                      <p class="tx-muted">We have your proof of identity. We still need proof of income.</p>
+                    </hgroup>
+                    <fieldset class="grid col-2 g-2 m-0 p-0 nobd" aria-labelledby="gq-doc">
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:id-card" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Driver licence</span><small class="tx-muted">Front and back</small></span><span class="pill success">Uploaded</span><input type="radio" name="gq-doc" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:book-user" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Passport</span><small class="tx-muted">The photo page</small></span><input type="radio" name="gq-doc" /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:landmark" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Bank statement</span><small class="tx-muted">Last 3 months, every page</small></span><input type="radio" name="gq-doc" checked /></label>
+                      <label class="choice expanded"><span class="media"><iconify-icon icon="lucide:receipt-text" width="20" height="20"></iconify-icon></span><span class="fill stack"><span>Payslips</span><small class="tx-muted">Your two most recent</small></span><input type="radio" name="gq-doc" /></label>
+                    </fieldset>
+                    <small class="tx-muted">Choosing a document takes you to the upload.</small>
+                  </form>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="16" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">16 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Upload your bank statement</h3>
+                      <p class="tx-muted">A PDF from your bank's website, or a clear photo of each page.</p>
+                    </hgroup>
+                    <div class="stack g-4 centered t-center p-6 bd dashed rounder">
+                      <iconify-icon class="tx-muted" icon="lucide:file-up" width="28" height="28" aria-hidden="true"></iconify-icon>
+                      <div class="stack g-1">
+                        <strong>Drop your statement here</strong>
+                        <small class="tx-muted">PDF, JPG or PNG, up to 10 MB</small>
+                      </div>
+                      <div class="row wrap g-2 centered">
+                        <button type="button" class="outline" data-pick aria-controls="gq-photo"><iconify-icon icon="lucide:camera" width="16" height="16" aria-hidden="true"></iconify-icon>Take a photo</button>
+                        <button type="button" class="primary" data-pick aria-controls="gq-file"><iconify-icon icon="lucide:upload" width="16" height="16" aria-hidden="true"></iconify-icon>Choose a file</button>
+                      </div>
+                      <input id="gq-photo" type="file" accept="image/*" capture="environment" hidden data-pages-input="gq-pages" />
+                      <input id="gq-file" type="file" accept="application/pdf,image/*" hidden data-pages-input="gq-pages" />
+                    </div>
+                    <ul class="stack g-2 small tx-muted">
+                      <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>All four corners in view</li>
+                      <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>No glare or shadows</li>
+                      <li class="row g-2"><iconify-icon class="tx-success" icon="lucide:check" width="16" height="16" aria-hidden="true"></iconify-icon>Your name and the dates are readable</li>
+                    </ul>
+                  </form>
+                  <form class="card stack g-5 p-6" onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="17" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">17 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Does it have more pages?</h3>
+                      <p class="tx-muted">Add every page, in order. Statements are often 3 or 4 pages long.</p>
+                    </hgroup>
+                    <div id="gq-pages" class="row wrap g-3" data-page-list aria-label="Uploaded pages">
+                      <div class="attachment vertical small">
+                        <div class="media" style="aspect-ratio: 3 / 4"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='22' height='5' rx='1'/%3E%3Crect x='7' y='22' width='46' height='2' rx='1'/%3E%3Crect x='7' y='28' width='40' height='2' rx='1'/%3E%3Crect x='7' y='34' width='46' height='2' rx='1'/%3E%3Crect x='7' y='44' width='46' height='2' rx='1'/%3E%3Crect x='7' y='50' width='34' height='2' rx='1'/%3E%3Crect x='7' y='60' width='46' height='2' rx='1'/%3E%3Crect x='7' y='66' width='28' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                        <div class="content"><span class="title">Page 1</span><span class="description">JPG · 1.2 MB</span></div>
+                        <div class="actions"><button type="button" class="action" aria-label="Remove page 1">×</button></div>
+                      </div>
+                      <div class="attachment vertical small" data-state="uploading">
+                        <div class="media" style="aspect-ratio: 3 / 4"><img alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 80'%3E%3Crect width='60' height='80' fill='%23fff'/%3E%3Cg fill='%23cbd5e1'%3E%3Crect x='7' y='9' width='46' height='2' rx='1'/%3E%3Crect x='7' y='15' width='40' height='2' rx='1'/%3E%3Crect x='7' y='25' width='46' height='2' rx='1'/%3E%3Crect x='7' y='31' width='46' height='2' rx='1'/%3E%3Crect x='7' y='37' width='30' height='2' rx='1'/%3E%3Crect x='7' y='47' width='46' height='2' rx='1'/%3E%3Crect x='7' y='53' width='38' height='2' rx='1'/%3E%3C/g%3E%3C/svg%3E" /></div>
+                        <div class="content"><span class="title">Page 2</span><span class="description">Uploading · 60%</span></div>
+                        <div class="actions"><button type="button" class="action" aria-label="Remove page 2">×</button></div>
+                      </div>
+                    </div>
+                    <div class="stack g-3">
+                      <button type="button" class="outline large" data-pick aria-controls="gq-page"><iconify-icon icon="lucide:plus" width="18" height="18" aria-hidden="true"></iconify-icon>Add another page</button>
+                      <input id="gq-page" type="file" accept="application/pdf,image/*" multiple hidden data-pages-input="gq-pages" />
+                      <button class="primary large">That's every page</button>
+                    </div>
+                  </form>
+                  <form class="card stack g-5 p-6 span-2" data-review onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="18" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">18 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Read your loan agreement</h3>
+                      <p class="tx-muted">Take your time. Everyone on the loan confirms they've read it before signing.</p>
+                    </hgroup>
+                    <div class="grid col-5 g-6 items-start">
+                      <div class="span-3 stack g-2">
+                        <div class="stack bd rounder overflow-hidden">
+                          <div class="row g-2 pw-3 ph-2 bd-b">
+                            <iconify-icon class="tx-muted" icon="lucide:file-text" width="18" height="18" aria-hidden="true"></iconify-icon>
+                            <strong class="fill">Loan agreement</strong>
+                            <small class="tx-muted">3 pages · PDF</small>
+                            <a class="button ghost icon compact" href="#documents-signing-demo" aria-label="Download the loan agreement"><iconify-icon icon="lucide:download" width="16" height="16"></iconify-icon></a>
+                          </div>
+                          <div class="well rd-0 overflow-y stack g-4 p-4" style="height: 22rem" tabindex="0" aria-label="Loan agreement, 3 pages" data-read>
+                            <article class="card stack g-3 small">
+                              <h4>Loan agreement</h4>
+                              <p>Between <strong>Kōwhai Finance Ltd</strong> (the lender) and <strong>Sam Taylor</strong> and <strong>Alex Taylor</strong> (the borrowers), guaranteed by <strong>Jordan Lee</strong>.</p>
+                              <h5>1. The loan</h5>
+                              <p>The lender agrees to lend you $15,000 for a home renovation. The money is paid into your nominated account within two working days of everyone signing.</p>
+                              <h5>2. Interest</h5>
+                              <p>The interest rate is 11.95% a year, fixed for the whole term. Interest is calculated daily on the unpaid balance and charged on each repayment date.</p>
+                              <small class="t-center tx-subtle">Page 1 of 3</small>
+                            </article>
+                            <article class="card stack g-3 small">
+                              <h5>3. Repayments</h5>
+                              <p>You repay $121 every week for 3 years, starting one week after the money is paid. The total you repay is $18,876, including $3,876 of interest and fees.</p>
+                              <h5>4. Paying early</h5>
+                              <p>You can repay part or all of the loan at any time. An early repayment fee of up to $150 may apply to cover the lender's reasonable costs.</p>
+                              <h5>5. Missed payments</h5>
+                              <p>If a payment is missed we will contact you first. A default fee of $25 applies to each missed payment, and the guarantor may be asked to pay.</p>
+                              <small class="t-center tx-subtle">Page 2 of 3</small>
+                            </article>
+                            <article class="card stack g-3 small">
+                              <h5>6. Your right to cancel</h5>
+                              <p>You can cancel this agreement within 5 working days of receiving it, by telling us in writing. You only pay back the money you received and any reasonable costs.</p>
+                              <h5>7. Hardship</h5>
+                              <p>If you can't keep up with repayments because of illness, injury, job loss or another reasonable cause, you can apply to change the terms.</p>
+                              <small class="t-center tx-subtle">End of the agreement · Page 3 of 3</small>
+                            </article>
+                          </div>
+                        </div>
+                        <small class="row g-2 tx-muted" data-read-status><iconify-icon icon="lucide:arrow-down" width="14" height="14" aria-hidden="true"></iconify-icon><span>Scroll to the end of the agreement to confirm.</span></small>
+                      </div>
+                      <div class="span-2 stack g-5">
+                        <fieldset class="stack g-2 m-0 p-0 nobd" disabled data-ack>
+                          <legend class="pb-3"><strong>Read and understood by</strong></legend>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack"><span>Sam Taylor</span><small class="tx-muted">You · applicant</small></span><input type="checkbox" aria-label="Sam Taylor has read and understood the agreement" /></label>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack"><span>Alex Taylor</span><small class="tx-muted">Co-applicant · on this device</small></span><input type="checkbox" aria-label="Alex Taylor has read and understood the agreement" /></label>
+                        </fieldset>
+                        <div class="stack g-2">
+                          <small class="tx-subtle caps">On their own device</small>
+                          <div class="item expanded"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack"><span>Jordan Lee</span><small class="tx-muted">Guarantor</small></span><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                        </div>
+                        <button class="primary large" disabled data-continue>Continue to signing</button>
+                      </div>
+                    </div>
+                  </form>
+                  <form class="card stack g-5 p-6 span-2" data-sign onsubmit="event.preventDefault()">
+                    <div class="row g-3">
+                      <button type="button" class="ghost icon roundest" aria-label="Previous question"><iconify-icon icon="lucide:arrow-left" width="18" height="18"></iconify-icon></button>
+                      <progress class="fill primary" value="19" max="19" aria-label="Application progress"></progress>
+                      <small class="tx-muted nowrap">19 of 19</small>
+                    </div>
+                    <hgroup class="stack g-2">
+                      <h3 class="h2">Sign your loan agreement</h3>
+                      <p class="tx-muted">Everyone signs in turn. Draw with a finger, mouse or trackpad, or type your name.</p>
+                    </hgroup>
+                    <div class="grid col-5 g-6 items-start">
+                      <div class="span-3 stack g-3">
+                        <div class="row g-2">
+                          <span class="fill"><strong data-signer-name>Alex Taylor</strong>, sign in the box</span>
+                          <div class="selector toggle small" role="group" aria-label="How to sign" data-pad-part>
+                            <button type="button" aria-pressed="true" data-mode="draw">Draw</button>
+                            <button type="button" aria-pressed="false" data-mode="type">Type</button>
+                          </div>
+                        </div>
+                        <div class="rel bd rounder overflow-hidden" style="height: 11rem; background-color: var(--color-raised)" data-pad>
+                          <canvas class="abs cover" style="width: 100%; height: 100%; touch-action: none; cursor: crosshair" role="img" aria-label="Signature drawing area"></canvas>
+                          <span class="abs row g-2 tx-subtle noev" style="left: 1.25rem; right: 1.25rem; bottom: 2.25rem; border-bottom: 1px dashed currentColor" aria-hidden="true">×</span>
+                          <span class="abs cover centered tx-subtle noev" data-pad-hint>Sign here</span>
+                          <input class="blank abs t-center" type="text" hidden placeholder="Type your full name" aria-label="Type your full name" autocomplete="name" style="left: 1.25rem; right: 1.25rem; bottom: 2.5rem; font-size: 2rem; font-family: 'Segoe Script', 'Bradley Hand', 'Snell Roundhand', 'Brush Script MT', cursive" />
+                        </div>
+                        <div class="row g-2" data-pad-part>
+                          <small class="fill tx-muted">Signing here has the same effect as signing on paper.</small>
+                          <button type="button" class="ghost compact" data-pad-clear>Clear</button>
+                        </div>
+                        <button class="primary large" disabled data-sign-submit>Sign as Alex Taylor</button>
+                      </div>
+                      <div class="span-2 stack g-5">
+                        <fieldset class="stack g-2 m-0 p-0 nobd">
+                          <legend class="pb-3"><strong>Who's signing?</strong></legend>
+                          <label class="choice expanded" data-signed><figure class="avatar small"><abbr title="Sam Taylor">ST</abbr></figure><span class="fill stack"><span>Sam Taylor</span><small class="tx-muted">Signed today, 2:16 pm</small></span><span class="pill success">Signed</span><input type="radio" name="gq-signer" value="Sam Taylor" data-signer /></label>
+                          <label class="choice expanded"><figure class="avatar small"><abbr title="Alex Taylor">AT</abbr></figure><span class="fill stack"><span>Alex Taylor</span><small class="tx-muted">Co-applicant · on this device</small></span><input type="radio" name="gq-signer" value="Alex Taylor" checked data-signer /></label>
+                        </fieldset>
+                        <div class="stack g-2">
+                          <small class="tx-subtle caps">On their own device</small>
+                          <div class="item expanded"><figure class="avatar small"><abbr title="Jordan Lee">JL</abbr></figure><span class="fill stack"><span>Jordan Lee</span><small class="tx-muted">Guarantor</small></span><span class="pill">Waiting</span><button type="button" class="ghost compact" data-remind>Remind</button></div>
+                        </div>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </section>
