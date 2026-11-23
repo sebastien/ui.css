@@ -197,6 +197,14 @@ export default named({
 		rule(".min-w-0", { min_width: "0px" }),
 		rule(".min-h-0", { min_height: "0px" }),
 	),
+	// A slot as wide as its widest option: every child takes the same cell,
+	// and the `aria-hidden` ones keep their room without showing, so
+	// switching which one shows (Play/Pause, a mode name) never resizes it.
+	widest: group(
+		rule(".widest", { display: "inline-grid" }),
+		rule(".widest > *", { grid_area: "1 / 1" }),
+		rule(".widest > [aria-hidden=true]", { visibility: "hidden" }),
+	),
 	filling: group(
 		rule(".fill-screen", {
 			box_sizing: "border-box",

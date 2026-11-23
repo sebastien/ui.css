@@ -1,0 +1,78 @@
+            <section id="micro-in-context" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Micro In Context</h2>
+              <p class="m-0 dim w-content">Where the tier earns its density: a heads-up bar over a canvas, the badge of a selected object, an inspector that fits a narrow column, a data grid with cell editors and clips on a timeline. Each is plain markup with <code>.micro</code> on the container or the bar; placing a bar over content is the application's.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Canvas</h3>
+                  <div class="well rel" style="height: 14rem">
+                    <div class="abs bd rounded" style="left: 22%; top: 34%; width: 9rem; height: 5rem; border-color: var(--color-primary)" aria-hidden="true"></div>
+                    <div class="abs pill solid primary micro" role="group" aria-label="Selection" style="left: 22%; top: 34%; transform: translateY(calc(-100% - 4px))">
+                      <b>Image</b><hr /><small>Rotate</small><input class="scrub" type="number" value="15" min="-180" max="180" aria-label="Rotation" /><small>°</small>
+                      <button class="icon" type="button" popovertarget="micro-canvas-menu" aria-haspopup="menu" aria-label="More"><iconify-icon icon="lucide:ellipsis" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <menu class="popover" popover id="micro-canvas-menu" role="menu" aria-label="Image">
+                        <button type="button" role="menuitem">Replace…</button>
+                        <button type="button" role="menuitem">Reset size</button>
+                        <button type="button" role="menuitemcheckbox" aria-checked="true">Keep proportions</button>
+                      </menu>
+                    </div>
+                    <div class="abs to-br pill micro m-2" role="group" aria-label="View">
+                      <button class="icon" type="button" aria-label="Zoom out"><iconify-icon icon="lucide:minus" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <input class="scrub" type="number" value="100" min="10" max="800" step="10" aria-label="Zoom" /><small>%</small>
+                      <button class="icon" type="button" aria-label="Zoom in"><iconify-icon icon="lucide:plus" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <hr />
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Grid"><iconify-icon icon="lucide:grid-3x3" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid col-2 g-6 items-start">
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">Inspector</h3>
+                    <aside class="card micro stack g-2 p-3" style="width: 12rem" aria-label="Properties">
+                      <b>Rectangle</b>
+                      <div class="grid col-2 g-1">
+                        <label><small>X</small><input class="scrub" type="number" value="120" aria-label="X position" /></label>
+                        <label><small>Y</small><input class="scrub" type="number" value="48" aria-label="Y position" /></label>
+                        <label><small>W</small><input class="scrub" type="number" value="240" min="0" aria-label="Width" /></label>
+                        <label><small>H</small><input class="scrub" type="number" value="160" min="0" aria-label="Height" /></label>
+                      </div>
+                      <hr />
+                      <label class="row g-2"><small>Opacity</small><input class="fill" type="range" min="0" max="100" value="80" aria-label="Opacity" /><output>80%</output></label>
+                      <label class="row g-2"><small>Blend</small><select aria-label="Blend mode"><option>Normal</option><option>Multiply</option><option>Screen</option></select></label>
+                      <div class="row g-2">
+                        <small>Align</small>
+                        <div class="selector toggle" role="group" aria-label="Align">
+                          <button class="icon" type="button" aria-pressed="true" aria-label="Align left"><iconify-icon icon="lucide:align-left" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Align center"><iconify-icon icon="lucide:align-center" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                          <button class="icon" type="button" aria-pressed="false" aria-label="Align right"><iconify-icon icon="lucide:align-right" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                        </div>
+                      </div>
+                    </aside>
+                  </div>
+                  <div class="stack g-3">
+                    <h3 class="h6 m-0">Data grid</h3>
+                    <table class="compact micro">
+                      <thead><tr><th>Item</th><th class="t-right">Qty</th><th>Status</th></tr></thead>
+                      <tbody>
+                        <tr><td>Paper, A4</td><td class="t-right"><input class="scrub" type="number" value="12" min="0" aria-label="Quantity of paper" /></td><td><select aria-label="Status of paper"><option>Ordered</option><option>Shipped</option></select></td></tr>
+                        <tr><td>Toner</td><td class="t-right"><input class="scrub" type="number" value="3" min="0" aria-label="Quantity of toner" /></td><td><select aria-label="Status of toner"><option>Ordered</option><option selected>Shipped</option></select></td></tr>
+                        <tr><td>Staples</td><td class="t-right"><input class="scrub" type="number" value="40" min="0" step="10" aria-label="Quantity of staples" /></td><td><select aria-label="Status of staples"><option selected>Ordered</option><option>Shipped</option></select></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Timeline</h3>
+                  <div class="micro stack g-1 p-2 well">
+                    <div class="row g-1">
+                      <small style="width: 4em">Video</small>
+                      <div class="pill solid primary" style="width: 40%"><b>Intro</b><output aria-label="Duration">0:12</output></div>
+                      <div class="pill solid primary" style="width: 30%"><b>Demo</b><output aria-label="Duration">0:09</output><button class="icon" type="button" aria-pressed="false" aria-label="Mute"><iconify-icon icon="lucide:volume-2" width="1em" height="1em" aria-hidden="true"></iconify-icon></button></div>
+                    </div>
+                    <div class="row g-1">
+                      <small style="width: 4em">Audio</small>
+                      <div class="pill tertiary" style="width: 72%"><b>Theme</b><small>fade</small><input class="scrub" type="number" value="2" min="0" step="0.5" aria-label="Fade seconds" /><small>s</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>

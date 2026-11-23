@@ -36,6 +36,7 @@ The `layout.js` module provides a comprehensive suite of utilities for controlli
 - `.g-{0-10}`: Grid/Flex gap. Layout containers (`.row`, `.stack`, `.grid`, `.grid-items`, `.col-*`) own their gap: without a `g-*` class they have none, even when nested in a container that has one. An inline `--gap` still applies.
 - `.w-{0-10}`, `.h-{0-10}`: Width and height token scale.
 - `.min-w-0`, `.min-h-0`: Allow flex/grid children to shrink below their content size.
+- `.widest`: A slot as wide as its widest child. Every child takes the same grid cell and the `aria-hidden="true"` ones keep their room without showing, so switching which one shows (Play/Pause, a mode name) never resizes the slot.
 - `.w`, `.h`: Width and height from `--width` / `--height`. Runtime values, same contract as `--range-progress`.
 - `.ease-w`: Transitions `width` with the base motion tokens.
 - `.row.reverse`, `.stack.reverse`: Reverse the flex direction.

@@ -1,0 +1,72 @@
+            <section id="micro-controls" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Micro Controls</h2>
+              <p class="m-0 dim w-content">The smallest control tier: 10px type on a 16px row, for dense interfaces used with a precise pointer. Put <code>.micro</code> on a control, or on any container whose controls should all take the tier (on a container it only sets the type). Micro controls have no border, fill or lift of their own: they take the color of what they sit on, and show hover, on (pressed, open, checked) and editing as washes of it. Numbers keep a fixed, tabular slot; <code>small</code> is secondary text at a solved alpha; <code>.scrub</code> marks a number to drag sideways (the gesture is script, such as select.js's <code>scrub()</code>). Coarse pointers get a 24px row.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Controls</h3>
+                  <div class="micro row wrap g-2">
+                    <button type="button">Fit</button>
+                    <button class="icon" type="button" aria-label="Lock"><iconify-icon icon="lucide:lock" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                    <button type="button" aria-pressed="true">Snap</button>
+                    <label><small>X</small><input class="scrub" type="number" value="120" aria-label="X position" /></label>
+                    <label><small>Name</small><input value="Header" aria-label="Name" /></label>
+                    <output aria-label="Count">12</output>
+                    <select aria-label="Blend mode"><option>Normal</option><option>Multiply</option><option>Screen</option></select>
+                    <input type="range" min="0" max="100" value="60" aria-label="Opacity" />
+                    <label><input type="checkbox" checked /><span>Grid</span></label>
+                    <input type="checkbox" role="switch" checked aria-label="Visible" />
+                    <a href="#micro-controls">Docs</a>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">States</h3>
+                  <div class="micro row wrap g-2">
+                    <button class="hover" type="button">Hover</button>
+                    <button type="button" aria-pressed="true">Pressed</button>
+                    <button type="button" aria-expanded="true">Open</button>
+                    <button class="focus" type="button">Focus</button>
+                    <input class="focus" type="number" value="48" aria-label="Editing" />
+                    <input class="scrub active" type="number" value="64" aria-label="Dragging" />
+                    <button type="button" disabled>Disabled</button>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Colors</h3>
+                  <p class="m-0 small dim">A semantic class keeps the solved label of its role; the washes follow it.</p>
+                  <div class="micro row wrap g-2">
+                    <button class="primary" type="button">Primary</button>
+                    <button class="tertiary" type="button">Tertiary</button>
+                    <button class="success" type="button">Success</button>
+                    <button class="danger" type="button">Delete</button>
+                    <button class="danger" type="button" aria-pressed="true">Pressed</button>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Choices and fixed-width labels</h3>
+                  <p class="m-0 small dim">A <code>.selector.toggle</code> at the tier is a faint track whose pressed segment takes the on wash. <code>.widest</code> keeps a label as wide as its widest option, so switching it never moves what follows.</p>
+                  <div class="micro row wrap g-3">
+                    <div class="selector toggle" role="group" aria-label="Text align">
+                      <button class="icon" type="button" aria-pressed="true" aria-label="Align left"><iconify-icon icon="lucide:align-left" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align center"><iconify-icon icon="lucide:align-center" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <button class="icon" type="button" aria-pressed="false" aria-label="Align right"><iconify-icon icon="lucide:align-right" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                    </div>
+                    <div class="selector toggle" role="group" aria-label="Units">
+                      <button type="button" aria-pressed="true">px</button>
+                      <button type="button" aria-pressed="false">%</button>
+                      <button type="button" aria-pressed="false">em</button>
+                    </div>
+                    <button type="button" aria-pressed="false"><iconify-icon icon="lucide:play" width="1em" height="1em" aria-hidden="true"></iconify-icon><span class="widest"><span>Play</span><span aria-hidden="true">Pause</span></span></button>
+                    <button type="button" aria-pressed="true"><iconify-icon icon="lucide:pause" width="1em" height="1em" aria-hidden="true"></iconify-icon><span class="widest"><span aria-hidden="true">Play</span><span>Pause</span></span></button>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Sizes</h3>
+                  <p class="m-0 small dim">The tier is <code>0.625em</code> of its context and never below 10px: it holds in <code>.small</code> text and grows with <code>.large</code>.</p>
+                  <div class="stack g-2">
+                    <div class="small row g-3"><span class="dim w-content">.small</span><span class="micro row g-1"><small>Gap</small><input class="scrub" type="number" value="8" aria-label="Gap" /><button type="button" aria-pressed="true">Wrap</button></span></div>
+                    <div class="row g-3"><span class="dim small w-content">default</span><span class="micro row g-1"><small>Gap</small><input class="scrub" type="number" value="8" aria-label="Gap" /><button type="button" aria-pressed="true">Wrap</button></span></div>
+                    <div class="large row g-3"><span class="dim small w-content">.large</span><span class="micro row g-1"><small>Gap</small><input class="scrub" type="number" value="8" aria-label="Gap" /><button type="button" aria-pressed="true">Wrap</button></span></div>
+                  </div>
+                </div>
+              </div>
+            </section>

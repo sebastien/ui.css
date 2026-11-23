@@ -1,0 +1,68 @@
+            <section id="micro-bars" class="stack g-4 p-8">
+              <h2 class="h3 m-0">Micro Bars</h2>
+              <p class="m-0 dim w-content">A <code>.pill.micro</code> groups micro controls on a surface: the pill's variants give the fill and a readable label in both modes, at the tier's corners, with a 1px halo in the surface color that keeps a floating bar legible over content of its own color. An <code>hr</code> stands upright between its items. Menus and pickers inside a bar take its colors, and the action that opens a popover stays on while it is open. On solid and tinted fills there is no room to dim text at AA, so <code>small</code> keeps the full label color and values read apart by weight.</p>
+              <div class="stack g-5">
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Variants</h3>
+                  <div class="grid g-3 items-middle" style="grid-template-columns: max-content max-content">
+                    <span class="small dim">quiet</span>
+                    <div class="pill micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small><hr /><button class="icon" type="button" aria-pressed="true" aria-label="Visible"><iconify-icon icon="lucide:eye" width="1em" height="1em" aria-hidden="true"></iconify-icon></button></div>
+                    <span class="small dim">.primary (tinted)</span>
+                    <div class="pill primary micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small><hr /><button class="icon" type="button" aria-pressed="true" aria-label="Visible"><iconify-icon icon="lucide:eye" width="1em" height="1em" aria-hidden="true"></iconify-icon></button></div>
+                    <span class="small dim">.solid.primary</span>
+                    <div class="pill solid primary micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small><hr /><button class="icon" type="button" aria-pressed="true" aria-label="Visible"><iconify-icon icon="lucide:eye" width="1em" height="1em" aria-hidden="true"></iconify-icon></button></div>
+                    <span class="small dim">.solid.danger</span>
+                    <div class="pill solid danger micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small><hr /><button class="icon" type="button" aria-pressed="true" aria-label="Visible"><iconify-icon icon="lucide:eye" width="1em" height="1em" aria-hidden="true"></iconify-icon></button></div>
+                    <span class="small dim">.outline</span>
+                    <div class="pill outline micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small><hr /><button class="icon" type="button" aria-pressed="true" aria-label="Visible"><iconify-icon icon="lucide:eye" width="1em" height="1em" aria-hidden="true"></iconify-icon></button></div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Menus, dropdowns and sliders</h3>
+                  <p class="m-0 small dim">A menu is a native popover opened by <code>popovertarget</code>: no script, anchored to its trigger and flipped near edges. Checked rows take the on wash and weight. A <code>select</code> picks one of a list with a micro picker where <code>appearance: base-select</code> is supported; a range is a track filled up to its value.</p>
+                  <div class="row wrap g-4 top">
+                    <div class="pill solid primary micro" role="group" aria-label="View">
+                      <small>Zoom</small><input class="scrub" type="number" value="100" min="10" max="800" step="10" aria-label="Zoom" /><small>%</small>
+                      <hr />
+                      <button type="button" popovertarget="micro-fit-menu" aria-haspopup="menu">Fit<iconify-icon icon="lucide:chevron-down" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <menu class="popover" popover id="micro-fit-menu" role="menu" aria-label="Fit">
+                        <button type="button" role="menuitemradio" aria-checked="true"><iconify-icon icon="lucide:move-horizontal" width="1em" height="1em" aria-hidden="true"></iconify-icon>Width</button>
+                        <button type="button" role="menuitemradio" aria-checked="false"><iconify-icon icon="lucide:move-vertical" width="1em" height="1em" aria-hidden="true"></iconify-icon>Height</button>
+                        <button type="button" role="menuitemradio" aria-checked="false"><iconify-icon icon="lucide:maximize" width="1em" height="1em" aria-hidden="true"></iconify-icon>Page</button>
+                        <hr />
+                        <div class="grid col-3" role="group" aria-label="Presets">
+                          <button type="button" role="menuitem">50%</button>
+                          <button type="button" role="menuitem">100%</button>
+                          <button type="button" role="menuitem">200%</button>
+                        </div>
+                      </menu>
+                    </div>
+                    <div class="pill micro" role="group" aria-label="Paint">
+                      <small>Blend</small><select aria-label="Blend mode"><option>Normal</option><option>Multiply</option><option>Screen</option><option>Overlay</option></select>
+                      <hr />
+                      <small>Opacity</small><input type="range" min="0" max="100" value="80" aria-label="Opacity" />
+                    </div>
+                    <div class="pill micro" role="group" aria-label="Arrange">
+                      <b>3 selected</b>
+                      <button class="icon" type="button" popovertarget="micro-arrange-menu" aria-haspopup="menu" aria-label="More"><iconify-icon icon="lucide:ellipsis" width="1em" height="1em" aria-hidden="true"></iconify-icon></button>
+                      <menu class="popover" popover id="micro-arrange-menu" role="menu" aria-label="Arrange">
+                        <button type="button" role="menuitem">Bring forward</button>
+                        <button type="button" role="menuitem">Send backward</button>
+                        <button type="button" role="menuitem">Group</button>
+                        <hr />
+                        <button class="danger" type="button" role="menuitem">Delete</button>
+                      </menu>
+                    </div>
+                  </div>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Dark mode</h3>
+                  <div class="dark row wrap g-3 p-4 rounded bd">
+                    <div class="pill micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small></div>
+                    <div class="pill solid primary micro" role="group" aria-label="Layer"><b>Layer 3</b><hr /><small>Opacity</small><input class="scrub" type="number" value="80" min="0" max="100" aria-label="Opacity" /><small>%</small></div>
+                    <div class="pill solid success micro" role="group" aria-label="Status"><iconify-icon icon="lucide:check" width="1em" height="1em" aria-hidden="true"></iconify-icon><b>Synced</b><output aria-label="Changes">0</output></div>
+                    <span class="micro row g-1"><small>Gap</small><input class="scrub" type="number" value="8" aria-label="Gap" /><button type="button" aria-pressed="true">Wrap</button></span>
+                  </div>
+                </div>
+              </div>
+            </section>

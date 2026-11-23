@@ -47,7 +47,7 @@ describe("ui-* variants", () => {
 
 		test(`.ui-${name} re-declares derived tokens exactly as :root does`, () => {
 			const declared = block(`.ui-${name}`);
-			for (const prop of ["--scaling-pad", "--radius-small", "--pad-4", "--gap-6", "--control-border-radius", "--card-border-radius"]) {
+			for (const prop of ["--scaling-pad", "--radius-small", "--pad-4", "--gap-6", "--control-border-radius", "--card-border-radius", "--micro-radius"]) {
 				expect(declared[prop], `${name} ${prop}`).toBe(root[prop]);
 			}
 		});

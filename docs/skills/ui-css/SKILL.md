@@ -120,6 +120,8 @@ Common layout classes:
   `.fit-content`, `.fit-page`, `.fit-text`, `.fit-screen`, `.expand`,
   `.fill-w`, `.fill-h`, `.fill-screen`
 - Width limits: `.limit-text`, `.limit-content`, `.limit-page`
+- Stable width: `.widest` sizes a slot to its widest child; children marked
+  `aria-hidden="true"` keep their room without showing (switching labels)
 - Overflow: `.overflow`, `.overflow-x`, `.overflow-y`, `.noflow`
 - Clipping and shrink: `.overflow-hidden` (scroll container), `.noflow` (clip),
   `.min-w-0`, `.min-h-0`
@@ -145,6 +147,14 @@ Prefer these patterns:
   `details` categories; one `label` row (name `span`, native editor) per
   property, or a `div` row with an `aria-label` on a checkbox, color or
   button editor
+- Dense editor interfaces (canvas overlays, inspectors in a narrow column,
+  data grids, timelines): `.micro` on the container or the control, for 10px
+  controls on a 16px row with no chrome of their own. Group them on a surface
+  with `.pill.micro` (any pill variant); `small` is the secondary text, `hr`
+  the separator, `menu[popover]` the menu, `input.scrub` a number to drag
+  (wire the gesture with select.js's `scrub()`), and `.widest` keeps a
+  switching label's width (see `docs/micro.md`). Use it only where a precise
+  pointer is expected and the same settings exist at full size
 
 Avoid custom flex/grid declarations and hardcoded dimensions before trying
 `.row`, `.stack`, `.grid`, `.grid-items`, `.fill`, `.wrap`, `.col-*`,
@@ -517,6 +527,7 @@ the sidebar width and `.overflow-y` scrolls a long nav. Section labels use
 - Color system: `src/css/colors.js`, `docs/colors.md`
 - Control styling: `src/css/controls.js`, `docs/controls.md`
 - Component styling: `src/css/components.js`, `docs/components.md`
+- Micro tier: `src/css/micro.js`, `docs/micro.md`
 - Spacing and finish: `src/css/style.js`, `docs/style.md`
 - Typography: `src/css/text.js`, `docs/text.md`
 - Tokens and defaults: `src/css/tokens.js`, `docs/tokens.md`

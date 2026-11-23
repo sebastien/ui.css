@@ -590,6 +590,32 @@ Add `.compact` to `.tags` for the compact row (dense panels).
 A `label` row for editors that only take focus, a `div` row (editor named by
 `aria-label`) when a click would act. `.b` marks non-default values.
 
+### Micro (10px controls on a 16px row)
+
+```html
+<!-- On a container: every control inside takes the tier -->
+<div class="micro row g-1">
+    <label><small>X</small><input class="scrub" type="number" value="120" aria-label="X position"></label>
+    <button type="button" aria-pressed="true">Snap</button>
+    <select aria-label="Blend"><option>Normal</option></select>
+    <input type="range" value="60" aria-label="Opacity">
+</div>
+
+<!-- A bar: any pill variant, with a menu that takes its colors -->
+<div class="pill solid primary micro" role="group" aria-label="View">
+    <small>Zoom</small><input class="scrub" type="number" value="100" aria-label="Zoom"><small>%</small>
+    <hr>
+    <button type="button" popovertarget="fit">Fit</button>
+    <menu class="popover" popover id="fit" role="menu">
+        <button type="button" role="menuitemradio" aria-checked="true">Width</button>
+    </menu>
+</div>
+```
+
+No chrome: controls take the current color, washes show hover and on states.
+`.scrub` is the drag-to-change affordance (the gesture is script, such as
+select.js's `scrub()`). See `docs/micro.md`.
+
 ### Panels (sliding views)
 
 ```html

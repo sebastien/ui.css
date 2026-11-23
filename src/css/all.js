@@ -10,11 +10,14 @@ import controls from "./controls.js";
 import behavior from "./behavior.js";
 import animate from "./animate.js";
 import components from "./components.js";
+import micro from "./micro.js";
 
 export default (cols = COLORS, { guard: root } = {}) => {
 	// Cascade layers, lowest → highest priority:
-	//   tokens/variants/reset → component chrome → utilities → motion/behavior → theme
+	//   tokens/variants/reset → component chrome → micro → utilities → motion/behavior → theme
 	// Variants (.ui-*) only re-set token dials, so they sit right above tokens.
+	// The micro tier restyles controls and components, so it sits right after
+	// them and outranks their chrome without specificity tricks.
 	// Utilities (text/layout/colors/style) sit after controls/components so
 	// classes like p-*, m-*, g-*, bg-*, tx-* always override component defaults.
 	const res = layers({
@@ -23,6 +26,7 @@ export default (cols = COLORS, { guard: root } = {}) => {
 		reset,
 		controls,
 		components,
+		micro,
 		text,
 		layout,
 		colors: colors(cols),

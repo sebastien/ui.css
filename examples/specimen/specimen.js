@@ -111,6 +111,45 @@ document.addEventListener("DOMContentLoaded", () => {
   links.forEach((_, id) => { const section = document.getElementById(id); if (section) observer.observe(section) })
 })
 
+// Table of contents search: narrows links (a group name keeps its whole
+// group), hides empty groups, Enter jumps to the first match, "/" focuses.
+document.addEventListener("DOMContentLoaded", () => {
+  const search = document.querySelector("[data-toc-search]")
+  const list = document.getElementById("toc-list")
+  const empty = list.querySelector(":scope > p")
+  const groups = [...list.querySelectorAll(":scope > div")]
+  const filter = () => {
+    const query = search.value.trim().toLowerCase()
+    groups.forEach((group) => {
+      const groupMatch = group.querySelector("strong").textContent.toLowerCase().includes(query)
+      let any = false
+      group.querySelectorAll("a").forEach((a) => {
+        a.hidden = !(groupMatch || a.textContent.toLowerCase().includes(query))
+        any ||= !a.hidden
+      })
+      group.hidden = !any
+    })
+    // Section headings (e.g. Patterns) show while a group follows them.
+    list.querySelectorAll(":scope > strong").forEach((heading) => {
+      let next = heading.nextElementSibling
+      while (next?.localName === "div" && next.hidden) next = next.nextElementSibling
+      heading.hidden = next?.localName !== "div"
+    })
+    empty.hidden = groups.some((group) => !group.hidden)
+    list.scrollTop = 0
+  }
+  search.addEventListener("input", filter)
+  search.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") list.querySelector("a:not([hidden])")?.click()
+    else if (event.key === "Escape" && search.value) { search.value = ""; filter() }
+  })
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.("input, textarea, select, [contenteditable]")) return
+    event.preventDefault()
+    search.focus()
+  })
+})
+
 document.addEventListener("DOMContentLoaded", () => {
   const themeSwitch = document.querySelector("#theme-switch")
   const applyTheme = (dark) => {

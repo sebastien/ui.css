@@ -134,6 +134,21 @@ const focusRingOpacity = worst(
 	solver.mixFor(BLUE, PAPER, TARGETS.focus),
 	solver.mixFor(solver.mix(BLUE, PAPER, linkDarkWeight), RAISED_DARK, TARGETS.focus),
 );
+// The neutral chip surface (bare pills, default buttons), mode-paired.
+const CHIP_LIGHT = "#e2e8f0";
+const CHIP_DARK = "#334155";
+// Micro labels: the alpha of the current color that keeps secondary text in
+// micro controls at the muted target on the page, raised surfaces and quiet
+// chips, in both modes. Solid and tinted fills leave no room to dim at AA
+// (white on red-600 is 4.8:1), so micro bars on them keep the full color.
+const microMutedAlpha = worst(
+	solver.mixFor(INK, PAPER, TARGETS.muted),
+	solver.mixFor(INK, "#ffffff", TARGETS.muted),
+	solver.mixFor(INK, CHIP_LIGHT, TARGETS.muted),
+	solver.mixFor(PAPER, INK, TARGETS.muted),
+	solver.mixFor(PAPER, RAISED_DARK, TARGETS.muted),
+	solver.mixFor(PAPER, CHIP_DARK, TARGETS.muted),
+);
 
 // ----------------------------------------------------------------------------
 //
@@ -235,6 +250,7 @@ const SHAPE = {
 	action: { border: { radius: vars.radius } },
 	selector: { border: { radius: vars.radius } },
 	tooltip: { radius: vars.radius.small },
+	micro: { radius: `calc(${vars.radius} / 2)` },
 	checkbox: { border: { radius: vars.radius.small } },
 	card: { border: { radius: vars.radius.large } },
 	alert: { border: { radius: vars.radius.large } },
@@ -418,8 +434,8 @@ export default group(
 				// The neutral surface is mode-paired: light chip in light
 				// mode, elevated dark surface in dark mode (default button
 				// fill); the mode rules in colors.js swap the role.
-				neutral_light: "#e2e8f0",
-				neutral_dark: "#334155",
+				neutral_light: CHIP_LIGHT,
+				neutral_dark: CHIP_DARK,
 				neutral: vars.background.color.neutral_light,
 			},
 		},
@@ -767,6 +783,30 @@ export default group(
 			max_width: "min(20rem, 80vw)",
 			arrow: "0.35rem",
 			gap: "0.5rem",
+		},
+		// The smallest control tier (micro.js): 10px type on a 16px row,
+		// never below 10px. Micro controls paint with washes of the current
+		// color, so they read on any surface.
+		micro: {
+			font_size: "max(0.625em, 0.625rem)",
+			height: "calc(16em / 10)",
+			// Inside a control; between the items of a bar (and its inline
+			// padding).
+			padding: "0em 0.3em",
+			gap: "0.4em",
+			radius: `calc(${vars.radius} / 2)`,
+			// Hover, and on (pressed, open, checked, editing).
+			wash: "18%",
+			wash_on: "28%",
+			// Solved: secondary text (small) as an alpha of the current color.
+			muted: pct(microMutedAlpha),
+			// Numbers keep a slot this wide, so they change without shifting.
+			value_width: "4ch",
+			range_width: "6em",
+			// Override hook: the ring that keeps a floating bar legible over
+			// content of its own color. It defaults to the surface color per
+			// element, so it follows cards and nested modes.
+			halo: undefined,
 		},
 		tab: {
 			padding: "0.5em 0.85em",
