@@ -61,3 +61,9 @@ sets exists as a root token and that no variant sets a `--color-*` token.
 Add an entry to `VARIANTS` in `src/css/variants.js` with dial values only. If a
 new dial is derived (it references another token), add it to `derivedTokens()`
 so subtree use keeps working.
+
+## Wireframes
+
+For a hand-drawn mockup look (handwritten type, wobbly edges, grayscale) use
+`.ui-sketch`. It is a theme rather than a variant, because it sets colors and
+adds selectors; see `docs/sketch.md`.

@@ -2498,8 +2498,12 @@ function tab() {
 			border_bottom: `${vars.border.width} solid ${tabBorder}`,
 			background_color: "transparent",
 			gap: "0",
+			// Tabs sit on the rule: a strip stretched taller than its tabs
+			// (a grid row, a toolbar) keeps the indicator on the line.
+			align_items: "flex-end",
 		}),
 		css.rule(".tabs:not(.group, .bar, .boxed).top", {
+			align_items: "flex-start",
 			border_bottom: "0",
 			border_top: `${vars.border.width} solid ${tabBorder}`,
 		}),

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UI.css Specimen</title>
     <link rel="stylesheet" href="../dist/ui.css" />
+    <!-- Handwritten face for the .ui-sketch wireframe theme. -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" />
     <style>
       /* Specimen shell chrome: top bar and table of contents share one inset,
          one type scale, and the library's own tokens. */
@@ -46,11 +48,12 @@
         <span class="fill"> </span>
         <label class="row g-2" for="variant-select">
           <span class="small">Variant</span>
-          <select id="variant-select" class="compact" style="width: auto" onchange="document.documentElement.classList.remove('ui-crisp', 'ui-soft', 'ui-editorial'); this.value && document.documentElement.classList.add(this.value)">
+          <select id="variant-select" class="compact" style="width: auto" onchange="document.documentElement.classList.remove('ui-crisp', 'ui-soft', 'ui-editorial', 'ui-sketch'); this.value && document.documentElement.classList.add(this.value)">
             <option value="">Default</option>
             <option value="ui-crisp">Crisp</option>
             <option value="ui-soft">Soft</option>
             <option value="ui-editorial">Editorial</option>
+            <option value="ui-sketch">Sketch (wireframe)</option>
           </select>
         </label>
         <label class="row middle g-2 ml-auto" for="theme-switch">

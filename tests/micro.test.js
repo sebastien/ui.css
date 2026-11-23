@@ -25,11 +25,9 @@ const block = (selector) => {
 describe("micro tier", () => {
 	test("ships in its own layer right after components, before the utilities", () => {
 		const order = [...output.matchAll(/^@layer (\w+) \{/gm)].map(([, name]) => name);
-		expect(order.slice(order.indexOf("components"), order.indexOf("components") + 3)).toEqual([
-			"components",
-			"micro",
-			"text",
-		]);
+		expect(order.indexOf("micro")).toBe(order.indexOf("components") + 1);
+		// Only the .ui-sketch wireframe theme sits between it and the utilities.
+		expect(order.slice(order.indexOf("micro") + 1, order.indexOf("text"))).toEqual(["sketch"]);
 	});
 
 	test("declares its tokens at :root, the halo only as a hook", () => {

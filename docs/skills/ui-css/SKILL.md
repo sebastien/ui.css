@@ -76,6 +76,10 @@ radii, shadows or spacing per component.
 - If something still feels off, change a dial (`--radius`, `--density`,
   `--card-shadow`, `--font-heading-family`) at the root rather than restyling
   components. See `docs/variants.md`.
+- Asked for a wireframe or mockup: put `.ui-sketch` on `<html>` (hand-drawn
+  edges, handwritten type, grayscale with a blue accent) and link the
+  Balsamiq Sans webfont. Build with the normal components; removing the class
+  later applies the real skin. See `docs/sketch.md`.
 
 # What you get without classes
 
@@ -532,4 +536,5 @@ the sidebar width and `.overflow-y` scrolls a long nav. Section labels use
 - Typography: `src/css/text.js`, `docs/text.md`
 - Tokens and defaults: `src/css/tokens.js`, `docs/tokens.md`
 - Variants and dials: `src/css/variants.js`, `docs/variants.md`
+- Wireframe theme: `src/css/sketch.js`, `docs/sketch.md`
 - Baseline elements: `src/css/reset.js`, `docs/reset.md`
