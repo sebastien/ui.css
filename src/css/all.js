@@ -12,14 +12,16 @@ import animate from "./animate.js";
 import components from "./components.js";
 import micro from "./micro.js";
 import sketch from "./sketch.js";
+import classic from "./classic.js";
 
 export default (cols = COLORS, { guard: root } = {}) => {
 	// Cascade layers, lowest → highest priority:
-	//   tokens/variants/reset → component chrome → micro → sketch → utilities → motion/behavior → theme
+	//   tokens/variants/reset → component chrome → micro → sketch/classic → utilities → motion/behavior → theme
 	// Variants (.ui-*) only re-set token dials, so they sit right above tokens.
 	// The micro tier restyles controls and components, so it sits right after
 	// them and outranks their chrome without specificity tricks. The .ui-sketch
-	// wireframe theme restyles both, so it sits right after them in turn.
+	// wireframe and .ui-classic 1-bit themes restyle both, so they sit right
+	// after them in turn.
 	// Utilities (text/layout/colors/style) sit after controls/components so
 	// classes like p-*, m-*, g-*, bg-*, tx-* always override component defaults.
 	const res = layers({
@@ -30,6 +32,7 @@ export default (cols = COLORS, { guard: root } = {}) => {
 		components,
 		micro,
 		sketch,
+		classic,
 		text,
 		layout,
 		colors: colors(cols),

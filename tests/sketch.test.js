@@ -4,7 +4,9 @@ import all from "../src/css/all.js";
 import { OUTLINE, ROLES, TOKENS, outline } from "../src/css/sketch.js";
 
 const output = [...css(all())].join("\n");
-const themeLayer = output.slice(output.indexOf("@layer sketch {"), output.indexOf("@layer text {"));
+// The sketch layer alone: up to the next layer (the .ui-classic theme follows it).
+const themeStart = output.indexOf("@layer sketch {");
+const themeLayer = output.slice(themeStart, output.indexOf("\n@layer ", themeStart + 1));
 
 // Declarations of every rule in the sketch layer whose selector is exactly `selector`.
 const block = (selector) =>

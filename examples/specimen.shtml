@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="../dist/ui.css" />
     <!-- Handwritten face for the .ui-sketch wireframe theme. -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" />
+    <!-- Interface face for the .ui-classic 1-bit theme: ChicagoFLF by Robin
+         Casady (public domain), an outline Chicago, served from the system.css
+         repository. At 95% its capitals stand as tall as the library's own
+         face's. -->
+    <style>
+      @font-face { font-family: "ChicagoFLF"; src: url("https://cdn.jsdelivr.net/gh/sakofchit/system.css@c95b95428021361eaa411ccb08fa3b1050cc606d/fonts/ChicagoFLF.woff2") format("woff2"); size-adjust: 95%; font-display: swap; }
+    </style>
     <style>
       /* Specimen shell chrome: top bar and table of contents share one inset,
          one type scale, and the library's own tokens. */
@@ -48,12 +55,13 @@
         <span class="fill"> </span>
         <label class="row g-2" for="variant-select">
           <span class="small">Variant</span>
-          <select id="variant-select" class="compact" style="width: auto" onchange="document.documentElement.classList.remove('ui-crisp', 'ui-soft', 'ui-editorial', 'ui-sketch'); this.value && document.documentElement.classList.add(this.value)">
+          <select id="variant-select" class="compact" style="width: auto" onchange="document.documentElement.classList.remove('ui-crisp', 'ui-soft', 'ui-editorial', 'ui-sketch', 'ui-classic'); this.value && document.documentElement.classList.add(this.value)">
             <option value="">Default</option>
             <option value="ui-crisp">Crisp</option>
             <option value="ui-soft">Soft</option>
             <option value="ui-editorial">Editorial</option>
             <option value="ui-sketch">Sketch (wireframe)</option>
+            <option value="ui-classic">Classic (1-bit)</option>
           </select>
         </label>
         <label class="row middle g-2 ml-auto" for="theme-switch">

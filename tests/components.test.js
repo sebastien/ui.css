@@ -9,7 +9,9 @@ const output = [...css(all())].join("\n");
 describe("CSS-first components", () => {
 	test("includes meter and progress once in standalone and full output", () => {
 		const standalone = [...css(components)].join("\n");
-		for (const rendered of [standalone, output]) {
+		// The .ui-classic theme restyles the bars in its own layer.
+		const unthemed = output.replace(/@layer classic \{[\s\S]*?\/\* @end classic \*\/\n\}/, "");
+		for (const rendered of [standalone, unthemed]) {
 			for (const selector of ["progress, meter {", "progress::-webkit-progress-value", "meter::-moz-meter-bar"]) {
 				expect(rendered.split(selector)).toHaveLength(2);
 			}

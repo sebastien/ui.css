@@ -67,3 +67,9 @@ so subtree use keeps working.
 For a hand-drawn mockup look (handwritten type, wobbly edges, grayscale) use
 `.ui-sketch`. It is a theme rather than a variant, because it sets colors and
 adds selectors; see `docs/sketch.md`.
+
+## 1-bit desktop
+
+For a black-and-white desktop look (square frames, hard shadows, round-rect
+push buttons, Chicago-style type) use `.ui-classic`. Like `.ui-sketch`, it is
+a theme rather than a variant; see `docs/classic.md`.

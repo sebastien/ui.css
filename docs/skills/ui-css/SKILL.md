@@ -80,6 +80,10 @@ radii, shadows or spacing per component.
   edges, handwritten type, grayscale with a blue accent) and link the
   Balsamiq Sans webfont. Build with the normal components; removing the class
   later applies the real skin. See `docs/sketch.md`.
+- Asked for a retro, 1-bit or classic desktop look: put `.ui-classic` on
+  `<html>` (black and white, square frames, hard shadows, presses that invert,
+  at the usual sizes) and load the ChicagoFLF webfont with the `@font-face`
+  rule in `docs/classic.md`.
 
 # What you get without classes
 
@@ -537,4 +541,5 @@ the sidebar width and `.overflow-y` scrolls a long nav. Section labels use
 - Tokens and defaults: `src/css/tokens.js`, `docs/tokens.md`
 - Variants and dials: `src/css/variants.js`, `docs/variants.md`
 - Wireframe theme: `src/css/sketch.js`, `docs/sketch.md`
+- 1-bit desktop theme: `src/css/classic.js`, `docs/classic.md`
 - Baseline elements: `src/css/reset.js`, `docs/reset.md`
