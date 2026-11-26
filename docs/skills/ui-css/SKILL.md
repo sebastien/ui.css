@@ -268,6 +268,10 @@ Common variants:
 - Choice rows: `label.choice` around a native radio/checkbox for question
   and approval option lists (`.choice.danger` for a destructive option);
   `.choice.expanded` with a leading `.media` icon tile for guided flows
+- Message box: `form.composer` around a `textarea rows="1"` (one field
+  that grows with its text) and a `footer` toolbar of `.tag` chips or
+  `.attachment`s, ghost icon actions, then the send button, which sits
+  at the end; `.composer.row` for a one-line reply
 - Other composition: `.avatar`/`.avatars`, `.attachment`, `.divider`,
   `.toast`/`.toasts`, `.panels`
 

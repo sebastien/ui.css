@@ -3067,9 +3067,12 @@ export default css.named({
 		// Multi-line text has no fixed row height to center in, so the field
 		// block padding (tuned for the 36px row) left the first line hugging
 		// the top. Block padding plus the line's half-leading now matches the
-		// inline padding, so the text sits evenly inset on all sides.
+		// inline padding, so the text sits evenly inset on all sides. It wraps,
+		// as the browser's own text areas do: the controls' single-line
+		// `nowrap` ran every line past the edge.
 		css.rule("textarea", {
 			padding: vars.textarea.padding.or("0.75em 0.875em"),
+			white_space: "pre-wrap",
 		}),
 		// Placeholder: the solved tertiary text (≥3:1) at full opacity, so the
 		// UA fade cannot push it below the floor. Both hooks stay themeable.

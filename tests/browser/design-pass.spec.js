@@ -279,3 +279,45 @@ test("a tag input draws one focus outline, on the container", async ({ page }) =
 	});
 	expect(state).toEqual({ boxOutline: "3px", inputOutline: "0px", inputBorder: "0px", height: 36 });
 });
+
+test("a composer rings as one field, and its text grows from one line to its cap", async ({ page }) => {
+	await render(
+		page,
+		`<form id="c" class="composer" style="width: 320px">
+			<textarea id="t" rows="1" aria-label="Message"></textarea>
+			<footer id="f"><span id="chip" class="tag">Context</span><button id="send" class="primary icon compact" aria-label="Send">↑</button></footer>
+		</form>
+		<form id="r" class="composer row" style="width: 320px">
+			<input id="ri" aria-label="Reply" /><button id="rs" class="primary icon compact" aria-label="Send">↑</button>
+		</form>`,
+	);
+	// `.row` turns the composer into a one-line reply, its send action beside the text.
+	const reply = await page.evaluate(() => {
+		const box = (id) => document.getElementById(id).getBoundingClientRect();
+		return { beside: box("rs").left >= box("ri").right, sameRow: Math.abs(box("rs").top + box("rs").height / 2 - (box("ri").top + box("ri").height / 2)) < 1 };
+	});
+	expect(reply).toEqual({ beside: true, sameRow: true });
+	await page.focus("#t");
+	const measure = () =>
+		page.evaluate(() => {
+			const box = (id) => document.getElementById(id).getBoundingClientRect();
+			const style = (id) => getComputedStyle(document.getElementById(id));
+			const text = style("t");
+			return {
+				boxOutline: style("c").outlineWidth,
+				textOutline: text.outlineWidth,
+				textBorder: text.borderTopWidth,
+				wrap: text.whiteSpace,
+				lines: Math.round(box("t").height / Number.parseFloat(text.lineHeight)),
+				cap: Math.round(Number.parseFloat(text.maxHeight) / Number.parseFloat(text.lineHeight)),
+				sendAtEnd: Math.round(box("f").right - box("send").right),
+				chipSides: style("chip").paddingInlineStart === style("chip").paddingInlineEnd,
+			};
+		});
+	const empty = await measure();
+	expect(empty).toEqual({ boxOutline: "3px", textOutline: "0px", textBorder: "0px", wrap: "pre-wrap", lines: 1, cap: empty.cap, sendAtEnd: 0, chipSides: true });
+	await page.fill("#t", "A long message that wraps onto several lines of the composer. ".repeat(3));
+	expect((await measure()).lines).toBeGreaterThan(1);
+	await page.fill("#t", "A line\n".repeat(40));
+	expect((await measure()).lines).toBe(empty.cap);
+});

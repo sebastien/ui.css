@@ -1,10 +1,10 @@
             <section id="chat-composer" class="FormPatterns stack g-4 p-8">
               <h2 class="h3 m-0">Composer</h2>
-              <p class="m-0 dim w-content">A message box that rings as one field: attachments on top, a <code>blank</code> textarea, and a toolbar of ghost icon actions, a context menu, and a single send action. A one-line variant fits threads and comments.</p>
+              <p class="m-0 dim w-content">A message box that rings as one field (<code>.composer</code>): attachments on top, a text area that starts on one line and grows with what is typed, and a <code>footer</code> toolbar of ghost icon actions, a context menu, and a single send action, which as its last item sits at the end. <code>.composer.row</code> is the one-line reply for threads and comments.</p>
               <div class="stack g-6">
                 <div class="stack g-3">
                   <h3 class="h6 m-0">Message with attachments</h3>
-                  <form class="composer card stack g-2 p-3 bd small" style="max-width: 40rem" onsubmit="event.preventDefault()">
+                  <form class="composer small" style="max-width: 40rem" onsubmit="event.preventDefault()">
                     <div class="row wrap g-2">
                       <div class="attachment small">
                         <div class="media"><iconify-icon icon="lucide:file-text" width="14" height="14"></iconify-icon></div>
@@ -17,8 +17,8 @@
                         <div class="actions"><button type="button" class="action" aria-label="Remove hero-v2.png">×</button></div>
                       </div>
                     </div>
-                    <textarea class="blank fit-w p-0" rows="2" aria-label="Message" placeholder="Ask anything, @ to mention, / for commands"></textarea>
-                    <div class="row g-1">
+                    <textarea rows="1" aria-label="Message" placeholder="Ask anything, @ to mention, / for commands"></textarea>
+                    <footer>
                       <button type="button" class="ghost icon compact" aria-label="Attach files"><iconify-icon icon="lucide:paperclip" width="16" height="16"></iconify-icon></button>
                       <button type="button" class="ghost icon compact" aria-label="Mention"><iconify-icon icon="lucide:at-sign" width="16" height="16"></iconify-icon></button>
                       <select class="ghost compact" style="width: auto" aria-label="Context">
@@ -29,31 +29,43 @@
                       <span class="fill"></span>
                       <small class="tx-subtle"><kbd>⇧↵</kbd> new line</small>
                       <button class="primary icon compact" aria-label="Send"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
-                    </div>
+                    </footer>
+                  </form>
+                </div>
+                <div class="stack g-3">
+                  <h3 class="h6 m-0">Context chips</h3>
+                  <p class="m-0 dim small w-content">What the message is about rides in the toolbar as <code>.tag</code> chips, with a mention action to add more; the send action stays at the end.</p>
+                  <form class="composer small" style="max-width: 40rem" onsubmit="event.preventDefault()">
+                    <textarea rows="1" aria-label="Message" placeholder="Ask a question, or say what to change"></textarea>
+                    <footer>
+                      <span class="tag"><iconify-icon icon="lucide:users" width="14" height="14"></iconify-icon>Ngata whānau <button type="button" aria-label="Remove Ngata whānau">×</button></span>
+                      <button type="button" class="ghost icon compact" aria-label="Add to the context"><iconify-icon icon="lucide:at-sign" width="16" height="16"></iconify-icon></button>
+                      <button class="primary icon compact" aria-label="Send"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
+                    </footer>
                   </form>
                 </div>
                 <div class="stack g-3">
                   <h3 class="h6 m-0">One-line reply</h3>
-                  <form class="composer row g-2 pw-2 ph-1 bd roundest small" style="max-width: 40rem" onsubmit="event.preventDefault()">
+                  <form class="composer row g-2 pw-2 ph-1 roundest small" style="max-width: 40rem" onsubmit="event.preventDefault()">
                     <button type="button" class="ghost icon compact roundest" aria-label="Attach files"><iconify-icon icon="lucide:plus" width="16" height="16"></iconify-icon></button>
-                    <input class="blank fill p-0" type="text" aria-label="Reply" placeholder="Reply in thread…" />
+                    <input type="text" aria-label="Reply" placeholder="Reply in thread…" />
                     <button class="primary icon compact roundest" aria-label="Send reply"><iconify-icon icon="lucide:arrow-up" width="16" height="16"></iconify-icon></button>
                   </form>
                 </div>
                 <div class="stack g-3">
                   <h3 class="h6 m-0">While the assistant replies</h3>
                   <p class="m-0 dim small w-content">The draft stays editable, the context is locked, and the send action becomes Stop.</p>
-                  <form class="composer card stack g-2 p-3 bd small" style="max-width: 40rem" onsubmit="event.preventDefault()">
-                    <textarea class="blank fit-w p-0" rows="2" aria-label="Message" placeholder="Queue a follow-up…"></textarea>
-                    <div class="row g-1">
+                  <form class="composer small" style="max-width: 40rem" onsubmit="event.preventDefault()">
+                    <textarea rows="1" aria-label="Message" placeholder="Queue a follow-up…"></textarea>
+                    <footer>
                       <button type="button" class="ghost icon compact" aria-label="Attach files"><iconify-icon icon="lucide:paperclip" width="16" height="16"></iconify-icon></button>
                       <select class="ghost compact" style="width: auto" aria-label="Context" disabled>
                         <option>Landing page</option>
                       </select>
                       <span class="fill"></span>
                       <small class="tx-subtle">Replying…</small>
-                      <button type="button" class="icon compact" aria-label="Stop"><iconify-icon icon="lucide:square" width="14" height="14"></iconify-icon></button>
-                    </div>
+                      <button type="button" class="outline icon compact" aria-label="Stop"><iconify-icon icon="lucide:square" width="14" height="14"></iconify-icon></button>
+                    </footer>
                   </form>
                 </div>
               </div>

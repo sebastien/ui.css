@@ -570,6 +570,28 @@ characters sit wherever the font draws them.
 
 Add `.compact` to `.tags` for the compact row (dense panels).
 
+### Composer
+
+```html
+<!-- One field: the text grows from one line, the footer is the toolbar, its last item (send) at the end -->
+<form class="composer">
+    <textarea rows="1" placeholder="Message…" aria-label="Message"></textarea>
+    <footer>
+        <span class="tag"><svg>…</svg>Landing page <button aria-label="Remove Landing page">×</button></span>
+        <button type="button" class="ghost icon compact" aria-label="Mention">@</button>
+        <button class="primary icon compact" aria-label="Send">↑</button>
+    </footer>
+</form>
+
+<!-- One-line reply -->
+<form class="composer row">
+    <input type="text" placeholder="Reply…" aria-label="Reply">
+    <button class="primary icon compact" aria-label="Send">↑</button>
+</form>
+```
+
+Tune the growth with `--composer-max-height` (10em by default).
+
 ### Property grid
 
 ```html

@@ -1922,6 +1922,10 @@ function native() {
 					color: `color-mix(in srgb, ${vars.color[name]}, ${vars.color.surface_text} 60%)`,
 				}),
 			),
+		// A chip with nothing to remove pads both sides alike, and a leading
+		// icon sits about 4px from its label, as a pill's does.
+		css.rule(".tag:not(:has(> button))", { padding_inline_end: "0.625em" }),
+		css.rule(".tag > :is(svg, ui-icon, iconify-icon):first-child", { margin_inline_end: "0.25em" }),
 		css.rule(".tag button", {
 			display: "inline-flex",
 			align_items: "center",
@@ -2209,6 +2213,80 @@ function meter() {
 const tagEdge = (alpha) =>
 	`color-mix(in oklch, ${vars.color.surface_text}, transparent calc(100% - 100% * ${alpha}))`;
 
+// Composer: a message box that rings as one field, as a tag input does. The
+// container owns the edge, fill and focus halo; its text area is chromeless,
+// starts on one line (`rows="1"`) and grows with what is typed, up to
+// --composer-max-height. Its `footer` is the toolbar: chips or attachments
+// and actions, then the send action, which as its last item sits at the end.
+// Layout and padding are defaults that utilities override: its parts stack
+// in a one-column grid, which sets no flex direction, so `.composer.row` is a
+// one-line composer around a text area or input and a send action.
+function composer() {
+	return css.group(
+		css.rule(".composer", {
+			display: "grid",
+			grid_template_columns: "minmax(0, 1fr)",
+			gap: "0.5em",
+			box_sizing: "border-box",
+			font_size: vars.field.font.size.or(vars.control.font.size),
+			padding: "0.625em 0.75em 0.5em",
+			border: `1px solid ${tagEdge(vars.control.border.opacity.or(0.75))}`,
+			border_radius: vars.field.border.radius.or("0.25em"),
+			background_color: vars.color.raised,
+			box_shadow: vars.field.shadow.or(vars.control.shadow, "none"),
+			color: vars.color.surface_text,
+			transition: "border-color 120ms ease, outline-color 120ms ease",
+		}),
+		css.rule(".composer:hover", { border_color: tagEdge(0.95) }),
+		css.rule(".composer:focus-within", {
+			border_color: tagEdge(1),
+			outline: `3px solid ${tagEdge(0.3)}`,
+			outline_offset: "0px",
+		}),
+		// The container owns every field state, so its text has none.
+		css.rule(".composer :is(textarea, input:not([type=checkbox], [type=radio], [type=file], [type=range]))", {
+			display: "block",
+			flex: "1 1 auto",
+			width: "100%",
+			min_width: "0",
+			height: "auto",
+			min_height: "0",
+			margin: "0",
+			padding: "0",
+			border: "0",
+			border_radius: "0",
+			outline: "none",
+			outline_width: "0px",
+			background: "transparent",
+			box_shadow: "none",
+			font: "inherit",
+			line_height: "1.4",
+			color: "inherit",
+		}),
+		css.rule(".composer textarea", {
+			max_height: vars.composer.max_height.or("10em"),
+			resize: "none",
+			field_sizing: "content",
+		}),
+		css.rule(".composer :is(textarea, input)::placeholder", {
+			color: `color-mix(in oklch, ${vars.color.surface_text}, ${vars.color.surface} 45%)`,
+		}),
+		css.rule(".composer > footer", {
+			display: "flex",
+			flex_wrap: "wrap",
+			align_items: "center",
+			gap: "0.375em",
+			min_width: "0",
+		}),
+		// A ghost icon action that starts the toolbar lines its icon up with
+		// the text above: its square is wider than a 1.25em icon by this much.
+		css.rule(".composer > footer > .ghost.icon:first-child", {
+			margin_inline_start: `calc((1.25em - ${vars.control.height.compact.or("2em")}) / 2)`,
+		}),
+		css.rule(".composer > footer > :last-child", { margin_inline_start: "auto" }),
+	);
+}
+
 function feedback() {
 	return css.group(
 		css.rule(".skeleton", {
@@ -2374,6 +2452,7 @@ export default css.named({
 	native: native(),
 	props: props(),
 	meter: meter(),
+	composer: composer(),
 	feedback: feedback(),
 	pagination: pagination(),
 	buttongroup: buttongroup(),

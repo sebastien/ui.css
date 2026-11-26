@@ -245,3 +245,18 @@ describe("value bars and pagination cells", () => {
 		expect(output).toContain(`min-width: calc(${size} - var(--control-border-width, 1px));`);
 	});
 });
+
+describe("composer", () => {
+	test("the box is the field, and its text area grows to a cap", () => {
+		// A grid sets no flex direction, so `.row` still makes a one-line composer.
+		expect(output).toMatch(/\.composer \{\s*display: grid;/);
+		expect(output).toMatch(/\.composer:focus-within \{[^}]*outline: 3px solid/);
+		expect(output).toMatch(/\.composer textarea \{[^}]*max-height: var\(--composer-max-height, 10em\);[^}]*field-sizing: content;/);
+		// The send action, the toolbar's last item, sits at its end.
+		expect(output).toMatch(/\.composer > footer > :last-child \{\s*margin-inline-start: auto;/);
+	});
+
+	test("text areas wrap, unlike the single-line controls", () => {
+		expect(output).toMatch(/\ttextarea \{[^}]*white-space: pre-wrap;/);
+	});
+});
