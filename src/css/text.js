@@ -45,7 +45,8 @@ export default named({
 		),
 	),
 	links: group(
-		rule("a[href]:focus-visible", {
+		// A link that looks like a button (`a.button`) rings as one.
+		rule("a[href]:not(.button):focus-visible", {
 			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
 			outline_offset: vars.pad[1],
 		}),

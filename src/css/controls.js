@@ -809,12 +809,10 @@ function fieldstates() {
 			],
 			{
 				outline_width: vars.field.focus.ring.width.or("3px"),
-				outline_offset: "0px",
-				outline_color: colors.mixed(
-					fieldBorderBase(),
-					fieldBorderTint(),
-					1.0,
-					vars.field.focus.ring.opacity.or(0.3),
+				// A theme can set the ring apart from the field, as on actions.
+				outline_offset: vars.field.focus.ring.offset.or("0px"),
+				outline_color: vars.field.focus.ring.color.or(
+					colors.mixed(fieldBorderBase(), fieldBorderTint(), 1.0, vars.field.focus.ring.opacity.or(0.3)),
 				),
 			},
 		),

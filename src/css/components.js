@@ -12,6 +12,9 @@ const bd = colormix(
 	softopacity(vars.border.color.opacity),
 );
 
+// The lift of an open popover over the page; a theme can tint it.
+const popoverShadow = vars.popover.shadow.or("0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px rgb(9 9 11 / 0.08)");
+
 // Danger menu labels: semantic red mixed toward the text pole in srgb, matching
 // the alert/pill text recipe (raw red is ~3.6:1 on a light menu).
 const menuDanger = `color-mix(in srgb, ${vars.color.danger}, ${vars.color.surface_text} 60%)`;
@@ -1093,6 +1096,8 @@ function alert() {
 		// Regular alerts carry a background: a faint wash of the semantic color
 		// (neutral for a plain alert) on a transparent 1px edge, so the box is
 		// the same size as the outlined .ghost/.outline variant.
+		// A theme with its own pairs of wash and text sets them with
+		// --alert-bg / --alert-text, as pills take --pill-bg / --pill-text.
 		css.rule(".alert", {
 			display: "block",
 			font_size: "0.875em",
@@ -1101,8 +1106,8 @@ function alert() {
 			border_style: "solid",
 			border_radius: vars.alert.border.radius,
 			border_color: "transparent",
-			background_color: `color-mix(in oklch, ${vars.color.neutral}, transparent 85%)`,
-			color: vars.color.surface_text,
+			background_color: vars.alert.bg.or(`color-mix(in oklch, ${vars.color.neutral}, transparent 85%)`),
+			color: vars.alert.text.or(vars.color.surface_text),
 		}),
 		// Mix toward the text pole in srgb so the label keeps the semantic hue
 		// but clears AA on the pale tint (raw success/warning on a light tint
@@ -1115,8 +1120,8 @@ function alert() {
 			["info", vars.color.info],
 		].map(([name, color]) =>
 			css.rule(`.alert.${name}`, {
-				background_color: `color-mix(in oklch, ${color}, transparent 88%)`,
-				color: `color-mix(in srgb, ${color}, ${vars.color.surface_text} 60%)`,
+				background_color: vars.alert.bg.or(`color-mix(in oklch, ${color}, transparent 88%)`),
+				color: vars.alert.text.or(`color-mix(in srgb, ${color}, ${vars.color.surface_text} 60%)`),
 			}),
 		),
 		// .ghost / .outline: no fill, a visible edge (semantic when colored).
@@ -1645,7 +1650,7 @@ function native() {
 			border_radius: "0.375em",
 			background_color: vars.color.surface,
 			color: vars.color.surface_text,
-			box_shadow: "0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px rgb(9 9 11 / 0.08)",
+			box_shadow: popoverShadow,
 		}),
 		css.rule("[popover]::backdrop", { background_color: "transparent" }),
 		// Anchored dropdowns are at least as wide as the trigger and square the
@@ -1676,7 +1681,7 @@ function native() {
 			pointer_events: "none",
 			border: `1px solid ${bd}`,
 			background_color: vars.color.surface,
-			box_shadow: "0 1px 2px rgb(9 9 11 / 0.05), 0 8px 24px rgb(9 9 11 / 0.08)",
+			box_shadow: popoverShadow,
 			// Default placement: below the trigger, left edges aligned.
 			border_radius: popoverCorners(true, false, false, false),
 		}),
@@ -1863,10 +1868,11 @@ function native() {
 			border_end_start_radius: "0px",
 			border_end_end_radius: "0px",
 		}),
+		// The field's focus ring hooks, so a tag input rings as a field does.
 		css.rule(".tags:focus-within", {
 			border_color: tagEdge(1),
-			outline: `3px solid ${tagEdge(0.3)}`,
-			outline_offset: "0px",
+			outline: `${vars.field.focus.ring.width.or("3px")} solid ${vars.field.focus.ring.color.or(tagEdge(0.3))}`,
+			outline_offset: vars.field.focus.ring.offset.or("0px"),
 		}),
 		css.rule(".tags input", {
 			flex: "1 1 6em",
@@ -1908,7 +1914,8 @@ function native() {
 			line_height: "1.25",
 			padding: "0.125em 0.25em 0.125em 0.625em",
 			border_radius: "999px",
-			background_color: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`,
+			// A theme with a darker neutral sets a lighter wash, so muted words on it keep their contrast.
+			background_color: vars.tag.bg.or(`color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`),
 			color: vars.color.surface_text,
 			white_space: "nowrap",
 			cursor: "default",
@@ -2170,7 +2177,7 @@ function meter() {
 			// The element paints the track (a faint neutral over the surface) so
 			// the full length reads; the engine bars stay transparent and the
 			// value sits on top.
-			background: `color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`,
+			background: vars.progress.track.or(`color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 70%)`),
 		}),
 		css.rule(webkitTrack, {
 			background: "transparent",
@@ -2240,8 +2247,8 @@ function composer() {
 		css.rule(".composer:hover", { border_color: tagEdge(0.95) }),
 		css.rule(".composer:focus-within", {
 			border_color: tagEdge(1),
-			outline: `3px solid ${tagEdge(0.3)}`,
-			outline_offset: "0px",
+			outline: `${vars.field.focus.ring.width.or("3px")} solid ${vars.field.focus.ring.color.or(tagEdge(0.3))}`,
+			outline_offset: vars.field.focus.ring.offset.or("0px"),
 		}),
 		// The container owns every field state, so its text has none.
 		css.rule(".composer :is(textarea, input:not([type=checkbox], [type=radio], [type=file], [type=range]))", {

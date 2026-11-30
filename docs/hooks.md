@@ -57,11 +57,16 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 - `--field-focus-border`, `--field-focus-background` — also `:focus-within` on composites
 - `--field-success-border`, `--field-warning-border`, `--field-error-border` — `.complete` reads success, `.danger` reads error. Unset, the border and ring fall back to the semantic success/warning/error color. These win over hover and focus, and also tint the state icons (`svg`, `ui-icon`) inside the field; unset, icons stay on `currentColor`.
 - `--field-placeholder-color`, `--field-placeholder-opacity` — unset reverts to the UA placeholder. Set opacity to `1` when pinning a color.
+- `--field-focus-ring-width`, `--field-focus-ring-opacity` — the focus ring. Unset, a 3px ring of the field border at 30%.
+- `--field-focus-ring-color`, `--field-focus-ring-offset` — a ring in its own color and set apart from the field (unset, `0px`), as on actions. Fields, `.tags` and `.composer` read all four.
 - `--field-font-weight`
 - `--field-font-line`, `--field-font-line-compact`
 - `--field-font-size-compact`
 - `--field-slot-color`
 - `--field-unit-background`
+
+### Alerts (`.alert`)
+- `--alert-bg`, `--alert-text` — the wash and the text of a filled alert, plain or semantic. Unset, a faint wash of the semantic color and its hue pulled toward the text pole. `.ghost` / `.outline` alerts keep their own paint.
 
 ### Status
 - `--status-color-{base,tint}`
@@ -85,6 +90,7 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 
 ### Popovers (`.popover`, `menu`)
 - `--popover-anchor`, `--popover-area`, `--popover-fallbacks`
+- `--popover-shadow` — the lift of an open popover. Unset, a soft near-black shadow.
 
 ### Tooltips (`.tooltip`, `[data-tooltip]`)
 - `--tooltip-color` — label. Unset, `--color-ink` sticks where `contrast-color()` is unsupported and `contrast-color(--accent)` wins where it is.
@@ -102,6 +108,9 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 ### Utilities
 - `--striped-background` (`.striped` alternating row wash)
 
+### Chips (`.tag`)
+- `--tag-bg` — the wash of a plain chip. Unset, the neutral at 30% over the surface; semantic chips keep their own.
+
 ### Typography weights
 - `--font-weight-{regular,medium,bold,bolder,boldest}`
 
@@ -109,7 +118,8 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 - `--motion-origin` (whole-value `transform-origin` override for `.origin-*` and popover animations), `--motion-origin-x` / `--motion-origin-y` (per-axis; set by `.origin-*` and read by `.open-rotate` and the disclosure markers), `--motion-rotation`, `--motion-stagger-index`
 - `--accordion-marker-size`, `--accordion-marker-font-size` (accordion chevron box and glyph size)
 - `--depth`, `--dx`, `--dy`
-- `--meter-color`
+- `--meter-color` — the value of a `progress` or `meter`: any `background`, a gradient included
+- `--progress-track` — the track under it. Unset, the neutral 30% over the surface.
 - `--file-background`
 - `--details-open-show-display`, `--details-open-hide-display`, `--details-open-rotate`
 

@@ -677,6 +677,8 @@ Reset: `.nom` / `.no-m` (all), `.nomh` (horizontal), `.nomv` (vertical). Auto: `
 | Class | Radius |
 |-------|--------|
 | `.rd` | Default token border radius |
+| `.rd-t` / `.rd-b` / `.rd-l` / `.rd-r` | That radius on that side only |
+| `.rd-tl` / `.rd-tr` / `.rd-bl` / `.rd-br` | That radius on that corner only |
 | `.rd-{0-4}` | Explicit pixel radius |
 | `.rounded` | `--border-radius: 0.25lh` |
 | `.rounder` | `--border-radius: 0.5lh` |

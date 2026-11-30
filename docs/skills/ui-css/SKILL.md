@@ -379,7 +379,9 @@ utilities sparingly:
 
 - Padding and margin: `.p-0` to `.p-8`, `.m-0` to `.m-8`, and directional
   variants such as `.pt-2`, `.mw-3`, `.pw-2`, `.ph-2`
-- Rounding: `.rounded`, `.rounder`, `.roundest`, `.rd`, `.rd-0` to `.rd-4`
+- Rounding: `.rounded`, `.rounder`, `.roundest`, `.rd`, `.rd-0` to `.rd-4`;
+  one corner or side with `.rd-tl` (`tr`, `bl`, `br`, `t`, `r`, `b`, `l`),
+  squared again with `.nord-tl` and the like
 - Depth: `.sh-0` to `.sh-5` (soft vertical elevation; cards already have
   `.sh-1`), `.raised`, `.inset`
 - Typography: `.b`, `.h1` through `.h7`, `.t` for prose, `.ellipsis`,

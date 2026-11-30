@@ -47,6 +47,7 @@ Steps sit on the 4px grid: `1`–`6` are `N × 4px`, `7` is 32px and `8` is 40px
 ### Border and Rounding:
 
 - `.rd`: Applies the current `--border-radius`.
+- `.rd-tl`, `.rd-tr`, `.rd-bl`, `.rd-br`, `.rd-t`, `.rd-r`, `.rd-b`, `.rd-l`: Applies it on one corner or side only, the counterparts of `.nord-*` (`rd-tl rd-4` rounds the top-left corner by 4px).
 - `.rd-0` through `.rd-4`: Sets `--border-radius` to a specific pixel value.
 - `.nord`, `.nord-tl`, `.nord-tr`, `.nord-bl`, `.nord-br`, `.nord-t`, `.nord-r`, `.nord-b`, `.nord-l`: Removes rounding globally or on a side/corner.
 - `.rounded`, `.rounder`, `.roundest`: Relative rounding based on line-height (`0.25lh`, `0.5lh`, `1.5lh`).

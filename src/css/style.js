@@ -277,6 +277,27 @@ export default named({
 	),
 	border: group(
 		rule(".rd", { border_radius: vars.border.radius }),
+		// .rd on one corner or one side, as .nord-* squares them: the rest keep their own.
+		rule(".rd-tl", { border_top_left_radius: vars.border.radius }),
+		rule(".rd-tr", { border_top_right_radius: vars.border.radius }),
+		rule(".rd-br", { border_bottom_right_radius: vars.border.radius }),
+		rule(".rd-bl", { border_bottom_left_radius: vars.border.radius }),
+		rule(".rd-r", {
+			border_top_right_radius: vars.border.radius,
+			border_bottom_right_radius: vars.border.radius,
+		}),
+		rule(".rd-l", {
+			border_top_left_radius: vars.border.radius,
+			border_bottom_left_radius: vars.border.radius,
+		}),
+		rule(".rd-t", {
+			border_top_left_radius: vars.border.radius,
+			border_top_right_radius: vars.border.radius,
+		}),
+		rule(".rd-b", {
+			border_bottom_left_radius: vars.border.radius,
+			border_bottom_right_radius: vars.border.radius,
+		}),
 		...times(5, (i) => rule(`.rd-${i}`, { __border_radius: `${i}px` })),
 		...times(5, (i) => rule(`.bdw-${i}`, { __border_width: `${i}px` })),
 		...times(5, (i) => rule(`.olw-${i}`, { __outline_width: `${i}px` })),

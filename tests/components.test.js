@@ -250,7 +250,9 @@ describe("composer", () => {
 	test("the box is the field, and its text area grows to a cap", () => {
 		// A grid sets no flex direction, so `.row` still makes a one-line composer.
 		expect(output).toMatch(/\.composer \{\s*display: grid;/);
-		expect(output).toMatch(/\.composer:focus-within \{[^}]*outline: 3px solid/);
+		// It rings as a field does, through the field's focus ring hooks.
+		expect(output).toMatch(/\.composer:focus-within \{[^}]*outline: var\(--field-focus-ring-width, 3px\) solid var\(--field-focus-ring-color, /);
+		expect(output).toMatch(/\.composer:focus-within \{[^}]*outline-offset: var\(--field-focus-ring-offset, 0px\);/);
 		expect(output).toMatch(/\.composer textarea \{[^}]*max-height: var\(--composer-max-height, 10em\);[^}]*field-sizing: content;/);
 		// The send action, the toolbar's last item, sits at its end.
 		expect(output).toMatch(/\.composer > footer > :last-child \{\s*margin-inline-start: auto;/);
