@@ -191,6 +191,7 @@ const heightHosts = [
 const RING_NEUTRALS = new Set(["paper", "ink", "neutral"]);
 // Semantic roles with a solved foreground pair (--color-{role}-text).
 const TEXT_PAIR = new Set(["primary", "secondary", "tertiary", "success", "info", "warning", "error", "danger", "accent"]);
+const semanticClasses = [...TEXT_PAIR].map((name) => `.${name}`).join(", ");
 const roleText = (name) => (TEXT_PAIR.has(name) ? vars.color[`${name}_text`] : vars.color[name]);
 
 function colorvariants() {
@@ -1237,6 +1238,15 @@ function action(selector, ...rest) {
 				__control_background_opacity: 0.22,
 				background_color: control.background(1.0, 0.22),
 			}),
+			// A toggle pressed on (`aria-pressed="true"`) stays pressed, or
+			// takes a theme's selection (`--selected-bg`, `--selected-text`).
+			css.rule('&[aria-pressed="true"]', {
+				__control_background_opacity: 0.22,
+				background_color: vars.selected.bg.or(control.background(1.0, 0.22)),
+				color: vars.selected.text.or(
+					vars.text.color.or(vars.control.text.or(control.color(1.0, 1.0, vars.color.surface_text))),
+				),
+			}),
 		),
 		// Ghost variant: mode text by default, no chrome until hover.
 		css.nesting(
@@ -1263,12 +1273,20 @@ function action(selector, ...rest) {
 			css.rule('&[aria-current]:not([aria-current="false"])', {
 				background_color: control.background.base(),
 			}),
+			// A theme's selection (`--selected-bg`, `--selected-text`) paints a
+			// plain current item in its place; a semantic one keeps its accent.
+			css.rule(`&:not(${semanticClasses})[aria-current]:not([aria-current="false"])`, {
+				background_color: vars.selected.bg.or(control.background.base()),
+				color: vars.selected.text.or(
+					vars.text.color.or(vars.control.text.or(control.color(1.0, 1.0, vars.color.surface_text))),
+				),
+			}),
 			// A semantic current item fills with its accent (a macOS-style
 			// sidebar), so its label leaves the accent text (--control-text,
 			// which would vanish on the fill) for the filled-button label. A
 			// plain ghost keeps the mode text on its neutral wash.
 			css.rule(
-				`&:is(${[...TEXT_PAIR].map((name) => `.${name}`).join(", ")})[aria-current]:not([aria-current="false"])`,
+				`&:is(${semanticClasses})[aria-current]:not([aria-current="false"])`,
 				{
 					color: contrastPaint(
 						vars.text.color.or(vars.color.ink),
@@ -2335,8 +2353,8 @@ function selector() {
 				__control_background_tint: segmentSelected,
 				__control_background_blend: 0,
 				__control_background_opacity: 1.0,
-				background_color: segmentSelected,
-				color: vars.color.surface_text,
+				background_color: vars.selected.bg.or(segmentSelected),
+				color: vars.selected.text.or(vars.color.surface_text),
 				box_shadow: "none",
 			},
 		),
@@ -2538,8 +2556,10 @@ function tab() {
 			__background_color_base: vars.color.paper,
 			__background_color_opacity: 0.4,
 		}),
+		// A theme's selection (`--selected-bg`) fills the selected tab; its
+		// label stays the contrast of that fill.
 		css.rule(".tabs.group .tab[aria-selected=true], .tabs.group .tab.active", {
-			__background_color_base: vars.accent.or(vars.color.surface),
+			__background_color_base: vars.selected.bg.or(vars.accent.or(vars.color.surface)),
 			__background_color_opacity: 1.0,
 			color: contrastPaint(
 				vars.color.ink,

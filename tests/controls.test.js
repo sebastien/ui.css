@@ -606,9 +606,33 @@ describe("switch track, selected segment and current ghost", () => {
 
 	test("the selected segment is a lifted raised surface with the mode text", () => {
 		const rule = output.match(/\.selector\.toggle > button\[aria-pressed=true\], \.selector\.toggle > button\.selected \{[^}]*\}/)[0];
-		expect(rule).toContain("background-color: color-mix(in oklab, var(--color-raised), var(--color-paper) 30%);");
-		expect(rule).toContain("color: var(--color-surface-text);");
+		expect(rule).toContain(
+			"background-color: var(--selected-bg, color-mix(in oklab, var(--color-raised), var(--color-paper) 30%));",
+		);
+		expect(rule).toContain("color: var(--selected-text, var(--color-surface-text));");
 		expect(rule).not.toContain("color: var(--color-ink);");
+	});
+
+	test("a theme's selection paints every selected and current state that has a plain fill", () => {
+		// The pressed segment, the current plain ghost, the pressed outline toggle, the current menu item.
+		for (const selector of [
+			/\.selector\.toggle > button\[aria-pressed=true\][^{]*\{[^}]*\}/,
+			/&:not\(\.primary[^)]*\)\[aria-current\]:not\(\[aria-current="false"\]\) \{[^}]*\}/,
+			/&\[aria-pressed="true"\] \{[^}]*\}/,
+			/\[aria-current\]:not\(\[aria-current="false"\]\) \{[^}]*background-color: var\(--selected-bg, color-mix\(in oklch[^}]*\}/,
+		]) {
+			const rule = output.match(selector)?.[0] ?? "";
+			expect(rule).toContain("background-color: var(--selected-bg,");
+			expect(rule).toContain("color: var(--selected-text,");
+		}
+		// The selected filled tab takes the fill through its channel; rows take the fill alone.
+		expect(output).toContain("--background-color-base: var(--selected-bg, var(--accent, var(--color-surface)));");
+		expect(output).toMatch(/:is\(a\.item, tr\)\[aria-current\]:not\(\[aria-current="false"\]\) \{\s*background-color: var\(--selected-bg,/);
+	});
+
+	test("a revealed child shows on focus and where nothing hovers", () => {
+		expect(output).toContain(":root:not(.nohover) .hovered:focus-within .hover-reveal");
+		expect(output).toMatch(/@media \(hover: none\) \{\s*\.hovered \.hover-reveal \{\s*opacity: 1\.0;/);
 	});
 
 	test("semantic current ghosts take the filled-button label", () => {

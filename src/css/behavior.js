@@ -5,6 +5,7 @@ import {
 	group,
 	motionOrigin,
 	rule,
+	media,
 	supports,
 } from "../js/uicss.js";
 
@@ -33,19 +34,24 @@ export default named({
 			},
 		),
 	),
+	// A revealed child also shows while its parent holds the focus, so that the
+	// keyboard reaches it, and always where nothing hovers (touch screens).
 	reveal: group(
 		rule(".hovered .hover-reveal", { opacity: "0.0" }),
 		rule(
 			gated(
 				":not(.nohover)",
 				".hovered:hover .hover-reveal",
+				".hovered:focus-within .hover-reveal",
 				".hover-reveal:hover",
+				".hover-reveal:focus-within",
 			),
 			{
 				opacity: "1.0",
 				transition: `opacity ${vars.motion.duration.normal} ${vars.motion.easing.emphasized}`,
 			},
 		),
+		media("(hover: none)", rule(".hovered .hover-reveal", { opacity: "1.0" })),
 	),
 	show: group(
 		rule(

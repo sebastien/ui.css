@@ -1,5 +1,5 @@
 import { group, tokens, vars } from "../js/uicss.js";
-import { derivedTokens } from "./tokens.js";
+import { derivedTokens, spacingTokens } from "./tokens.js";
 
 // Module: variants
 // Character presets for when a project wants a different feel from the
@@ -58,6 +58,14 @@ export const VARIANTS = {
 	},
 };
 
-export default group(...Object.entries(VARIANTS).map(([name, dials]) => variant(name, dials)));
+// A subtree that sets its own spacing dials (`--scaling-pad`,
+// `--scaling-margin`, `--scaling-gap`) in a rule of its own, rather than as a
+// variant, takes `.ui-spacing`: it re-declares the spacing scales there, so
+// that they follow those dials. It re-declares nothing else, so that a
+// theme's own dials and radii at :root still hold in it; without dials of its
+// own, it changes nothing.
+const subtreeSpacing = Object.assign(tokens({}, spacingTokens()), { selector: ".ui-spacing" });
+
+export default group(...Object.entries(VARIANTS).map(([name, dials]) => variant(name, dials)), subtreeSpacing);
 
 // EOF

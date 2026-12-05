@@ -52,4 +52,19 @@ describe("ui-* variants", () => {
 			}
 		});
 	}
+
+	test(".ui-spacing re-declares the spacing scales as :root does, and nothing else", () => {
+		const declared = block(".ui-spacing");
+		for (const [prop, value] of Object.entries(declared)) {
+			expect(prop, prop).toMatch(/^--(pad|margin|gap)-\d+$/);
+			expect(value, prop).toBe(root[prop]);
+		}
+		// A theme's dials and radii at :root must hold in the subtree.
+		for (const prop of ["--density", "--scaling-pad", "--radius", "--control-border-radius", "--card-border-radius"]) {
+			expect(declared[prop], prop).toBeUndefined();
+		}
+		expect(declared["--pad-8"]).toBe(root["--pad-8"]);
+		expect(declared["--margin-8"]).toBe(root["--margin-8"]);
+		expect(declared["--gap-8"]).toBe(root["--gap-8"]);
+	});
 });

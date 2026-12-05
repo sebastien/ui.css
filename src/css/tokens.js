@@ -256,6 +256,10 @@ const SHAPE = {
 	alert: { border: { radius: vars.radius.large } },
 	dialog: { border: { radius: vars.radius.large } },
 };
+// The spacing scales alone, for a subtree that sets its own `--scaling-*`
+// (`.ui-spacing`): re-declaring the dials or the radii there would undo a
+// theme's own values for them at :root.
+export const spacingTokens = () => ({ ...SPACING });
 export const derivedTokens = () => ({
 	scaling: DENSITY_SCALING,
 	...RADIUS_RUNGS,

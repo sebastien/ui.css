@@ -1022,7 +1022,7 @@ fields share one row height. Name each input: the prefix letter is not a label.
 
 | Parent | Child | Effect |
 |--------|-------|--------|
-| `.hovered` | `.hover-reveal` | Child hidden, shown on parent hover |
+| `.hovered` | `.hover-reveal` | Child hidden, shown on parent hover or focus within; always shown where nothing hovers (`hover: none`) |
 | `.hovered` | `.hover-show` | Child shown on parent hover |
 | `.hovered` | `.hover-hide` | Child hidden on parent hover |
 | `.hovered` | `.hover-undim` | Child full opacity on parent hover |

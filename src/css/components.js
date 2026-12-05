@@ -1398,6 +1398,12 @@ function item() {
 		css.rule(`${row} > button`, { margin_block: "-0.4em" }),
 		css.rule("a.item", { color: "inherit", text_decoration: "none", cursor: "pointer" }),
 		css.rule("a.item:hover", { background_color: rowWash }),
+		// The current row (the record shown beside its list) keeps a wash a
+		// step deeper than hover's, or a theme's selection (`--selected-bg`);
+		// its words keep their colours.
+		css.rule(':is(a.item, tr)[aria-current]:not([aria-current="false"])', {
+			background_color: vars.selected.bg.or(`color-mix(in srgb, ${vars.color.surface_text} 8%, transparent)`),
+		}),
 		css.rule("a.item:focus-visible", {
 			outline: `${vars.control.outline.width.or("2px")} solid var(--focus-ring-color)`,
 			outline_offset: "1px",
@@ -1465,13 +1471,23 @@ function item() {
 // reads as one answer. A `.blank` text input in a row makes an "other" option.
 function choice() {
 	const accent = vars.control.checked;
+	const field = vars.color.raised;
+	// The control's box leads the row; its inset from the left matches its
+	// inset from the top and bottom: the row's padding, plus half of what the
+	// line is taller than the box.
+	const inset = (block) => `calc(${block} + (1lh - ${vars.checkbox.size.or("1.125em")}) / 2)`;
 	return css.group(
-		css.rule(".choice:has(input)", { cursor: "pointer" }),
-		css.rule(".choice:has(input):hover", { background_color: rowWash }),
+		// A row with a control is a field: it takes a field's surface, so it
+		// stands out from a tinted section as text inputs do, and its hover and
+		// checked tints mix over that surface.
+		css.rule(".choice:has(input)", { cursor: "pointer", background_color: field }),
+		css.rule(".choice:has(input):hover", { background_color: `color-mix(in srgb, ${vars.color.surface_text} 4%, ${field})` }),
 		css.rule(".choice:has(:checked)", {
 			border_color: accent,
-			background_color: `color-mix(in srgb, ${accent} 7%, transparent)`,
+			background_color: `color-mix(in srgb, ${accent} 7%, ${field})`,
 		}),
+		css.rule(".choice:has(> input:is([type=checkbox], [type=radio]):first-child)", { padding_left: inset("0.5em") }),
+		css.rule(".choice.expanded:has(> input:is([type=checkbox], [type=radio]):first-child)", { padding_left: inset("0.75em") }),
 		// Joined rows keep neutral hairlines; the tint marks the checked one.
 		css.rule(".items > .choice:has(:checked)", { border_color: bd }),
 		css.rule(".choice:has(:focus-visible)", {
@@ -1794,6 +1810,13 @@ function native() {
 				color: vars.color.surface_text,
 			},
 		),
+		// The current item (the conversation open, the model chosen) keeps the
+		// highlight, or takes a theme's selection (`--selected-bg`,
+		// `--selected-text`), whether or not it is hovered.
+		css.rule(`${menuItem}[aria-current]:not([aria-current="false"])`, {
+			background_color: vars.selected.bg.or(`color-mix(in oklch, ${vars.color.neutral}, ${vars.color.surface} 90%)`),
+			color: vars.selected.text.or(vars.color.surface_text),
+		}),
 		css.rule(`${menuItem}:is(.danger, [data-variant=danger])`, {
 			color: menuDanger,
 		}),

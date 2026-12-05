@@ -56,6 +56,20 @@ dials (spacing scales, radius rungs and component radii) through
 re-declarations match `:root` exactly. It also checks that every dial a variant
 sets exists as a root token and that no variant sets a `--color-*` token.
 
+## Spacing on a subtree: `.ui-spacing`
+
+A subtree that sets its own spacing dials in a rule of its own (a compact
+panel's `--scaling-pad`, `--scaling-margin`, `--scaling-gap`) takes
+`.ui-spacing`: it re-declares the spacing scales (`--pad-*`, `--margin-*`,
+`--gap-*`) there, so that they follow those dials. It re-declares nothing
+else, unlike a variant, so that a theme's own dials and radii at `:root`
+still hold in it. Set the `--scaling-*` dials, not `--density`, which they
+read only at `:root`. Without dials of its own, it changes nothing.
+
+```html
+<aside class="ui-spacing" style="--scaling-pad: 0.65; --scaling-gap: 0.7">…</aside>
+```
+
 ## Adding a variant
 
 Add an entry to `VARIANTS` in `src/css/variants.js` with dial values only. If a

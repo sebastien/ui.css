@@ -108,6 +108,9 @@ Read by non-ghost buttons and text fields. Unset, the rule restates the control'
 ### Utilities
 - `--striped-background` (`.striped` alternating row wash)
 
+### Selection
+- `--selected-bg`, `--selected-text` — a theme's one paint for what is chosen. Read by the pressed `.selector.toggle` segment, a plain (non-semantic) current ghost (`.ghost[aria-current]`), a pressed outline toggle (`.outline[aria-pressed=true]`) and a current menu item (`[aria-current]` in a `.menu` or popover menu); the selected `.tabs.group` tab and a current row (`a.item`, `tr` with `aria-current`) read `--selected-bg` alone, their text staying their own. Unset, each keeps its own paint: the raised segment, the neutral wash, the outline's pressed wash, the menu highlight, the accent tab, a row wash a step deeper than hover.
+
 ### Chips (`.tag`)
 - `--tag-bg` — the wash of a plain chip. Unset, the neutral at 30% over the surface; semantic chips keep their own.
 
